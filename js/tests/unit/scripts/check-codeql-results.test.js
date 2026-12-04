@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const cli = new URL(
   '../../../../scripts/check-codeql-results.mjs',
@@ -19,7 +20,7 @@ const sarif = (...runs) => ({ version: '2.1.0', runs });
 test('SARIF gate rejects missing/invalid reports and checks every file/run/severity', () => {
   const dir = mkdtempSync(join(tmpdir(), 'codeql-results-'));
   const check = (expected) => {
-    const result = spawnSync(process.execPath, [cli.pathname, dir], {
+    const result = spawnSync(process.execPath, [fileURLToPath(cli), dir], {
       encoding: 'utf8',
       timeout: 5000,
     });
@@ -84,7 +85,7 @@ test(
           join(dir, 'analysis.sarif'),
           JSON.stringify(sarif({ ...run(), invocations }))
         );
-        return spawnSync(process.execPath, [cli.pathname, dir], {
+        return spawnSync(process.execPath, [fileURLToPath(cli), dir], {
           encoding: 'utf8',
           timeout: 5000,
         });
@@ -213,7 +214,7 @@ test('SARIF collects malformed items, diagnostics and findings across files with
         )
       )
     );
-    const result = spawnSync(process.execPath, [cli.pathname, dir], {
+    const result = spawnSync(process.execPath, [fileURLToPath(cli), dir], {
       encoding: 'utf8',
       timeout: 5000,
     });

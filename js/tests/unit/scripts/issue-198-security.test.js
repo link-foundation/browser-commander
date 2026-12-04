@@ -11,11 +11,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 import { checkCookieFeatures } from '../../../../rust/scripts/check-cookie-features.mjs';
 import { scanCompressed } from '../../../../scripts/check-secrets.mjs';
 import { readCancelInProgress } from '../../../../scripts/read-job-cancel-in-progress.mjs';
 
-const root = new URL('../../../../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const metadata = (features = []) => ({
   packages: [
     {

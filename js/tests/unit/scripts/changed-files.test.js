@@ -10,9 +10,11 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const helper = new URL('../../../../scripts/changed-files.mjs', import.meta.url)
-  .pathname;
+const helper = fileURLToPath(
+  new URL('../../../../scripts/changed-files.mjs', import.meta.url)
+);
 test('planner includes every push commit, preserves file names, and widens past failed pushes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-diff-'));
   const git = (...args) =>
@@ -35,7 +37,8 @@ test('planner includes every push commit, preserves file names, and widens past 
     git('init', '-q', '--initial-branch=main');
     const first = commit('first.js');
     const before = commit('second.py');
-    const head = commit('a\nb.rs');
+    const unusualName = process.platform === 'win32' ? 'a b.rs' : 'a\nb.rs';
+    const head = commit(unusualName);
     const event = join(dir, 'event.json');
     writeFileSync(event, JSON.stringify({ before: first, after: head }));
     const check = (extra = {}) => {
@@ -53,7 +56,7 @@ test('planner includes every push commit, preserves file names, and widens past 
       assert.equal(result.status, 0, result.stderr);
       return { files: JSON.parse(result.stdout), result };
     };
-    assert.deepEqual(check().files, ['a\nb.rs', 'second.py']);
+    assert.deepEqual(check().files, [unusualName, 'second.py']);
     writeFileSync(event, JSON.stringify({ before, after: head }));
     mkdirSync(join(dir, 'bin'));
     if (process.platform !== 'win32') {
@@ -71,7 +74,7 @@ test('planner includes every push commit, preserves file names, and widens past 
             'owner/repo/.github/workflows/js.yml@refs/heads/main',
           GITHUB_REF_NAME: 'main',
         }).files,
-        ['a\nb.rs', 'second.py']
+        [unusualName, 'second.py']
       );
     }
     const debug = check({ CI_SCRIPTS_DEBUG: '1' });
@@ -81,13 +84,13 @@ test('planner includes every push commit, preserves file names, and widens past 
       JSON.stringify({ before: '0'.repeat(40), after: head })
     );
     const fallback = check();
-    assert.deepEqual(fallback.files, ['a\nb.rs', 'first.js', 'second.py']);
+    assert.deepEqual(fallback.files, [unusualName, 'first.js', 'second.py']);
     assert.match(fallback.result.stderr, /entire tracked tree/);
     writeFileSync(
       event,
       JSON.stringify({ before: 'f'.repeat(40), after: head })
     );
-    assert.deepEqual(check().files, ['a\nb.rs', 'first.js', 'second.py']);
+    assert.deepEqual(check().files, [unusualName, 'first.js', 'second.py']);
     writeFileSync(
       event,
       JSON.stringify({
@@ -95,7 +98,7 @@ test('planner includes every push commit, preserves file names, and widens past 
       })
     );
     assert.deepEqual(check({ GITHUB_EVENT_NAME: 'pull_request' }).files, [
-      'a\nb.rs',
+      unusualName,
       'second.py',
     ]);
   } finally {

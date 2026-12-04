@@ -1,0 +1,46 @@
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (535.172963ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (0.425259ms)
+✔ SARIF gate rejects missing/invalid reports and checks every file/run/severity (1523.307691ms)
+✔ SARIF invocation diagnostics gate extraction even with no findings (1863.972502ms)
+✔ SARIF collects malformed items, diagnostics and findings across files without workflow commands (54.149798ms)
+▶ reading lychee’s report
+  ✔ takes the rejected links from the errors section only (2.283611ms)
+  ✔ never reports a redirect as broken (0.246419ms)
+  ✔ collects every input listed under the errors section (0.39223ms)
+✔ reading lychee’s report (3.44144ms)
+▶ classifying a lychee status
+  ✔ treats a refusal to answer as saying nothing about the link (0.496906ms)
+  ✔ treats a 4xx answer as the resource being gone (0.376024ms)
+  ✔ keeps network-level failures out of both buckets (0.117247ms)
+✔ classifying a lychee status (1.261265ms)
+▶ judging one rejected link
+  ✔ clears a link that answers on the second look (0.469575ms)
+  ✔ does not fail for a host that is down twice (0.130476ms)
+  ✔ does not fail for a host that answered 5xx and then timed out (0.110376ms)
+  ✔ does not fail for a host that keeps rate-limiting the runner (0.07992ms)
+  ✔ suggests the snapshot when a confirmed 404 is archived (0.266801ms)
+  ✔ fails on a confirmed 404 with no snapshot (0.656475ms)
+  ✔ keeps an unreachable domain unverified rather than claiming a confirmed 404 (0.18661ms)
+  ✔ does not claim a 404 was confirmed when the second request times out (0.082754ms)
+✔ judging one rejected link (2.805534ms)
+▶ incomplete link reports fail the CLI
+  ✔ rejects missing and unparseable reports without making network requests (98.583943ms)
+✔ incomplete link reports fail the CLI (98.769731ms)
+▶ a link to a file this branch adds
+  ✔ maps this repository’s main-branch links to checkout paths (0.456896ms)
+  ✔ does not fail when the checkout has the file main is about to get (0.421894ms)
+  ✔ still fails when the checkout does not have the file either (0.14673ms)
+✔ a link to a file this branch adds (1.402337ms)
+✔ cookie advisory applicability requires exact locked package and safe resolved features (1.114044ms)
+✔ strict audit applies the feature proof to PR and main; all other findings fail (487.328825ms)
+✔ dependency graph distinguishes disabled, permission denied and transient failure (181.972908ms)
+✔ compressed evidence is inspected and malformed or excessive payloads fail closed (3.583043ms)
+✔ pipeline gate understands only the exact synchronize-only cancellation expression (1.184719ms)
+ℹ tests 28
+ℹ suites 5
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4853.424267

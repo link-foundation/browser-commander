@@ -15,6 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   classifyStatus,
@@ -221,7 +222,7 @@ describe('incomplete link reports fail the CLI', () => {
         if (content !== null) {
           writeFileSync(report, content);
         }
-        const result = spawnSync(process.execPath, [helper.pathname], {
+        const result = spawnSync(process.execPath, [fileURLToPath(helper)], {
           encoding: 'utf8',
           env: { ...process.env, LYCHEE_OUTPUT: report },
         });

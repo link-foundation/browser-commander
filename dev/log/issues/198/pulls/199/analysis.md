@@ -253,3 +253,11 @@ archives, pass the actual pinned scanner.
 `npm-audit-after.json`: zero vulnerabilities at the low threshold.
 `cookie-feature-proof.log`: the real locked all-feature graph passes the exact
 applicability validator. `pre-commit-final.log`: every applicable hook passes.
+
+Self-review caught Windows portability in the new test harness before finalizing:
+file URLs must use `fileURLToPath`, and Windows cannot create newline-containing
+filenames. The Windows test exercises a space-containing filename while Unix
+retains the newline regression. All four affected test files pass through the
+actual repository runner with its CI isolation/deprecation policy (28 checks),
+and every applicable hook passes again. Production behavior is unchanged by
+this harness correction. Full OS-matrix CI verifies the Windows branch.

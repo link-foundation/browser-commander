@@ -16,10 +16,26 @@ const helper = fileURLToPath(
   new URL('../../../../scripts/changed-files.mjs', import.meta.url)
 );
 
+const fixtureGit =
+  (dir, env = process.env) =>
+  (...args) =>
+    execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {
+      cwd: dir,
+      encoding: 'utf8',
+      env,
+    }).trim();
+
 test('planner inventories both sides of source renames into excluded documentation', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-rename-'));
-  const git = (...args) =>
-    execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  // Reproduce Windows' inherited conversion policy; make warnings fatal.
+  const git = fixtureGit(dir, {
+    ...process.env,
+    GIT_CONFIG_COUNT: '2',
+    GIT_CONFIG_KEY_0: 'core.autocrlf',
+    GIT_CONFIG_VALUE_0: 'true',
+    GIT_CONFIG_KEY_1: 'core.safecrlf',
+    GIT_CONFIG_VALUE_1: 'true',
+  });
   const commit = () =>
     git(
       '-c',
@@ -76,8 +92,7 @@ test('planner inventories both sides of source renames into excluded documentati
 
 test('planner includes every push commit, preserves file names, and widens past failed pushes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-diff-'));
-  const git = (...args) =>
-    execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  const git = fixtureGit(dir);
   const commit = (file) => {
     writeFileSync(join(dir, file), 'test');
     git('add', '--', file);

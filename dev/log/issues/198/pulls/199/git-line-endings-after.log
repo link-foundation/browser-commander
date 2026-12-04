@@ -1,0 +1,11 @@
+✔ planner inventories both sides of source renames into excluded documentation (213.817431ms)
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (577.595265ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (1.021555ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 878.649456

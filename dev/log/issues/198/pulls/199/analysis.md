@@ -493,3 +493,33 @@ globally. Running the test with `-W error` fails before this change
 passes afterward with that same strict warning policy
 (`python-expected-warning-after.log`). This verifies that the warning is emitted
 and prevents this intentional case from appearing as unresolved CI noise.
+
+
+### Isolate Git fixtures from inherited Windows line-ending conversion
+
+A final broad raw-log scan found an additional non-annotation warning in the
+successful Windows JavaScript job at head `a78ab96`: Git warned that LF in
+`source.js` would become CRLF (`windows-js-line-ending-warning-a78ab96.log`,
+line 2411). The temporary Git repositories inherited the Windows runner's
+`core.autocrlf=true`; their synthetic source bytes are intended to remain exact.
+Both change-planner fixture helpers now pass `-c core.autocrlf=false` to their
+Git commands. The rename regression explicitly inherits conversion plus
+`core.safecrlf=true`, turning the same warning into a reproducible fatal error
+before the fix (`git-line-endings-before.log`). All three planner checks pass
+with those strict inherited settings afterward (`git-line-endings-after.log`).
+This is scoped to temporary fixture commands and does not change contributors'
+Git configuration or suppress an emitted diagnostic.
+
+### Preserve the intentional early execution-budget monitor
+
+The final Windows Rust job at head `a78ab96` had a cold Cargo cache: the prior
+head restored the same key, but it was absent in this run. Compilation accurately
+triggered the existing 70-percent budget annotation at 337 seconds, then passed
+in 357 seconds of its 480-second budget. The separate test suite passed in 72
+seconds and the 1.17 GB cache was saved. The cache API confirms replacement but
+does not establish why GitHub removed the earlier entry; eviction is only a
+plausible explanation. This annotation is the documented, regression-tested
+monitoring feature in `docs/CI-TIMEOUT-BUDGETS.md`, not a compiler warning or an
+ignored failure. Keep the early warning and hard deadline: suppressing it or
+increasing the budget would remove useful existing behavior. Raw logs and the
+cache snapshot are preserved in `sessions/final-validation/`.

@@ -99,13 +99,13 @@ await commander.destroy();
 await browser.close();
 ```
 
-`launchBrowser()` starts the installed Chrome the way a person would and then
-attaches to it. The whole command line is
-`--user-data-dir=<fresh temporary profile> --remote-debugging-port=<reserved port> about:blank`:
-no automation switches, so `navigator.webdriver` is `false`, there is no
-"controlled by automated test software" or unsupported-flag infobar, and
-extensions, sync, translation and every other browser feature behave as in a
-hand-started Chrome. The temporary profile is deleted by `browser.close()`.
+`launchBrowser()` starts Chrome for Testing by default and then attaches to it.
+It uses a fresh temporary profile and a reserved debugging port. Chrome for
+Testing also gets its [default restriction preset](https://github.com/link-foundation/browser-commander/blob/main/docs/chrome-for-testing.md).
+Select an installed browser with `channel` or `executablePath`; its real launch
+uses `--user-data-dir=<fresh temporary profile> --remote-debugging-port=<reserved port> about:blank`
+without engine automation switches. The temporary profile is deleted by
+`browser.close()`.
 
 ```javascript
 const { browser, page } = await launchBrowser({
@@ -137,13 +137,16 @@ const { browser, page } = await connectBrowser({
 const commander = makeBrowserCommander({ page });
 ```
 
-Attachment cannot change the existing process's launch arguments. Start it
-with a fixed `--remote-debugging-port` and a dedicated `--user-data-dir`, or
-let `launchBrowser()`/`launchRealBrowser()` start it.
+Attachment cannot change the existing process's launch arguments. For a local
+browser, use a fixed `--remote-debugging-port` and a dedicated
+`--user-data-dir`, or let `launchBrowser()`/`launchRealBrowser()` start it.
+For a provider-managed browser, see
+[Attach to hosted Chrome with Playwright](https://github.com/link-foundation/browser-commander/blob/main/js/README.md#attach-to-hosted-chrome-with-playwright).
 
 `launchRealBrowser()` is the lower-level helper behind the default launch: it
-finds and starts an installed Chrome, Edge, Brave, or Chromium on a reserved
-loopback port, confirms from the browser's own `DevTools listening on` line
+starts Chrome for Testing, or an explicitly selected installed Chrome, Edge,
+Brave, or Chromium, on a reserved loopback port, confirms from the browser's own
+`DevTools listening on` line
 that the port is really its own (retrying on a port race), and attaches. It
 always uses a dedicated profile; Chrome 136 and newer do not honor remote
 debugging switches for the default profile. See the
@@ -512,9 +515,11 @@ navigation, including when Playwright uses a persistent context.
 
 ### connectBrowser(options)
 
-Connect to an existing Chrome-family browser over an HTTP or WebSocket CDP
-endpoint. Exactly one of `cdpEndpoint` and `wsEndpoint` is required. The raw
-`browser` and `page` work with both the underlying engine API and
+With Playwright or Puppeteer, connect to an existing Chrome-family browser over
+an HTTP or WebSocket CDP endpoint. Exactly one of `cdpEndpoint` and `wsEndpoint`
+is required. For Selenium, use an HTTP `cdpEndpoint` or the
+[WebDriver server options](https://github.com/link-foundation/browser-commander/blob/main/js/README.md#launchwebdriveroptions--connectwebdriveroptions).
+The raw `browser` and `page` work with both the underlying engine API and
 `makeBrowserCommander({ page })`.
 
 ```javascript
@@ -530,6 +535,64 @@ const { browser, page } = await connectBrowser({
 
 Playwright accepts `timeout` and Puppeteer accepts `protocolTimeout`.
 `storageState` can also seed Playwright-compatible cookies and localStorage.
+The connector prefers a visible tab, falls back to the first tab, and creates
+a page if none exists. Playwright uses the default context. Use `targetId` or
+`url` to select a particular existing tab; an unmatched selection throws unless
+`fallback: true`.
+Other tabs stay open unless you set `singleTab: true`.
+
+The returned `detach()` disconnects Playwright or Puppeteer while leaving the
+external browser running. For raw handles, Playwright's `browser.close()`
+disconnects, while Puppeteer's `browser.disconnect()` disconnects and
+`browser.close()` shuts down Chrome. These are attachment handles;
+`launchBrowser()` and `launchRealBrowser()` own the processes they start and
+their `close()` shuts those processes down.
+
+#### Attach to hosted Chrome with Playwright
+
+For a hosted browser, set `BROWSER_CDP_URL` to the full `wss://` browser
+endpoint supplied by your provider, including any path or query string. For
+example, see how to [create a CDP link in Cloudbrowser](https://cloudbrowser.tv/docs/connections).
+Use a browser-level CDP endpoint, rather than a page target or a Playwright
+protocol endpoint. Install `playwright` alongside `browser-commander`, and
+run the following as an ES module (`.mjs`).
+Store the endpoint in a secret and keep it out of logs, including raw engine
+errors and Playwright protocol/debug logs, which may contain the URL.
+
+```javascript
+import { connectBrowser } from 'browser-commander';
+
+const wsEndpoint = process.env.BROWSER_CDP_URL;
+if (!wsEndpoint) {
+  throw new Error('Set BROWSER_CDP_URL to your hosted browser endpoint');
+}
+
+try {
+  const { browser, page } = await connectBrowser({
+    engine: 'playwright',
+    wsEndpoint,
+    timeout: 15_000,
+  });
+  try {
+    console.log(await page.title());
+  } finally {
+    await browser.close();
+  }
+} catch {
+  console.error('Could not attach to or read the hosted browser');
+  process.exitCode = 1;
+}
+```
+
+This reads the selected tab's current title without navigating. A new browser
+with no pages gets a blank tab, whose title may be empty. `timeout` bounds the
+Playwright connection, rather than the entire script. The generic error also
+covers title-reading and disconnect failures without printing the endpoint.
+With Playwright, closing this connected client detaches it; it does not stop
+the provider's browser. Use the provider's lifecycle controls to stop or delete
+the hosted browser when you are done. See the
+[shared hosted-browser contract](https://github.com/link-foundation/browser-commander/blob/main/docs/navigation-launch-and-sessions.md#attach-to-a-hosted-browser)
+for the Python/Rust options and protocol limitations.
 
 ### launchRealBrowser(options)
 

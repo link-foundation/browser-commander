@@ -280,7 +280,10 @@ secret because cookies may contain login credentials.
 ### connect_browser(options)
 
 Attach Playwright or Selenium to an already-running Chrome-family browser over
-CDP. Exactly one HTTP `cdp_endpoint` or browser `ws_endpoint` is required:
+CDP. Exactly one `cdp_endpoint` or `ws_endpoint` is required. Playwright accepts
+an HTTP discovery endpoint or a browser WebSocket endpoint; Selenium uses a
+ChromeDriver debugger address and does not support a hosted provider's
+authenticated WebSocket path/query:
 
 ```python
 from browser_commander import ConnectOptions, connect_browser
@@ -298,12 +301,26 @@ browser, page = result.browser, result.page
 ```
 
 The returned page is the raw engine page/driver and can be passed directly to
-`make_browser_commander()`. For Chrome 136 and newer, start the browser with a
+`make_browser_commander()`. With Playwright, the connector prefers a visible
+tab in the default context, falls back to the first, and creates a blank page
+if none exists. Use `target_id` or `url` to select an existing tab.
+
+For hosted Chrome with Playwright, pass the full provider-supplied browser CDP
+URL as `ConnectOptions(engine="playwright", ws_endpoint=os.environ["BROWSER_CDP_URL"], timeout=15_000)`
+after `import os`. Preserve its path/query and keep the URL and raw engine
+errors out of logs. Disconnect with `await result.browser.close()` in a
+`finally` block; this also stops the local Playwright driver. Use the provider's
+lifecycle controls to stop its browser. The returned `result.close` is a
+launcher cleanup callback and is not set by this connector. See the
+[shared hosted-browser contract](../docs/navigation-launch-and-sessions.md#attach-to-a-hosted-browser).
+
+For locally started Chrome 136 and newer, start the browser with a
 non-default `--user-data-dir`; remote debugging is intentionally disabled for
 the default Chrome profile. Cookie seeding uses only values supplied by the
 caller and does not read the default profile. Because connection is attach-only,
-it cannot retrofit launch flags. Start the external process with the documented
-defaults and a dedicated debugging profile, or use `launch_real_browser()`.
+it cannot retrofit launch flags. Configure hosted launch settings through the
+provider; for local Chrome, start the external process with a dedicated debugging
+profile or use `launch_real_browser()`.
 The installed-browser import below provides an explicit local way to obtain
 those values.
 

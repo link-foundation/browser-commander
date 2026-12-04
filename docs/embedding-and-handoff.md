@@ -118,6 +118,11 @@ verifies it with Playwright, Puppeteer and Selenium against a real Chrome.
   heartbeat and a watchdog between runs. That is a second lifetime controller
   with its own policy; an embedder that already supervises its processes
   needs a launch-level switch instead.
-- `connectBrowser()` alone attaches to _some_ tab of _some_ browser on a port.
+- `connectBrowser()` can select an existing tab by target id or URL, but it does
+  not check a saved browser-instance identity.
   The hand-off pins the browser instance and the tab, and refuses to attach
   anywhere else.
+
+This hand-off describes a locally launched process and profile. For a hosted
+provider's browser, use the [hosted-browser connection and lifecycle contract](navigation-launch-and-sessions.md#attach-to-a-hosted-browser)
+and the provider's controls for stopping the browser.

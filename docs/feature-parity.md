@@ -151,14 +151,14 @@ Features: `process.interruption`, `sessions.handoff`.
 
 ## Real-Browser Lifecycle Parity
 
-| Capability                              | JavaScript            | Rust                                 | Python                  |
-| --------------------------------------- | --------------------- | ------------------------------------ | ----------------------- |
-| Attach to an existing CDP endpoint      | Playwright, Puppeteer | Chromiumoxide, Playwright, Puppeteer | Playwright, Selenium    |
-| Discover an installed Chrome-family app | Linux, macOS, Windows | Linux, macOS, Windows                | Linux, macOS, Windows   |
-| Launch with a dedicated profile         | `launchRealBrowser()` | `launch_real_browser()`              | `launch_real_browser()` |
-| Loopback-only CDP readiness probe       | Supported             | Supported                            | Supported               |
-| Seed cookies after connection           | Supported             | Supported                            | Supported               |
-| Return browser and page handles         | Raw engine handles    | Shared `EngineAdapter`               | Raw engine handles      |
+| Capability                              | JavaScript                             | Rust                                 | Python                                  |
+| --------------------------------------- | -------------------------------------- | ------------------------------------ | --------------------------------------- |
+| Attach to an existing CDP endpoint      | Playwright, Puppeteer, Selenium (HTTP) | Chromiumoxide, Playwright, Puppeteer | Playwright, Selenium (debugger address) |
+| Discover an installed Chrome-family app | Linux, macOS, Windows                  | Linux, macOS, Windows                | Linux, macOS, Windows                   |
+| Launch with a dedicated profile         | `launchRealBrowser()`                  | `launch_real_browser()`              | `launch_real_browser()`                 |
+| Loopback-only CDP readiness probe       | Supported                              | Supported                            | Supported                               |
+| Seed cookies after connection           | Supported                              | Supported                            | Supported                               |
+| Return browser and page handles         | Raw engine handles                     | Shared `EngineAdapter`               | Raw engine handles                      |
 
 ## Installed-Browser Cookie Parity
 
@@ -443,8 +443,11 @@ debugging on its default profile.
 
 `connectBrowser()`/`connect_browser()` only attaches to an existing process;
 it cannot change that process's command line. Start an externally managed
-browser with a dedicated profile and a fixed `--remote-debugging-port`, or
-let `launchBrowser()` start it for you.
+local browser with a dedicated profile and a fixed `--remote-debugging-port`,
+or let `launchBrowser()` start it for you. For hosted Chrome, pass the provider's
+full browser CDP WebSocket URL and configure launch settings through the
+provider. See the [hosted connection and lifecycle contract](navigation-launch-and-sessions.md#attach-to-a-hosted-browser)
+for per-language options and cleanup behavior.
 
 ## Measured Parity: `measureParity()` and `doctor`
 

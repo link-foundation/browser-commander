@@ -1,6 +1,11 @@
 # Browser Commander
 
-A universal browser automation library that supports both Playwright and Puppeteer with a unified API. The key focus is on **stoppable page triggers** - ensuring automation logic is properly mounted/unmounted during page navigation.
+A universal browser automation library that supports Playwright, Puppeteer, and Selenium with a unified API. The key focus is on **stoppable page triggers** - ensuring automation logic is properly mounted/unmounted during page navigation.
+
+See the [package README](../README.md) for installation and the current API
+reference, including [hosted Chrome attachment](../README.md#attach-to-hosted-chrome-with-playwright)
+and the distinction between disconnecting an attachment and closing a launched
+browser.
 
 ## Core Concept: Page State Machine
 
@@ -26,7 +31,7 @@ import {
   launchBrowser,
   makeBrowserCommander,
   makeUrlCondition,
-} from './browser-commander/index.js';
+} from 'browser-commander';
 
 // 1. Launch browser
 const { browser, page } = await launchBrowser({ engine: 'playwright' });
@@ -71,7 +76,7 @@ import {
   allConditions,
   anyCondition,
   notCondition,
-} from './browser-commander/index.js';
+} from 'browser-commander';
 
 // Exact URL match
 makeUrlCondition('https://example.com/page');

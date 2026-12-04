@@ -75,6 +75,19 @@ test('security requires validated SARIF and raw verified artifact extraction', (
   assert.ok(
     codeql.steps.some((step) => step.run?.includes('check-codeql-results.mjs'))
   );
+  assert.equal(
+    codeql.steps.find((step) => step.uses?.includes('codeql-action/analyze'))
+      .with['wait-for-processing'],
+    true
+  );
+  const gate = codeql.steps.find((step) =>
+    step.run?.includes('check-codeql-results.mjs')
+  );
+  assert.ok(gate.run.includes('--reviewed-dismissals'));
+  assert.ok(gate.env.GH_TOKEN);
+  assert.ok(
+    gate.env.CODEQL_ANALYSIS_CATEGORY.includes('${{ matrix.language }}')
+  );
   assert.ok(
     !security.jobs['dependency-review'].if,
     'default branch must verify the dependency graph prerequisite'

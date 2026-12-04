@@ -248,8 +248,9 @@ hook; all language lint, format, test and security checks still apply.
 `final-focused-validation.log`: 106 JavaScript regressions pass.
 `policy-regression.log`: 45 policy/hook checks pass.
 `python-focused.log`: 9 extraction regressions pass.
-`full-secrets-scan.log`: all 2,086 then-tracked regular files, including compressed
-archives, pass the actual pinned scanner.
+`full-secrets-scan.log`: the 2,086 files tracked at that earlier point passed.
+The new template archives were not yet staged and were not covered by that run;
+the final staged-inventory scan is required and reported separately below.
 `npm-audit-after.json`: zero vulnerabilities at the low threshold.
 `cookie-feature-proof.log`: the real locked all-feature graph passes the exact
 applicability validator. `pre-commit-final.log`: every applicable hook passes.
@@ -294,3 +295,92 @@ The default-off diagnostic explains this widening when CI_SCRIPTS_DEBUG=1.
 Final focused verification: 106 JavaScript checks through the repository's actual
 runner, 45 workflow/hook checks and 9 Python extraction checks pass. The final
 source-change hook run passes every applicable gate (`completion-hooks.log`).
+
+
+## Independent real-audit and workflow lint verification
+
+A checksum-verified official prebuilt cargo-audit 0.22.2 avoids compiling the tool
+in this container. Against advisory database `8dd68b7c17215d78c6e099d5b13e1443128276df`
+(1,597 advisories; 413 locked packages), the original main script exits 1 and the
+changed script exits 0. The latter resolves all features, proves cookie's empty
+feature set, and completes the second strict audit. Full before/after logs and
+official release digest evidence are retained. The API reports this exact advisory
+only; no additional finding is silently excluded.
+
+Official prebuilt actionlint 1.7.12 passes all executable workflows, including with
+ShellCheck 0.11.0 on PATH. The changed shell scripts also pass ShellCheck. The only
+false positive was an existing JavaScript template literal inside a single-quoted
+`node -e` program; replacing it with equivalent string concatenation removes the
+shell-linter ambiguity. The real packed-consumer audit still passes afterward.
+CI's Docker action additionally supplies pyflakes; no local result is presented
+as proof that all hosted workflow jobs have run.
+
+## Hosted scheduling observations
+
+At 20:36 UTC, the latest commit's 37 check runs were queued. Queried job records
+had no runner assignment and no steps. Actions is enabled, all actions are allowed,
+and no deployment approval is pending. GitHub's public service status reported
+Actions operational. Organization runner administration is unavailable to this
+credential (403, missing admin:org scope); that response does not establish a
+billing, capacity or permission root cause. The shared REST quota was exhausted
+until 20:41:11 UTC; GraphQL check monitoring remained available.
+
+The JavaScript template's runner-recovery implementation was reviewed again with
+its recent actual log. It retries only completed runs with failures fully explained
+by never-acquired jobs and refuses real code failures. It cannot safely recover a
+still-queued job. Do not cancel or classify queued work as a passing verification.
+`collect-pr-validation.py` preserves every related PR run and all available full
+logs, plus failed-job annotations, when the API quota is available.
+
+
+### Final staged-inventory scan: synthetic upstream private-key fixture
+
+The first scan after staging all evidence correctly found a pattern inside the
+C++ template archive: `dev/log/issues/30/pulls/31/raw/npm-major-probe.log`, line 51.
+It is JSON output from `scripts/test_secretlint.mjs`, whose lines 15–16 construct
+`MI` plus exactly 118 repeated `a` characters between PEM markers. This cannot be
+a usable ASN.1 private key and is deliberately synthetic. The earlier 2,086-file
+run happened before the new archives were staged; treating it as coverage of
+those archives was incorrect. The final gate caught the gap before committing.
+
+Use the scanner's documented per-rule `allows` option with an anchored match for
+only that exact JSON-escaped impossible key. No evidence path, archive, entire
+rule or message category is excluded. The real scanner regression fails before
+this configuration and passes afterward; it also proves a one-byte different key
+pattern inside compressed evidence remains fatal. The pinned source archive and
+log bytes remain unchanged. Documentation and before/after logs are preserved.
+
+
+## Current-commit CodeQL review state (20:46–20:59 UTC)
+
+The first stricter gate rejected all raw SARIF results, including the owner's
+existing false-positive reviews. Python job 145341858498 lines 1987–1991 reports
+four fixed-format NSS/test findings. Rust job 145341858517 lines 1461–1483 reports
+22 results; JavaScript job 145341859044 lines 3226–3230 reports four. The repository
+API independently identifies 29 as previously reviewed false positives and one
+new open finding (81). The linked dismissals explain deterministic fixtures,
+Chromium's public legacy OSCrypt parameters and read-only NSS compatibility.
+Changing their algorithms would remove existing migration behavior.
+
+The gate now uses GitHub's processed, paginated alert state for the exact analyzed
+ref and merge SHA. It accepts only documented reviewer dismissals for false
+positives/used-in-tests whose tool version, category, rule, full message and full
+primary location all match. Each accepted result prints its review URL. Stale
+commits, another ref/category, accepted risks, unknown API responses, malformed
+SARIF, in-source suppressions alone and analysis warnings remain fatal. Analyze
+explicitly waits for processing before this lookup. No rule/path-wide acceptance
+list or crypto behavior change is introduced. A regression fails before the
+change and passes afterward, including 15 near-match rejections and a diagnostic
+that remains fatal despite an otherwise valid review.
+
+Alert 81 demonstrates why the exact-state rule matters: deriving an unused test
+key from the fixed string "pw" merely moved the original finding. That fixture
+now uses the existing random_bytes(16) helper, already used in the same suite.
+The next hosted analysis must establish that alert 81 is fixed; a local test is
+not claimed as proof of CodeQL query results.
+
+The Secrets Scan job 145341859663 lines 188–196 independently confirms the same
+synthetic C++ fixture already caught by the final staged local scan. Its exact
+fixture allowance and one-byte near-match regression are included in this next
+commit. Workflow lint and the new reviewed-result policy checks pass locally;
+full hosted validation is still required on the next SHA.

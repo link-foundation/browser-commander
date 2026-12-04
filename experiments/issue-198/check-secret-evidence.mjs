@@ -5,7 +5,8 @@ import { mkdtempSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-const root = new URL('../../', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'secret-evidence-'));
 const token = `ghp_${'a'.repeat(36)}`;
 const run = (command, args) =>
@@ -46,6 +47,25 @@ try {
   writeFileSync(join(dir, 'compressed.log.gz'), gzipSync('clean'));
   assert.equal(scan().status, 0);
   console.log('Clean evidence: corrected scan passes.');
+  // The frozen C++ template log includes JSON output from its scanner test.
+  // This exact impossible key is reproducible from that template's source.
+  const fixture = (body) =>
+    JSON.stringify({
+      sourceContent: `-----BEGIN ${'PRIVATE KEY'}-----\nMI${body}\n-----END ${'PRIVATE KEY'}-----\n`,
+    });
+  writeFileSync(join(dir, 'evidence.log'), fixture('a'.repeat(118)));
+  assert.equal(scan().status, 0, 'known synthetic template fixture must pass');
+  writeFileSync(join(dir, 'evidence.log'), 'clean');
+  writeFileSync(
+    join(dir, 'compressed.log.gz'),
+    gzipSync(fixture(`${'a'.repeat(117)}b`))
+  );
+  const differentKey = scan();
+  assert.equal(differentKey.status, 1, differentKey.stderr);
+  assert.match(differentKey.stdout + differentKey.stderr, /PrivateKey/);
+  console.log(
+    'Only the exact synthetic fixture is allowed; a one-byte different private-key pattern in compressed evidence is rejected.'
+  );
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

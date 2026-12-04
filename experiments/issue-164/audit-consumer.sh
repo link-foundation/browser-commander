@@ -14,6 +14,6 @@ cd "$consumer_dir"
 printf '%s\n' '{"name":"browser-commander-consumer-audit","version":"1.0.0","private":true}' > package.json
 # Lifecycle scripts and native builds are unnecessary for dependency resolution.
 npm install --package-lock-only --ignore-scripts --omit=dev --no-audit "$consumer_dir/$tarball"
-node -e 'const lock = require("./package-lock.json"); for (const [path, entry] of Object.entries(lock.packages)) { if (path.endsWith("/command-stream")) console.log(`${path}: ${entry.version}`); }'
+node -e 'const lock = require("./package-lock.json"); for (const [path, entry] of Object.entries(lock.packages)) { if (path.endsWith("/command-stream")) console.log(path + ": " + entry.version); }'
 
 npm audit --package-lock-only --omit=dev --audit-level=low

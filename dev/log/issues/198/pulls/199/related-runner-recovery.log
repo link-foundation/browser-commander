@@ -1,0 +1,194 @@
+Rerun jobs that never got a runner	UNKNOWN STEP	﻿2026-12-04T04:42:33.7395567Z Current runner version: '2.338.2'
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7414041Z ##[group]Runner Image Provisioner
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7414782Z Hosted Compute Agent
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7415206Z Version: 20261111.635
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7415657Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7416178Z Build Date: 2026-11-11T01:49:01Z
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7416667Z Worker ID: {a1ee1ff8-d431-4be8-a076-1246fcff5f46}
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7417174Z Region: us-west-2
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7417560Z Cloud: AWS
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7417916Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7418801Z ##[group]Operating System
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7419242Z Ubuntu
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7419601Z 24.04.5
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7419995Z LTS
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7420338Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7421041Z ##[group]Runner Image
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7421508Z Image: ubuntu-24.04
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7421898Z Version: 20261129.29.1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7422802Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7423864Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7424540Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7425392Z ##[group]GITHUB_TOKEN Permissions
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7427071Z Actions: write
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7427472Z Contents: read
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7427883Z Metadata: read
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7428257Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7429712Z Secret source: Actions
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7430342Z Cache mode: write
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7431252Z Prepare workflow directory
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7695834Z Prepare all required actions
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:33.7746376Z Getting action download info
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:34.2325167Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.3186164Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9137348Z Complete job name: Rerun jobs that never got a runner
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9745152Z ##[group]Run actions/checkout@v7
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9745795Z with:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9746242Z   persist-credentials: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9746824Z   repository: link-foundation/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9749285Z   token: ***
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9749691Z   ssh-strict: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9750074Z   ssh-user: git
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9750460Z   clean: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9751117Z   sparse-checkout-cone-mode: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9751767Z   fetch-depth: 1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9752183Z   fetch-tags: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9752562Z   show-progress: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9752993Z   lfs: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9753361Z   submodules: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9753731Z   set-safe-directory: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9754186Z   allow-unsafe-pr-checkout: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9754780Z env:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9755135Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9755538Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9756088Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:35.9756498Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:38.9820360Z Syncing repository: link-foundation/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:38.9822186Z ##[group]Getting Git version info
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:38.9822896Z Working directory is '/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template'
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:38.9823779Z [command]/usr/bin/git version
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.1957651Z git version 2.56.1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.1975910Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.1983774Z Temporarily overriding HOME='/home/runner/work/_temp/633d33a3-e03f-4180-a5e1-1ae4bc6fa8d6' before making global git config changes
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.1984903Z Adding repository directory to the temporary git global config as a safe directory
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.1988394Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.2035185Z Deleting the contents of '/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template'
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.2037296Z ##[group]Determining repository object format
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.2038458Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.2039301Z ##[group]Initializing the repository
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.2043133Z [command]/usr/bin/git init /home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3126903Z Initialized empty Git repository in /home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git/
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3134385Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3191514Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3192304Z ##[group]Disabling automatic garbage collection
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3194726Z [command]/usr/bin/git config --local gc.auto 0
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3219314Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3219805Z ##[group]Setting up auth
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3220133Z Removing SSH command configuration
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3224181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.3250651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.5935764Z Removing HTTP extra header
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.5940692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.5975534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6123712Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6129146Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6153528Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6304431Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6332707Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git.path /home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6355343Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6379416Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6402577Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6423053Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6423676Z ##[group]Fetching the repository
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:39.6428170Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +45c1edecd368202ba12969b4592c06ff56133ad4:refs/remotes/origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4678225Z From https://github.com/link-foundation/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4679382Z  * [new ref]         45c1edecd368202ba12969b4592c06ff56133ad4 -> origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4688393Z [command]/usr/bin/git branch --list --remote origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4726449Z   origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4731992Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4751464Z 45c1edecd368202ba12969b4592c06ff56133ad4
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4754091Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4754754Z ##[group]Determining the checkout info
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4755318Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4758077Z [command]/usr/bin/git sparse-checkout disable
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4809686Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4831637Z ##[group]Checking out the ref
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.4833634Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5252385Z Reset branch 'main'
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5258081Z branch 'main' set up to track 'origin/main'.
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5263490Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5300703Z [command]/usr/bin/git log -1 --format=%H
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5321526Z 45c1edecd368202ba12969b4592c06ff56133ad4
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5330588Z ##[group]Removing auth
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5331186Z Removing SSH command configuration
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5331582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5355444Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5506266Z Removing HTTP extra header
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5509218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5533188Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5680022Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5703520Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5733967Z includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5735432Z includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git/worktrees/*.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5736520Z includeif.gitdir:/github/workspace/.git.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5736967Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5746612Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5764731Z /home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5772505Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-cf517ed8\-80af\-4aec\-a141\-71994694d9d0\.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5797330Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git/worktrees/*.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5815738Z /home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5824107Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-cf517ed8\-80af\-4aec\-a141\-71994694d9d0\.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5848443Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5867047Z /github/runner_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5871888Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-cf517ed8\-80af\-4aec\-a141\-71994694d9d0\.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5896717Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5913778Z /github/runner_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5918369Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-cf517ed8\-80af\-4aec\-a141\-71994694d9d0\.config
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.5944214Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6092339Z Removing credentials config '/home/runner/work/_temp/git-credentials-cf517ed8-80af-4aec-a141-71994694d9d0.config'
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6099213Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6298092Z ##[group]Run actions/setup-node@v7
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6298354Z with:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6298586Z   node-version: 24.x
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6298822Z   check-latest: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6299026Z   allow-alpha: false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6301232Z   token: ***
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6301490Z   package-manager-cache: true
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6301740Z env:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6301961Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6302177Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6302460Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.6302687Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:40.9355447Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:41.9271377Z ##[group]Environment details
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6222504Z node: v24.22.3
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6223184Z npm: 11.19.1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6223451Z yarn: 1.22.22
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6224085Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6226813Z Detected npm as the package manager from package.json's packageManager field. Auto caching has been enabled for npm. If you want to disable it, set package-manager-cache input to false
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:43.6238982Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:44.0167875Z /home/runner/.npm
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:44.3121351Z Cache hit for: node-cache-Linux-x64-npm-c26ca6443c6a1eaf2f4ddfb2695ecaa211df1d14438dc39d975666435b9f1758
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0111408Z Received 3240 of 3240 (100.0%), 0.0 MBs/sec
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0112157Z Cache Size: ~0 MB (3240 B)
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0132055Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d353c40f-c457-4351-8a3f-da23c157fdbf/cache.tzst -P -C /home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template --use-compress-program unzstd
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0173848Z Cache restored successfully
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0177462Z Cache restored from key: node-cache-Linux-x64-npm-c26ca6443c6a1eaf2f4ddfb2695ecaa211df1d14438dc39d975666435b9f1758
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0288621Z ##[group]Run node scripts/rerun-unacquired.mjs rerun
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.0289133Z ^[[36;1mnode scripts/rerun-unacquired.mjs rerun^[[0m
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4286262Z shell: /usr/bin/bash -e {0}
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4286665Z env:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4286930Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4287193Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4287476Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4289717Z   GITHUB_TOKEN: ***
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:45.4289957Z ##[endgroup]
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:46.8356462Z Not rerunning Checks and release run 47265744999 attempt 1: every failed job ran on a runner.
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:46.8487675Z Post job cleanup.
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:46.9385786Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-c26ca6443c6a1eaf2f4ddfb2695ecaa211df1d14438dc39d975666435b9f1758, not saving cache.
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:46.9494777Z Post job cleanup.
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0144611Z [command]/usr/bin/git version
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0178898Z git version 2.56.1
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0202469Z Temporarily overriding HOME='/home/runner/work/_temp/812f6515-6768-4c3d-abe9-f9f549191ca5' before making global git config changes
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0203818Z Adding repository directory to the temporary git global config as a safe directory
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0205313Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/js-ai-driven-development-pipeline-template/js-ai-driven-development-pipeline-template
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0228565Z Removing SSH command configuration
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0233400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0257365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0422461Z Removing HTTP extra header
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0426812Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0458586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0612917Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0617012Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0641055Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	UNKNOWN STEP	2026-12-04T04:42:47.0927331Z Cleaning up orphan processes

@@ -1,0 +1,26 @@
+npm notice run npx
+npm notice run 'node' experiments/issue-198/check-secret-evidence.mjs
+Tracked ignored plaintext: baseline passed; corrected scan rejects synthetic credential.
+Compressed evidence: corrected scan rejects synthetic credential.
+Clean evidence: corrected scan passes.
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: known synthetic template fixture must pass
+
+1 !== 0
+
+    at file:///tmp/gh-issue-solver-1796413194023/experiments/issue-198/check-secret-evidence.mjs:57:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

@@ -1,0 +1,16 @@
+Official prebuilt tools avoid Rust/Go source compilation in the 2.92 GiB container.
+
+cargo-audit 0.22.2:
+https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.22.2/cargo-audit-x86_64-unknown-linux-musl-v0.22.2.tgz
+GitHub release asset SHA256 verified: 7fb9497f8594b389e5fce5ef9b92db08432996895b2e0c5a0167a69ed445c428
+Original main audit exit 1; changed script exit 0 against advisory database 8dd68b7c17215d78c6e099d5b13e1443128276df (1,597 advisories / 413 locked packages).
+
+actionlint 1.7.12:
+https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+Official checksum list verified: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+Native run succeeds; adding ShellCheck 0.11.0 to PATH also succeeds.
+
+ShellCheck 0.11.0:
+https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz
+GitHub release asset SHA256 verified: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+Changed shell scripts pass. CI additionally bundles pyflakes in the actionlint Docker image.

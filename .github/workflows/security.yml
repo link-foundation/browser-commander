@@ -72,6 +72,7 @@ jobs:
         uses: github/codeql-action/analyze@v4
         with:
           output: codeql-results
+          wait-for-processing: true
 
       - uses: actions/setup-node@v7
         with:
@@ -79,7 +80,10 @@ jobs:
 
       - name: Fail on CodeQL findings or incomplete analysis
         if: ${{ !cancelled() }}
-        run: node scripts/check-codeql-results.mjs codeql-results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODEQL_ANALYSIS_CATEGORY: .github/workflows/security.yml:codeql/language:${{ matrix.language }}
+        run: node scripts/check-codeql-results.mjs codeql-results --reviewed-dismissals
 
       - name: Preserve CodeQL reports
         if: ${{ !cancelled() }}

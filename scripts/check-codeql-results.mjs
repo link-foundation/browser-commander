@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 // Keep every untrusted value on one log line, including paths and rule IDs.
 const quote = (value) =>
@@ -88,7 +89,62 @@ function invocationDiagnostics(invocation, context, problems) {
   }
 }
 
-function resultDiagnostics(results, context, problems) {
+// SARIF has no repository review state. Resolve that state through GitHub only
+// after analyze has finished processing this exact commit. Local suppressions,
+// stale/default-branch results and accepted risks are not proof of a false positive.
+const sameFields = (actual, expected) =>
+  Object.entries(expected).every(([key, value]) => actual?.[key] === value);
+
+function sameLocation(location, physical) {
+  const region = physical?.region;
+  return (
+    typeof physical?.artifactLocation?.uri === 'string' &&
+    [region?.startLine, region?.startColumn, region?.endColumn].every(
+      Number.isInteger
+    ) &&
+    sameFields(location, {
+      path: physical.artifactLocation.uri,
+      start_line: region.startLine,
+      end_line: region.endLine ?? region.startLine,
+      start_column: region.startColumn,
+      end_column: region.endColumn,
+    })
+  );
+}
+
+function reviewedFalsePositive(result, run, review) {
+  if (!review) {
+    return undefined;
+  }
+  const physical = result.locations?.[0]?.physicalLocation;
+  const message = (result.message.text ?? result.message.markdown).replace(
+    /\[([^\]]*)\]\(\d+\)/g,
+    '$1'
+  );
+  return review.alerts.find((alert) => {
+    const instance = alert?.most_recent_instance;
+    return (
+      alert?.state === 'dismissed' &&
+      ['false positive', 'used in tests'].includes(alert.dismissed_reason) &&
+      typeof alert.dismissed_comment === 'string' &&
+      alert.dismissed_comment.trim().length > 0 &&
+      typeof alert.dismissed_by?.login === 'string' &&
+      typeof alert.dismissed_at === 'string' &&
+      alert.tool?.name === 'CodeQL' &&
+      typeof run.tool.driver.semanticVersion === 'string' &&
+      alert.tool.version === run.tool.driver.semanticVersion &&
+      alert.rule?.id === result.ruleId &&
+      instance?.state === 'dismissed' &&
+      instance.ref === review.ref &&
+      instance.commit_sha === review.sha &&
+      instance.category === review.category &&
+      instance.message?.text === message &&
+      sameLocation(instance.location, physical)
+    );
+  });
+}
+
+function resultDiagnostics(results, context, problems, run, review) {
   for (const [resultIndex, result] of (Array.isArray(results)
     ? results
     : []
@@ -102,6 +158,13 @@ function resultDiagnostics(results, context, problems) {
     if (result.baselineState === 'absent') {
       continue;
     }
+    const reviewed = reviewedFalsePositive(result, run, review);
+    if (reviewed) {
+      console.log(
+        `Reviewed CodeQL false positive: ${quote(reviewed.html_url)}: ${quote(result.ruleId)} ${describe(result)}`
+      );
+      continue;
+    }
     problems.push(
       `Unresolved CodeQL finding: ${context}: ${quote(result.ruleId)} ` +
         `(${quote(result.level ?? 'warning')}) ${describe(result)}`
@@ -109,7 +172,20 @@ function resultDiagnostics(results, context, problems) {
   }
 }
 
-export function checkCodeqlResults(directory) {
+function validateReview(review) {
+  if (
+    review &&
+    (!Array.isArray(review.alerts) ||
+      !review.ref ||
+      !/^[a-f0-9]{40}$/.test(review.sha ?? '') ||
+      !review.category)
+  ) {
+    throw new Error('Invalid CodeQL review evidence context');
+  }
+}
+
+export function checkCodeqlResults(directory, review) {
+  validateReview(review);
   const problems = [];
   const reports = reportsIn(directory, problems).sort();
   if (!reports.length) {
@@ -157,7 +233,7 @@ export function checkCodeqlResults(directory) {
           invocationDiagnostics(invocation, at, problems);
         }
       }
-      resultDiagnostics(run?.results, context, problems);
+      resultDiagnostics(run?.results, context, problems, run, review);
     }
   }
   if (problems.length) {
@@ -168,13 +244,49 @@ export function checkCodeqlResults(directory) {
   return reports.length;
 }
 
+function githubReviews() {
+  const {
+    GITHUB_REPOSITORY,
+    GITHUB_REF,
+    GITHUB_SHA,
+    CODEQL_ANALYSIS_CATEGORY,
+  } = process.env;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPOSITORY ?? '') || !GITHUB_REF) {
+    throw new Error('Missing GitHub repository/ref for CodeQL review evidence');
+  }
+  const pages = JSON.parse(
+    execFileSync(
+      'gh',
+      [
+        'api',
+        '--paginate',
+        '--slurp',
+        `repos/${GITHUB_REPOSITORY}/code-scanning/alerts?ref=${encodeURIComponent(GITHUB_REF)}&state=dismissed&per_page=100`,
+      ],
+      { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }
+    )
+  );
+  if (!Array.isArray(pages) || !pages.every(Array.isArray)) {
+    throw new Error('Invalid GitHub CodeQL review evidence response');
+  }
+  return {
+    alerts: pages.flat(),
+    ref: GITHUB_REF,
+    sha: GITHUB_SHA,
+    category: CODEQL_ANALYSIS_CATEGORY,
+  };
+}
+
 if (
   process.argv[1] &&
   fileURLToPath(import.meta.url) === path.resolve(process.argv[1])
 ) {
   try {
+    const review = process.argv.includes('--reviewed-dismissals')
+      ? githubReviews()
+      : undefined;
     console.log(
-      `CodeQL gate: ${checkCodeqlResults(process.argv[2] ?? 'codeql-results')} report(s), no unresolved findings`
+      `CodeQL gate: ${checkCodeqlResults(process.argv[2] ?? 'codeql-results', review)} report(s), no unresolved findings`
     );
   } catch (error) {
     console.error(error.message);

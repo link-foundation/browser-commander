@@ -413,7 +413,7 @@ fn never_modifies_the_source_login_data() {
 fn reports_a_skip_when_there_is_no_login_data() {
     let source = TempDir::new("bc-pw-src-");
     let target = TempDir::new("bc-pw-dst-");
-    let key = derive_chromium_cookie_key("pw", "linux").unwrap();
+    let key = random_bytes(16).unwrap();
     let report = migrate_linux_passwords(source.path(), target.path(), key.clone(), &key, None);
     assert_nothing_migrated(&report, "source-missing");
 }

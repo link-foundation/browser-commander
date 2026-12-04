@@ -1,0 +1,513 @@
+[
+  {
+    "total_count": 8,
+    "jobs": [
+      {
+        "id": 145341859446,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzGdg",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859446",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341859446",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:37:37Z",
+        "completed_at": null,
+        "name": "Native snapshots (real Chrome)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:37:38Z",
+            "completed_at": "2026-12-04T20:37:40Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:37:40Z",
+            "completed_at": "2026-12-04T20:37:44Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:37:44Z",
+            "completed_at": "2026-12-04T20:37:47Z"
+          },
+          {
+            "name": "Install browser engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:37:47Z",
+            "completed_at": "2026-12-04T20:37:51Z"
+          },
+          {
+            "name": "Install the engines' Chrome for Testing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:37:51Z",
+            "completed_at": "2026-12-04T20:38:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:38:27Z",
+            "completed_at": "2026-12-04T20:38:27Z"
+          },
+          {
+            "name": "Install Python test dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:38:27Z",
+            "completed_at": "2026-12-04T20:38:42Z"
+          },
+          {
+            "name": "Install Python Playwright's Chrome for Testing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:38:42Z",
+            "completed_at": "2026-12-04T20:38:49Z"
+          },
+          {
+            "name": "Verify every engine has its Chrome for Testing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:38:49Z",
+            "completed_at": "2026-12-04T20:38:50Z"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:38:50Z",
+            "completed_at": "2026-12-04T20:38:51Z"
+          },
+          {
+            "name": "Cache Cargo build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:38:51Z",
+            "completed_at": "2026-12-04T20:39:37Z"
+          },
+          {
+            "name": "Verify Chrome is present",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:39:37Z",
+            "completed_at": "2026-12-04T20:39:37Z"
+          },
+          {
+            "name": "Resolve matching native WebDriver",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:39:37Z",
+            "completed_at": "2026-12-04T20:39:38Z"
+          },
+          {
+            "name": "Run Rust snapshots and parity in all CDP engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:39:38Z",
+            "completed_at": "2026-12-04T20:41:25Z"
+          },
+          {
+            "name": "Launch Python snapshot copies and record a Python trace",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 15,
+            "started_at": "2026-12-04T20:41:25Z",
+            "completed_at": null
+          },
+          {
+            "name": "Launch headful Python browsers under Xvfb",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Launch and attach Rust engines to the installed Chrome",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Cache Cargo build",
+            "status": "pending",
+            "conclusion": null,
+            "number": 31,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/setup-python@v7",
+            "status": "pending",
+            "conclusion": null,
+            "number": 32,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "pending",
+            "conclusion": null,
+            "number": 33,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "pending",
+            "conclusion": null,
+            "number": 34,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859446",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338345,
+        "runner_name": "GitHub Actions 1000338345",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341859964,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzIfA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859964",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341859964",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:41:33Z",
+        "completed_at": null,
+        "name": "Fingerprint Parity (real Chrome)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:41:34Z",
+            "completed_at": "2026-12-04T20:41:35Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:41:35Z",
+            "completed_at": "2026-12-04T20:41:38Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:41:38Z",
+            "completed_at": "2026-12-04T20:41:39Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:41:39Z",
+            "completed_at": "2026-12-04T20:41:44Z"
+          },
+          {
+            "name": "Verify the suite can actually run",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 5,
+            "started_at": "2026-12-04T20:41:44Z",
+            "completed_at": null
+          },
+          {
+            "name": "Give the preinstalled browsers a usable sandbox",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run parity suite under Xvfb",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Fail on a suite that asserted nothing",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Verify native browser window has no default-browser infobar",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Verify stable viewport in the displayed browser window",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run WebDriver suite under Xvfb",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Fail on a WebDriver suite that asserted nothing",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload parity log",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "pending",
+            "conclusion": null,
+            "number": 25,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "pending",
+            "conclusion": null,
+            "number": 26,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859964",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338398,
+        "runner_name": "GitHub Actions 1000338398",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341860089,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzI-Q",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860089",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860089",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "Rust storage state (real Chrome)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860089",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341860124,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzJHA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860124",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860124",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "React fixture suites (real Chrome)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860124",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341860144,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzJMA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860144",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860144",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "CLI and bridge (real Chrome)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860144",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341860267,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzJqw",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860267",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860267",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "Rust persistent profile session cookies (real Chrome, Firefox)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860267",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341860331,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzJ6w",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860331",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860331",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "Persistent profile session cookies (real Chrome, Firefox)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860331",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341860493,
+        "run_id": 47418889948,
+        "workflow_name": "Browser Parity",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889948",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzKjQ",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860493",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889948/job/145341860493",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:28:10Z",
+        "completed_at": null,
+        "name": "Engine lifecycle suites (real Chrome)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860493",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

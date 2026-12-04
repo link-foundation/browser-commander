@@ -31,7 +31,7 @@ def decision(language, file, counterpart):
     if 'dependency-policy' in file or 'dependency-audit' in file or 'audit-npm-locks' in file:
         return 'Central Security workflow audits all three manifests and actual consumers. No additional nested action package locks are introduced; do not duplicate audits once per template.'
     if 'accepted-findings' in file:
-        return 'No broad SARIF acceptance list: fix the only open unused-key fixture and fail every unresolved result/diagnostic across all languages.'
+        return 'No broad SARIF acceptance list: use a random unused fixture key, honor exact current-commit GitHub false-positive reviews and fail every unresolved result/diagnostic across all languages.'
     if file.startswith('.github/workflows/'):
         return 'Compare triggers, permissions, timeouts, concurrency, status-gate coverage and lint/security controls with the corresponding existing monorepo workflow; preserve its supported language/browser coverage.'
     if file.startswith('.github/'):

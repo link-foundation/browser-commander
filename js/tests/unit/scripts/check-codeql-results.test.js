@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { checkCodeqlResults } from '../../../../scripts/check-codeql-results.mjs';
 
 const cli = new URL(
   '../../../../scripts/check-codeql-results.mjs',
@@ -16,6 +17,135 @@ const run = (results = []) => ({
   results,
 });
 const sarif = (...runs) => ({ version: '2.1.0', runs });
+
+test('only an exact current-commit GitHub-reviewed false positive is accepted', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'codeql-reviewed-'));
+  const finding = {
+    ruleId: 'rust/legacy-format',
+    message: { text: 'Read [legacy data](1).' },
+    locations: [
+      {
+        physicalLocation: {
+          artifactLocation: { uri: 'src/legacy.rs' },
+          region: { startLine: 10, startColumn: 3, endColumn: 8 },
+        },
+      },
+    ],
+  };
+  const report = run([finding]);
+  report.tool.driver.semanticVersion = '2.27.6';
+  const context = {
+    ref: 'refs/pull/199/merge',
+    sha: 'a'.repeat(40),
+    category: 'language:rust',
+    alerts: [
+      {
+        number: 12,
+        state: 'dismissed',
+        tool: { name: 'CodeQL', version: '2.27.6' },
+        rule: { id: finding.ruleId },
+        dismissed_reason: 'false positive',
+        dismissed_comment:
+          'Existing format is only decrypted; changing it breaks migration.',
+        dismissed_by: { login: 'reviewer' },
+        dismissed_at: '2026-10-08T19:41:36Z',
+        html_url: 'https://github.com/owner/repo/security/code-scanning/12',
+        most_recent_instance: {
+          state: 'dismissed',
+          ref: 'refs/pull/199/merge',
+          commit_sha: 'a'.repeat(40),
+          category: 'language:rust',
+          message: { text: 'Read legacy data.' },
+          location: {
+            path: 'src/legacy.rs',
+            start_line: 10,
+            end_line: 10,
+            start_column: 3,
+            end_column: 8,
+          },
+        },
+      },
+    ],
+  };
+  try {
+    const write = () =>
+      writeFileSync(join(dir, 'rust.sarif'), JSON.stringify(sarif(report)));
+    write();
+    assert.throws(() => checkCodeqlResults(dir), /Unresolved CodeQL finding/);
+    assert.equal(checkCodeqlResults(dir, context), 1);
+    for (const edit of [
+      (a) => {
+        a.state = 'open';
+      },
+      (a) => {
+        a.dismissed_reason = "won't fix";
+      },
+      (a) => {
+        a.dismissed_comment = '';
+      },
+      (a) => {
+        a.dismissed_by = null;
+      },
+      (a) => {
+        a.dismissed_at = null;
+      },
+      (a) => {
+        a.tool.version = 'old';
+      },
+      (a) => {
+        a.rule.id = 'other/rule';
+      },
+      (a) => {
+        a.most_recent_instance.state = 'open';
+      },
+      (a) => {
+        a.most_recent_instance.commit_sha = 'b'.repeat(40);
+      },
+      (a) => {
+        a.most_recent_instance.ref = 'refs/heads/main';
+      },
+      (a) => {
+        a.most_recent_instance.category = 'language:python';
+      },
+      (a) => {
+        a.most_recent_instance.location.path = 'src/other.rs';
+      },
+      (a) => {
+        a.most_recent_instance.location.start_line = 11;
+      },
+      (a) => {
+        a.most_recent_instance.location.end_column = 9;
+      },
+      (a) => {
+        a.most_recent_instance.message.text = 'Different data flow.';
+      },
+    ]) {
+      const bad = JSON.parse(JSON.stringify(context));
+      edit(bad.alerts[0]);
+      assert.throws(
+        () => checkCodeqlResults(dir, bad),
+        /Unresolved CodeQL finding/
+      );
+    }
+    for (const bad of [
+      {},
+      { ...context, alerts: {} },
+      { ...context, sha: '' },
+    ]) {
+      assert.throws(() => checkCodeqlResults(dir, bad));
+    }
+    report.invocations[0].toolExecutionNotifications = [
+      { message: { text: 'Partial extraction' } },
+    ];
+    write();
+    assert.throws(
+      () => checkCodeqlResults(dir, context),
+      /Incomplete CodeQL analysis/
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test('SARIF gate rejects missing/invalid reports and checks every file/run/severity', () => {
   const dir = mkdtempSync(join(tmpdir(), 'codeql-results-'));

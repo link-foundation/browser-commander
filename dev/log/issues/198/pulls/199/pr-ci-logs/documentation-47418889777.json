@@ -1,0 +1,147 @@
+[
+  {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 145341858488,
+        "run_id": 47418889777,
+        "workflow_name": "Documentation",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889777",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzCuA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858488",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889777/job/145341858488",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:40:20Z",
+        "completed_at": null,
+        "name": "Build Combined Docs",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:40:21Z",
+            "completed_at": "2026-12-04T20:40:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:40:24Z",
+            "completed_at": "2026-12-04T20:40:30Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:40:30Z",
+            "completed_at": "2026-12-04T20:40:34Z"
+          },
+          {
+            "name": "Setup Rust",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:40:34Z",
+            "completed_at": "2026-12-04T20:40:39Z"
+          },
+          {
+            "name": "Install JavaScript dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:40:39Z",
+            "completed_at": "2026-12-04T20:40:44Z"
+          },
+          {
+            "name": "Generate JavaScript API docs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:40:44Z",
+            "completed_at": "2026-12-04T20:40:46Z"
+          },
+          {
+            "name": "Generate Rust API docs",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7,
+            "started_at": "2026-12-04T20:40:46Z",
+            "completed_at": null
+          },
+          {
+            "name": "Assemble Pages artifact",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload docs artifact",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Configure GitHub Pages",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload Pages artifact",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Skip Pages deployment",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "pending",
+            "conclusion": null,
+            "number": 23,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858488",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338380,
+        "runner_name": "GitHub Actions 1000338380",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+]

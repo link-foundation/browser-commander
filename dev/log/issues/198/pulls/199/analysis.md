@@ -47,7 +47,7 @@ Large evidence files are immutable inputs, not production source.
 | R8 | Remove warnings at their cause | Secretlint 14 built-in preset; supported action generations; raw verified artifact extraction avoids DEP0005; pin runner OS; replace internal deprecated click alias while preserving public compatibility. |
 | R9 | Missing evidence must not silently pass | Failed Git diff schedules full tracked tree; missing/unparseable lychee reports fail; unresolved host errors remain incomplete verification. |
 | R10 | Add minimal regression tests and default-off diagnostics | JS Node tests, mocked cargo/gh, temporary Git history, Python ZIP tests, CI_SCRIPTS_DEBUG/DEPENDENCY_GRAPH_DEBUG retained off by default. |
-| R11 | Report shared upstream defects with reproducible cases/workarounds/code suggestions | Four template reports, preserved bodies and URLs; Fantoccini dependency report, and existing download-artifact issue 484. |
+| R11 | Report shared upstream defects with reproducible cases/workarounds/code suggestions | Four template reports and follow-ups, preserved bodies and URLs; Fantoccini dependency report, CodeQL PBKDF2 dataflow report, and existing download-artifact issue 484. |
 | R12 | Prepare releases, preserve history, update existing PR, no direct merge | JS patch changeset and Python/Rust changelog fragments; atomic commits only on prepared branch; final title/body and positive Fixes #198. |
 | R13 | Verify latest main, clean tree, all latest-SHA CI and review findings | Final acceptance ledger records exact SHA, run timestamps/results, review status and clean git status. Still pending until recorded. |
 
@@ -116,7 +116,7 @@ missing-source password fixture. Analyzer/upload success does not fail a job on
 findings. Reuse the Rust template SARIF gate: validate every file/run/invocation,
 fail all unresolved severities and extraction/configuration warnings, reject
 missing or malformed evidence. Replace the artificial zero key with the existing
-fixture derivation helper. Keep full scans (disable diff-informed query filtering)
+random-byte fixture helper; honor only exact, documented reviewer false-positive dismissals as detailed below. Keep full scans (disable diff-informed query filtering)
 and disable immutable TRAP caching to avoid duplicate cache warnings on retries.
 Preserve SARIF artifacts for review even when the gate fails.
 
@@ -351,7 +351,7 @@ pattern inside compressed evidence remains fatal. The pinned source archive and
 log bytes remain unchanged. Documentation and before/after logs are preserved.
 
 
-## Current-commit CodeQL review state (20:46–20:59 UTC)
+## Current-commit CodeQL review state (20:46–20:57 UTC)
 
 The first stricter gate rejected all raw SARIF results, including the owner's
 existing false-positive reviews. Python job 145341858498 lines 1987–1991 reports
@@ -384,3 +384,47 @@ synthetic C++ fixture already caught by the final staged local scan. Its exact
 fixture allowance and one-byte near-match regression are included in this next
 commit. Workflow lint and the new reviewed-result policy checks pass locally;
 full hosted validation is still required on the next SHA.
+
+
+## Rename inventory and safe filename logging (21:03–21:12 UTC)
+
+A real temporary-Git regression found that default rename detection reports only
+the destination when a source file moves to an excluded docs path. That hides
+the source deletion and can skip every language matrix. The shared planner now
+uses `--no-renames` with its existing NUL delimiters, and the push and PR cases
+verify both paths. The test fails before the fix and passes afterward
+(`rename-inventory-before.log`, `rename-inventory-after.log`). The three language
+wrappers all consume this shared inventory. Python's filename logs now use JSON
+quoting, matching JavaScript, so a filename containing a newline cannot inject
+a workflow command (`python-path-logging-before.log`, `python-path-logging-after.log`).
+
+All four pinned templates were rechecked: JavaScript, Python and Rust already
+disable rename detection; C++ omits that option in all three diff paths. The
+reusable C++ probe confirms `cpp-changed=false` before and `true` after the Git
+option correction. This reproduction, workaround, NUL-delimiter recommendation
+and logging recommendation were added to
+[C++ template issue 53](https://github.com/link-foundation/cpp-ai-driven-development-pipeline-template/issues/53#issuecomment-7424293558).
+
+The actual Rust CodeQL trace also demonstrates that a PBKDF2 output buffer is
+reported as a hardcoded zero key after a full-buffer overwrite. The complete
+reproduction, precise query/version, safe workaround and suggested dataflow-model
+fix are reported in [CodeQL issue 23368](https://github.com/github/codeql/issues/23368).
+The shared reviewed-result gate gap is documented in the
+[Rust template follow-up](https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/299#issuecomment-7424125855).
+
+GitHub's combined PR diff endpoint now returns HTTP 406 because the required
+archived evidence brings the PR over its 300-file limit. The paginated files API
+remains complete. All 59 source/config/test blob SHAs in that response matched
+the local reviewed commit; `pr-diff-review.txt` records the fallback and
+`pr-files-validation.json` preserves the API response. Downloaded evidence stays
+byte-for-byte intact. Hosted results remain pending until checked on the final SHA.
+
+Final source checks after the rename/logging additions: 108 focused JavaScript
+regressions and 62 Python CI-helper tests pass. The original 45 workflow/hook
+checks remain passing. No local full Rust build was repeated.
+
+The refreshed PR review endpoints show one GitHub Advanced Security inline review
+at https://github.com/link-foundation/browser-commander/pull/199#discussion_r4805776170
+for alert 81 on the earlier 1da7179 commit. Commit 5ca0b3b already replaces that
+unused fixed-password fixture with random bytes. The finding's hosted resolution
+and final thread response remain required before acceptance.

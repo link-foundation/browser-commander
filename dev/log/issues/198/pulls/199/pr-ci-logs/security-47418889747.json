@@ -1,6 +1,6 @@
 [
   {
-    "total_count": 8,
+    "total_count": 9,
     "jobs": [
       {
         "id": 145341858146,
@@ -113,21 +113,118 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858498",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858498",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:45:17Z",
+        "completed_at": "2026-12-04T20:46:26Z",
         "name": "CodeQL (python)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:45:18Z",
+            "completed_at": "2026-12-04T20:45:20Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:45:20Z",
+            "completed_at": "2026-12-04T20:45:26Z"
+          },
+          {
+            "name": "Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:45:26Z",
+            "completed_at": "2026-12-04T20:45:39Z"
+          },
+          {
+            "name": "Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:45:39Z",
+            "completed_at": "2026-12-04T20:46:17Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:46:17Z",
+            "completed_at": "2026-12-04T20:46:21Z"
+          },
+          {
+            "name": "Fail on CodeQL findings or incomplete analysis",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6,
+            "started_at": "2026-12-04T20:46:21Z",
+            "completed_at": "2026-12-04T20:46:22Z"
+          },
+          {
+            "name": "Preserve CodeQL reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:46:22Z",
+            "completed_at": "2026-12-04T20:46:23Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-04T20:46:23Z",
+            "completed_at": "2026-12-04T20:46:23Z"
+          },
+          {
+            "name": "Post Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:46:23Z",
+            "completed_at": "2026-12-04T20:46:23Z"
+          },
+          {
+            "name": "Post Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:46:23Z",
+            "completed_at": "2026-12-04T20:46:24Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:46:24Z",
+            "completed_at": "2026-12-04T20:46:24Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:46:24Z",
+            "completed_at": "2026-12-04T20:46:24Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858498",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338434,
+        "runner_name": "GitHub Actions 1000338434",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341858517,
@@ -140,11 +237,11 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858517",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858517",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "created_at": "2026-12-04T20:28:10Z",
         "started_at": "2026-12-04T20:40:27Z",
-        "completed_at": null,
+        "completed_at": "2026-12-04T20:48:21Z",
         "name": "CodeQL (rust)",
         "steps": [
           {
@@ -173,59 +270,75 @@
           },
           {
             "name": "Analyze",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 4,
             "started_at": "2026-12-04T20:40:50Z",
-            "completed_at": null
+            "completed_at": "2026-12-04T20:48:10Z"
           },
           {
             "name": "Run actions/setup-node@v7",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 5,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:10Z",
+            "completed_at": "2026-12-04T20:48:14Z"
           },
           {
             "name": "Fail on CodeQL findings or incomplete analysis",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "failure",
             "number": 6,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:14Z",
+            "completed_at": "2026-12-04T20:48:15Z"
           },
           {
             "name": "Preserve CodeQL reports",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 7,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:15Z",
+            "completed_at": "2026-12-04T20:48:16Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-04T20:48:16Z",
+            "completed_at": "2026-12-04T20:48:16Z"
           },
           {
             "name": "Post Analyze",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 12,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:16Z",
+            "completed_at": "2026-12-04T20:48:17Z"
           },
           {
             "name": "Post Initialize CodeQL",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 13,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:17Z",
+            "completed_at": "2026-12-04T20:48:17Z"
           },
           {
             "name": "Post Run actions/checkout@v7",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 14,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:48:17Z",
+            "completed_at": "2026-12-04T20:48:17Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:48:17Z",
+            "completed_at": "2026-12-04T20:48:17Z"
           }
         ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858517",
@@ -248,21 +361,78 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858521",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858521",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:48:46Z",
+        "completed_at": "2026-12-04T20:49:03Z",
         "name": "Cargo audit",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:48:46Z",
+            "completed_at": "2026-12-04T20:48:47Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:48:47Z",
+            "completed_at": "2026-12-04T20:48:50Z"
+          },
+          {
+            "name": "Run taiki-e/install-action@5bf6ce016fd2e72eefc647cbca1e4213f65955b8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:48:50Z",
+            "completed_at": "2026-12-04T20:48:50Z"
+          },
+          {
+            "name": "Audit committed Cargo.lock",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:48:50Z",
+            "completed_at": "2026-12-04T20:49:00Z"
+          },
+          {
+            "name": "Audit the consumer without WebDriver",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:49:00Z",
+            "completed_at": "2026-12-04T20:49:02Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:49:02Z",
+            "completed_at": "2026-12-04T20:49:02Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:49:02Z",
+            "completed_at": "2026-12-04T20:49:02Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858521",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338470,
+        "runner_name": "GitHub Actions 1000338470",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341858638,
@@ -275,21 +445,78 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858638",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858638",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:49:05Z",
+        "completed_at": "2026-12-04T20:49:41Z",
         "name": "Audit Python dependencies",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:49:05Z",
+            "completed_at": "2026-12-04T20:49:07Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:49:07Z",
+            "completed_at": "2026-12-04T20:49:13Z"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:49:13Z",
+            "completed_at": "2026-12-04T20:49:14Z"
+          },
+          {
+            "name": "Audit pyproject.toml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:49:14Z",
+            "completed_at": "2026-12-04T20:49:40Z"
+          },
+          {
+            "name": "Post Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:49:40Z",
+            "completed_at": "2026-12-04T20:49:40Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:49:40Z",
+            "completed_at": "2026-12-04T20:49:40Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:49:40Z",
+            "completed_at": "2026-12-04T20:49:40Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858638",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338475,
+        "runner_name": "GitHub Actions 1000338475",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341858862,
@@ -302,21 +529,118 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858862",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858862",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:50:13Z",
+        "completed_at": "2026-12-04T20:50:52Z",
         "name": "CodeQL (actions)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:50:14Z",
+            "completed_at": "2026-12-04T20:50:15Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:50:15Z",
+            "completed_at": "2026-12-04T20:50:18Z"
+          },
+          {
+            "name": "Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:50:18Z",
+            "completed_at": "2026-12-04T20:50:27Z"
+          },
+          {
+            "name": "Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:50:27Z",
+            "completed_at": "2026-12-04T20:50:47Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:50:47Z",
+            "completed_at": "2026-12-04T20:50:48Z"
+          },
+          {
+            "name": "Fail on CodeQL findings or incomplete analysis",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:50:48Z",
+            "completed_at": "2026-12-04T20:50:48Z"
+          },
+          {
+            "name": "Preserve CodeQL reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:50:48Z",
+            "completed_at": "2026-12-04T20:50:49Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:50:49Z",
+            "completed_at": "2026-12-04T20:50:49Z"
+          },
+          {
+            "name": "Post Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:50:49Z",
+            "completed_at": "2026-12-04T20:50:49Z"
+          },
+          {
+            "name": "Post Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:50:49Z",
+            "completed_at": "2026-12-04T20:50:50Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:50:50Z",
+            "completed_at": "2026-12-04T20:50:50Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:50:50Z",
+            "completed_at": "2026-12-04T20:50:50Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858862",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338492,
+        "runner_name": "GitHub Actions 1000338492",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341858984,
@@ -329,21 +653,70 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858984",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341858984",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:55:07Z",
+        "completed_at": "2026-12-04T20:55:18Z",
         "name": "Dependency Review",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:55:07Z",
+            "completed_at": "2026-12-04T20:55:08Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:55:08Z",
+            "completed_at": "2026-12-04T20:55:11Z"
+          },
+          {
+            "name": "Check whether the dependency graph is enabled",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:55:11Z",
+            "completed_at": "2026-12-04T20:55:13Z"
+          },
+          {
+            "name": "Review dependency changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:55:13Z",
+            "completed_at": "2026-12-04T20:55:16Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:55:16Z",
+            "completed_at": "2026-12-04T20:55:16Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:55:16Z",
+            "completed_at": "2026-12-04T20:55:16Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858984",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338548,
+        "runner_name": "GitHub Actions 1000338548",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341859044,
@@ -356,14 +729,138 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859044",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145341859044",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:50:41Z",
+        "completed_at": "2026-12-04T20:52:08Z",
+        "name": "CodeQL (javascript-typescript)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:50:42Z",
+            "completed_at": "2026-12-04T20:50:45Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:50:45Z",
+            "completed_at": "2026-12-04T20:50:51Z"
+          },
+          {
+            "name": "Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:50:51Z",
+            "completed_at": "2026-12-04T20:51:05Z"
+          },
+          {
+            "name": "Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:51:05Z",
+            "completed_at": "2026-12-04T20:51:59Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:51:59Z",
+            "completed_at": "2026-12-04T20:52:03Z"
+          },
+          {
+            "name": "Fail on CodeQL findings or incomplete analysis",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6,
+            "started_at": "2026-12-04T20:52:03Z",
+            "completed_at": "2026-12-04T20:52:04Z"
+          },
+          {
+            "name": "Preserve CodeQL reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:52:04Z",
+            "completed_at": "2026-12-04T20:52:05Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-04T20:52:05Z",
+            "completed_at": "2026-12-04T20:52:05Z"
+          },
+          {
+            "name": "Post Analyze",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:52:05Z",
+            "completed_at": "2026-12-04T20:52:05Z"
+          },
+          {
+            "name": "Post Initialize CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:52:05Z",
+            "completed_at": "2026-12-04T20:52:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:52:06Z",
+            "completed_at": "2026-12-04T20:52:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:52:06Z",
+            "completed_at": "2026-12-04T20:52:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859044",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338497,
+        "runner_name": "GitHub Actions 1000338497",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145357671319,
+        "run_id": 47418889747,
+        "workflow_name": "Security",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889747",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1_4Llw",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145357671319",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889747/job/145357671319",
         "status": "queued",
         "conclusion": null,
-        "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
+        "created_at": "2026-12-04T20:55:18Z",
+        "started_at": "2026-12-04T20:55:18Z",
         "completed_at": null,
-        "name": "CodeQL (javascript-typescript)",
+        "name": "Pipeline Status",
         "steps": [],
-        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859044",
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145357671319",
         "labels": [
           "ubuntu-24.04"
         ],

@@ -79,7 +79,11 @@ export function getChangedFiles(env = process.env) {
       head = 'HEAD';
     }
     debug('CI comparison', { base, head });
-    return records(git(['diff', '--name-only', '-z', base, head, '--']));
+    // Rename detection otherwise reports only the destination, which can hide
+    // a source deletion when that destination is an excluded docs path.
+    return records(
+      git(['diff', '--no-renames', '--name-only', '-z', base, head, '--'])
+    );
   } catch (error) {
     // Unknown comparisons schedule all applicable checks, including on an
     // initial commit or a shallow checkout. An unreadable tree still fails.

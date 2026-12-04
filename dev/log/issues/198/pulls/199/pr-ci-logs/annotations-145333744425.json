@@ -1,0 +1,16 @@
+[
+  [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/link-foundation/browser-commander/blob/ec438f645c0b248ad06697ea27fa888ae6370045/.github",
+      "start_line": 755,
+      "start_column": null,
+      "end_line": 755,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1.",
+      "raw_details": ""
+    }
+  ]
+]

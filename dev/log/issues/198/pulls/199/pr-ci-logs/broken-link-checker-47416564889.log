@@ -1,0 +1,589 @@
+Check Links	Set up job	﻿2026-12-04T20:29:37.6568879Z Current runner version: '2.338.2'
+Check Links	Set up job	2026-12-04T20:29:37.6585647Z ##[group]Runner Image Provisioner
+Check Links	Set up job	2026-12-04T20:29:37.6586317Z Hosted Compute Agent
+Check Links	Set up job	2026-12-04T20:29:37.6586823Z Version: 20261111.635
+Check Links	Set up job	2026-12-04T20:29:37.6587271Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check Links	Set up job	2026-12-04T20:29:37.6587799Z Build Date: 2026-11-11T01:49:01Z
+Check Links	Set up job	2026-12-04T20:29:37.6588310Z Worker ID: {09fd0da2-8826-4917-b793-7da8c2138da4}
+Check Links	Set up job	2026-12-04T20:29:37.6589044Z Region: us-west-2
+Check Links	Set up job	2026-12-04T20:29:37.6589459Z Cloud: AWS
+Check Links	Set up job	2026-12-04T20:29:37.6589874Z ##[endgroup]
+Check Links	Set up job	2026-12-04T20:29:37.6590808Z ##[group]Operating System
+Check Links	Set up job	2026-12-04T20:29:37.6591288Z Ubuntu
+Check Links	Set up job	2026-12-04T20:29:37.6591651Z 24.04.5
+Check Links	Set up job	2026-12-04T20:29:37.6592051Z LTS
+Check Links	Set up job	2026-12-04T20:29:37.6592410Z ##[endgroup]
+Check Links	Set up job	2026-12-04T20:29:37.6592779Z ##[group]Runner Image
+Check Links	Set up job	2026-12-04T20:29:37.6593238Z Image: ubuntu-24.04
+Check Links	Set up job	2026-12-04T20:29:37.6593633Z Version: 20261129.29.1
+Check Links	Set up job	2026-12-04T20:29:37.6594391Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Check Links	Set up job	2026-12-04T20:29:37.6595632Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Check Links	Set up job	2026-12-04T20:29:37.6596356Z ##[endgroup]
+Check Links	Set up job	2026-12-04T20:29:37.6597135Z ##[group]GITHUB_TOKEN Permissions
+Check Links	Set up job	2026-12-04T20:29:37.6598981Z Contents: read
+Check Links	Set up job	2026-12-04T20:29:37.6599402Z Metadata: read
+Check Links	Set up job	2026-12-04T20:29:37.6599827Z ##[endgroup]
+Check Links	Set up job	2026-12-04T20:29:37.6601392Z Secret source: Actions
+Check Links	Set up job	2026-12-04T20:29:37.6602066Z Cache mode: write
+Check Links	Set up job	2026-12-04T20:29:37.6602687Z Prepare workflow directory
+Check Links	Set up job	2026-12-04T20:29:37.6861365Z Prepare all required actions
+Check Links	Set up job	2026-12-04T20:29:37.6911317Z Getting action download info
+Check Links	Set up job	2026-12-04T20:29:38.0571515Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Check Links	Set up job	2026-12-04T20:29:39.1527669Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Check Links	Set up job	2026-12-04T20:29:39.5646755Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Check Links	Set up job	2026-12-04T20:29:39.7174463Z Download action repository 'lycheeverse/lychee-action@v2' (SHA:e7477775783ea5526144ba13e8db5eec57747ce8)
+Check Links	Set up job	2026-12-04T20:29:40.0433095Z Complete job name: Check Links
+Check Links	Run actions/checkout@v7	﻿2026-12-04T20:29:40.1189304Z ##[group]Run actions/checkout@v7
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1190570Z with:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1191271Z   persist-credentials: false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1192220Z   repository: link-foundation/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1199134Z   token: ***
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1199887Z   ssh-strict: true
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1200607Z   ssh-user: git
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1201277Z   clean: true
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1202011Z   sparse-checkout-cone-mode: true
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1202838Z   fetch-depth: 1
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1203566Z   fetch-tags: false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1204290Z   show-progress: true
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1204997Z   lfs: false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1205684Z   submodules: false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1206462Z   set-safe-directory: true
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1207272Z   allow-unsafe-pr-checkout: false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1208302Z env:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1209088Z   GIT_CONFIG_COUNT: 1
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1209864Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1210720Z   GIT_CONFIG_VALUE_0: main
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:40.1211566Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9025978Z Syncing repository: link-foundation/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9027034Z ##[group]Getting Git version info
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9027350Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9027805Z [command]/usr/bin/git version
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9831762Z git version 2.56.1
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9849414Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9857095Z Temporarily overriding HOME='/home/runner/work/_temp/625d6e1e-2de0-4dac-a5c4-2572922831df' before making global git config changes
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9857941Z Adding repository directory to the temporary git global config as a safe directory
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9862106Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9911756Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9914220Z ##[group]Determining repository object format
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9915070Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9915497Z ##[group]Initializing the repository
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:41.9918486Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0514125Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0521973Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0578472Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0579118Z ##[group]Disabling automatic garbage collection
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0581274Z [command]/usr/bin/git config --local gc.auto 0
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0603983Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0604366Z ##[group]Setting up auth
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0604718Z Removing SSH command configuration
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0608920Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.0637086Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.1858291Z Removing HTTP extra header
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.1862940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.1893322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2036970Z Removing includeIf entries pointing to credentials config files
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2041901Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2067476Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2216734Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2245094Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2267188Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2290679Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2314662Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2338372Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2338924Z ##[group]Fetching the repository
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:42.2345176Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +648bfa957353678b72c25acf203bd8433f2a41de:refs/remotes/pull/199/merge
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3237600Z From https://github.com/link-foundation/browser-commander
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3238240Z  * [new ref]         648bfa957353678b72c25acf203bd8433f2a41de -> pull/199/merge
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3243246Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3243661Z ##[group]Determining the checkout info
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3244067Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3247381Z [command]/usr/bin/git sparse-checkout disable
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3319159Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3341095Z ##[group]Checking out the ref
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.3344376Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5758398Z Note: switching to 'refs/remotes/pull/199/merge'.
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5758931Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5759133Z You are in 'detached HEAD' state. You can look around, make experimental
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5759568Z changes and commit them, and you can discard any commits you make in this
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5759894Z state without impacting any branches by switching back to a branch.
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760083Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760236Z If you want to create a new branch to retain commits you create, you may
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760562Z do so (now or later) by using -c with the switch command. Example:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760729Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760840Z   git switch -c <new-branch-name>
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5760981Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761062Z Or undo this operation with:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761209Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761288Z   git switch -
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761397Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761543Z Turn off this advice by setting config variable advice.detachedHead to false
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761748Z 
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5761972Z HEAD is now at 648bfa9 Merge ec438f645c0b248ad06697ea27fa888ae6370045 into 670ca142543972d5f5663e54df249551aeb7eeaa
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5781342Z ##[endgroup]
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5822736Z [command]/usr/bin/git log -1 --format=%H
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5843352Z 648bfa957353678b72c25acf203bd8433f2a41de
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5849463Z ##[group]Removing auth
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5849703Z Removing SSH command configuration
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5852289Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.5876339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6028061Z Removing HTTP extra header
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6031653Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6053049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6200967Z Removing includeIf entries pointing to credentials config files
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6203881Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6226377Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6227040Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6227511Z includeif.gitdir:/github/workspace/.git.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6227830Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6232468Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6249196Z /home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6255617Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9a212582\-13a5\-433d\-a5f6\-621598d7fc31\.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6281585Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6298246Z /home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6304562Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9a212582\-13a5\-433d\-a5f6\-621598d7fc31\.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6326448Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6346601Z /github/runner_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6353342Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9a212582\-13a5\-433d\-a5f6\-621598d7fc31\.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6377142Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6394883Z /github/runner_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6400113Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9a212582\-13a5\-433d\-a5f6\-621598d7fc31\.config
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6423522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6569291Z Removing credentials config '/home/runner/work/_temp/git-credentials-9a212582-13a5-433d-a5f6-621598d7fc31.config'
+Check Links	Run actions/checkout@v7	2026-12-04T20:29:44.6574319Z ##[endgroup]
+Check Links	Setup Node.js	﻿2026-12-04T20:29:44.6760893Z ##[group]Run actions/setup-node@v7
+Check Links	Setup Node.js	2026-12-04T20:29:44.6761107Z with:
+Check Links	Setup Node.js	2026-12-04T20:29:44.6761255Z   node-version: 24.x
+Check Links	Setup Node.js	2026-12-04T20:29:44.6761420Z   check-latest: false
+Check Links	Setup Node.js	2026-12-04T20:29:44.6761575Z   allow-alpha: false
+Check Links	Setup Node.js	2026-12-04T20:29:44.6763495Z   token: ***
+Check Links	Setup Node.js	2026-12-04T20:29:44.6763661Z   package-manager-cache: true
+Check Links	Setup Node.js	2026-12-04T20:29:44.6763838Z env:
+Check Links	Setup Node.js	2026-12-04T20:29:44.6763978Z   GIT_CONFIG_COUNT: 1
+Check Links	Setup Node.js	2026-12-04T20:29:44.6764141Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Setup Node.js	2026-12-04T20:29:44.6764338Z   GIT_CONFIG_VALUE_0: main
+Check Links	Setup Node.js	2026-12-04T20:29:44.6764498Z ##[endgroup]
+Check Links	Setup Node.js	2026-12-04T20:29:44.8804913Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Check Links	Setup Node.js	2026-12-04T20:29:45.7129736Z ##[group]Environment details
+Check Links	Setup Node.js	2026-12-04T20:29:47.8126522Z node: v24.22.3
+Check Links	Setup Node.js	2026-12-04T20:29:47.8126845Z npm: 11.19.1
+Check Links	Setup Node.js	2026-12-04T20:29:47.8126997Z yarn: 1.22.22
+Check Links	Setup Node.js	2026-12-04T20:29:47.8127399Z ##[endgroup]
+Check Links	Restore lychee cache	﻿2026-12-04T20:29:47.8257631Z ##[group]Run actions/cache@v5
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8257837Z with:
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8257986Z   path: .lycheecache
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8258180Z   key: lychee-648bfa957353678b72c25acf203bd8433f2a41de
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8258411Z   restore-keys: lychee-
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8258811Z   enableCrossOsArchive: false
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259021Z   fail-on-cache-miss: false
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259200Z   lookup-only: false
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259432Z   save-always: false
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259585Z env:
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259725Z   GIT_CONFIG_COUNT: 1
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8259899Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8260095Z   GIT_CONFIG_VALUE_0: main
+Check Links	Restore lychee cache	2026-12-04T20:29:47.8260261Z ##[endgroup]
+Check Links	Restore lychee cache	2026-12-04T20:29:48.2128376Z Cache hit for restore-key: lychee-f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	Restore lychee cache	2026-12-04T20:29:48.9025808Z Received 4255 of 4255 (100.0%), 0.0 MBs/sec
+Check Links	Restore lychee cache	2026-12-04T20:29:48.9026316Z Cache Size: ~0 MB (4255 B)
+Check Links	Restore lychee cache	2026-12-04T20:29:48.9053700Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e83bde52-9406-4883-a9af-be4528f53309/cache.tzst -P -C /home/runner/work/browser-commander/browser-commander --use-compress-program unzstd
+Check Links	Restore lychee cache	2026-12-04T20:29:48.9093394Z Cache restored successfully
+Check Links	Restore lychee cache	2026-12-04T20:29:49.0539490Z Cache restored from key: lychee-f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	Check links with lychee	﻿2026-12-04T20:29:49.0673580Z ##[group]Run lycheeverse/lychee-action@v2
+Check Links	Check links with lychee	2026-12-04T20:29:49.0673826Z with:
+Check Links	Check links with lychee	2026-12-04T20:29:49.0674244Z   args: --verbose --no-progress --cache --max-cache-age 1d --max-retries 3 --timeout 30 --exclude-path dev/log './**/*.md' './**/*.html'
+Check Links	Check links with lychee	2026-12-04T20:29:49.0674699Z   fail: false
+Check Links	Check links with lychee	2026-12-04T20:29:49.0674855Z   output: lychee/out.md
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675022Z   jobSummary: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675179Z   debug: false
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675327Z   failIfEmpty: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675480Z   format: markdown
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675752Z   lycheeVersion: v0.24.2
+Check Links	Check links with lychee	2026-12-04T20:29:49.0675924Z   checkbox: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.0677849Z   token: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.0678003Z   workingDirectory: .
+Check Links	Check links with lychee	2026-12-04T20:29:49.0678162Z env:
+Check Links	Check links with lychee	2026-12-04T20:29:49.0678302Z   GIT_CONFIG_COUNT: 1
+Check Links	Check links with lychee	2026-12-04T20:29:49.0678470Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Check links with lychee	2026-12-04T20:29:49.0678849Z   GIT_CONFIG_VALUE_0: main
+Check Links	Check links with lychee	2026-12-04T20:29:49.0680755Z   GITHUB_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.0680906Z ##[endgroup]
+Check Links	Check links with lychee	2026-12-04T20:29:49.0728847Z ##[start-action display=Set up environment;id=lychee.__run]
+Check Links	Check links with lychee	2026-12-04T20:29:49.0756589Z ##[group]Run # Install into $RUNNER_TEMP (not $HOME) so the install path is stable
+Check Links	Check links with lychee	2026-12-04T20:29:49.0757047Z ^[[36;1m# Install into $RUNNER_TEMP (not $HOME) so the install path is stable^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.0757405Z ^[[36;1m# across composite steps. On some runners $HOME is overridden per step^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.0757757Z ^[[36;1m# (e.g. actions/checkout temporarily sets it), which made the PATH^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.0758089Z ^[[36;1m# entry from one step and the install in another step diverge.^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.0758378Z ^[[36;1mecho "$RUNNER_TEMP/lychee/bin" >> "$GITHUB_PATH"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.0759026Z ^[[36;1mmkdir -p "$RUNNER_TEMP/lychee/bin"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.5903847Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	Check links with lychee	2026-12-04T20:29:49.5904133Z env:
+Check Links	Check links with lychee	2026-12-04T20:29:49.5904294Z   GIT_CONFIG_COUNT: 1
+Check Links	Check links with lychee	2026-12-04T20:29:49.5904475Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Check links with lychee	2026-12-04T20:29:49.5904701Z   GIT_CONFIG_VALUE_0: main
+Check Links	Check links with lychee	2026-12-04T20:29:49.5906945Z   GITHUB_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.5907109Z ##[endgroup]
+Check Links	Check links with lychee	2026-12-04T20:29:49.5998284Z ##[end-action id=lychee.__run;outcome=success;conclusion=success;duration_ms=526]
+Check Links	Check links with lychee	2026-12-04T20:29:49.6001490Z ##[start-action display=Download and extract lychee in temp directory;id=lychee.lychee-setup]
+Check Links	Check links with lychee	2026-12-04T20:29:49.6014780Z ##[group]Run # Create a temporary directory for downloads and extraction
+Check Links	Check links with lychee	2026-12-04T20:29:49.6015187Z ^[[36;1m# Create a temporary directory for downloads and extraction^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6015484Z ^[[36;1mTEMP_DIR="${RUNNER_TEMP}/lychee-download"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6015742Z ^[[36;1mrm -rf "${TEMP_DIR}" && mkdir -p "${TEMP_DIR}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6015965Z ^[[36;1mcd "${TEMP_DIR}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6016139Z ^[[36;1m^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6016286Z ^[[36;1mARCH=$(uname -m)^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6016507Z ^[[36;1m# Determine filename and download URL based on version^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6016797Z ^[[36;1mif [[ "${LYCHEE_VERSION}" =~ ^v0\.0|^v0\.1[0-5]\. ]]; then^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6017122Z ^[[36;1m  FILENAME="lychee-${LYCHEE_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6017559Z ^[[36;1m  DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/${LYCHEE_VERSION}/${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6017903Z ^[[36;1melse^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6018096Z ^[[36;1m  FILENAME="lychee-${ARCH}-unknown-linux-gnu.tar.gz"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6018366Z ^[[36;1m  if [[ "${LYCHEE_VERSION}" == 'nightly' ]]; then^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6018927Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/nightly/${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6019292Z ^[[36;1m  elif [[ "${LYCHEE_VERSION}" == 'latest' ]]; then^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6019729Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/latest/download/${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6020058Z ^[[36;1m  else^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6020383Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6020871Z ^[[36;1m  fi^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021032Z ^[[36;1mfi^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021172Z ^[[36;1m^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021343Z ^[[36;1mecho "Downloading from: ${DOWNLOAD_URL}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021575Z ^[[36;1mcurl -sfLO "${DOWNLOAD_URL}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021772Z ^[[36;1m^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6021924Z ^[[36;1mecho "Extracting ${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6022125Z ^[[36;1mtar -xvzf "${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6022387Z ^[[36;1mrm -rv "${FILENAME}"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6022564Z ^[[36;1m^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6022819Z ^[[36;1m# Detect if lychee binary is in a subfolder within the tar.gz^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6023094Z ^[[36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6023388Z ^[[36;1m  TEMP_DIR="$(echo "${TEMP_DIR}"/lychee-*)"  # need `echo` to evaluate glob^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6023662Z ^[[36;1mfi^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6023831Z ^[[36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6024154Z ^[[36;1m  echo "Cannot find lychee binary in $TEMP_DIR. Did the archive structure change?" >&2^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6024457Z ^[[36;1m  exit 1^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6024608Z ^[[36;1mfi^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6024747Z ^[[36;1m^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6024925Z ^[[36;1m# Output temp directory for use in later steps^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6025180Z ^[[36;1mecho "temp_dir=${TEMP_DIR}" >> $GITHUB_OUTPUT^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.6051568Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	Check links with lychee	2026-12-04T20:29:49.6051853Z env:
+Check Links	Check links with lychee	2026-12-04T20:29:49.6052004Z   GIT_CONFIG_COUNT: 1
+Check Links	Check links with lychee	2026-12-04T20:29:49.6052183Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Check links with lychee	2026-12-04T20:29:49.6052382Z   GIT_CONFIG_VALUE_0: main
+Check Links	Check links with lychee	2026-12-04T20:29:49.6054333Z   GITHUB_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.6054498Z   LYCHEE_VERSION: v0.24.2
+Check Links	Check links with lychee	2026-12-04T20:29:49.6054664Z ##[endgroup]
+Check Links	Check links with lychee	2026-12-04T20:29:49.6122274Z Downloading from: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+Check Links	Check links with lychee	2026-12-04T20:29:49.7579921Z Extracting lychee-x86_64-unknown-linux-gnu.tar.gz
+Check Links	Check links with lychee	2026-12-04T20:29:49.7602803Z lychee-x86_64-unknown-linux-gnu/
+Check Links	Check links with lychee	2026-12-04T20:29:49.7603402Z lychee-x86_64-unknown-linux-gnu/README.md
+Check Links	Check links with lychee	2026-12-04T20:29:49.7603855Z lychee-x86_64-unknown-linux-gnu/docs/
+Check Links	Check links with lychee	2026-12-04T20:29:49.7604170Z lychee-x86_64-unknown-linux-gnu/docs/lychee.1
+Check Links	Check links with lychee	2026-12-04T20:29:49.7604667Z lychee-x86_64-unknown-linux-gnu/docs/TROUBLESHOOTING.md
+Check Links	Check links with lychee	2026-12-04T20:29:49.7605074Z lychee-x86_64-unknown-linux-gnu/docs/PRE_COMMIT.md
+Check Links	Check links with lychee	2026-12-04T20:29:49.7605622Z lychee-x86_64-unknown-linux-gnu/complete/
+Check Links	Check links with lychee	2026-12-04T20:29:49.7606530Z lychee-x86_64-unknown-linux-gnu/complete/_lychee.ps1
+Check Links	Check links with lychee	2026-12-04T20:29:49.7607351Z lychee-x86_64-unknown-linux-gnu/complete/lychee.elv
+Check Links	Check links with lychee	2026-12-04T20:29:49.7607960Z lychee-x86_64-unknown-linux-gnu/complete/lychee.fish
+Check Links	Check links with lychee	2026-12-04T20:29:49.7608554Z lychee-x86_64-unknown-linux-gnu/complete/lychee.bash
+Check Links	Check links with lychee	2026-12-04T20:29:49.7609348Z lychee-x86_64-unknown-linux-gnu/complete/_lychee
+Check Links	Check links with lychee	2026-12-04T20:29:49.7609648Z lychee-x86_64-unknown-linux-gnu/lychee
+Check Links	Check links with lychee	2026-12-04T20:29:49.8826105Z removed 'lychee-x86_64-unknown-linux-gnu.tar.gz'
+Check Links	Check links with lychee	2026-12-04T20:29:49.8852834Z ##[end-action id=lychee.lychee-setup;outcome=success;conclusion=success;duration_ms=285]
+Check Links	Check links with lychee	2026-12-04T20:29:49.8856544Z ##[start-action display=Install lychee;id=lychee.__run_2]
+Check Links	Check links with lychee	2026-12-04T20:29:49.8871371Z ##[group]Run # Install lychee from the temporary directory
+Check Links	Check links with lychee	2026-12-04T20:29:49.8871689Z ^[[36;1m# Install lychee from the temporary directory^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.8872141Z ^[[36;1minstall -t "$RUNNER_TEMP/lychee/bin" -D "/home/runner/work/_temp/lychee-download/lychee-x86_64-unknown-linux-gnu/lychee"^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.8900684Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	Check links with lychee	2026-12-04T20:29:49.8900953Z env:
+Check Links	Check links with lychee	2026-12-04T20:29:49.8901105Z   GIT_CONFIG_COUNT: 1
+Check Links	Check links with lychee	2026-12-04T20:29:49.8901282Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Check links with lychee	2026-12-04T20:29:49.8901486Z   GIT_CONFIG_VALUE_0: main
+Check Links	Check links with lychee	2026-12-04T20:29:49.8903585Z   GITHUB_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.8903750Z ##[endgroup]
+Check Links	Check links with lychee	2026-12-04T20:29:49.9037046Z ##[end-action id=lychee.__run_2;outcome=success;conclusion=success;duration_ms=18]
+Check Links	Check links with lychee	2026-12-04T20:29:49.9042759Z ##[start-action display=Run Lychee;id=lychee.run-lychee]
+Check Links	Check links with lychee	2026-12-04T20:29:49.9054740Z ##[group]Run /home/runner/work/_actions/lycheeverse/lychee-action/v2/entrypoint.sh
+Check Links	Check links with lychee	2026-12-04T20:29:49.9055164Z ^[[36;1m/home/runner/work/_actions/lycheeverse/lychee-action/v2/entrypoint.sh^[[0m
+Check Links	Check links with lychee	2026-12-04T20:29:49.9077107Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	Check links with lychee	2026-12-04T20:29:49.9077468Z env:
+Check Links	Check links with lychee	2026-12-04T20:29:49.9077618Z   GIT_CONFIG_COUNT: 1
+Check Links	Check links with lychee	2026-12-04T20:29:49.9077811Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	Check links with lychee	2026-12-04T20:29:49.9078013Z   GIT_CONFIG_VALUE_0: main
+Check Links	Check links with lychee	2026-12-04T20:29:49.9080176Z   GITHUB_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.9082015Z   INPUT_TOKEN: ***
+Check Links	Check links with lychee	2026-12-04T20:29:49.9082400Z   INPUT_ARGS: --verbose --no-progress --cache --max-cache-age 1d --max-retries 3 --timeout 30 --exclude-path dev/log './**/*.md' './**/*.html'
+Check Links	Check links with lychee	2026-12-04T20:29:49.9082821Z   INPUT_DEBUG: false
+Check Links	Check links with lychee	2026-12-04T20:29:49.9082976Z   INPUT_FAIL: false
+Check Links	Check links with lychee	2026-12-04T20:29:49.9083131Z   INPUT_FAILIFEMPTY: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.9083299Z   INPUT_FORMAT: markdown
+Check Links	Check links with lychee	2026-12-04T20:29:49.9083467Z   INPUT_JOBSUMMARY: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.9083629Z   INPUT_CHECKBOX: true
+Check Links	Check links with lychee	2026-12-04T20:29:49.9083792Z   INPUT_OUTPUT: lychee/out.md
+Check Links	Check links with lychee	2026-12-04T20:29:49.9084136Z   SUMMARY_URL: https://github.com/link-foundation/browser-commander/actions/runs/47416564889#summary-145333744147
+Check Links	Check links with lychee	2026-12-04T20:29:49.9084494Z ##[endgroup]
+Check Links	Check links with lychee	2026-12-04T20:29:50.0629293Z   [WARN] Cache is too old (age: 1d 16h 44m 12s, max age: 1d 0h 0m 0s). Discarding and recreating.
+Check Links	Check links with lychee	2026-12-04T20:29:50.0779440Z [EXCLUDED] https://www.npmjs.com/package/browser-commander (at 9:27) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.0780390Z [EXCLUDED] https://www.npmjs.com/package/browser-commander (at 9:98) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.0800966Z [EXCLUDED] https://www.npmjs.com/package/test-anywhere (at 55:96) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.4161694Z [EXCLUDED] edge://welcome-edge (at 385:378) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.4162425Z [EXCLUDED] edge://welcome-new-profile (at 386:89) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.6286178Z [EXCLUDED] https://www.npmjs.com/package/command-stream (at 263:3) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:50.9924783Z [EXCLUDED] chrome://version (at 317:3) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:29:51.1613487Z [EXCLUDED] https://www.npmjs.com/package/links-notation (at 1026:1) | This is due to your 'exclude' values
+Check Links	Check links with lychee	2026-12-04T20:30:56.3114259Z # Summary
+Check Links	Check links with lychee	2026-12-04T20:30:56.3114497Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3114639Z | Status         | Count |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3114988Z |----------------|-------|
+Check Links	Check links with lychee	2026-12-04T20:30:56.3115613Z | 🔍 Total       | 519   |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3115918Z | 🔗 Unique      | 376   |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3116221Z | ✅ Successful  | 511   |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3116440Z | ⏳ Timeouts    | 0     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3116693Z | 🔀 Redirected  | 3     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3116921Z | 👻 Excluded    | 8     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117134Z | ❓ Unknown     | 0     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117335Z | 🚫 Errors      | 0     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117544Z | ⛔ Unsupported | 0     |
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117673Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117792Z ## Redirects per input
+Check Links	Check links with lychee	2026-12-04T20:30:56.3117896Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3118054Z ### Redirects in docs/case-studies/issue-55/README.md
+Check Links	Check links with lychee	2026-12-04T20:30:56.3118254Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3119128Z * https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/ --[301]--> https://blog.github.com/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Check Links	Check links with lychee	2026-12-04T20:30:56.3119686Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3119824Z ### Redirects in docs/CI-TIMEOUT-BUDGETS.md
+Check Links	Check links with lychee	2026-12-04T20:30:56.3119982Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3120339Z * https://pypi.org/manage/account/publishing/ --[303]--> https://pypi.org/account/login/?next=%2Fmanage%2Faccount%2Fpublishing%2F
+Check Links	Check links with lychee	2026-12-04T20:30:56.3120893Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3121004Z ### Redirects in docs/PUBLISHING.md
+Check Links	Check links with lychee	2026-12-04T20:30:56.3121178Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3121510Z * https://pypi.org/manage/account/publishing/ --[303]--> https://pypi.org/account/login/?next=%2Fmanage%2Faccount%2Fpublishing%2F
+Check Links	Check links with lychee	2026-12-04T20:30:56.3121820Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3121835Z 
+Check Links	Check links with lychee	2026-12-04T20:30:56.3144093Z ##[notice]Summary report available at: https://github.com/link-foundation/browser-commander/actions/runs/47416564889#summary-145333744147
+Check Links	Check links with lychee	2026-12-04T20:30:56.3160005Z ##[end-action id=lychee.run-lychee;outcome=success;conclusion=success;duration_ms=66411]
+Check Links	Post Restore lychee cache	﻿2026-12-04T20:30:56.3268002Z Post job cleanup.
+Check Links	Post Restore lychee cache	2026-12-04T20:30:56.4343522Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/browser-commander/browser-commander --files-from manifest.txt --use-compress-program zstdmt
+Check Links	Post Restore lychee cache	2026-12-04T20:30:57.0410244Z Sent 4207 of 4207 (100.0%), 0.0 MBs/sec
+Check Links	Post Restore lychee cache	2026-12-04T20:30:57.3637267Z Cache saved with key: lychee-648bfa957353678b72c25acf203bd8433f2a41de
+Check Links	Post Setup Node.js	﻿2026-12-04T20:30:57.3723722Z Post job cleanup.
+Check Links	Post Run actions/checkout@v7	﻿2026-12-04T20:30:57.4696407Z Post job cleanup.
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5378098Z [command]/usr/bin/git version
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5412837Z git version 2.56.1
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5442002Z Temporarily overriding HOME='/home/runner/work/_temp/51777d43-63e9-4330-92c4-34745415589e' before making global git config changes
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5442797Z Adding repository directory to the temporary git global config as a safe directory
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5446489Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5471674Z Removing SSH command configuration
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5476514Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5501532Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5666149Z Removing HTTP extra header
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5666881Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5691118Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5855087Z Removing includeIf entries pointing to credentials config files
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5857286Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	Post Run actions/checkout@v7	2026-12-04T20:30:57.5880644Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	Complete job	﻿2026-12-04T20:30:57.6168959Z Cleaning up orphan processes
+Pipeline Status	Set up job	﻿2026-12-04T20:46:54.7887256Z Current runner version: '2.338.2'
+Pipeline Status	Set up job	2026-12-04T20:46:54.7906979Z ##[group]Runner Image Provisioner
+Pipeline Status	Set up job	2026-12-04T20:46:54.7907578Z Hosted Compute Agent
+Pipeline Status	Set up job	2026-12-04T20:46:54.7908012Z Version: 20261111.635
+Pipeline Status	Set up job	2026-12-04T20:46:54.7908469Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	Set up job	2026-12-04T20:46:54.7908930Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	Set up job	2026-12-04T20:46:54.7909414Z Worker ID: {c22b98f6-203f-4261-b05a-ac73733792b1}
+Pipeline Status	Set up job	2026-12-04T20:46:54.7909865Z Region: northcentralus
+Pipeline Status	Set up job	2026-12-04T20:46:54.7910217Z Cloud: Azure
+Pipeline Status	Set up job	2026-12-04T20:46:54.7910648Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:46:54.7911513Z ##[group]Operating System
+Pipeline Status	Set up job	2026-12-04T20:46:54.7911945Z Ubuntu
+Pipeline Status	Set up job	2026-12-04T20:46:54.7912291Z 24.04.5
+Pipeline Status	Set up job	2026-12-04T20:46:54.7912630Z LTS
+Pipeline Status	Set up job	2026-12-04T20:46:54.7913273Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:46:54.7913633Z ##[group]Runner Image
+Pipeline Status	Set up job	2026-12-04T20:46:54.7914036Z Image: ubuntu-24.04
+Pipeline Status	Set up job	2026-12-04T20:46:54.7914416Z Version: 20261129.29.1
+Pipeline Status	Set up job	2026-12-04T20:46:54.7915057Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	Set up job	2026-12-04T20:46:54.7916185Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Pipeline Status	Set up job	2026-12-04T20:46:54.7916790Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:46:54.7917525Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	Set up job	2026-12-04T20:46:54.7918902Z Contents: read
+Pipeline Status	Set up job	2026-12-04T20:46:54.7919325Z Metadata: read
+Pipeline Status	Set up job	2026-12-04T20:46:54.7919708Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:46:54.7921193Z Secret source: Actions
+Pipeline Status	Set up job	2026-12-04T20:46:54.7921764Z Cache mode: write
+Pipeline Status	Set up job	2026-12-04T20:46:54.7922312Z Prepare workflow directory
+Pipeline Status	Set up job	2026-12-04T20:46:54.8182233Z Prepare all required actions
+Pipeline Status	Set up job	2026-12-04T20:46:54.8232308Z Getting action download info
+Pipeline Status	Set up job	2026-12-04T20:46:55.0537376Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Pipeline Status	Set up job	2026-12-04T20:46:55.1378754Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Pipeline Status	Set up job	2026-12-04T20:46:55.5431545Z Complete job name: Pipeline Status
+Pipeline Status	Run actions/checkout@v7	﻿2026-12-04T20:46:55.5964347Z ##[group]Run actions/checkout@v7
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5964814Z with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5965067Z   persist-credentials: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5965392Z   repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5967539Z   token: ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5967782Z   ssh-strict: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5968030Z   ssh-user: git
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5968272Z   clean: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5968523Z   sparse-checkout-cone-mode: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5968818Z   fetch-depth: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5969064Z   fetch-tags: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5969317Z   show-progress: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5969571Z   lfs: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5969804Z   submodules: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5970064Z   set-safe-directory: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5970349Z   allow-unsafe-pr-checkout: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5970703Z env:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5970928Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5971194Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5971502Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.5971837Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8090768Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8095314Z ##[group]Getting Git version info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8095863Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8097020Z [command]/usr/bin/git version
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8266169Z git version 2.56.1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8279148Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8287966Z Temporarily overriding HOME='/home/runner/work/_temp/71b01272-fd2e-4dc8-a7ba-385091d38f55' before making global git config changes
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8290396Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8302712Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8687399Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8688906Z ##[group]Determining repository object format
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8690239Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8690925Z ##[group]Initializing the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.8691678Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9352224Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9362487Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9651012Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9652065Z ##[group]Disabling automatic garbage collection
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9655634Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9731864Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9732698Z ##[group]Setting up auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9733495Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9737333Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:55.9783627Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0094661Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0100519Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0148348Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0347219Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0352507Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0394085Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0604475Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0650769Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0690896Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0730042Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0768976Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0806355Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0807061Z ##[group]Fetching the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:56.0812004Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +648bfa957353678b72c25acf203bd8433f2a41de:refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8107165Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8109490Z  * [new ref]         648bfa957353678b72c25acf203bd8433f2a41de -> pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8113211Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8114616Z ##[group]Determining the checkout info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8116000Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8116771Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8179657Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8218516Z ##[group]Checking out the ref
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:57.8222179Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0655257Z Note: switching to 'refs/remotes/pull/199/merge'.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0656491Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0657167Z You are in 'detached HEAD' state. You can look around, make experimental
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0657892Z changes and commit them, and you can discard any commits you make in this
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0658606Z state without impacting any branches by switching back to a branch.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0659118Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0659540Z If you want to create a new branch to retain commits you create, you may
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0660203Z do so (now or later) by using -c with the switch command. Example:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0660510Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0660896Z   git switch -c <new-branch-name>
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0661307Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0661767Z Or undo this operation with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0662119Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0662573Z   git switch -
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0663184Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0663747Z Turn off this advice by setting config variable advice.detachedHead to false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0664294Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0664787Z HEAD is now at 648bfa9 Merge ec438f645c0b248ad06697ea27fa888ae6370045 into 670ca142543972d5f5663e54df249551aeb7eeaa
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0685291Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0760871Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0806540Z 648bfa957353678b72c25acf203bd8433f2a41de
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0826371Z ##[group]Removing auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0827462Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0828795Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.0887080Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1094664Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1096859Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1138905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1341150Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1343872Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1379812Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1380875Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1381714Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1382559Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1387382Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1418730Z /home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1427999Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ba5244b3\-8c3c\-4529\-9061\-83a6fc2b3064\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1479892Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1514470Z /home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1533419Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ba5244b3\-8c3c\-4529\-9061\-83a6fc2b3064\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1566641Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1601485Z /github/runner_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1606901Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ba5244b3\-8c3c\-4529\-9061\-83a6fc2b3064\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1650120Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1683194Z /github/runner_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1689504Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ba5244b3\-8c3c\-4529\-9061\-83a6fc2b3064\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1734002Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1941513Z Removing credentials config '/home/runner/work/_temp/git-credentials-ba5244b3-8c3c-4529-9061-83a6fc2b3064.config'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:46:58.1949955Z ##[endgroup]
+Pipeline Status	Setup Node.js	﻿2026-12-04T20:46:58.2256262Z ##[group]Run actions/setup-node@v7
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2256768Z with:
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2257171Z   node-version: 24.x
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2257593Z   check-latest: false
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2258011Z   allow-alpha: false
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2259824Z   token: ***
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2260255Z   package-manager-cache: true
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2260706Z env:
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2261097Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2261531Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2262001Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.2262424Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.3226830Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.3787651Z ##[group]Environment details
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.6195314Z node: v24.22.3
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.6195686Z npm: 11.19.1
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.6195867Z yarn: 1.22.22
+Pipeline Status	Setup Node.js	2026-12-04T20:46:58.6196329Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	﻿2026-12-04T20:46:58.6363740Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6364089Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6409717Z shell: /usr/bin/bash -e {0}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6409904Z env:
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410028Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410173Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410339Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410551Z   NEEDS_JSON: {
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "link-checker": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  }
+Pipeline Status	Fail the run when a required job was cancelled or failed	}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410798Z   RUN_SHA: ec438f645c0b248ad06697ea27fa888ae6370045
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6410988Z   BRANCH_NAME: issue-198-267c57281fb5
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.6411143Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.7208564Z Failed jobs:    <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.7208976Z Cancelled jobs: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.7209249Z Unexpected job results: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:46:58.7209535Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	Post Setup Node.js	﻿2026-12-04T20:46:58.7314356Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	﻿2026-12-04T20:46:58.8291325Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.8941897Z [command]/usr/bin/git version
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.8976942Z git version 2.56.1
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9001198Z Temporarily overriding HOME='/home/runner/work/_temp/7c2a274e-171d-4438-8139-274d954551a6' before making global git config changes
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9002013Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9005023Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9037024Z Removing SSH command configuration
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9040909Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9071862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9286075Z Removing HTTP extra header
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9296010Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9329360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9544804Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9545492Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:46:58.9589636Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Complete job	﻿2026-12-04T20:46:58.9957481Z Cleaning up orphan processes

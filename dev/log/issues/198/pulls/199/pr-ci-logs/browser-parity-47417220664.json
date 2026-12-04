@@ -229,21 +229,78 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341868943",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220664/job/145341868943",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:11Z",
-        "started_at": "2026-12-04T20:28:11Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:53:04Z",
+        "completed_at": "2026-12-04T20:53:11Z",
         "name": "Pipeline Status",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:53:04Z",
+            "completed_at": "2026-12-04T20:53:05Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:53:05Z",
+            "completed_at": "2026-12-04T20:53:08Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:53:08Z",
+            "completed_at": "2026-12-04T20:53:09Z"
+          },
+          {
+            "name": "Fail the run when a required job was cancelled or failed",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:53:09Z",
+            "completed_at": "2026-12-04T20:53:09Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:53:09Z",
+            "completed_at": "2026-12-04T20:53:09Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:53:09Z",
+            "completed_at": "2026-12-04T20:53:09Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:53:09Z",
+            "completed_at": "2026-12-04T20:53:10Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341868943",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338529,
+        "runner_name": "GitHub Actions 1000338529",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       }
     ]
   }

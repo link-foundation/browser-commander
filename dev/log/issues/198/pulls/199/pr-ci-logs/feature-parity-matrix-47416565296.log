@@ -1,0 +1,406 @@
+matrix	Set up job	﻿2026-12-04T20:31:09.6127327Z Current runner version: '2.338.2'
+matrix	Set up job	2026-12-04T20:31:09.6145676Z ##[group]Runner Image Provisioner
+matrix	Set up job	2026-12-04T20:31:09.6146352Z Hosted Compute Agent
+matrix	Set up job	2026-12-04T20:31:09.6146812Z Version: 20261111.635
+matrix	Set up job	2026-12-04T20:31:09.6147274Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+matrix	Set up job	2026-12-04T20:31:09.6147929Z Build Date: 2026-11-11T01:49:01Z
+matrix	Set up job	2026-12-04T20:31:09.6148471Z Worker ID: {d869bd39-dcdd-4662-9cee-bcda648e9417}
+matrix	Set up job	2026-12-04T20:31:09.6148975Z Region: us-west-2
+matrix	Set up job	2026-12-04T20:31:09.6149400Z Cloud: AWS
+matrix	Set up job	2026-12-04T20:31:09.6149784Z ##[endgroup]
+matrix	Set up job	2026-12-04T20:31:09.6151078Z ##[group]Operating System
+matrix	Set up job	2026-12-04T20:31:09.6151691Z Ubuntu
+matrix	Set up job	2026-12-04T20:31:09.6152131Z 24.04.5
+matrix	Set up job	2026-12-04T20:31:09.6152597Z LTS
+matrix	Set up job	2026-12-04T20:31:09.6153264Z ##[endgroup]
+matrix	Set up job	2026-12-04T20:31:09.6153830Z ##[group]Runner Image
+matrix	Set up job	2026-12-04T20:31:09.6154445Z Image: ubuntu-24.04
+matrix	Set up job	2026-12-04T20:31:09.6155032Z Version: 20261129.29.1
+matrix	Set up job	2026-12-04T20:31:09.6156169Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+matrix	Set up job	2026-12-04T20:31:09.6158005Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+matrix	Set up job	2026-12-04T20:31:09.6158895Z ##[endgroup]
+matrix	Set up job	2026-12-04T20:31:09.6159977Z ##[group]GITHUB_TOKEN Permissions
+matrix	Set up job	2026-12-04T20:31:09.6162495Z Contents: read
+matrix	Set up job	2026-12-04T20:31:09.6163025Z Metadata: read
+matrix	Set up job	2026-12-04T20:31:09.6163530Z ##[endgroup]
+matrix	Set up job	2026-12-04T20:31:09.6165495Z Secret source: Actions
+matrix	Set up job	2026-12-04T20:31:09.6166300Z Cache mode: write
+matrix	Set up job	2026-12-04T20:31:09.6167041Z Prepare workflow directory
+matrix	Set up job	2026-12-04T20:31:09.6467830Z Prepare all required actions
+matrix	Set up job	2026-12-04T20:31:09.6518485Z Getting action download info
+matrix	Set up job	2026-12-04T20:31:10.0097588Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+matrix	Set up job	2026-12-04T20:31:11.0259429Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+matrix	Set up job	2026-12-04T20:31:11.4577995Z Complete job name: matrix
+matrix	Run actions/checkout@v7	﻿2026-12-04T20:31:11.5215669Z ##[group]Run actions/checkout@v7
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5216552Z with:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5216957Z   persist-credentials: false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5217460Z   repository: link-foundation/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5221293Z   token: ***
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5221698Z   ssh-strict: true
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5222121Z   ssh-user: git
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5222503Z   clean: true
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5222894Z   sparse-checkout-cone-mode: true
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5223364Z   fetch-depth: 1
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5223737Z   fetch-tags: false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5224160Z   show-progress: true
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5224561Z   lfs: false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5224935Z   submodules: false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5225340Z   set-safe-directory: true
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5225784Z   allow-unsafe-pr-checkout: false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5226388Z env:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5226781Z   GIT_CONFIG_COUNT: 1
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5227300Z   GIT_CONFIG_KEY_0: init.defaultBranch
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5227807Z   GIT_CONFIG_VALUE_0: main
+matrix	Run actions/checkout@v7	2026-12-04T20:31:11.5228348Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:14.9484227Z Syncing repository: link-foundation/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:14.9485463Z ##[group]Getting Git version info
+matrix	Run actions/checkout@v7	2026-12-04T20:31:14.9485831Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+matrix	Run actions/checkout@v7	2026-12-04T20:31:14.9486342Z [command]/usr/bin/git version
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2014446Z git version 2.56.1
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2035930Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2045241Z Temporarily overriding HOME='/home/runner/work/_temp/50fd544f-fdb4-4a23-afd4-d9f4a6fb6f7d' before making global git config changes
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2046188Z Adding repository directory to the temporary git global config as a safe directory
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2049925Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2382868Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2385193Z ##[group]Determining repository object format
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2386478Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2387227Z ##[group]Initializing the repository
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2389916Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2945411Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.2953541Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3006769Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3007356Z ##[group]Disabling automatic garbage collection
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3009616Z [command]/usr/bin/git config --local gc.auto 0
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3033981Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3034513Z ##[group]Setting up auth
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3034839Z Removing SSH command configuration
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3038325Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.3069822Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6151461Z Removing HTTP extra header
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6156872Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6187077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6338979Z Removing includeIf entries pointing to credentials config files
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6343980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6367863Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6519870Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6548080Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6570726Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6592994Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6615399Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6635947Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6636443Z ##[group]Fetching the repository
+matrix	Run actions/checkout@v7	2026-12-04T20:31:15.6641701Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +648bfa957353678b72c25acf203bd8433f2a41de:refs/remotes/pull/199/merge
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6305748Z From https://github.com/link-foundation/browser-commander
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6306415Z  * [new ref]         648bfa957353678b72c25acf203bd8433f2a41de -> pull/199/merge
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6309088Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6309636Z ##[group]Determining the checkout info
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6310093Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6314914Z [command]/usr/bin/git sparse-checkout disable
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6394971Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6418836Z ##[group]Checking out the ref
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.6421183Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8891505Z Note: switching to 'refs/remotes/pull/199/merge'.
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8892121Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8892279Z You are in 'detached HEAD' state. You can look around, make experimental
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8892639Z changes and commit them, and you can discard any commits you make in this
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8893170Z state without impacting any branches by switching back to a branch.
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8893425Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8893646Z If you want to create a new branch to retain commits you create, you may
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894017Z do so (now or later) by using -c with the switch command. Example:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894207Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894341Z   git switch -c <new-branch-name>
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894505Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894583Z Or undo this operation with:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894702Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894765Z   git switch -
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8894858Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8895043Z Turn off this advice by setting config variable advice.detachedHead to false
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8895266Z 
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8895519Z HEAD is now at 648bfa9 Merge ec438f645c0b248ad06697ea27fa888ae6370045 into 670ca142543972d5f5663e54df249551aeb7eeaa
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8914162Z ##[endgroup]
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8956036Z [command]/usr/bin/git log -1 --format=%H
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8979716Z 648bfa957353678b72c25acf203bd8433f2a41de
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8985753Z ##[group]Removing auth
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8986100Z Removing SSH command configuration
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.8989283Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9015304Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9168926Z Removing HTTP extra header
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9172635Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9195827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9342472Z Removing includeIf entries pointing to credentials config files
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9359355Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9372428Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9373090Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9373605Z includeif.gitdir:/github/workspace/.git.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9374073Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9379527Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9397982Z /home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9406593Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0cafb06d\-9a23\-4670\-9c69\-1d1ccaccf082\.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9444907Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9463073Z /home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9469913Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0cafb06d\-9a23\-4670\-9c69\-1d1ccaccf082\.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9495325Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9517212Z /github/runner_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9518725Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0cafb06d\-9a23\-4670\-9c69\-1d1ccaccf082\.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9541789Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9559181Z /github/runner_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9564356Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0cafb06d\-9a23\-4670\-9c69\-1d1ccaccf082\.config
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9587003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9733619Z Removing credentials config '/home/runner/work/_temp/git-credentials-0cafb06d-9a23-4670-9c69-1d1ccaccf082.config'
+matrix	Run actions/checkout@v7	2026-12-04T20:31:17.9739707Z ##[endgroup]
+matrix	Run actions/setup-node@v7	﻿2026-12-04T20:31:17.9937347Z ##[group]Run actions/setup-node@v7
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9937566Z with:
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9937718Z   node-version: 24.x
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9937884Z   check-latest: false
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9938044Z   allow-alpha: false
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9939903Z   token: ***
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9940067Z   package-manager-cache: true
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9940454Z env:
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9940632Z   GIT_CONFIG_COUNT: 1
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9940804Z   GIT_CONFIG_KEY_0: init.defaultBranch
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9941008Z   GIT_CONFIG_VALUE_0: main
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:17.9941181Z ##[endgroup]
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:18.1320693Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:19.0277770Z ##[group]Environment details
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:21.5888116Z node: v24.22.3
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:21.5888406Z npm: 11.19.1
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:21.5888560Z yarn: 1.22.22
+matrix	Run actions/setup-node@v7	2026-12-04T20:31:21.5888947Z ##[endgroup]
+matrix	Reject missing or stale parity claims	﻿2026-12-04T20:31:21.5978425Z ##[group]Run node scripts/generate-feature-parity.mjs --check
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:21.5978858Z ^[[36;1mnode scripts/generate-feature-parity.mjs --check^[[0m
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0988945Z shell: /usr/bin/bash -e {0}
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0989222Z env:
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0989396Z   GIT_CONFIG_COUNT: 1
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0989582Z   GIT_CONFIG_KEY_0: init.defaultBranch
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0989793Z   GIT_CONFIG_VALUE_0: main
+matrix	Reject missing or stale parity claims	2026-12-04T20:31:22.0989968Z ##[endgroup]
+matrix	Reject a stale importable-browser matrix	﻿2026-12-04T20:31:22.3138809Z ##[group]Run node scripts/generate-browser-support.mjs --check
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3139194Z ^[[36;1mnode scripts/generate-browser-support.mjs --check^[[0m
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3168866Z shell: /usr/bin/bash -e {0}
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3169089Z env:
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3169245Z   GIT_CONFIG_COUNT: 1
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3169420Z   GIT_CONFIG_KEY_0: init.defaultBranch
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3169627Z   GIT_CONFIG_VALUE_0: main
+matrix	Reject a stale importable-browser matrix	2026-12-04T20:31:22.3169801Z ##[endgroup]
+matrix	Post Run actions/setup-node@v7	﻿2026-12-04T20:31:22.3525495Z Post job cleanup.
+matrix	Post Run actions/checkout@v7	﻿2026-12-04T20:31:22.4491937Z Post job cleanup.
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5196794Z [command]/usr/bin/git version
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5216182Z git version 2.56.1
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5240530Z Temporarily overriding HOME='/home/runner/work/_temp/b3c7dd30-8eda-4a51-8254-039a0231a77b' before making global git config changes
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5241578Z Adding repository directory to the temporary git global config as a safe directory
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5244164Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5269390Z Removing SSH command configuration
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5274500Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5299059Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5456558Z Removing HTTP extra header
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5459846Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5483621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5647386Z Removing includeIf entries pointing to credentials config files
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5652661Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+matrix	Post Run actions/checkout@v7	2026-12-04T20:31:22.5677038Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+matrix	Complete job	﻿2026-12-04T20:31:22.5955109Z Cleaning up orphan processes
+Pipeline Status	Set up job	﻿2026-12-04T20:44:43.2518815Z Current runner version: '2.338.2'
+Pipeline Status	Set up job	2026-12-04T20:44:43.2538035Z ##[group]Runner Image Provisioner
+Pipeline Status	Set up job	2026-12-04T20:44:43.2538604Z Hosted Compute Agent
+Pipeline Status	Set up job	2026-12-04T20:44:43.2539071Z Version: 20261111.635
+Pipeline Status	Set up job	2026-12-04T20:44:43.2539500Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	Set up job	2026-12-04T20:44:43.2539952Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	Set up job	2026-12-04T20:44:43.2540417Z Worker ID: {acf476d2-db4b-43ee-a342-e6eea82e5af5}
+Pipeline Status	Set up job	2026-12-04T20:44:43.2540858Z Region: centralus
+Pipeline Status	Set up job	2026-12-04T20:44:43.2541229Z Cloud: Azure
+Pipeline Status	Set up job	2026-12-04T20:44:43.2541622Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:44:43.2542470Z ##[group]Operating System
+Pipeline Status	Set up job	2026-12-04T20:44:43.2542896Z Ubuntu
+Pipeline Status	Set up job	2026-12-04T20:44:43.2543231Z 24.04.5
+Pipeline Status	Set up job	2026-12-04T20:44:43.2543595Z LTS
+Pipeline Status	Set up job	2026-12-04T20:44:43.2543973Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:44:43.2544324Z ##[group]Runner Image
+Pipeline Status	Set up job	2026-12-04T20:44:43.2544726Z Image: ubuntu-24.04
+Pipeline Status	Set up job	2026-12-04T20:44:43.2545104Z Version: 20261129.29.1
+Pipeline Status	Set up job	2026-12-04T20:44:43.2545767Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	Set up job	2026-12-04T20:44:43.2547036Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Pipeline Status	Set up job	2026-12-04T20:44:43.2547635Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:44:43.2548385Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	Set up job	2026-12-04T20:44:43.2549787Z Contents: read
+Pipeline Status	Set up job	2026-12-04T20:44:43.2550167Z Metadata: read
+Pipeline Status	Set up job	2026-12-04T20:44:43.2550523Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:44:43.2551978Z Secret source: Actions
+Pipeline Status	Set up job	2026-12-04T20:44:43.2552571Z Cache mode: write
+Pipeline Status	Set up job	2026-12-04T20:44:43.2553283Z Prepare workflow directory
+Pipeline Status	Set up job	2026-12-04T20:44:43.2810880Z Prepare all required actions
+Pipeline Status	Set up job	2026-12-04T20:44:43.2858363Z Getting action download info
+Pipeline Status	Set up job	2026-12-04T20:44:43.5134837Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Pipeline Status	Set up job	2026-12-04T20:44:43.6646732Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Pipeline Status	Set up job	2026-12-04T20:44:44.1893949Z Complete job name: Pipeline Status
+Pipeline Status	Run actions/checkout@v7	﻿2026-12-04T20:44:44.2444708Z ##[group]Run actions/checkout@v7
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2445183Z with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2445440Z   persist-credentials: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2445763Z   repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2448284Z   token: ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2448533Z   ssh-strict: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2448783Z   ssh-user: git
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2449027Z   clean: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2449282Z   sparse-checkout-cone-mode: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2449577Z   fetch-depth: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2449822Z   fetch-tags: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2450075Z   show-progress: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2450333Z   lfs: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2450568Z   submodules: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2450831Z   set-safe-directory: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2451140Z   allow-unsafe-pr-checkout: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2451515Z env:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2451742Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2452012Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2452318Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.2452612Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.4980709Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.4982573Z ##[group]Getting Git version info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.4983302Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.4984205Z [command]/usr/bin/git version
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5057048Z git version 2.56.1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5074908Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5082455Z Temporarily overriding HOME='/home/runner/work/_temp/4c0af970-5b42-4ca6-bbca-c3feeeeb0737' before making global git config changes
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5083783Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5089243Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5135502Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5138365Z ##[group]Determining repository object format
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5139768Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5140827Z ##[group]Initializing the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5143139Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5254162Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5266611Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5327496Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5328567Z ##[group]Disabling automatic garbage collection
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5330082Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5375973Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5377131Z ##[group]Setting up auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5377801Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5384329Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5422646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5794378Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5800902Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.5844566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6040686Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6045272Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6086221Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6287832Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6334433Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6374900Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6415418Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6456126Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6495941Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6497135Z ##[group]Fetching the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:44.6502098Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +648bfa957353678b72c25acf203bd8433f2a41de:refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6581220Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6582904Z  * [new ref]         648bfa957353678b72c25acf203bd8433f2a41de -> pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6598101Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6598976Z ##[group]Determining the checkout info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6599966Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6600772Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6668072Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6715688Z ##[group]Checking out the ref
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.6719133Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9235469Z Note: switching to 'refs/remotes/pull/199/merge'.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9236948Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9237429Z You are in 'detached HEAD' state. You can look around, make experimental
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9238626Z changes and commit them, and you can discard any commits you make in this
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9239653Z state without impacting any branches by switching back to a branch.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9240232Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9240866Z If you want to create a new branch to retain commits you create, you may
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9241855Z do so (now or later) by using -c with the switch command. Example:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9242364Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9242794Z   git switch -c <new-branch-name>
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9243258Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9243688Z Or undo this operation with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9244140Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9244473Z   git switch -
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9244891Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9245440Z Turn off this advice by setting config variable advice.detachedHead to false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9246190Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9246832Z HEAD is now at 648bfa9 Merge ec438f645c0b248ad06697ea27fa888ae6370045 into 670ca142543972d5f5663e54df249551aeb7eeaa
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9267891Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9322698Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9358997Z 648bfa957353678b72c25acf203bd8433f2a41de
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9367110Z ##[group]Removing auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9367844Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9369968Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9411406Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9624853Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9626923Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9670280Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9884978Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9886575Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9924146Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9925408Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9926877Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9927993Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9932589Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9966678Z /home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:46.9976333Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ab9c4e44\-ee5f\-476f\-b737\-1e1f13faedbb\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0030697Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0064334Z /home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0072127Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ab9c4e44\-ee5f\-476f\-b737\-1e1f13faedbb\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0118752Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0158804Z /github/runner_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0165601Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ab9c4e44\-ee5f\-476f\-b737\-1e1f13faedbb\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0214823Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0251020Z /github/runner_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0258342Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ab9c4e44\-ee5f\-476f\-b737\-1e1f13faedbb\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0303575Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0517409Z Removing credentials config '/home/runner/work/_temp/git-credentials-ab9c4e44-ee5f-476f-b737-1e1f13faedbb.config'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:44:47.0525209Z ##[endgroup]
+Pipeline Status	Run actions/setup-node@v7	﻿2026-12-04T20:44:47.0879652Z ##[group]Run actions/setup-node@v7
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0880447Z with:
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0880970Z   node-version: 24.x
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0881518Z   check-latest: false
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0882064Z   allow-alpha: false
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0884434Z   token: ***
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0884976Z   package-manager-cache: true
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0885534Z env:
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0886296Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0886870Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0887511Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.0888078Z ##[endgroup]
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.1878821Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:47.9491514Z ##[group]Environment details
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:50.0444997Z node: v24.22.3
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:50.0445457Z npm: 11.19.1
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:50.0445666Z yarn: 1.22.22
+Pipeline Status	Run actions/setup-node@v7	2026-12-04T20:44:50.0446467Z ##[endgroup]
+Pipeline Status	Report failed or cancelled jobs	﻿2026-12-04T20:44:50.0605547Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0605892Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0698093Z shell: /usr/bin/bash -e {0}
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0698312Z env:
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0698464Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0698633Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0698818Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0699040Z   NEEDS_JSON: {
+Pipeline Status	Report failed or cancelled jobs	  "matrix": {
+Pipeline Status	Report failed or cancelled jobs	    "result": "success",
+Pipeline Status	Report failed or cancelled jobs	    "outputs": {}
+Pipeline Status	Report failed or cancelled jobs	  }
+Pipeline Status	Report failed or cancelled jobs	}
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0699319Z   RUN_SHA: ec438f645c0b248ad06697ea27fa888ae6370045
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0699546Z   BRANCH_NAME: issue-198-267c57281fb5
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.0699756Z ##[endgroup]
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.1449998Z Failed jobs:    <none>
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.1450495Z Cancelled jobs: <none>
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.1450773Z Unexpected job results: <none>
+Pipeline Status	Report failed or cancelled jobs	2026-12-04T20:44:50.1451036Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	Post Run actions/setup-node@v7	﻿2026-12-04T20:44:50.1536247Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	﻿2026-12-04T20:44:50.2592003Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3216156Z [command]/usr/bin/git version
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3251902Z git version 2.56.1
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3276303Z Temporarily overriding HOME='/home/runner/work/_temp/4ccb6f4c-37a1-44fb-a4c1-d36f87988398' before making global git config changes
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3277194Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3280217Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3314623Z Removing SSH command configuration
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3319835Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3378151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3614966Z Removing HTTP extra header
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3623656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3650460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3890552Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3894975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:44:50.3940580Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Complete job	﻿2026-12-04T20:44:50.4282589Z Cleaning up orphan processes

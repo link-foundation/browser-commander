@@ -1,6 +1,6 @@
 [
   {
-    "total_count": 8,
+    "total_count": 12,
     "jobs": [
       {
         "id": 145336033542,
@@ -67,21 +67,110 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341867170",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145341867170",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:11Z",
-        "started_at": "2026-12-04T20:28:11Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:41:55Z",
+        "completed_at": "2026-12-04T20:45:22Z",
         "name": "Test (windows-2025)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:41:55Z",
+            "completed_at": "2026-12-04T20:41:56Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:41:56Z",
+            "completed_at": "2026-12-04T20:42:03Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:42:03Z",
+            "completed_at": "2026-12-04T20:42:04Z"
+          },
+          {
+            "name": "Setup Rust",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:42:04Z",
+            "completed_at": "2026-12-04T20:42:09Z"
+          },
+          {
+            "name": "Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:42:09Z",
+            "completed_at": "2026-12-04T20:43:03Z"
+          },
+          {
+            "name": "Compile Windows test binaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:43:03Z",
+            "completed_at": "2026-12-04T20:44:13Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:44:13Z",
+            "completed_at": "2026-12-04T20:45:19Z"
+          },
+          {
+            "name": "Test build without WebDriver",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-04T20:45:19Z",
+            "completed_at": "2026-12-04T20:45:19Z"
+          },
+          {
+            "name": "Post Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:45:19Z",
+            "completed_at": "2026-12-04T20:45:20Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:45:20Z",
+            "completed_at": "2026-12-04T20:45:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:45:21Z",
+            "completed_at": "2026-12-04T20:45:21Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341867170",
         "labels": [
           "windows-2025"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338403,
+        "runner_name": "GitHub Actions 1000338403",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341867298,
@@ -94,21 +183,110 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341867298",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145341867298",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:11Z",
-        "started_at": "2026-12-04T20:28:11Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:46:49Z",
+        "completed_at": "2026-12-04T20:49:32Z",
         "name": "Test (macos-15)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:46:49Z",
+            "completed_at": "2026-12-04T20:46:51Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:46:51Z",
+            "completed_at": "2026-12-04T20:46:54Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:46:54Z",
+            "completed_at": "2026-12-04T20:46:55Z"
+          },
+          {
+            "name": "Setup Rust",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:46:55Z",
+            "completed_at": "2026-12-04T20:46:57Z"
+          },
+          {
+            "name": "Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:46:57Z",
+            "completed_at": "2026-12-04T20:47:36Z"
+          },
+          {
+            "name": "Compile Windows test binaries",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:47:36Z",
+            "completed_at": "2026-12-04T20:47:36Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:47:36Z",
+            "completed_at": "2026-12-04T20:49:27Z"
+          },
+          {
+            "name": "Test build without WebDriver",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-04T20:49:27Z",
+            "completed_at": "2026-12-04T20:49:27Z"
+          },
+          {
+            "name": "Post Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:49:27Z",
+            "completed_at": "2026-12-04T20:49:28Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:49:28Z",
+            "completed_at": "2026-12-04T20:49:28Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:49:28Z",
+            "completed_at": "2026-12-04T20:49:29Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341867298",
         "labels": [
           "macos-15"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338454,
+        "runner_name": "GitHub Actions 1000338454",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341867478,
@@ -175,21 +353,110 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341867991",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145341867991",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:11Z",
-        "started_at": "2026-12-04T20:28:11Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:50:54Z",
+        "completed_at": "2026-12-04T20:56:08Z",
         "name": "Test (ubuntu-24.04)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:50:55Z",
+            "completed_at": "2026-12-04T20:50:58Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:50:58Z",
+            "completed_at": "2026-12-04T20:51:03Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:51:03Z",
+            "completed_at": "2026-12-04T20:51:03Z"
+          },
+          {
+            "name": "Setup Rust",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:51:03Z",
+            "completed_at": "2026-12-04T20:51:08Z"
+          },
+          {
+            "name": "Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:51:08Z",
+            "completed_at": "2026-12-04T20:51:17Z"
+          },
+          {
+            "name": "Compile Windows test binaries",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:51:17Z",
+            "completed_at": "2026-12-04T20:51:17Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:51:17Z",
+            "completed_at": "2026-12-04T20:54:47Z"
+          },
+          {
+            "name": "Test build without WebDriver",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:54:47Z",
+            "completed_at": "2026-12-04T20:56:04Z"
+          },
+          {
+            "name": "Post Cache cargo registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:56:04Z",
+            "completed_at": "2026-12-04T20:56:04Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:56:04Z",
+            "completed_at": "2026-12-04T20:56:04Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:56:04Z",
+            "completed_at": "2026-12-04T20:56:04Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341867991",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338501,
+        "runner_name": "GitHub Actions 1000338501",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341868142,
@@ -210,6 +477,114 @@
         "name": "OpenSSL-free Build",
         "steps": [],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341868142",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145358147205,
+        "run_id": 47417221011,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417221011",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2AVOhQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145358147205",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145358147205",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:56:08Z",
+        "started_at": "2026-12-04T20:56:08Z",
+        "completed_at": null,
+        "name": "Code Coverage",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145358147205",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145358150446,
+        "run_id": 47417221011,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417221011",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2AVbLg",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145358150446",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145358150446",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:56:08Z",
+        "started_at": "2026-12-04T20:56:08Z",
+        "completed_at": "2026-12-04T20:56:08Z",
+        "name": "Manual Release",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145358150446",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145358150749,
+        "run_id": 47417221011,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417221011",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2AVcXQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145358150749",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145358150749",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:56:08Z",
+        "started_at": "2026-12-04T20:56:08Z",
+        "completed_at": "2026-12-04T20:56:08Z",
+        "name": "Build Package",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145358150749",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145358151405,
+        "run_id": 47417221011,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417221011",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2AVe7Q",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145358151405",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417221011/job/145358151405",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:56:08Z",
+        "started_at": "2026-12-04T20:56:08Z",
+        "completed_at": "2026-12-04T20:56:08Z",
+        "name": "Auto Release",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145358151405",
         "labels": [
           "ubuntu-24.04"
         ],

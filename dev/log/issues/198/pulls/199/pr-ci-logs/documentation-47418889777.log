@@ -1,0 +1,1440 @@
+Build Combined Docs	Set up job	﻿2026-12-04T20:40:21.0597807Z Current runner version: '2.338.2'
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0617970Z ##[group]Runner Image Provisioner
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0618656Z Hosted Compute Agent
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0619148Z Version: 20261111.635
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0619601Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0620129Z Build Date: 2026-11-11T01:49:01Z
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0620892Z Worker ID: {086b06aa-39bc-4ade-9679-65ecdd8b34f7}
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0621413Z Region: us-east-1
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0621839Z Cloud: AWS
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0622210Z ##[endgroup]
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0623162Z ##[group]Operating System
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0623599Z Ubuntu
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0623963Z 24.04.5
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0624347Z LTS
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0624700Z ##[endgroup]
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0625064Z ##[group]Runner Image
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0625528Z Image: ubuntu-24.04
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0625914Z Version: 20261129.29.1
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0626723Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0627941Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0628635Z ##[endgroup]
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0629566Z ##[group]GITHUB_TOKEN Permissions
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0631590Z Contents: read
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0631989Z Metadata: read
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0632449Z ##[endgroup]
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0634072Z Secret source: Actions
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0634781Z Cache mode: write
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0635379Z Prepare workflow directory
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0904724Z Prepare all required actions
+Build Combined Docs	Set up job	2026-12-04T20:40:21.0958710Z Getting action download info
+Build Combined Docs	Set up job	2026-12-04T20:40:21.3161727Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Build Combined Docs	Set up job	2026-12-04T20:40:22.9644228Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Build Combined Docs	Set up job	2026-12-04T20:40:23.1451845Z Download action repository 'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8' (SHA:683b588c487a69d01f6c6ddf40f036ff682cc2c8)
+Build Combined Docs	Set up job	2026-12-04T20:40:23.2251635Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Build Combined Docs	Set up job	2026-12-04T20:40:23.4071012Z Download action repository 'actions/configure-pages@v6' (SHA:45bfe0192ca1faeb007ade9deae92b16b8254a0d)
+Build Combined Docs	Set up job	2026-12-04T20:40:23.5208728Z Download action repository 'actions/upload-pages-artifact@v5' (SHA:fc324d3547104276b827a68afc52ff2a11cc49c9)
+Build Combined Docs	Set up job	2026-12-04T20:40:23.7117656Z Getting action download info
+Build Combined Docs	Set up job	2026-12-04T20:40:23.7993231Z Download action repository 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f' (SHA:bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+Build Combined Docs	Set up job	2026-12-04T20:40:24.0031136Z Complete job name: Build Combined Docs
+Build Combined Docs	Run actions/checkout@v7	﻿2026-12-04T20:40:24.0759725Z ##[group]Run actions/checkout@v7
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0761022Z with:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0761505Z   persist-credentials: false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0762016Z   repository: link-foundation/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0765003Z   token: ***
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0765432Z   ssh-strict: true
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0765833Z   ssh-user: git
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0766249Z   clean: true
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0766778Z   sparse-checkout-cone-mode: true
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0767244Z   fetch-depth: 1
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0767600Z   fetch-tags: false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0767966Z   show-progress: true
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0768320Z   lfs: false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0768674Z   submodules: false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0769074Z   set-safe-directory: true
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0769495Z   allow-unsafe-pr-checkout: false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0770124Z env:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0770787Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0771210Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0771696Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:24.0772254Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.2408306Z Syncing repository: link-foundation/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.2409838Z ##[group]Getting Git version info
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.2410489Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.2411538Z [command]/usr/bin/git version
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.5709456Z git version 2.56.1
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.5725960Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.5731109Z Temporarily overriding HOME='/home/runner/work/_temp/7238a3f4-7d0a-4662-9935-194a05752ef6' before making global git config changes
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.5732136Z Adding repository directory to the temporary git global config as a safe directory
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.5735916Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.6069600Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.6072106Z ##[group]Determining repository object format
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.6073325Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.6073842Z ##[group]Initializing the repository
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.6076949Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7358736Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7367823Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7414705Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7415242Z ##[group]Disabling automatic garbage collection
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7417346Z [command]/usr/bin/git config --local gc.auto 0
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7443065Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7443769Z ##[group]Setting up auth
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7444313Z Removing SSH command configuration
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7447866Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:27.7475708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.1895761Z Removing HTTP extra header
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.1901188Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.1941341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2088883Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2094171Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2119686Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2272332Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2299490Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2323407Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2346570Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2369863Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2390627Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2391358Z ##[group]Fetching the repository
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:28.2401431Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8929307Z From https://github.com/link-foundation/browser-commander
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8930568Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8933550Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8934059Z ##[group]Determining the checkout info
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8934740Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.8940355Z [command]/usr/bin/git sparse-checkout disable
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.9009342Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.9035954Z ##[group]Checking out the ref
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:29.9039839Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1515718Z Note: switching to 'refs/remotes/pull/199/merge'.
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1516059Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1516494Z You are in 'detached HEAD' state. You can look around, make experimental
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1516907Z changes and commit them, and you can discard any commits you make in this
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1517318Z state without impacting any branches by switching back to a branch.
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1517584Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1517738Z If you want to create a new branch to retain commits you create, you may
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518151Z do so (now or later) by using -c with the switch command. Example:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518335Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518511Z   git switch -c <new-branch-name>
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518660Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518790Z Or undo this operation with:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1518958Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1519044Z   git switch -
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1519229Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1519398Z Turn off this advice by setting config variable advice.detachedHead to false
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1519653Z 
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1519942Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1535286Z ##[endgroup]
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1576909Z [command]/usr/bin/git log -1 --format=%H
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1600080Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1606767Z ##[group]Removing auth
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1607085Z Removing SSH command configuration
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1609569Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1634362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1788439Z Removing HTTP extra header
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1791388Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1814164Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1962996Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1965436Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1988593Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1989247Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1989806Z includeif.gitdir:/github/workspace/.git.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1990511Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.1994651Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2012075Z /home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2019235Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-917f60d7\-abc2\-4693\-a683\-12b93c672db7\.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2049799Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2067749Z /home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2073414Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-917f60d7\-abc2\-4693\-a683\-12b93c672db7\.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2097474Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2115758Z /github/runner_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2121864Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-917f60d7\-abc2\-4693\-a683\-12b93c672db7\.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2145703Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2163561Z /github/runner_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2168381Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-917f60d7\-abc2\-4693\-a683\-12b93c672db7\.config
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2192804Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2341481Z Removing credentials config '/home/runner/work/_temp/git-credentials-917f60d7-abc2-4693-a683-12b93c672db7.config'
+Build Combined Docs	Run actions/checkout@v7	2026-12-04T20:40:30.2347785Z ##[endgroup]
+Build Combined Docs	Setup Node.js	﻿2026-12-04T20:40:30.2543045Z ##[group]Run actions/setup-node@v7
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2543394Z with:
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2543608Z   node-version: 24.x
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2543860Z   check-latest: false
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2544093Z   allow-alpha: false
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2545897Z   token: ***
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2546166Z   package-manager-cache: true
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2546415Z env:
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2546632Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2546878Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2547140Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.2547378Z ##[endgroup]
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:30.4766948Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:31.7025233Z ##[group]Environment details
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:34.2811928Z node: v24.22.3
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:34.2812550Z npm: 11.19.1
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:34.2812768Z yarn: 1.22.22
+Build Combined Docs	Setup Node.js	2026-12-04T20:40:34.2813281Z ##[endgroup]
+Build Combined Docs	Setup Rust	﻿2026-12-04T20:40:34.3015282Z ##[group]Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3015671Z with:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3015917Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3016141Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3016347Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3016638Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3016925Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3017172Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3075120Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3122942Z ##[group]Run if [[ -z $toolchain ]]; then
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3123364Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3123840Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3124310Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3124603Z ^[[36;1m  exit 1^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3124930Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3125406Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3125858Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3126303Z ^[[36;1m  else^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3126841Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3127311Z ^[[36;1m  fi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3127605Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3128051Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3128464Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3128914Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3129312Z ^[[36;1melse^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3129547Z ^[[36;1m  delimiter=EOF^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3129861Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3130580Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.3130975Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9835727Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9836124Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9836511Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9836768Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9837100Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9837342Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9837551Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9942913Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=686]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9946793Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9966030Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9966475Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9994068Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9994458Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9994716Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9994958Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9995244Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:34.9995482Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0048978Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=10]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0051494Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0072139Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0072516Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0073132Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0073833Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0074093Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0096289Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0096721Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0096944Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0097228Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0097502Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0097752Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0098025Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0144300Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=9]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0146476Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0152387Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0162372Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0177671Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0178270Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0178757Z ^[[36;1mflags=()^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0179018Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0179405Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0179853Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0180417Z ^[[36;1mlog=$(mktemp)^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0180693Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0180947Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0181542Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0182000Z ^[[36;1m    break^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0182216Z ^[[36;1m  else^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0182452Z ^[[36;1m    status=$?^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0182690Z ^[[36;1m  fi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0182988Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0183457Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0183858Z ^[[36;1m    exit "$status"^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0184115Z ^[[36;1m  fi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0184431Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0184811Z ^[[36;1m  sleep 30^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0185028Z ^[[36;1mdone^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0206015Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0206319Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0206606Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0206877Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0207142Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0207397Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0207646Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0207873Z   targets: 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0208092Z   components: 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0208385Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:35.0208633Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.3900537Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6445584Z 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6508763Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6509126Z 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6543507Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=4638]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6548774Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6564879Z ##[group]Run rustup default "$toolchain" --force-non-host
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6565401Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6593642Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6593968Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6594250Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6594488Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6594779Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6595055Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6595335Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6595566Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6675444Z info: using existing install for stable-x86_64-unknown-linux-gnu
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6683652Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6683954Z 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6746351Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6746797Z 
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6757987Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=20]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6761711Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6776775Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6777616Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6778172Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6778629Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6804572Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6804900Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6805143Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6805399Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6805668Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6805911Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6806181Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.6806416Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7385219Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=62]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7387548Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7403896Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7404284Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7404670Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7404956Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7432954Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7433383Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7433648Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7433901Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7434173Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7434419Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7434690Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7485986Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=9]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7488183Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7503890Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7504267Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7504575Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7504875Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7530417Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7530749Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7530987Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7531275Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7531554Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7531836Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7532087Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7532472Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7578409Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=8]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7581925Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7597614Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7598062Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7598660Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7599269Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7599748Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7600583Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7601133Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7601641Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7602081Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7602492Z ^[[36;1m  fi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7602737Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7623750Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7624079Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7624293Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7624571Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7624839Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7625119Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7625374Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7625621Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7625871Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7626090Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7856016Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=27]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7859027Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7874252Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7874942Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7875467Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7875907Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7876190Z ^[[36;1mfi^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7900560Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7900888Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7901225Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7901472Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7901747Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7901997Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7902246Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7902499Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7902726Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.7902930Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8038248Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=17]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8042536Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8057042Z ##[group]Run rustc +"$toolchain" --version --verbose
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8057430Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8081998Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8082372Z env:
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8082592Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8082825Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8083169Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8083523Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8083785Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8084020Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8084243Z   toolchain: stable
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8084509Z ##[endgroup]
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8206829Z rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8207200Z binary: rustc
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8207683Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8208011Z commit-date: 2026-11-25
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8208303Z host: x86_64-unknown-linux-gnu
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8208568Z release: 1.100.1
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8208807Z LLVM version: 23.1.5
+Build Combined Docs	Setup Rust	2026-12-04T20:40:39.8221166Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=17]
+Build Combined Docs	Install JavaScript dependencies	﻿2026-12-04T20:40:39.8269501Z ##[group]Run npm ci --ignore-scripts
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8269830Z ^[[36;1mnpm ci --ignore-scripts^[[0m
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8294903Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8295180Z env:
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8295396Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8295653Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8295972Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8296232Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8296488Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8296725Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8297091Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8297372Z   PUPPETEER_SKIP_DOWNLOAD: true
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:39.8297607Z ##[endgroup]
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1986670Z 
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1988268Z added 246 packages, and audited 247 packages in 4s
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1988838Z 
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1989060Z 59 packages are looking for funding
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1989478Z   run `npm fund` for details
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1995768Z 
+Build Combined Docs	Install JavaScript dependencies	2026-12-04T20:40:44.1996333Z found 0 vulnerabilities
+Build Combined Docs	Generate JavaScript API docs	﻿2026-12-04T20:40:44.2281810Z ##[group]Run npm run docs:api
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2282121Z ^[[36;1mnpm run docs:api^[[0m
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2311224Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2311613Z env:
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2311835Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2312083Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2312382Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2312633Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2312965Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2313220Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.2313445Z ##[endgroup]
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.3033975Z 
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.3034749Z > browser-commander@0.35.1 docs:api
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.3035214Z > jsdoc -c jsdoc.json
+Build Combined Docs	Generate JavaScript API docs	2026-12-04T20:40:44.3035509Z 
+Build Combined Docs	Generate Rust API docs	﻿2026-12-04T20:40:46.5456228Z ##[group]Run bash ../scripts/run-with-budget-warning.sh 480 "Rust API docs" cargo doc --no-deps --all-features
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5456950Z ^[[36;1mbash ../scripts/run-with-budget-warning.sh 480 "Rust API docs" cargo doc --no-deps --all-features^[[0m
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5486299Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5486645Z env:
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5486924Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5487173Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5487476Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5487749Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5488014Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5488252Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5488525Z   RUSTDOCFLAGS: -D warnings
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5488749Z ##[endgroup]
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:46.5638793Z Running Rust API docs with a 480s budget (warning at 336s).
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:48.6000067Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6121932Z ^[[1m^[[92m Downloading^[[0m crates ...
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6122656Z ^[[1m^[[92m  Downloaded^[[0m zmij v1.0.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6123224Z ^[[1m^[[92m  Downloaded^[[0m zerovec-derive v0.11.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6123654Z ^[[1m^[[92m  Downloaded^[[0m zlib-rs v0.6.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6124172Z ^[[1m^[[92m  Downloaded^[[0m include_dir_macros v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6124674Z ^[[1m^[[92m  Downloaded^[[0m rustls-webpki v0.103.16
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6125144Z ^[[1m^[[92m  Downloaded^[[0m idna_adapter v1.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6125661Z ^[[1m^[[92m  Downloaded^[[0m icu_provider_macros v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6126123Z ^[[1m^[[92m  Downloaded^[[0m include_dir v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6126650Z ^[[1m^[[92m  Downloaded^[[0m aes v0.9.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6127212Z ^[[1m^[[92m  Downloaded^[[0m adler2 v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6127557Z ^[[1m^[[92m  Downloaded^[[0m anyhow v1.0.104
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6127950Z ^[[1m^[[92m  Downloaded^[[0m async-tungstenite v0.32.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6128325Z ^[[1m^[[92m  Downloaded^[[0m async-tungstenite v0.35.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6128676Z ^[[1m^[[92m  Downloaded^[[0m inout v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6129009Z ^[[1m^[[92m  Downloaded^[[0m cmake v0.1.58
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6129385Z ^[[1m^[[92m  Downloaded^[[0m zerofrom-derive v0.1.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6129762Z ^[[1m^[[92m  Downloaded^[[0m zune-jpeg v0.5.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6130366Z ^[[1m^[[92m  Downloaded^[[0m aes-gcm v0.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6130852Z ^[[1m^[[92m  Downloaded^[[0m cfg_aliases v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6131296Z ^[[1m^[[92m  Downloaded^[[0m counter v0.7.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6131835Z ^[[1m^[[92m  Downloaded^[[0m data-encoding v2.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6132296Z ^[[1m^[[92m  Downloaded^[[0m zerovec v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6132714Z ^[[1m^[[92m  Downloaded^[[0m aead v0.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6133208Z ^[[1m^[[92m  Downloaded^[[0m is_terminal_polyfill v1.70.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6134167Z ^[[1m^[[92m  Downloaded^[[0m itoa v1.0.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6134631Z ^[[1m^[[92m  Downloaded^[[0m lazy_static v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6135137Z ^[[1m^[[92m  Downloaded^[[0m zeroize v1.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6135583Z ^[[1m^[[92m  Downloaded^[[0m aho-corasick v1.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6136048Z ^[[1m^[[92m  Downloaded^[[0m anstyle v1.0.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6136515Z ^[[1m^[[92m  Downloaded^[[0m atomic-waker v1.1.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6137010Z ^[[1m^[[92m  Downloaded^[[0m block-buffer v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6137544Z ^[[1m^[[92m  Downloaded^[[0m core_maths v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6137998Z ^[[1m^[[92m  Downloaded^[[0m fastrand v2.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6138607Z ^[[1m^[[92m  Downloaded^[[0m matchers v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6139078Z ^[[1m^[[92m  Downloaded^[[0m openssl-probe v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6139446Z ^[[1m^[[92m  Downloaded^[[0m anstream v1.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6139829Z ^[[1m^[[92m  Downloaded^[[0m anstyle-query v1.1.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6140390Z ^[[1m^[[92m  Downloaded^[[0m async-trait v0.1.92
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6140847Z ^[[1m^[[92m  Downloaded^[[0m base64 v0.23.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6141188Z ^[[1m^[[92m  Downloaded^[[0m cmov v0.5.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6141521Z ^[[1m^[[92m  Downloaded^[[0m crypto-common v0.1.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6141868Z ^[[1m^[[92m  Downloaded^[[0m autocfg v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6142570Z ^[[1m^[[92m  Downloaded^[[0m block-padding v0.4.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6142952Z ^[[1m^[[92m  Downloaded^[[0m clap v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6143307Z ^[[1m^[[92m  Downloaded^[[0m crc32fast v1.5.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6143765Z ^[[1m^[[92m  Downloaded^[[0m fallible-streaming-iterator v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6144221Z ^[[1m^[[92m  Downloaded^[[0m arrayvec v0.7.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6144579Z ^[[1m^[[92m  Downloaded^[[0m cbc v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6144930Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-deque v0.8.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6145253Z ^[[1m^[[92m  Downloaded^[[0m dunce v1.0.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6145595Z ^[[1m^[[92m  Downloaded^[[0m errno v0.3.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6145945Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_types v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6146305Z ^[[1m^[[92m  Downloaded^[[0m color_quant v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6146686Z ^[[1m^[[92m  Downloaded^[[0m digest v0.11.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6146994Z ^[[1m^[[92m  Downloaded^[[0m polyval v0.7.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6147341Z ^[[1m^[[92m  Downloaded^[[0m cfg_aliases v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6147668Z ^[[1m^[[92m  Downloaded^[[0m bitflags v2.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6148010Z ^[[1m^[[92m  Downloaded^[[0m byteorder-lite v0.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6148378Z ^[[1m^[[92m  Downloaded^[[0m lock_api v0.4.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6148716Z ^[[1m^[[92m  Downloaded^[[0m cfg-if v1.0.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6149051Z ^[[1m^[[92m  Downloaded^[[0m clap_lex v1.1.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6149368Z ^[[1m^[[92m  Downloaded^[[0m cpubits v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6149702Z ^[[1m^[[92m  Downloaded^[[0m cpufeatures v0.2.17
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6150075Z ^[[1m^[[92m  Downloaded^[[0m crypto-common v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6150870Z ^[[1m^[[92m  Downloaded^[[0m downcast-rs v1.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6151245Z ^[[1m^[[92m  Downloaded^[[0m option-ext v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6151645Z ^[[1m^[[92m  Downloaded^[[0m openssl-macros v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6151978Z ^[[1m^[[92m  Downloaded^[[0m mime v0.3.17
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6152336Z ^[[1m^[[92m  Downloaded^[[0m pkg-config v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6152665Z ^[[1m^[[92m  Downloaded^[[0m zune-core v0.5.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6153050Z ^[[1m^[[92m  Downloaded^[[0m anstyle-parse v1.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6153391Z ^[[1m^[[92m  Downloaded^[[0m cpufeatures v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6153731Z ^[[1m^[[92m  Downloaded^[[0m equivalent v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6154114Z ^[[1m^[[92m  Downloaded^[[0m fallible-iterator v0.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6154455Z ^[[1m^[[92m  Downloaded^[[0m fdeflate v0.3.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6154828Z ^[[1m^[[92m  Downloaded^[[0m potential_utf v0.1.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6155157Z ^[[1m^[[92m  Downloaded^[[0m powerfmt v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6155482Z ^[[1m^[[92m  Downloaded^[[0m untrusted v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6155841Z ^[[1m^[[92m  Downloaded^[[0m block-buffer v0.12.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6156274Z ^[[1m^[[92m  Downloaded^[[0m dirs v7.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6156611Z ^[[1m^[[92m  Downloaded^[[0m quick-error v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6157006Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-language v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6157373Z ^[[1m^[[92m  Downloaded^[[0m maplit v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6157706Z ^[[1m^[[92m  Downloaded^[[0m num-conv v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6158026Z ^[[1m^[[92m  Downloaded^[[0m zerofrom v0.1.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6158376Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_pdl v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6158749Z ^[[1m^[[92m  Downloaded^[[0m colorchoice v1.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6159095Z ^[[1m^[[92m  Downloaded^[[0m deranged v0.5.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6159421Z ^[[1m^[[92m  Downloaded^[[0m dirs-sys v0.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6159760Z ^[[1m^[[92m  Downloaded^[[0m filedescriptor v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6160116Z ^[[1m^[[92m  Downloaded^[[0m icu_provider v2.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6160637Z ^[[1m^[[92m  Downloaded^[[0m ipnet v2.12.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6161017Z ^[[1m^[[92m  Downloaded^[[0m jobserver v0.1.35
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6161372Z ^[[1m^[[92m  Downloaded^[[0m nu-ansi-term v0.50.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6161771Z ^[[1m^[[92m  Downloaded^[[0m percent-encoding v2.3.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6162161Z ^[[1m^[[92m  Downloaded^[[0m rustls-native-certs v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6162504Z ^[[1m^[[92m  Downloaded^[[0m sha1 v0.11.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6163020Z ^[[1m^[[92m  Downloaded^[[0m utf8parse v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6163371Z ^[[1m^[[92m  Downloaded^[[0m zerovec-derive v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6163726Z ^[[1m^[[92m  Downloaded^[[0m allocator-api2 v0.2.22
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6164074Z ^[[1m^[[92m  Downloaded^[[0m chacha20 v0.10.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6164397Z ^[[1m^[[92m  Downloaded^[[0m cipher v0.5.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6164750Z ^[[1m^[[92m  Downloaded^[[0m clap_derive v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6165131Z ^[[1m^[[92m  Downloaded^[[0m const-oid v0.10.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6165454Z ^[[1m^[[92m  Downloaded^[[0m cookie v0.18.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6165807Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-epoch v0.9.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6166182Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-utils v0.8.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6166513Z ^[[1m^[[92m  Downloaded^[[0m csv-core v0.1.13
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6166881Z ^[[1m^[[92m  Downloaded^[[0m ctr v0.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6167194Z ^[[1m^[[92m  Downloaded^[[0m ctutils v0.4.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6167520Z ^[[1m^[[92m  Downloaded^[[0m dashmap v6.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6167851Z ^[[1m^[[92m  Downloaded^[[0m des v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6168181Z ^[[1m^[[92m  Downloaded^[[0m digest v0.10.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6168527Z ^[[1m^[[92m  Downloaded^[[0m displaydoc v0.2.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6168875Z ^[[1m^[[92m  Downloaded^[[0m either v1.18.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6169224Z ^[[1m^[[92m  Downloaded^[[0m find-msvc-tools v0.1.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6169593Z ^[[1m^[[92m  Downloaded^[[0m futures-core v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6169925Z ^[[1m^[[92m  Downloaded^[[0m icu_provider v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6170423Z ^[[1m^[[92m  Downloaded^[[0m litemap v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6170797Z ^[[1m^[[92m  Downloaded^[[0m native-tls v0.2.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6171149Z ^[[1m^[[92m  Downloaded^[[0m num-traits v0.2.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6171524Z ^[[1m^[[92m  Downloaded^[[0m parking_lot_core v0.9.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6171860Z ^[[1m^[[92m  Downloaded^[[0m pbkdf2 v0.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6172264Z ^[[1m^[[92m  Downloaded^[[0m pin-project-lite v0.2.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6172628Z ^[[1m^[[92m  Downloaded^[[0m portable-pty v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6173012Z ^[[1m^[[92m  Downloaded^[[0m ppv-lite86 v0.2.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6173372Z ^[[1m^[[92m  Downloaded^[[0m proc-macro2 v1.0.107
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6173693Z ^[[1m^[[92m  Downloaded^[[0m quote v1.0.47
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6174086Z ^[[1m^[[92m  Downloaded^[[0m rand_chacha v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6174416Z ^[[1m^[[92m  Downloaded^[[0m rand_core v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6174761Z ^[[1m^[[92m  Downloaded^[[0m rand_core v0.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6175175Z ^[[1m^[[92m  Downloaded^[[0m rustls-pki-types v1.15.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6175515Z ^[[1m^[[92m  Downloaded^[[0m tungstenite v0.28.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6175895Z ^[[1m^[[92m  Downloaded^[[0m whatlang v0.18.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6176214Z ^[[1m^[[92m  Downloaded^[[0m yoke v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6176646Z ^[[1m^[[92m  Downloaded^[[0m zerotrie v0.2.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6176966Z ^[[1m^[[92m  Downloaded^[[0m zerovec v0.11.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6177271Z ^[[1m^[[92m  Downloaded^[[0m base64 v0.22.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6177612Z ^[[1m^[[92m  Downloaded^[[0m bytemuck v1.25.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6177959Z ^[[1m^[[92m  Downloaded^[[0m bytes v1.12.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6178298Z ^[[1m^[[92m  Downloaded^[[0m cc v1.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6178630Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6178961Z ^[[1m^[[92m  Downloaded^[[0m clap_builder v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6179317Z ^[[1m^[[92m  Downloaded^[[0m cookie v0.16.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6179669Z ^[[1m^[[92m  Downloaded^[[0m fantoccini v0.22.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6180097Z ^[[1m^[[92m  Downloaded^[[0m flate2 v1.1.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6180563Z ^[[1m^[[92m  Downloaded^[[0m font8x8 v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6180875Z ^[[1m^[[92m  Downloaded^[[0m fs_extra v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6181240Z ^[[1m^[[92m  Downloaded^[[0m futures-sink v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6181592Z ^[[1m^[[92m  Downloaded^[[0m generic-array v0.14.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6181989Z ^[[1m^[[92m  Downloaded^[[0m http v0.2.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6182310Z ^[[1m^[[92m  Downloaded^[[0m hyper-tls v0.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6182684Z ^[[1m^[[92m  Downloaded^[[0m image-webp v0.2.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6183088Z ^[[1m^[[92m  Downloaded^[[0m litemap v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6183499Z ^[[1m^[[92m  Downloaded^[[0m log v0.4.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6183868Z ^[[1m^[[92m  Downloaded^[[0m miniz_oxide v0.8.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6184198Z ^[[1m^[[92m  Downloaded^[[0m once_cell v1.21.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6184527Z ^[[1m^[[92m  Downloaded^[[0m parking_lot v0.12.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6184881Z ^[[1m^[[92m  Downloaded^[[0m plist v1.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6185234Z ^[[1m^[[92m  Downloaded^[[0m rayon-core v1.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6185560Z ^[[1m^[[92m  Downloaded^[[0m sha2 v0.11.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6185969Z ^[[1m^[[92m  Downloaded^[[0m shell-words v1.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6186277Z ^[[1m^[[92m  Downloaded^[[0m slab v0.4.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6186619Z ^[[1m^[[92m  Downloaded^[[0m strum v0.27.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6186984Z ^[[1m^[[92m  Downloaded^[[0m tokio-native-tls v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6187345Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-elm v5.9.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6187726Z ^[[1m^[[92m  Downloaded^[[0m try-lock v0.2.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6188047Z ^[[1m^[[92m  Downloaded^[[0m tungstenite v0.30.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6188410Z ^[[1m^[[92m  Downloaded^[[0m unicode-bidi v0.3.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6188757Z ^[[1m^[[92m  Downloaded^[[0m vte v0.15.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6189174Z ^[[1m^[[92m  Downloaded^[[0m fnv v1.0.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6189539Z ^[[1m^[[92m  Downloaded^[[0m foreign-types-shared v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6189908Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.2.17
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6190532Z ^[[1m^[[92m  Downloaded^[[0m icu_locale_core v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6191102Z ^[[1m^[[92m  Downloaded^[[0m icu_locid v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6191488Z ^[[1m^[[92m  Downloaded^[[0m icu_normalizer_data v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6191866Z ^[[1m^[[92m  Downloaded^[[0m icu_properties v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6192214Z ^[[1m^[[92m  Downloaded^[[0m indexmap v2.14.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6192602Z ^[[1m^[[92m  Downloaded^[[0m links-notation v0.22.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6192954Z ^[[1m^[[92m  Downloaded^[[0m memchr v2.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6193327Z ^[[1m^[[92m  Downloaded^[[0m miniz_oxide v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6193677Z ^[[1m^[[92m  Downloaded^[[0m openssl-sys v0.9.117
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6194010Z ^[[1m^[[92m  Downloaded^[[0m rand v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6194394Z ^[[1m^[[92m  Downloaded^[[0m simd-adler32 v0.3.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6194751Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-matlab v1.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6195097Z ^[[1m^[[92m  Downloaded^[[0m utf-8 v0.7.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6195425Z ^[[1m^[[92m  Downloaded^[[0m utf8_iter v1.0.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6195751Z ^[[1m^[[92m  Downloaded^[[0m foldhash v0.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6196131Z ^[[1m^[[92m  Downloaded^[[0m foldhash v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6196467Z ^[[1m^[[92m  Downloaded^[[0m foreign-types v0.3.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6196801Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.3.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6197211Z ^[[1m^[[92m  Downloaded^[[0m hmac v0.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6197548Z ^[[1m^[[92m  Downloaded^[[0m icu_collections v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6197901Z ^[[1m^[[92m  Downloaded^[[0m mio v1.2.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6198256Z ^[[1m^[[92m  Downloaded^[[0m sharded-slab v0.1.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6198582Z ^[[1m^[[92m  Downloaded^[[0m shlex v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6198947Z ^[[1m^[[92m  Downloaded^[[0m signal-hook-registry v1.4.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6199296Z ^[[1m^[[92m  Downloaded^[[0m smallvec v1.16.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6199660Z ^[[1m^[[92m  Downloaded^[[0m sync_wrapper v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6200006Z ^[[1m^[[92m  Downloaded^[[0m synstructure v0.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6200549Z ^[[1m^[[92m  Downloaded^[[0m tokio-rustls v0.26.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6200900Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter v0.27.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6201237Z ^[[1m^[[92m  Downloaded^[[0m aws-lc-rs v1.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6201595Z ^[[1m^[[92m  Downloaded^[[0m jiff-core v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6201913Z ^[[1m^[[92m  Downloaded^[[0m rand v0.10.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6202283Z ^[[1m^[[92m  Downloaded^[[0m serde_derive v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6202637Z ^[[1m^[[92m  Downloaded^[[0m version_check v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6202967Z ^[[1m^[[92m  Downloaded^[[0m want v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6203310Z ^[[1m^[[92m  Downloaded^[[0m idna v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6203733Z ^[[1m^[[92m  Downloaded^[[0m lingua-chinese-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6204222Z ^[[1m^[[92m  Downloaded^[[0m typenum v1.20.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6204578Z ^[[1m^[[92m  Downloaded^[[0m unicode-ident v1.0.26
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6204935Z ^[[1m^[[92m  Downloaded^[[0m vt100 v0.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6205283Z ^[[1m^[[92m  Downloaded^[[0m synstructure v0.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6205618Z ^[[1m^[[92m  Downloaded^[[0m thiserror v1.0.69
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6205924Z ^[[1m^[[92m  Downloaded^[[0m tower v0.5.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6206329Z ^[[1m^[[92m  Downloaded^[[0m unicode-segmentation v1.13.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6206702Z ^[[1m^[[92m  Downloaded^[[0m zerocopy v0.8.59
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6207049Z ^[[1m^[[92m  Downloaded^[[0m hybrid-array v0.4.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6207383Z ^[[1m^[[92m  Downloaded^[[0m png v0.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6207700Z ^[[1m^[[92m  Downloaded^[[0m futures-util v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6208061Z ^[[1m^[[92m  Downloaded^[[0m hyper-util v0.1.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6208587Z ^[[1m^[[92m  Downloaded^[[0m tokio-util v0.7.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6208948Z ^[[1m^[[92m  Downloaded^[[0m tower-http v0.6.11
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6209346Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-md-025 v0.5.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6209680Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.14.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6210065Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.17.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6210682Z ^[[1m^[[92m  Downloaded^[[0m serde_json v1.0.154
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6211065Z ^[[1m^[[92m  Downloaded^[[0m thiserror v2.0.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6211465Z ^[[1m^[[92m  Downloaded^[[0m unicode-normalization v0.1.26
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6211809Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.15.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6212197Z ^[[1m^[[92m  Downloaded^[[0m nom v8.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6212535Z ^[[1m^[[92m  Downloaded^[[0m subtle v2.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6212951Z ^[[1m^[[92m  Downloaded^[[0m vcpkg v0.2.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6213288Z ^[[1m^[[92m  Downloaded^[[0m command-stream v1.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6213647Z ^[[1m^[[92m  Downloaded^[[0m libm v0.2.16
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6213988Z ^[[1m^[[92m  Downloaded^[[0m ryu v1.0.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6214362Z ^[[1m^[[92m  Downloaded^[[0m strsim v0.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6214742Z ^[[1m^[[92m  Downloaded^[[0m strum_macros v0.27.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6215108Z ^[[1m^[[92m  Downloaded^[[0m syn v3.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6215416Z ^[[1m^[[92m  Downloaded^[[0m webdriver v0.53.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6215818Z ^[[1m^[[92m  Downloaded^[[0m weezl v0.1.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6216168Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_cdp v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6216552Z ^[[1m^[[92m  Downloaded^[[0m hyper v1.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6217035Z ^[[1m^[[92m  Downloaded^[[0m reqwest v0.13.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6217475Z ^[[1m^[[92m  Downloaded^[[0m tinystr v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6218009Z ^[[1m^[[92m  Downloaded^[[0m tokio-macros v2.7.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6218626Z ^[[1m^[[92m  Downloaded^[[0m tower-layer v0.3.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6219143Z ^[[1m^[[92m  Downloaded^[[0m tower-service v0.3.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6219703Z ^[[1m^[[92m  Downloaded^[[0m httparse v1.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6220163Z ^[[1m^[[92m  Downloaded^[[0m icu_properties_data v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6220920Z ^[[1m^[[92m  Downloaded^[[0m csv v1.4.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6221357Z ^[[1m^[[92m  Downloaded^[[0m futures-executor v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6221795Z ^[[1m^[[92m  Downloaded^[[0m gif v0.14.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6222193Z ^[[1m^[[92m  Downloaded^[[0m itertools v0.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6222582Z ^[[1m^[[92m  Downloaded^[[0m regex v1.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6223013Z ^[[1m^[[92m  Downloaded^[[0m rayon v1.12.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6223386Z ^[[1m^[[92m  Downloaded^[[0m futures-io v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6223759Z ^[[1m^[[92m  Downloaded^[[0m heck v0.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6224156Z ^[[1m^[[92m  Downloaded^[[0m moxcms v0.8.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6224569Z ^[[1m^[[92m  Downloaded^[[0m rusqlite v0.41.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6225145Z ^[[1m^[[92m  Downloaded^[[0m tracing-attributes v0.1.31
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6225700Z ^[[1m^[[92m  Downloaded^[[0m http-body-util v0.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6226149Z ^[[1m^[[92m  Downloaded^[[0m tinyvec v1.13.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6226628Z ^[[1m^[[92m  Downloaded^[[0m form_urlencoded v1.2.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6227094Z ^[[1m^[[92m  Downloaded^[[0m futures-macro v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6227776Z ^[[1m^[[92m  Downloaded^[[0m ghash v0.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6228178Z ^[[1m^[[92m  Downloaded^[[0m writeable v0.5.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6228607Z ^[[1m^[[92m  Downloaded^[[0m yoke v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6229113Z ^[[1m^[[92m  Downloaded^[[0m futures-channel v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6229655Z ^[[1m^[[92m  Downloaded^[[0m tracing-core v0.1.36
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6230162Z ^[[1m^[[92m  Downloaded^[[0m which v8.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6230917Z ^[[1m^[[92m  Downloaded^[[0m futures v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6231426Z ^[[1m^[[92m  Downloaded^[[0m futures-timer v3.0.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6231879Z ^[[1m^[[92m  Downloaded^[[0m glob v0.3.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6232377Z ^[[1m^[[92m  Downloaded^[[0m tracing-log v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6232877Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.4.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6233339Z ^[[1m^[[92m  Downloaded^[[0m tracing-subscriber v0.3.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6233793Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-swift v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6234169Z ^[[1m^[[92m  Downloaded^[[0m hyper-rustls v0.27.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6234521Z ^[[1m^[[92m  Downloaded^[[0m http v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6234870Z ^[[1m^[[92m  Downloaded^[[0m futures-task v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6235205Z ^[[1m^[[92m  Downloaded^[[0m hashlink v0.12.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6235584Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-elixir v0.3.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6235946Z ^[[1m^[[92m  Downloaded^[[0m http-body v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6236306Z ^[[1m^[[92m  Downloaded^[[0m unicode-width v0.2.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6236654Z ^[[1m^[[92m  Downloaded^[[0m scopeguard v1.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6237008Z ^[[1m^[[92m  Downloaded^[[0m stable_deref_trait v1.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6237435Z ^[[1m^[[92m  Downloaded^[[0m thread_local v1.1.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6237806Z ^[[1m^[[92m  Downloaded^[[0m time-core v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6238207Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-javascript v0.25.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6238610Z ^[[1m^[[92m  Downloaded^[[0m quick-xml v0.42.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6239003Z ^[[1m^[[92m  Downloaded^[[0m sha1 v0.10.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6239440Z ^[[1m^[[92m  Downloaded^[[0m thiserror-impl v1.0.69
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6239843Z ^[[1m^[[92m  Downloaded^[[0m yoke-derive v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6240451Z ^[[1m^[[92m  Downloaded^[[0m streaming-iterator v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6240863Z ^[[1m^[[92m  Downloaded^[[0m thiserror-impl v2.0.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6241210Z ^[[1m^[[92m  Downloaded^[[0m universal-hash v0.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6241543Z ^[[1m^[[92m  Downloaded^[[0m yoke-derive v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6241939Z ^[[1m^[[92m  Downloaded^[[0m writeable v0.6.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6242259Z ^[[1m^[[92m  Downloaded^[[0m tinystr v0.7.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6242599Z ^[[1m^[[92m  Downloaded^[[0m image v0.25.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6242923Z ^[[1m^[[92m  Downloaded^[[0m serial2 v0.2.38
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6243382Z ^[[1m^[[92m  Downloaded^[[0m serde_core v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6243763Z ^[[1m^[[92m  Downloaded^[[0m socket2 v0.6.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6244122Z ^[[1m^[[92m  Downloaded^[[0m time-macros v0.2.32
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6244536Z ^[[1m^[[92m  Downloaded^[[0m lingua-hindi-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6244919Z ^[[1m^[[92m  Downloaded^[[0m openssl v0.10.81
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6245253Z ^[[1m^[[92m  Downloaded^[[0m serde v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6245629Z ^[[1m^[[92m  Downloaded^[[0m icu_collections v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6245977Z ^[[1m^[[92m  Downloaded^[[0m nix v0.28.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6246339Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-c-sharp v0.23.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6246675Z ^[[1m^[[92m  Downloaded^[[0m url v2.5.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6247036Z ^[[1m^[[92m  Downloaded^[[0m fst v0.4.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6247392Z ^[[1m^[[92m  Downloaded^[[0m nix v0.32.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6247731Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-yaml v0.7.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6248128Z ^[[1m^[[92m  Downloaded^[[0m regex-syntax v0.8.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6248637Z ^[[1m^[[92m  Downloaded^[[0m lingua-bengali-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6249020Z ^[[1m^[[92m  Downloaded^[[0m rustls v0.23.46
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6249366Z ^[[1m^[[92m  Downloaded^[[0m time v0.3.55
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6249702Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-bash v0.25.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6250139Z ^[[1m^[[92m  Downloaded^[[0m syn v2.0.119
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6250642Z ^[[1m^[[92m  Downloaded^[[0m icu_segmenter v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6250994Z ^[[1m^[[92m  Downloaded^[[0m tracing v0.1.44
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6251366Z ^[[1m^[[92m  Downloaded^[[0m regex-automata v0.4.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6251722Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-ruby v0.23.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6252061Z ^[[1m^[[92m  Downloaded^[[0m jiff v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6252432Z ^[[1m^[[92m  Downloaded^[[0m icu_normalizer v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:49.6252784Z ^[[1m^[[92m  Downloaded^[[0m aws-lc-sys v0.45.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6257804Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-php v0.24.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6258328Z ^[[1m^[[92m  Downloaded^[[0m libc v0.2.191
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6258655Z ^[[1m^[[92m  Downloaded^[[0m pxfm v0.1.30
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6259038Z ^[[1m^[[92m  Downloaded^[[0m tokio v1.54.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6259427Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-haskell v0.24.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6259846Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-scala v0.26.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6260518Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-kotlin-ng v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6260880Z ^[[1m^[[92m  Downloaded^[[0m ring v0.17.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6261340Z ^[[1m^[[92m  Downloaded^[[0m lingua-portuguese-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6261820Z ^[[1m^[[92m  Downloaded^[[0m lingua-french-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6262262Z ^[[1m^[[92m  Downloaded^[[0m lingua-spanish-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6262694Z ^[[1m^[[92m  Downloaded^[[0m lingua-english-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6263081Z ^[[1m^[[92m  Downloaded^[[0m libsqlite3-sys v0.39.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6263463Z ^[[1m^[[92m  Downloaded^[[0m lingua v1.8.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6263927Z ^[[1m^[[92m  Downloaded^[[0m lingua-russian-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6264350Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-ocaml v0.26.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6264720Z ^[[1m^[[92m  Downloaded^[[0m icu_segmenter_data v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:50.6265099Z ^[[1m^[[92m  Downloaded^[[0m lingua-urdu-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6758251Z ^[[1m^[[92m  Downloaded^[[0m lingua-arabic-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6758850Z ^[[1m^[[92m  Downloaded^[[0m ts-parser-perl v2.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6759248Z ^[[1m^[[92m  Downloaded^[[0m meta-language v1.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6759596Z ^[[1m^[[92m   Compiling^[[0m proc-macro2 v1.0.107
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6759943Z ^[[1m^[[92m   Compiling^[[0m quote v1.0.47
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6760486Z ^[[1m^[[92m   Compiling^[[0m unicode-ident v1.0.26
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6760869Z ^[[1m^[[92m   Compiling^[[0m libc v0.2.191
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6761224Z ^[[1m^[[92m   Compiling^[[0m find-msvc-tools v0.1.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:54.6761550Z ^[[1m^[[92m   Compiling^[[0m shlex v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:56.7029293Z ^[[1m^[[92m    Checking^[[0m cfg-if v1.0.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:56.7029875Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-language v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:56.7030858Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:56.7031370Z ^[[1m^[[92m    Checking^[[0m memchr v2.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:57.7284160Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:57.7312341Z ^[[1m^[[92m   Compiling^[[0m jobserver v0.1.35
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:57.7342459Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7559623Z ^[[1m^[[92m   Compiling^[[0m cc v1.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7561780Z ^[[1m^[[92m    Checking^[[0m typenum v1.20.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7562597Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.119
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7563149Z ^[[1m^[[92m    Checking^[[0m smallvec v1.16.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7563730Z ^[[1m^[[92m    Checking^[[0m itoa v1.0.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:58.7564322Z ^[[1m^[[92m   Compiling^[[0m pkg-config v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7901879Z ^[[1m^[[92m    Checking^[[0m hybrid-array v0.4.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7906317Z ^[[1m^[[92m    Checking^[[0m stable_deref_trait v1.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7907220Z ^[[1m^[[92m    Checking^[[0m rand_core v0.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7907903Z ^[[1m^[[92m   Compiling^[[0m getrandom v0.4.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7908558Z ^[[1m^[[92m    Checking^[[0m pin-project-lite v0.2.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7909621Z ^[[1m^[[92m   Compiling^[[0m parking_lot_core v0.9.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7910500Z ^[[1m^[[92m    Checking^[[0m scopeguard v1.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7911221Z ^[[1m^[[92m    Checking^[[0m lock_api v0.4.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7911854Z ^[[1m^[[92m    Checking^[[0m crypto-common v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7912497Z ^[[1m^[[92m   Compiling^[[0m version_check v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:40:59.7913182Z ^[[1m^[[92m    Checking^[[0m futures-core v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8211732Z ^[[1m^[[92m    Checking^[[0m log v0.4.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8212750Z ^[[1m^[[92m    Checking^[[0m once_cell v1.21.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8213367Z ^[[1m^[[92m   Compiling^[[0m synstructure v0.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8213997Z ^[[1m^[[92m    Checking^[[0m errno v0.3.14
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8214637Z ^[[1m^[[92m   Compiling^[[0m zmij v1.0.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8215205Z ^[[1m^[[92m    Checking^[[0m signal-hook-registry v1.4.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8215804Z ^[[1m^[[92m    Checking^[[0m parking_lot v0.12.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8216345Z ^[[1m^[[92m    Checking^[[0m mio v1.2.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8216851Z ^[[1m^[[92m    Checking^[[0m socket2 v0.6.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8217486Z ^[[1m^[[92m    Checking^[[0m futures-sink v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8218044Z ^[[1m^[[92m    Checking^[[0m block-buffer v0.12.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8218616Z ^[[1m^[[92m    Checking^[[0m bitflags v2.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8219161Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.154
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8219803Z ^[[1m^[[92m    Checking^[[0m futures-channel v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8220626Z ^[[1m^[[92m   Compiling^[[0m include_dir_macros v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8221196Z ^[[1m^[[92m    Checking^[[0m foldhash v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:00.8221783Z ^[[1m^[[92m   Compiling^[[0m vcpkg v0.2.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8499531Z ^[[1m^[[92m    Checking^[[0m cmov v0.5.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8512091Z ^[[1m^[[92m    Checking^[[0m include_dir v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8513255Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.229
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8513935Z ^[[1m^[[92m   Compiling^[[0m zerofrom-derive v0.1.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8514510Z ^[[1m^[[92m   Compiling^[[0m displaydoc v0.2.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:01.8515179Z ^[[1m^[[92m   Compiling^[[0m yoke-derive v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.8892132Z ^[[1m^[[92m    Checking^[[0m zerofrom v0.1.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.8922028Z ^[[1m^[[92m   Compiling^[[0m tokio-macros v2.7.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.8951473Z ^[[1m^[[92m   Compiling^[[0m zerovec-derive v0.11.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.8972244Z ^[[1m^[[92m    Checking^[[0m ctutils v0.4.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.9001237Z ^[[1m^[[92m    Checking^[[0m yoke v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.9031363Z ^[[1m^[[92m   Compiling^[[0m futures-macro v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.9061405Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.17.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:02.9101231Z ^[[1m^[[92m    Checking^[[0m zerovec v0.11.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9220590Z ^[[1m^[[92m    Checking^[[0m equivalent v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9236652Z ^[[1m^[[92m   Compiling^[[0m httparse v1.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9262226Z ^[[1m^[[92m    Checking^[[0m futures-task v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9274813Z ^[[1m^[[92m    Checking^[[0m slab v0.4.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9275619Z ^[[1m^[[92m    Checking^[[0m futures-io v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9276230Z ^[[1m^[[92m    Checking^[[0m tinystr v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9276806Z ^[[1m^[[92m    Checking^[[0m cpufeatures v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9277463Z ^[[1m^[[92m    Checking^[[0m futures-util v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9278034Z ^[[1m^[[92m    Checking^[[0m writeable v0.6.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9278633Z ^[[1m^[[92m    Checking^[[0m utf8_iter v1.0.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9279188Z ^[[1m^[[92m    Checking^[[0m litemap v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9279760Z ^[[1m^[[92m    Checking^[[0m icu_locale_core v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9280642Z ^[[1m^[[92m    Checking^[[0m potential_utf v0.1.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9281193Z ^[[1m^[[92m    Checking^[[0m zerotrie v0.2.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9281768Z ^[[1m^[[92m    Checking^[[0m bytes v1.12.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9282318Z ^[[1m^[[92m   Compiling^[[0m cmake v0.1.58
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:03.9282883Z ^[[1m^[[92m    Checking^[[0m tokio v1.54.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9509653Z ^[[1m^[[92m    Checking^[[0m http v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9521634Z ^[[1m^[[92m    Checking^[[0m aho-corasick v1.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9523161Z ^[[1m^[[92m    Checking^[[0m regex-syntax v0.8.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9523888Z ^[[1m^[[92m   Compiling^[[0m fs_extra v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9524545Z ^[[1m^[[92m   Compiling^[[0m icu_normalizer_data v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9525147Z ^[[1m^[[92m   Compiling^[[0m dunce v1.0.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:04.9525720Z ^[[1m^[[92m   Compiling^[[0m icu_properties_data v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9684965Z ^[[1m^[[92m    Checking^[[0m percent-encoding v2.3.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9695381Z ^[[1m^[[92m   Compiling^[[0m aws-lc-sys v0.45.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9696184Z ^[[1m^[[92m    Checking^[[0m icu_provider v2.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9696863Z ^[[1m^[[92m    Checking^[[0m icu_collections v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9697446Z ^[[1m^[[92m    Checking^[[0m indexmap v2.14.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9698030Z ^[[1m^[[92m    Checking^[[0m regex-automata v0.4.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:05.9698601Z ^[[1m^[[92m   Compiling^[[0m crossbeam-utils v0.8.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:06.9885177Z ^[[1m^[[92m    Checking^[[0m http-body v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:06.9911810Z ^[[1m^[[92m   Compiling^[[0m openssl-sys v0.9.117
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:06.9921337Z ^[[1m^[[92m    Checking^[[0m tracing-core v0.1.36
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:06.9961467Z ^[[1m^[[92m   Compiling^[[0m generic-array v0.14.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:06.9971716Z ^[[1m^[[92m    Checking^[[0m atomic-waker v1.1.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:07.0001643Z ^[[1m^[[92m    Checking^[[0m const-oid v0.10.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:07.0031755Z ^[[1m^[[92m   Compiling^[[0m autocfg v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:07.0041270Z ^[[1m^[[92m    Checking^[[0m digest v0.11.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0064465Z ^[[1m^[[92m   Compiling^[[0m num-traits v0.2.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0065444Z ^[[1m^[[92m    Checking^[[0m icu_properties v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0066428Z ^[[1m^[[92m    Checking^[[0m icu_normalizer v2.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0067157Z ^[[1m^[[92m   Compiling^[[0m tracing-attributes v0.1.31
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0067751Z ^[[1m^[[92m   Compiling^[[0m synstructure v0.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0068492Z ^[[1m^[[92m    Checking^[[0m block-padding v0.4.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:08.0079491Z ^[[1m^[[92m   Compiling^[[0m getrandom v0.3.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0442894Z ^[[1m^[[92m    Checking^[[0m either v1.18.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0461273Z ^[[1m^[[92m    Checking^[[0m tower-service v0.3.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0462373Z ^[[1m^[[92m    Checking^[[0m try-lock v0.2.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0463029Z ^[[1m^[[92m   Compiling^[[0m crossbeam-epoch v0.9.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0463732Z ^[[1m^[[92m   Compiling^[[0m thiserror v2.0.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0464351Z ^[[1m^[[92m   Compiling^[[0m aws-lc-rs v1.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0464920Z ^[[1m^[[92m    Checking^[[0m zeroize v1.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0465492Z ^[[1m^[[92m   Compiling^[[0m zerocopy v0.8.59
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0466046Z ^[[1m^[[92m    Checking^[[0m want v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0466687Z ^[[1m^[[92m    Checking^[[0m tracing v0.1.44
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0467540Z ^[[1m^[[92m    Checking^[[0m inout v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0468128Z ^[[1m^[[92m   Compiling^[[0m yoke-derive v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0468731Z ^[[1m^[[92m    Checking^[[0m idna_adapter v1.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:09.0469330Z ^[[1m^[[92m    Checking^[[0m regex v1.13.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:10.0711499Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v2.0.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:10.0722724Z ^[[1m^[[92m   Compiling^[[0m time-core v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:10.0723512Z ^[[1m^[[92m   Compiling^[[0m thiserror v1.0.69
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:10.0724039Z ^[[1m^[[92m   Compiling^[[0m num-conv v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:10.0724626Z ^[[1m^[[92m    Checking^[[0m base64 v0.23.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:11.0898735Z ^[[1m^[[92m   Compiling^[[0m crossbeam-deque v0.8.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:11.0899798Z ^[[1m^[[92m   Compiling^[[0m time-macros v0.2.32
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:11.0900577Z ^[[1m^[[92m    Checking^[[0m yoke v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:11.0901269Z ^[[1m^[[92m    Checking^[[0m idna v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:11.0901766Z ^[[1m^[[92m    Checking^[[0m hyper v1.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1101281Z ^[[1m^[[92m    Checking^[[0m rustls-pki-types v1.15.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1111749Z ^[[1m^[[92m    Checking^[[0m form_urlencoded v1.2.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1112656Z ^[[1m^[[92m   Compiling^[[0m zerovec-derive v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1113253Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v1.0.69
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1113789Z ^[[1m^[[92m    Checking^[[0m foreign-types-shared v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:12.1114733Z ^[[1m^[[92m   Compiling^[[0m rayon-core v1.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1294831Z ^[[1m^[[92m    Checking^[[0m utf8parse v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1301853Z ^[[1m^[[92m    Checking^[[0m powerfmt v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1302600Z ^[[1m^[[92m    Checking^[[0m openssl-probe v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1303209Z ^[[1m^[[92m   Compiling^[[0m heck v0.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1303738Z ^[[1m^[[92m    Checking^[[0m deranged v0.5.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1304296Z ^[[1m^[[92m   Compiling^[[0m openssl v0.10.81
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1304872Z ^[[1m^[[92m   Compiling^[[0m libm v0.2.16
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1305460Z ^[[1m^[[92m    Checking^[[0m ipnet v2.12.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1306069Z ^[[1m^[[92m    Checking^[[0m simd-adler32 v0.3.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1306641Z ^[[1m^[[92m    Checking^[[0m hyper-util v0.1.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:13.1307200Z ^[[1m^[[92m    Checking^[[0m time v0.3.55
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1445108Z ^[[1m^[[92m    Checking^[[0m ppv-lite86 v0.2.21
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1454269Z ^[[1m^[[92m    Checking^[[0m anstyle-parse v1.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1459214Z ^[[1m^[[92m    Checking^[[0m foreign-types v0.3.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1459787Z ^[[1m^[[92m    Checking^[[0m zerovec v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1460529Z ^[[1m^[[92m    Checking^[[0m url v2.5.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1461054Z ^[[1m^[[92m   Compiling^[[0m tree-sitter v0.27.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1461659Z ^[[1m^[[92m    Checking^[[0m rand_core v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1462168Z ^[[1m^[[92m    Checking^[[0m block-buffer v0.10.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1462703Z ^[[1m^[[92m    Checking^[[0m crypto-common v0.1.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1463210Z ^[[1m^[[92m    Checking^[[0m cipher v0.5.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:14.1463715Z ^[[1m^[[92m   Compiling^[[0m openssl-macros v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1649383Z ^[[1m^[[92m    Checking^[[0m tinystr v0.7.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1659611Z ^[[1m^[[92m    Checking^[[0m anstyle v1.0.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1661233Z ^[[1m^[[92m    Checking^[[0m anstyle-query v1.1.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1661827Z ^[[1m^[[92m    Checking^[[0m adler2 v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1662426Z ^[[1m^[[92m    Checking^[[0m colorchoice v1.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1662997Z ^[[1m^[[92m   Compiling^[[0m rustls v0.23.46
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1663558Z ^[[1m^[[92m   Compiling^[[0m crc32fast v1.5.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1664140Z ^[[1m^[[92m    Checking^[[0m writeable v0.5.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1664643Z ^[[1m^[[92m    Checking^[[0m litemap v0.7.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1665174Z ^[[1m^[[92m   Compiling^[[0m cfg_aliases v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1665654Z ^[[1m^[[92m   Compiling^[[0m native-tls v0.2.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1666165Z ^[[1m^[[92m   Compiling^[[0m fst v0.4.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1666632Z ^[[1m^[[92m    Checking^[[0m data-encoding v2.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1667208Z ^[[1m^[[92m   Compiling^[[0m icu_segmenter_data v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1667917Z ^[[1m^[[92m    Checking^[[0m is_terminal_polyfill v1.70.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1668866Z ^[[1m^[[92m    Checking^[[0m untrusted v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1669482Z ^[[1m^[[92m    Checking^[[0m anstream v1.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1670045Z ^[[1m^[[92m    Checking^[[0m icu_locid v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1670984Z ^[[1m^[[92m   Compiling^[[0m nix v0.28.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1671599Z ^[[1m^[[92m    Checking^[[0m digest v0.10.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:15.1672171Z ^[[1m^[[92m    Checking^[[0m rand_chacha v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1808044Z ^[[1m^[[92m    Checking^[[0m http-body-util v0.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1809343Z ^[[1m^[[92m   Compiling^[[0m icu_provider_macros v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1810128Z ^[[1m^[[92m    Checking^[[0m sync_wrapper v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1811048Z ^[[1m^[[92m   Compiling^[[0m cookie v0.16.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1811646Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-bash v0.25.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1812249Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-c-sharp v0.23.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:16.1812873Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-elixir v0.3.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1968991Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-elm v5.9.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1970105Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-haskell v0.24.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1971325Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-kotlin-ng v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1971942Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-matlab v1.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1973020Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-md-025 v0.5.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1973658Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-ocaml v0.26.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1974371Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-php v0.24.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1974957Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-ruby v0.23.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1975520Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-scala v0.26.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1976167Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-swift v0.7.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1976759Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-yaml v0.7.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1977452Z ^[[1m^[[92m   Compiling^[[0m ts-parser-perl v2.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1978007Z ^[[1m^[[92m    Checking^[[0m clap_lex v1.1.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1978592Z ^[[1m^[[92m    Checking^[[0m cpufeatures v0.2.17
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1979194Z ^[[1m^[[92m    Checking^[[0m strsim v0.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1979747Z ^[[1m^[[92m    Checking^[[0m cpubits v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1980945Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.14.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1981589Z ^[[1m^[[92m   Compiling^[[0m cfg_aliases v0.2.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1982153Z ^[[1m^[[92m    Checking^[[0m allocator-api2 v0.2.22
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1982772Z ^[[1m^[[92m    Checking^[[0m foldhash v0.1.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1983361Z ^[[1m^[[92m    Checking^[[0m fnv v1.0.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1983926Z ^[[1m^[[92m    Checking^[[0m subtle v2.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:17.1984516Z ^[[1m^[[92m   Compiling^[[0m anyhow v1.0.104
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2125301Z ^[[1m^[[92m    Checking^[[0m tower-layer v0.3.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2126191Z ^[[1m^[[92m    Checking^[[0m tower v0.5.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2126947Z ^[[1m^[[92m    Checking^[[0m dashmap v6.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2127578Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.15.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2128204Z ^[[1m^[[92m   Compiling^[[0m nix v0.32.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2128787Z ^[[1m^[[92m    Checking^[[0m clap_builder v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:18.2129374Z ^[[1m^[[92m    Checking^[[0m sha1 v0.10.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:38.5822474Z ^[[1m^[[92m    Checking^[[0m icu_provider v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:38.5841008Z ^[[1m^[[92m    Checking^[[0m core_maths v0.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:38.5871175Z ^[[1m^[[92m    Checking^[[0m rayon v1.12.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:39.6212246Z ^[[1m^[[92m    Checking^[[0m rand v0.9.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:39.6213266Z ^[[1m^[[92m    Checking^[[0m miniz_oxide v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:39.6216002Z ^[[1m^[[92m    Checking^[[0m icu_collections v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:39.6216831Z ^[[1m^[[92m   Compiling^[[0m clap_derive v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:39.6217690Z ^[[1m^[[92m   Compiling^[[0m strum_macros v0.27.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6478158Z ^[[1m^[[92m    Checking^[[0m counter v0.7.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6491537Z ^[[1m^[[92m    Checking^[[0m itertools v0.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6511628Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_types v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6551507Z ^[[1m^[[92m    Checking^[[0m chacha20 v0.10.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6561363Z ^[[1m^[[92m    Checking^[[0m universal-hash v0.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:40.6562360Z ^[[1m^[[92m    Checking^[[0m lingua-urdu-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6682593Z ^[[1m^[[92m    Checking^[[0m lingua-spanish-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6691771Z ^[[1m^[[92m    Checking^[[0m lingua-russian-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6692792Z ^[[1m^[[92m    Checking^[[0m lingua-portuguese-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6693611Z ^[[1m^[[92m    Checking^[[0m lingua-hindi-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6694319Z ^[[1m^[[92m    Checking^[[0m lingua-french-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6695271Z ^[[1m^[[92m    Checking^[[0m lingua-english-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6946664Z ^[[1m^[[92m    Checking^[[0m lingua-chinese-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6947597Z ^[[1m^[[92m    Checking^[[0m lingua-bengali-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6948266Z ^[[1m^[[92m    Checking^[[0m lingua-arabic-language-model v1.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6948938Z ^[[1m^[[92m   Compiling^[[0m libsqlite3-sys v0.39.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6949485Z ^[[1m^[[92m   Compiling^[[0m cookie v0.18.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6951315Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-javascript v0.25.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6951851Z ^[[1m^[[92m    Checking^[[0m nom v8.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6953207Z ^[[1m^[[92m    Checking^[[0m tinyvec v1.13.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6953785Z ^[[1m^[[92m    Checking^[[0m streaming-iterator v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6954333Z ^[[1m^[[92m    Checking^[[0m utf-8 v0.7.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6954833Z ^[[1m^[[92m    Checking^[[0m maplit v1.0.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6955334Z ^[[1m^[[92m    Checking^[[0m fastrand v2.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6955889Z ^[[1m^[[92m   Compiling^[[0m meta-language v1.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6956515Z ^[[1m^[[92m    Checking^[[0m strum v0.27.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6957047Z ^[[1m^[[92m    Checking^[[0m arrayvec v0.7.8
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6957547Z ^[[1m^[[92m    Checking^[[0m base64 v0.22.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6958027Z ^[[1m^[[92m    Checking^[[0m vte v0.15.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6958519Z ^[[1m^[[92m    Checking^[[0m lingua v1.8.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:41.6959112Z ^[[1m^[[92m    Checking^[[0m tungstenite v0.28.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:42.6892047Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_pdl v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:42.6892945Z ^[[1m^[[92m    Checking^[[0m unicode-normalization v0.1.26
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:42.6893625Z ^[[1m^[[92m    Checking^[[0m links-notation v0.22.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:42.6894199Z ^[[1m^[[92m    Checking^[[0m rand v0.10.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:43.7075932Z ^[[1m^[[92m    Checking^[[0m polyval v0.7.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:43.7081267Z ^[[1m^[[92m    Checking^[[0m clap v4.6.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:43.7098712Z ^[[1m^[[92m    Checking^[[0m icu_segmenter v1.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:43.7099494Z ^[[1m^[[92m    Checking^[[0m flate2 v1.1.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7261991Z ^[[1m^[[92m    Checking^[[0m tokio-native-tls v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7262869Z ^[[1m^[[92m    Checking^[[0m whatlang v0.18.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7263404Z ^[[1m^[[92m    Checking^[[0m tower-http v0.6.11
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7263906Z ^[[1m^[[92m    Checking^[[0m http v0.2.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7264434Z ^[[1m^[[92m    Checking^[[0m miniz_oxide v0.8.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7264903Z ^[[1m^[[92m    Checking^[[0m filedescriptor v0.8.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7265363Z ^[[1m^[[92m    Checking^[[0m fdeflate v0.3.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7265830Z ^[[1m^[[92m    Checking^[[0m rustls-native-certs v0.8.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:44.7266274Z ^[[1m^[[92m    Checking^[[0m sha2 v0.11.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7421903Z ^[[1m^[[92m    Checking^[[0m sha1 v0.11.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7422509Z ^[[1m^[[92m    Checking^[[0m futures-executor v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7422936Z ^[[1m^[[92m    Checking^[[0m which v8.0.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7423301Z ^[[1m^[[92m    Checking^[[0m serial2 v0.2.38
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7423676Z ^[[1m^[[92m    Checking^[[0m downcast-rs v1.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7424051Z ^[[1m^[[92m    Checking^[[0m pxfm v0.1.30
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7424551Z ^[[1m^[[92m    Checking^[[0m unicode-bidi v0.3.18
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7431432Z ^[[1m^[[92m    Checking^[[0m weezl v0.1.12
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7431811Z ^[[1m^[[92m    Checking^[[0m option-ext v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:45.7432520Z ^[[1m^[[92m    Checking^[[0m unicode-segmentation v1.13.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7812200Z ^[[1m^[[92m    Checking^[[0m jiff-core v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7861493Z ^[[1m^[[92m    Checking^[[0m unicode-width v0.2.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7891380Z ^[[1m^[[92m    Checking^[[0m quick-error v2.0.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7892079Z ^[[1m^[[92m    Checking^[[0m color_quant v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7921132Z ^[[1m^[[92m    Checking^[[0m byteorder-lite v0.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7951108Z ^[[1m^[[92m    Checking^[[0m zune-core v0.5.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.7981089Z ^[[1m^[[92m    Checking^[[0m lazy_static v1.5.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.8011028Z ^[[1m^[[92m    Checking^[[0m shell-words v1.1.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.8041099Z ^[[1m^[[92m    Checking^[[0m sharded-slab v0.1.7
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:46.8071097Z ^[[1m^[[92m    Checking^[[0m portable-pty v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:47.8103534Z ^[[1m^[[92m    Checking^[[0m image-webp v0.2.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:47.8111554Z ^[[1m^[[92m    Checking^[[0m zune-jpeg v0.5.15
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:47.8121185Z ^[[1m^[[92m    Checking^[[0m moxcms v0.8.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:47.8121788Z ^[[1m^[[92m    Checking^[[0m gif v0.14.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:47.8122333Z ^[[1m^[[92m    Checking^[[0m vt100 v0.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:48.8461924Z ^[[1m^[[92m    Checking^[[0m jiff v1.1.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8662161Z ^[[1m^[[92m    Checking^[[0m dirs-sys v0.5.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8663191Z ^[[1m^[[92m    Checking^[[0m futures v0.3.34
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8663614Z ^[[1m^[[92m    Checking^[[0m tungstenite v0.30.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8664031Z ^[[1m^[[92m    Checking^[[0m png v0.18.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8664413Z ^[[1m^[[92m    Checking^[[0m webdriver v0.53.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:49.8664812Z ^[[1m^[[92m    Checking^[[0m reqwest v0.13.5
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:50.9112244Z ^[[1m^[[92m    Checking^[[0m hyper-tls v0.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:50.9141143Z ^[[1m^[[92m    Checking^[[0m ghash v0.6.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:50.9141746Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_cdp v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9287231Z ^[[1m^[[92m    Checking^[[0m async-tungstenite v0.32.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9311928Z ^[[1m^[[92m    Checking^[[0m aes v0.9.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9314021Z ^[[1m^[[92m    Checking^[[0m ctr v0.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9314990Z ^[[1m^[[92m    Checking^[[0m aead v0.6.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9315490Z ^[[1m^[[92m    Checking^[[0m hmac v0.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9315984Z ^[[1m^[[92m    Checking^[[0m matchers v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9316536Z ^[[1m^[[92m    Checking^[[0m tracing-log v0.2.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:51.9317033Z ^[[1m^[[92m    Checking^[[0m hashlink v0.12.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:52.9462446Z ^[[1m^[[92m   Compiling^[[0m async-trait v0.1.92
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:52.9463190Z ^[[1m^[[92m    Checking^[[0m csv-core v0.1.13
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:52.9463641Z ^[[1m^[[92m    Checking^[[0m quick-xml v0.42.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:52.9464098Z ^[[1m^[[92m    Checking^[[0m thread_local v1.1.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:52.9464573Z ^[[1m^[[92m    Checking^[[0m fallible-iterator v0.3.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9702264Z ^[[1m^[[92m    Checking^[[0m fallible-streaming-iterator v0.1.9
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9721717Z ^[[1m^[[92m    Checking^[[0m ryu v1.0.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9761556Z ^[[1m^[[92m    Checking^[[0m nu-ansi-term v0.50.3
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9781731Z ^[[1m^[[92m    Checking^[[0m mime v0.3.17
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9782396Z ^[[1m^[[92m    Checking^[[0m glob v0.3.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9782895Z ^[[1m^[[92m    Checking^[[0m bytemuck v1.25.2
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9783377Z ^[[1m^[[92m    Checking^[[0m font8x8 v0.3.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9783945Z ^[[1m^[[92m    Checking^[[0m futures-timer v3.0.4
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:53.9784436Z ^[[1m^[[92m    Checking^[[0m image v0.25.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:54.9867599Z ^[[1m^[[92m    Checking^[[0m tracing-subscriber v0.3.23
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:56.0331928Z ^[[1m^[[92m    Checking^[[0m csv v1.4.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:56.0351765Z ^[[1m^[[92m    Checking^[[0m rusqlite v0.41.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:57.0521817Z ^[[1m^[[92m    Checking^[[0m plist v1.10.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:57.0522222Z ^[[1m^[[92m    Checking^[[0m pbkdf2 v0.13.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:57.0522506Z ^[[1m^[[92m    Checking^[[0m aes-gcm v0.11.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:57.0522809Z ^[[1m^[[92m    Checking^[[0m async-tungstenite v0.35.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:58.0715509Z ^[[1m^[[92m    Checking^[[0m dirs v7.0.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:58.0726331Z ^[[1m^[[92m    Checking^[[0m des v0.9.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:58.0726975Z ^[[1m^[[92m    Checking^[[0m cbc v0.2.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:41:58.0727562Z ^[[1m^[[92m    Checking^[[0m tokio-util v0.7.19
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:01.1227162Z ^[[1m^[[92m    Checking^[[0m rustls-webpki v0.103.16
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:04.1729553Z ^[[1m^[[92m    Checking^[[0m tokio-rustls v0.26.6
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:04.1730674Z ^[[1m^[[92m    Checking^[[0m hyper-rustls v0.27.10
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:04.1731292Z ^[[1m^[[92m    Checking^[[0m fantoccini v0.22.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:09.2501832Z ^[[1m^[[92m    Checking^[[0m command-stream v1.14.0
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:17.3430931Z ^[[1m^[[92m    Checking^[[0m chromiumoxide v0.9.1
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:18.3568417Z ^[[1m^[[92m Documenting^[[0m browser-commander v0.22.1 (/home/runner/work/browser-commander/browser-commander/rust)
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:25.4386436Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1m 38s
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:25.4387204Z ^[[1m^[[92m   Generated^[[0m /home/runner/work/browser-commander/browser-commander/rust/target/doc/browser_commander/index.html
+Build Combined Docs	Generate Rust API docs	2026-12-04T20:42:25.4395980Z Rust API docs finished in 99s of its 480s budget (exit 0).
+Build Combined Docs	Assemble Pages artifact	﻿2026-12-04T20:42:25.4430579Z ##[group]Run mkdir -p public/javascript public/rust
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4431061Z ^[[36;1mmkdir -p public/javascript public/rust^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4431319Z ^[[36;1mcp -R js/docs-api/. public/javascript/^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4431559Z ^[[36;1mcp -R rust/target/doc/. public/rust/^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4431788Z ^[[36;1mcat > public/index.html <<'HTML'^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4431995Z ^[[36;1m<!doctype html>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4432171Z ^[[36;1m<html lang="en">^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4432343Z ^[[36;1m  <head>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4432508Z ^[[36;1m    <meta charset="utf-8">^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4432794Z ^[[36;1m    <meta name="viewport" content="width=device-width, initial-scale=1">^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4433131Z ^[[36;1m    <title>Browser Commander Documentation</title>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4433360Z ^[[36;1m    <style>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4433636Z ^[[36;1m      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4433952Z ^[[36;1m      main { max-width: 720px; }^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4434192Z ^[[36;1m      a { color: #075985; }^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4434380Z ^[[36;1m    </style>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4434543Z ^[[36;1m  </head>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4434698Z ^[[36;1m  <body>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4434849Z ^[[36;1m    <main>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4435039Z ^[[36;1m      <h1>Browser Commander Documentation</h1>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4435373Z ^[[36;1m      <p>Generated API documentation for the JavaScript and Rust implementations.</p>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4435692Z ^[[36;1m      <ul>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4435907Z ^[[36;1m        <li><a href="./javascript/">JavaScript API docs</a></li>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4436228Z ^[[36;1m        <li><a href="./rust/browser_commander/">Rust API docs</a></li>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4436488Z ^[[36;1m      </ul>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4436649Z ^[[36;1m    </main>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4436808Z ^[[36;1m  </body>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4436965Z ^[[36;1m</html>^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4437113Z ^[[36;1mHTML^[[0m
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4467264Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4467487Z env:
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4467655Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4467839Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4468048Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4468236Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4468429Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4468600Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Assemble Pages artifact	2026-12-04T20:42:25.4468778Z ##[endgroup]
+Build Combined Docs	Upload docs artifact	﻿2026-12-04T20:42:25.5453067Z ##[group]Run actions/upload-artifact@v7
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5453332Z with:
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5453503Z   name: browser-commander-docs
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5453697Z   path: public
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5453865Z   if-no-files-found: warn
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454049Z   compression-level: 6
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454219Z   overwrite: false
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454492Z   include-hidden-files: false
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454680Z   archive: true
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454834Z env:
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5454985Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5455171Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5455377Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5455576Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5455770Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5455935Z   CARGO_TERM_COLOR: always
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.5456107Z ##[endgroup]
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.9565104Z With the provided path, there will be 3578 files uploaded
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.9565657Z Artifact name is valid!
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:25.9566012Z Root directory input is valid!
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:26.1808349Z Uploading artifact: browser-commander-docs.zip
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:26.1844632Z Beginning upload of artifact content to blob storage
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:27.7069058Z Uploaded bytes 8388608
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:28.6219865Z Uploaded bytes 16777216
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:28.6581658Z Uploaded bytes 17857523
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:28.6775355Z Finished uploading artifact content to blob storage!
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:28.6776981Z SHA256 digest of uploaded artifact is 741588736eac6764fc96139696cf5c2be743c24d5e9eed9c97ba0af20f8eb405
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:28.6778663Z Finalizing artifact upload
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:29.0149680Z Artifact browser-commander-docs successfully finalized. Artifact ID 15887485290
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:29.0150903Z Artifact browser-commander-docs has been successfully uploaded! Final size is 17857523 bytes. Artifact ID is 15887485290
+Build Combined Docs	Upload docs artifact	2026-12-04T20:42:29.0155399Z Artifact download URL: https://github.com/link-foundation/browser-commander/actions/runs/47418889777/artifacts/15887485290
+Build Combined Docs	Post Setup Node.js	﻿2026-12-04T20:42:29.0396437Z Post job cleanup.
+Build Combined Docs	Post Run actions/checkout@v7	﻿2026-12-04T20:42:29.1347557Z Post job cleanup.
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2084077Z [command]/usr/bin/git version
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2123318Z git version 2.56.1
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2152416Z Temporarily overriding HOME='/home/runner/work/_temp/7c180d29-c1b0-4ab2-8888-0f2a5a033b50' before making global git config changes
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2153118Z Adding repository directory to the temporary git global config as a safe directory
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2156995Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2184820Z Removing SSH command configuration
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2189849Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2215727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2387342Z Removing HTTP extra header
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2399876Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2422761Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2645277Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2646161Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	Post Run actions/checkout@v7	2026-12-04T20:42:29.2673870Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	Complete job	﻿2026-12-04T20:42:29.2986484Z Cleaning up orphan processes
+Pipeline Status	Set up job	﻿2026-12-04T20:54:56.5793135Z Current runner version: '2.338.2'
+Pipeline Status	Set up job	2026-12-04T20:54:56.5813825Z ##[group]Runner Image Provisioner
+Pipeline Status	Set up job	2026-12-04T20:54:56.5814505Z Hosted Compute Agent
+Pipeline Status	Set up job	2026-12-04T20:54:56.5814926Z Version: 20261111.635
+Pipeline Status	Set up job	2026-12-04T20:54:56.5815320Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	Set up job	2026-12-04T20:54:56.5815801Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	Set up job	2026-12-04T20:54:56.5816218Z Worker ID: {f7114615-e6da-4182-b85a-151b888bb6c1}
+Pipeline Status	Set up job	2026-12-04T20:54:56.5816639Z Region: centralus
+Pipeline Status	Set up job	2026-12-04T20:54:56.5817067Z Cloud: Azure
+Pipeline Status	Set up job	2026-12-04T20:54:56.5817410Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:54:56.5818286Z ##[group]Operating System
+Pipeline Status	Set up job	2026-12-04T20:54:56.5818680Z Ubuntu
+Pipeline Status	Set up job	2026-12-04T20:54:56.5819009Z 24.04.5
+Pipeline Status	Set up job	2026-12-04T20:54:56.5819451Z LTS
+Pipeline Status	Set up job	2026-12-04T20:54:56.5819779Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:54:56.5820147Z ##[group]Runner Image
+Pipeline Status	Set up job	2026-12-04T20:54:56.5820540Z Image: ubuntu-24.04
+Pipeline Status	Set up job	2026-12-04T20:54:56.5820897Z Version: 20261129.29.1
+Pipeline Status	Set up job	2026-12-04T20:54:56.5821586Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	Set up job	2026-12-04T20:54:56.5822709Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Pipeline Status	Set up job	2026-12-04T20:54:56.5823290Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:54:56.5824116Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	Set up job	2026-12-04T20:54:56.5825633Z Contents: read
+Pipeline Status	Set up job	2026-12-04T20:54:56.5826004Z Metadata: read
+Pipeline Status	Set up job	2026-12-04T20:54:56.5826404Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:54:56.5827911Z Secret source: Actions
+Pipeline Status	Set up job	2026-12-04T20:54:56.5828584Z Cache mode: write
+Pipeline Status	Set up job	2026-12-04T20:54:56.5829254Z Prepare workflow directory
+Pipeline Status	Set up job	2026-12-04T20:54:56.6142196Z Prepare all required actions
+Pipeline Status	Set up job	2026-12-04T20:54:56.6193050Z Getting action download info
+Pipeline Status	Set up job	2026-12-04T20:54:56.8494810Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Pipeline Status	Set up job	2026-12-04T20:54:57.0065665Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Pipeline Status	Set up job	2026-12-04T20:54:57.5836673Z Complete job name: Pipeline Status
+Pipeline Status	Run actions/checkout@v7	﻿2026-12-04T20:54:57.6455321Z ##[group]Run actions/checkout@v7
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6455878Z with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6456156Z   persist-credentials: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6456512Z   repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6458916Z   token: ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6459179Z   ssh-strict: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6459455Z   ssh-user: git
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6459721Z   clean: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6460000Z   sparse-checkout-cone-mode: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6460323Z   fetch-depth: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6460595Z   fetch-tags: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6460873Z   show-progress: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6461149Z   lfs: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6461407Z   submodules: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6461712Z   set-safe-directory: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6462025Z   allow-unsafe-pr-checkout: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6462409Z env:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6462656Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6462945Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6463279Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.6463732Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8815548Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8817646Z ##[group]Getting Git version info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8818235Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8818934Z [command]/usr/bin/git version
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8912272Z git version 2.56.1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8925944Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8936742Z Temporarily overriding HOME='/home/runner/work/_temp/9f151f64-24ee-424e-9e8a-f6fd92a7b1e8' before making global git config changes
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8938258Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8942080Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.8997679Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9001192Z ##[group]Determining repository object format
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9002637Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9003321Z ##[group]Initializing the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9007890Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9158445Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9177896Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9231834Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9232821Z ##[group]Disabling automatic garbage collection
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9235134Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9274915Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9276030Z ##[group]Setting up auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9276701Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9279490Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9320735Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9683176Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9687907Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9731772Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9937192Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9940345Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:57.9984339Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0196552Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0246052Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0288810Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0330417Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0374429Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0415358Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0416420Z ##[group]Fetching the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:58.0421673Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8226598Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8228158Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8230040Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8230645Z ##[group]Determining the checkout info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8231225Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8233369Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8298024Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8339656Z ##[group]Checking out the ref
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:54:59.8342881Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0770800Z Note: switching to 'refs/remotes/pull/199/merge'.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0771989Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0772328Z You are in 'detached HEAD' state. You can look around, make experimental
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0772940Z changes and commit them, and you can discard any commits you make in this
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0773711Z state without impacting any branches by switching back to a branch.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0774057Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0774363Z If you want to create a new branch to retain commits you create, you may
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0774931Z do so (now or later) by using -c with the switch command. Example:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0775226Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0775477Z   git switch -c <new-branch-name>
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0775689Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0775874Z Or undo this operation with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0776117Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0776256Z   git switch -
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0776473Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0776940Z Turn off this advice by setting config variable advice.detachedHead to false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0777340Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0777735Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0804411Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0858875Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0897247Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0905588Z ##[group]Removing auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0906085Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0908962Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.0950726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1157473Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1160242Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1201240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1407079Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1409556Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1447128Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1447770Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1448260Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1448622Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1455966Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1490870Z /home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1502040Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9e66f8f5\-b092\-4bc7\-b348\-218f8eca7f35\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1557811Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1592320Z /home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1601753Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9e66f8f5\-b092\-4bc7\-b348\-218f8eca7f35\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1647473Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1686895Z /github/runner_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1704123Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9e66f8f5\-b092\-4bc7\-b348\-218f8eca7f35\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1741519Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1777969Z /github/runner_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1785925Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9e66f8f5\-b092\-4bc7\-b348\-218f8eca7f35\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.1833505Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.2045109Z Removing credentials config '/home/runner/work/_temp/git-credentials-9e66f8f5-b092-4bc7-b348-218f8eca7f35.config'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:55:00.2053620Z ##[endgroup]
+Pipeline Status	Setup Node.js	﻿2026-12-04T20:55:00.2347418Z ##[group]Run actions/setup-node@v7
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2347656Z with:
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2347806Z   node-version: 24.x
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2347959Z   check-latest: false
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2348120Z   allow-alpha: false
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2349489Z   token: ***
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2349644Z   package-manager-cache: true
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2349814Z env:
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2349951Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2350110Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2350293Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.2350451Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.3342735Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	Setup Node.js	2026-12-04T20:55:00.9792845Z ##[group]Environment details
+Pipeline Status	Setup Node.js	2026-12-04T20:55:02.7645097Z node: v24.22.3
+Pipeline Status	Setup Node.js	2026-12-04T20:55:02.7645404Z npm: 11.19.1
+Pipeline Status	Setup Node.js	2026-12-04T20:55:02.7652298Z yarn: 1.22.22
+Pipeline Status	Setup Node.js	2026-12-04T20:55:02.7652985Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	﻿2026-12-04T20:55:02.7867956Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7868261Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7925773Z shell: /usr/bin/bash -e {0}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7925953Z env:
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7926078Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7926215Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7926647Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7926943Z   NEEDS_JSON: {
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "build-docs": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "deploy-docs": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  }
+Pipeline Status	Fail the run when a required job was cancelled or failed	}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7927267Z   RUN_SHA: 1da7179623d34788b5041854c55c6c78a2b8998b
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7927447Z   BRANCH_NAME: issue-198-267c57281fb5
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.7927596Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.9271481Z Failed jobs:    <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.9271911Z Cancelled jobs: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.9272162Z Unexpected job results: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:55:02.9272508Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	Post Setup Node.js	﻿2026-12-04T20:55:02.9347105Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	﻿2026-12-04T20:55:03.0341896Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1063157Z [command]/usr/bin/git version
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1106656Z git version 2.56.1
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1137192Z Temporarily overriding HOME='/home/runner/work/_temp/9d6d6fcf-afcd-4dca-800e-e6e6a740eb3d' before making global git config changes
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1138340Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1141837Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1184380Z Removing SSH command configuration
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1191180Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1233199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1476385Z Removing HTTP extra header
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1481538Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1525795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1765629Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1768146Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:55:03.1855259Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Complete job	﻿2026-12-04T20:55:03.2208342Z Cleaning up orphan processes

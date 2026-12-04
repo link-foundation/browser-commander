@@ -1,0 +1,4 @@
+Original paths: ['docs/moved.md']
+Original classification: {'any-code-changed': False, 'cpp-changed': False, 'docs-changed': True}
+Corrected paths: ['docs/moved.md', 'source.cpp']
+Corrected classification: {'any-code-changed': True, 'cpp-changed': True, 'docs-changed': True}

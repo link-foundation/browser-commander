@@ -1,6 +1,6 @@
 [
   {
-    "total_count": 2,
+    "total_count": 4,
     "jobs": [
       {
         "id": 145341859698,
@@ -13,21 +13,94 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859698",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890103/job/145341859698",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:46:35Z",
+        "completed_at": "2026-12-04T20:46:45Z",
         "name": "Detect Changes",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:46:36Z",
+            "completed_at": "2026-12-04T20:46:38Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:46:38Z",
+            "completed_at": "2026-12-04T20:46:40Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:46:40Z",
+            "completed_at": "2026-12-04T20:46:41Z"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:46:41Z",
+            "completed_at": "2026-12-04T20:46:41Z"
+          },
+          {
+            "name": "Detect changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:46:41Z",
+            "completed_at": "2026-12-04T20:46:41Z"
+          },
+          {
+            "name": "Post Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:46:41Z",
+            "completed_at": "2026-12-04T20:46:41Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:46:41Z",
+            "completed_at": "2026-12-04T20:46:42Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:46:42Z",
+            "completed_at": "2026-12-04T20:46:42Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:46:42Z",
+            "completed_at": "2026-12-04T20:46:42Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859698",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338451,
+        "runner_name": "GitHub Actions 1000338451",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341860246,
@@ -40,14 +113,117 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860246",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890103/job/145341860246",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:46:40Z",
+        "completed_at": "2026-12-04T20:46:54Z",
+        "name": "Release Preflight",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:46:41Z",
+            "completed_at": "2026-12-04T20:46:43Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:46:43Z",
+            "completed_at": "2026-12-04T20:46:50Z"
+          },
+          {
+            "name": "Probe the PyPI trusted publisher",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:46:50Z",
+            "completed_at": "2026-12-04T20:46:51Z"
+          },
+          {
+            "name": "Explain a trusted-publishing failure",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:46:51Z",
+            "completed_at": "2026-12-04T20:46:51Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:46:51Z",
+            "completed_at": "2026-12-04T20:46:52Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:46:52Z",
+            "completed_at": "2026-12-04T20:46:52Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860246",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338452,
+        "runner_name": "GitHub Actions 1000338452",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145352760960,
+        "run_id": 47418890103,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418890103",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh17MegA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145352760960",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890103/job/145352760960",
         "status": "queued",
         "conclusion": null,
-        "created_at": "2026-12-04T20:28:10Z",
-        "started_at": "2026-12-04T20:28:10Z",
+        "created_at": "2026-12-04T20:46:45Z",
+        "started_at": "2026-12-04T20:46:45Z",
         "completed_at": null,
-        "name": "Release Preflight",
+        "name": "Lint and Format Check",
         "steps": [],
-        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860246",
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145352760960",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145352761078,
+        "run_id": 47418890103,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418890103",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh17Me9g",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145352761078",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890103/job/145352761078",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:46:45Z",
+        "started_at": "2026-12-04T20:46:45Z",
+        "completed_at": null,
+        "name": "Changelog Fragment Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145352761078",
         "labels": [
           "ubuntu-24.04"
         ],

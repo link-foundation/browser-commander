@@ -1,6 +1,6 @@
 [
   {
-    "total_count": 8,
+    "total_count": 11,
     "jobs": [
       {
         "id": 145336031816,
@@ -67,21 +67,102 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341871256",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220419/job/145341871256",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:12Z",
-        "started_at": "2026-12-04T20:28:12Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:44:38Z",
+        "completed_at": "2026-12-04T20:46:34Z",
         "name": "Test (Node.js on macos-15)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:44:39Z",
+            "completed_at": "2026-12-04T20:44:41Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:44:41Z",
+            "completed_at": "2026-12-04T20:44:47Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:44:47Z",
+            "completed_at": "2026-12-04T20:44:47Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:44:47Z",
+            "completed_at": "2026-12-04T20:44:49Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:44:49Z",
+            "completed_at": "2026-12-04T20:44:56Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:44:56Z",
+            "completed_at": "2026-12-04T20:46:10Z"
+          },
+          {
+            "name": "Check fresh-profile Chrome readiness and failure ownership on macOS",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:46:10Z",
+            "completed_at": "2026-12-04T20:46:29Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:46:29Z",
+            "completed_at": "2026-12-04T20:46:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:46:29Z",
+            "completed_at": "2026-12-04T20:46:30Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:46:30Z",
+            "completed_at": "2026-12-04T20:46:33Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341871256",
         "labels": [
           "macos-15"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338426,
+        "runner_name": "GitHub Actions 1000338426",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341871905,
@@ -94,21 +175,102 @@
         "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341871905",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220419/job/145341871905",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:12Z",
-        "started_at": "2026-12-04T20:28:12Z",
-        "completed_at": null,
+        "started_at": "2026-12-04T20:46:52Z",
+        "completed_at": "2026-12-04T20:48:16Z",
         "name": "Test (Node.js on ubuntu-24.04)",
-        "steps": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:46:53Z",
+            "completed_at": "2026-12-04T20:46:55Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:46:55Z",
+            "completed_at": "2026-12-04T20:47:01Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:47:01Z",
+            "completed_at": "2026-12-04T20:47:02Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:47:02Z",
+            "completed_at": "2026-12-04T20:47:06Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:47:06Z",
+            "completed_at": "2026-12-04T20:47:11Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:47:11Z",
+            "completed_at": "2026-12-04T20:48:12Z"
+          },
+          {
+            "name": "Check fresh-profile Chrome readiness and failure ownership on macOS",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:48:12Z",
+            "completed_at": "2026-12-04T20:48:12Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:48:12Z",
+            "completed_at": "2026-12-04T20:48:12Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:48:12Z",
+            "completed_at": "2026-12-04T20:48:13Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:48:13Z",
+            "completed_at": "2026-12-04T20:48:13Z"
+          }
+        ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341871905",
         "labels": [
           "ubuntu-24.04"
         ],
-        "runner_id": 0,
-        "runner_name": "",
+        "runner_id": 1000338455,
+        "runner_name": "GitHub Actions 1000338455",
         "runner_group_id": 0,
-        "runner_group_name": ""
+        "runner_group_name": "GitHub Actions"
       },
       {
         "id": 145341871950,
@@ -291,6 +453,87 @@
         "name": "Create Changeset PR",
         "steps": [],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341872269",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145353644916,
+        "run_id": 47417220419,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220419",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh18CbdA",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353644916",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220419/job/145353644916",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:48:17Z",
+        "started_at": "2026-12-04T20:48:17Z",
+        "completed_at": null,
+        "name": "Pipeline Status",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353644916",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145353645690,
+        "run_id": 47417220419,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220419",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh18Ceeg",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353645690",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220419/job/145353645690",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:48:17Z",
+        "started_at": "2026-12-04T20:48:17Z",
+        "completed_at": "2026-12-04T20:48:16Z",
+        "name": "Release",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353645690",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145353645835,
+        "run_id": 47417220419,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220419",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh18CfCw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353645835",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220419/job/145353645835",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:48:17Z",
+        "started_at": "2026-12-04T20:48:17Z",
+        "completed_at": "2026-12-04T20:48:16Z",
+        "name": "Instant Release",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353645835",
         "labels": [
           "ubuntu-24.04"
         ],

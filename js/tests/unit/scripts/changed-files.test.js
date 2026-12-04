@@ -15,6 +15,65 @@ import { fileURLToPath } from 'node:url';
 const helper = fileURLToPath(
   new URL('../../../../scripts/changed-files.mjs', import.meta.url)
 );
+
+test('planner inventories both sides of source renames into excluded documentation', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ci-rename-'));
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  const commit = () =>
+    git(
+      '-c',
+      'user.name=CI test',
+      '-c',
+      'user.email=ci@example.com',
+      'commit',
+      '-qm',
+      'fixture'
+    );
+  try {
+    git('init', '-q', '--initial-branch=main');
+    git('config', 'diff.renames', 'true');
+    writeFileSync(join(dir, 'source.js'), 'export const value = 1;\n');
+    git('add', '.');
+    commit();
+    const before = git('rev-parse', 'HEAD');
+    mkdirSync(join(dir, 'docs'));
+    git('mv', 'source.js', 'docs/moved.md');
+    commit();
+    const after = git('rev-parse', 'HEAD');
+    const event = join(dir, 'event.json');
+    writeFileSync(
+      event,
+      JSON.stringify({
+        before,
+        after,
+        pull_request: { base: { sha: before }, head: { sha: after } },
+      })
+    );
+    for (const name of ['push', 'pull_request']) {
+      const result = spawnSync(process.execPath, [helper], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GH_TOKEN: '',
+          GITHUB_EVENT_NAME: name,
+          GITHUB_EVENT_PATH: event,
+          GITHUB_BASE_SHA: '',
+          GITHUB_HEAD_SHA: '',
+        },
+      });
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(JSON.parse(result.stdout), [
+        'docs/moved.md',
+        'source.js',
+      ]);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('planner includes every push commit, preserves file names, and widens past failed pushes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-diff-'));
   const git = (...args) =>

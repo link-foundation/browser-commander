@@ -1,6 +1,6 @@
 [
   {
-    "total_count": 3,
+    "total_count": 4,
     "jobs": [
       {
         "id": 145341859213,
@@ -161,11 +161,11 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859640",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890210/job/145341859640",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "cancelled",
         "created_at": "2026-12-04T20:28:10Z",
         "started_at": "2026-12-04T20:28:10Z",
-        "completed_at": null,
+        "completed_at": "2026-12-04T20:57:44Z",
         "name": "Safari (javascript)",
         "steps": [],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859640",
@@ -188,11 +188,11 @@
         "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
         "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341860051",
         "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890210/job/145341860051",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-04T20:28:10Z",
         "started_at": "2026-12-04T20:41:28Z",
-        "completed_at": null,
+        "completed_at": "2026-12-04T20:42:58Z",
         "name": "Safari (python)",
         "steps": [
           {
@@ -253,59 +253,67 @@
           },
           {
             "name": "Install Python dependencies",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 8,
             "started_at": "2026-12-04T20:41:37Z",
-            "completed_at": null
+            "completed_at": "2026-12-04T20:41:54Z"
           },
           {
             "name": "Exercise Python Safari commands",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 9,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:41:54Z",
+            "completed_at": "2026-12-04T20:42:51Z"
           },
           {
             "name": "Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "skipped",
             "number": 10,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:42:51Z",
+            "completed_at": "2026-12-04T20:42:51Z"
           },
           {
             "name": "Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "skipped",
             "number": 11,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:42:51Z",
+            "completed_at": "2026-12-04T20:42:51Z"
           },
           {
             "name": "Exercise Rust Safari commands",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "skipped",
             "number": 12,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:42:51Z",
+            "completed_at": "2026-12-04T20:42:51Z"
           },
           {
             "name": "Post Run actions/setup-python@v7",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 23,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:42:51Z",
+            "completed_at": "2026-12-04T20:42:51Z"
           },
           {
             "name": "Post Run actions/checkout@v7",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 24,
-            "started_at": null,
-            "completed_at": null
+            "started_at": "2026-12-04T20:42:51Z",
+            "completed_at": "2026-12-04T20:42:52Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T20:42:52Z",
+            "completed_at": "2026-12-04T20:42:55Z"
           }
         ],
         "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341860051",
@@ -316,6 +324,33 @@
         "runner_name": "GitHub Actions 1000338394",
         "runner_group_id": 0,
         "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145359039754,
+        "run_id": 47418890210,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418890210",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2BLtCg",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145359039754",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418890210/job/145359039754",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:57:44Z",
+        "started_at": "2026-12-04T20:57:44Z",
+        "completed_at": null,
+        "name": "Pipeline Status",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145359039754",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
       }
     ]
   }

@@ -109,7 +109,7 @@ def detect_changes() -> None:
         print("  (none)")
     else:
         for file in changed_files:
-            print(f"  {file}")
+            print(f"  {json.dumps(file)}")
     print()
 
     # Detect .py file changes in python/
@@ -147,7 +147,7 @@ def detect_changes() -> None:
         print("  (none)")
     else:
         for file in code_changed_files:
-            print(f"  {file}")
+            print(f"  {json.dumps(file)}")
     print()
 
     # Check if any code files changed (.py, .toml, .yml, .yaml)

@@ -1,0 +1,61 @@
+[
+  {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 145359031959,
+        "run_id": 47423829720,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47423829720",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2BLOlw",
+        "head_sha": "5ca0b3bbc96b047868ec8de99751f8d652e6953b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145359031959",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47423829720/job/145359031959",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:57:44Z",
+        "started_at": "2026-12-04T20:57:44Z",
+        "completed_at": null,
+        "name": "Detect Changes",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145359031959",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145359032358,
+        "run_id": 47423829720,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47423829720",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh2BLQJg",
+        "head_sha": "5ca0b3bbc96b047868ec8de99751f8d652e6953b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145359032358",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47423829720/job/145359032358",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:57:44Z",
+        "started_at": "2026-12-04T20:57:44Z",
+        "completed_at": null,
+        "name": "Release Preflight",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145359032358",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+]

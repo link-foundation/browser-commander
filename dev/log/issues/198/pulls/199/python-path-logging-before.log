@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_unusual_paths_remain_single_log_lines __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f15677e6190>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f1567833230>
+
+    def test_unusual_paths_remain_single_log_lines(
+        monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        filename = "python/src/name\n::notice title=untrusted::injected.py"
+        monkeypatch.setattr(MODULE, "get_changed_files", lambda: [filename])
+        monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+        MODULE.detect_changes()
+        output = capsys.readouterr().out
+        assert "py-changed=true" in output
+        assert "any-code-changed=true" in output
+>       assert "\n::notice" not in output
+E       AssertionError: assert '\n::notice' not in 'Detecting f...completed.\n'
+E         
+E         '\n::notice' is contained here:
+E           n/src/name
+E         ?  ^^^ ----
+E           ::notice title=untrusted::injected.py
+E         ? ++ ^^^
+E           ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+python/tests/unit/scripts/test_detect_code_changes.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED python/tests/unit/scripts/test_detect_code_changes.py::test_unusual_paths_remain_single_log_lines

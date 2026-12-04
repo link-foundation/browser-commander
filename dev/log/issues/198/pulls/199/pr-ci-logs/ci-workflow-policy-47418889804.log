@@ -1,0 +1,922 @@
+Check CI Workflow Policy	Set up job	﻿2026-12-04T20:37:51.5090144Z Current runner version: '2.338.2'
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5110883Z ##[group]Runner Image Provisioner
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5111594Z Hosted Compute Agent
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5112190Z Version: 20261111.635
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5112727Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5113315Z Build Date: 2026-11-11T01:49:01Z
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5113942Z Worker ID: {608c427c-3e17-467a-bca4-47758b1660d5}
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5114550Z Region: westus2
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5115122Z Cloud: Azure
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5115581Z ##[endgroup]
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5116612Z ##[group]Operating System
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5117197Z Ubuntu
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5117639Z 24.04.5
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5118123Z LTS
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5118581Z ##[endgroup]
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5119247Z ##[group]Runner Image
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5119787Z Image: ubuntu-24.04
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5120267Z Version: 20261129.29.1
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5121217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5122612Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5123449Z ##[endgroup]
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5124418Z ##[group]GITHUB_TOKEN Permissions
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5125975Z Contents: read
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5126486Z Metadata: read
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5127013Z ##[endgroup]
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5128626Z Secret source: Actions
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5129539Z Cache mode: write
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5130236Z Prepare workflow directory
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5430010Z Prepare all required actions
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.5483417Z Getting action download info
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.8915917Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:51.9740435Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Check CI Workflow Policy	Set up job	2026-12-04T20:37:52.3232535Z Complete job name: Check CI Workflow Policy
+Check CI Workflow Policy	Run actions/checkout@v7	﻿2026-12-04T20:37:52.3884100Z ##[group]Run actions/checkout@v7
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3884780Z with:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3885264Z   persist-credentials: false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3885739Z   repository: link-foundation/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3889039Z   token: ***
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3889412Z   ssh-strict: true
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3889764Z   ssh-user: git
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3890098Z   clean: true
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3890454Z   sparse-checkout-cone-mode: true
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3890865Z   fetch-depth: 1
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3891207Z   fetch-tags: false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3891553Z   show-progress: true
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3891911Z   lfs: false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3892237Z   submodules: false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3892591Z   set-safe-directory: true
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3892985Z   allow-unsafe-pr-checkout: false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3893704Z env:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3894192Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3894583Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3895012Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.3895426Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5740275Z Syncing repository: link-foundation/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5742178Z ##[group]Getting Git version info
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5742999Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5744321Z [command]/usr/bin/git version
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5791980Z git version 2.56.1
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5810489Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5830349Z Temporarily overriding HOME='/home/runner/work/_temp/c2184d61-f564-4ee9-bb8e-6aa2dde94984' before making global git config changes
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5832474Z Adding repository directory to the temporary git global config as a safe directory
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5834658Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5883021Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5886370Z ##[group]Determining repository object format
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5887946Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5889223Z ##[group]Initializing the repository
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.5892654Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6010016Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6050209Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6095116Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6096331Z ##[group]Disabling automatic garbage collection
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6097604Z [command]/usr/bin/git config --local gc.auto 0
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6155174Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6156335Z ##[group]Setting up auth
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6157603Z Removing SSH command configuration
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6172573Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6264029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6553114Z Removing HTTP extra header
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6558639Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6602959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6811520Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6815624Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.6852257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7055999Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7097725Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7136215Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7175404Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7213296Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7248730Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7250134Z ##[group]Fetching the repository
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:52.7255085Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6281224Z From https://github.com/link-foundation/browser-commander
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6282560Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6286370Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6287956Z ##[group]Determining the checkout info
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6290038Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6291111Z [command]/usr/bin/git sparse-checkout disable
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6373734Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6413934Z ##[group]Checking out the ref
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.6414930Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8975315Z Note: switching to 'refs/remotes/pull/199/merge'.
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8976556Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8977457Z You are in 'detached HEAD' state. You can look around, make experimental
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8979249Z changes and commit them, and you can discard any commits you make in this
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8980829Z state without impacting any branches by switching back to a branch.
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8981824Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8982500Z If you want to create a new branch to retain commits you create, you may
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8984079Z do so (now or later) by using -c with the switch command. Example:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8984991Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8985594Z   git switch -c <new-branch-name>
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8986234Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8986702Z Or undo this operation with:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8987338Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8987736Z   git switch -
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8988337Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8989266Z Turn off this advice by setting config variable advice.detachedHead to false
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8990536Z 
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.8991785Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9012774Z ##[endgroup]
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9061289Z [command]/usr/bin/git log -1 --format=%H
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9093250Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9102199Z ##[group]Removing auth
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9103650Z Removing SSH command configuration
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9105632Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9145031Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9351072Z Removing HTTP extra header
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9353371Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9390300Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9593350Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9595688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9628716Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9631826Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9633915Z includeif.gitdir:/github/workspace/.git.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9635814Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9639946Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9673172Z /home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9683081Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-12a89261\-a8a4\-4aad\-a647\-d461ad507538\.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9728759Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9757782Z /home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9766994Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-12a89261\-a8a4\-4aad\-a647\-d461ad507538\.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9803304Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9835277Z /github/runner_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9842088Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-12a89261\-a8a4\-4aad\-a647\-d461ad507538\.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9884534Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9914185Z /github/runner_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9921743Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-12a89261\-a8a4\-4aad\-a647\-d461ad507538\.config
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:54.9960588Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:55.0164500Z Removing credentials config '/home/runner/work/_temp/git-credentials-12a89261-a8a4-4aad-a647-d461ad507538.config'
+Check CI Workflow Policy	Run actions/checkout@v7	2026-12-04T20:37:55.0172713Z ##[endgroup]
+Check CI Workflow Policy	Setup Node.js	﻿2026-12-04T20:37:55.0590904Z ##[group]Run actions/setup-node@v7
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0591906Z with:
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0592645Z   node-version: 24.x
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0593476Z   check-latest: false
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0594316Z   allow-alpha: false
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0601863Z   token: ***
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0602681Z   package-manager-cache: true
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0603587Z env:
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0604307Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0605179Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0606214Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.0607077Z ##[endgroup]
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.1663373Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.2170070Z ##[group]Environment details
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.4892761Z node: v24.22.3
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.4893182Z npm: 11.19.1
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.4893467Z yarn: 1.22.22
+Check CI Workflow Policy	Setup Node.js	2026-12-04T20:37:55.4894138Z ##[endgroup]
+Check CI Workflow Policy	Check workflows	﻿2026-12-04T20:37:55.5028121Z ##[group]Run node scripts/check-ci-workflows.mjs
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5028570Z ^[[36;1mnode scripts/check-ci-workflows.mjs^[[0m
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5075989Z shell: /usr/bin/bash -e {0}
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5076261Z env:
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5076467Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5076705Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5076968Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5077195Z ##[endgroup]
+Check CI Workflow Policy	Check workflows	2026-12-04T20:37:55.5585504Z CI workflow policy passed for 11 workflow(s).
+Check CI Workflow Policy	Post Setup Node.js	﻿2026-12-04T20:37:55.5717036Z Post job cleanup.
+Check CI Workflow Policy	Post Run actions/checkout@v7	﻿2026-12-04T20:37:55.6777236Z Post job cleanup.
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7490050Z [command]/usr/bin/git version
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7527423Z git version 2.56.1
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7557007Z Temporarily overriding HOME='/home/runner/work/_temp/f1d57732-3fad-4915-91c4-3b53f1ccdd8a' before making global git config changes
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7558471Z Adding repository directory to the temporary git global config as a safe directory
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7561363Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7591283Z Removing SSH command configuration
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7597124Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7628603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7858075Z Removing HTTP extra header
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7859510Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.7883289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.8130261Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.8140348Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	Post Run actions/checkout@v7	2026-12-04T20:37:55.8146835Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	Complete job	﻿2026-12-04T20:37:55.8558800Z Cleaning up orphan processes
+actionlint	Set up job	﻿2026-12-04T20:39:33.0816591Z Current runner version: '2.338.2'
+actionlint	Set up job	2026-12-04T20:39:33.0838394Z ##[group]Runner Image Provisioner
+actionlint	Set up job	2026-12-04T20:39:33.0838992Z Hosted Compute Agent
+actionlint	Set up job	2026-12-04T20:39:33.0839387Z Version: 20261111.635
+actionlint	Set up job	2026-12-04T20:39:33.0839826Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+actionlint	Set up job	2026-12-04T20:39:33.0840268Z Build Date: 2026-11-11T01:49:01Z
+actionlint	Set up job	2026-12-04T20:39:33.0840707Z Worker ID: {14ebacb3-5862-48d2-bc64-af299b28df57}
+actionlint	Set up job	2026-12-04T20:39:33.0841182Z Region: centralus
+actionlint	Set up job	2026-12-04T20:39:33.0841550Z Cloud: Azure
+actionlint	Set up job	2026-12-04T20:39:33.0841933Z ##[endgroup]
+actionlint	Set up job	2026-12-04T20:39:33.0842753Z ##[group]Operating System
+actionlint	Set up job	2026-12-04T20:39:33.0843160Z Ubuntu
+actionlint	Set up job	2026-12-04T20:39:33.0843714Z 24.04.5
+actionlint	Set up job	2026-12-04T20:39:33.0844074Z LTS
+actionlint	Set up job	2026-12-04T20:39:33.0844434Z ##[endgroup]
+actionlint	Set up job	2026-12-04T20:39:33.0844776Z ##[group]Runner Image
+actionlint	Set up job	2026-12-04T20:39:33.0845191Z Image: ubuntu-24.04
+actionlint	Set up job	2026-12-04T20:39:33.0845563Z Version: 20261129.29.1
+actionlint	Set up job	2026-12-04T20:39:33.0846213Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+actionlint	Set up job	2026-12-04T20:39:33.0847285Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+actionlint	Set up job	2026-12-04T20:39:33.0847918Z ##[endgroup]
+actionlint	Set up job	2026-12-04T20:39:33.0848635Z ##[group]GITHUB_TOKEN Permissions
+actionlint	Set up job	2026-12-04T20:39:33.0849951Z Contents: read
+actionlint	Set up job	2026-12-04T20:39:33.0850327Z Metadata: read
+actionlint	Set up job	2026-12-04T20:39:33.0850677Z ##[endgroup]
+actionlint	Set up job	2026-12-04T20:39:33.0852151Z Secret source: Actions
+actionlint	Set up job	2026-12-04T20:39:33.0852769Z Cache mode: write
+actionlint	Set up job	2026-12-04T20:39:33.0853250Z Prepare workflow directory
+actionlint	Set up job	2026-12-04T20:39:33.1141269Z Prepare all required actions
+actionlint	Set up job	2026-12-04T20:39:33.1190156Z Getting action download info
+actionlint	Set up job	2026-12-04T20:39:33.3526876Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+actionlint	Set up job	2026-12-04T20:39:33.4932917Z Complete job name: actionlint
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	﻿2026-12-04T20:39:33.5314489Z ##[group]Pull down action image 'rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667'
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:33.5353274Z ##[command]/usr/bin/docker pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:33.9833686Z docker.io/rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667: Pulling from rhysd/actionlint
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.1358263Z 589002ba0eae: Pulling fs layer
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.1359045Z c09af8888d6a: Pulling fs layer
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.1359379Z 4ccd7d76ca98: Pulling fs layer
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.1359836Z b6b4b7b0e257: Pulling fs layer
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.1360143Z b6b4b7b0e257: Waiting
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3669782Z 589002ba0eae: Verifying Checksum
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3670690Z 589002ba0eae: Download complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3806091Z c09af8888d6a: Verifying Checksum
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3806836Z c09af8888d6a: Download complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3896597Z 4ccd7d76ca98: Verifying Checksum
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.3897592Z 4ccd7d76ca98: Download complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.4396455Z 589002ba0eae: Pull complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.5938446Z b6b4b7b0e257: Verifying Checksum
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.5939098Z b6b4b7b0e257: Download complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.6409984Z c09af8888d6a: Pull complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:34.8008325Z 4ccd7d76ca98: Pull complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:35.3844044Z b6b4b7b0e257: Pull complete
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:35.3877231Z Digest: sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:35.3883061Z Status: Downloaded newer image for rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:35.3890372Z docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:35.3910941Z ##[endgroup]
+actionlint	Run actions/checkout@v7	﻿2026-12-04T20:39:35.4105145Z ##[group]Run actions/checkout@v7
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4105485Z with:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4105654Z   persist-credentials: false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4105859Z   repository: link-foundation/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4107373Z   token: ***
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4107518Z   ssh-strict: true
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4107966Z   ssh-user: git
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108127Z   clean: true
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108319Z   sparse-checkout-cone-mode: true
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108499Z   fetch-depth: 1
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108664Z   fetch-tags: false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108815Z   show-progress: true
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4108962Z   lfs: false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109102Z   submodules: false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109251Z   set-safe-directory: true
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109427Z   allow-unsafe-pr-checkout: false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109682Z env:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109819Z   GIT_CONFIG_COUNT: 1
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4109982Z   GIT_CONFIG_KEY_0: init.defaultBranch
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4110163Z   GIT_CONFIG_VALUE_0: main
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.4110356Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.5940272Z Syncing repository: link-foundation/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.5941903Z ##[group]Getting Git version info
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.5942244Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.5942697Z [command]/usr/bin/git version
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6000210Z git version 2.56.1
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6016786Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6028781Z Temporarily overriding HOME='/home/runner/work/_temp/f1d98faa-b498-4d68-ab90-86fedd8fa26c' before making global git config changes
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6029562Z Adding repository directory to the temporary git global config as a safe directory
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6033931Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6076801Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6079836Z ##[group]Determining repository object format
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6080968Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6081356Z ##[group]Initializing the repository
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6085165Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6175440Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6183372Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6227798Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6228311Z ##[group]Disabling automatic garbage collection
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6230520Z [command]/usr/bin/git config --local gc.auto 0
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6265880Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6266337Z ##[group]Setting up auth
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6266832Z Removing SSH command configuration
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6273901Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6324083Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6621264Z Removing HTTP extra header
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6625940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6668693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6866675Z Removing includeIf entries pointing to credentials config files
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6871273Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.6909410Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7103945Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7145434Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7180845Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7216444Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7253076Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7286872Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7287291Z ##[group]Fetching the repository
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:35.7291630Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8944663Z From https://github.com/link-foundation/browser-commander
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8945215Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8946948Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8947300Z ##[group]Determining the checkout info
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8947661Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.8952301Z [command]/usr/bin/git sparse-checkout disable
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.9015162Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.9053266Z ##[group]Checking out the ref
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:37.9056481Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1351624Z Note: switching to 'refs/remotes/pull/199/merge'.
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1352037Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1352248Z You are in 'detached HEAD' state. You can look around, make experimental
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1352660Z changes and commit them, and you can discard any commits you make in this
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1353076Z state without impacting any branches by switching back to a branch.
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1353305Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1353739Z If you want to create a new branch to retain commits you create, you may
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354129Z do so (now or later) by using -c with the switch command. Example:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354342Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354521Z   git switch -c <new-branch-name>
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354668Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354765Z Or undo this operation with:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354901Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1354980Z   git switch -
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1355175Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1355589Z Turn off this advice by setting config variable advice.detachedHead to false
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1355845Z 
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1356157Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1380461Z ##[endgroup]
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1432947Z [command]/usr/bin/git log -1 --format=%H
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1467770Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1475708Z ##[group]Removing auth
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1475982Z Removing SSH command configuration
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1478971Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1516707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1714642Z Removing HTTP extra header
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1717553Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1754920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1945373Z Removing includeIf entries pointing to credentials config files
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1947970Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1983114Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1983778Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1984212Z includeif.gitdir:/github/workspace/.git.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1984532Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.1991026Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2021752Z /home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2030742Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e31dc4ea\-6e69\-4f4d\-9152\-b3cce8f4c5f6\.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2075520Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2105797Z /home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2111962Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e31dc4ea\-6e69\-4f4d\-9152\-b3cce8f4c5f6\.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2149692Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2182181Z /github/runner_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2187173Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e31dc4ea\-6e69\-4f4d\-9152\-b3cce8f4c5f6\.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2226816Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2257707Z /github/runner_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2263398Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e31dc4ea\-6e69\-4f4d\-9152\-b3cce8f4c5f6\.config
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2302487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2494750Z Removing credentials config '/home/runner/work/_temp/git-credentials-e31dc4ea-6e69-4f4d-9152-b3cce8f4c5f6.config'
+actionlint	Run actions/checkout@v7	2026-12-04T20:39:38.2502691Z ##[endgroup]
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	﻿2026-12-04T20:39:38.2658027Z ##[group]Run docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2658360Z with:
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2658505Z   args: -color
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2658616Z env:
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2722384Z   GIT_CONFIG_COUNT: 1
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2722548Z   GIT_CONFIG_KEY_0: init.defaultBranch
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2722702Z   GIT_CONFIG_VALUE_0: main
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2722828Z ##[endgroup]
+actionlint	Run rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667	2026-12-04T20:39:38.2791672Z ##[command]/usr/bin/docker run --name rhysdactionlint1712sha256b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667_d498b8 --label 760963 --workdir /github/workspace --rm -e "GIT_CONFIG_COUNT" -e "GIT_CONFIG_KEY_0" -e "GIT_CONFIG_VALUE_0" -e "INPUT_ARGS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/browser-commander/browser-commander":"/github/workspace" rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+actionlint	Post Run actions/checkout@v7	﻿2026-12-04T20:39:39.5045960Z Post job cleanup.
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5661959Z [command]/usr/bin/git version
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5700095Z git version 2.56.1
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5725262Z Temporarily overriding HOME='/home/runner/work/_temp/43c5d3cd-5b1c-4d83-a301-aac4e8439c3d' before making global git config changes
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5725887Z Adding repository directory to the temporary git global config as a safe directory
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5728817Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5761409Z Removing SSH command configuration
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5766388Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.5822201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6037411Z Removing HTTP extra header
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6041586Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6076844Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6289932Z Removing includeIf entries pointing to credentials config files
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6295100Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	Post Run actions/checkout@v7	2026-12-04T20:39:39.6339165Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	Complete job	﻿2026-12-04T20:39:39.6670938Z Cleaning up orphan processes
+zizmor	Set up job	﻿2026-12-04T20:39:24.9753870Z Current runner version: '2.338.2'
+zizmor	Set up job	2026-12-04T20:39:24.9769614Z ##[group]Runner Image Provisioner
+zizmor	Set up job	2026-12-04T20:39:24.9770200Z Hosted Compute Agent
+zizmor	Set up job	2026-12-04T20:39:24.9770573Z Version: 20261111.635
+zizmor	Set up job	2026-12-04T20:39:24.9770954Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+zizmor	Set up job	2026-12-04T20:39:24.9771459Z Build Date: 2026-11-11T01:49:01Z
+zizmor	Set up job	2026-12-04T20:39:24.9771878Z Worker ID: {55e6c6fa-492b-42b9-b0f3-fdeed7f9d5c6}
+zizmor	Set up job	2026-12-04T20:39:24.9772300Z Region: southcentralus
+zizmor	Set up job	2026-12-04T20:39:24.9772701Z Cloud: Azure
+zizmor	Set up job	2026-12-04T20:39:24.9773065Z ##[endgroup]
+zizmor	Set up job	2026-12-04T20:39:24.9773893Z ##[group]Operating System
+zizmor	Set up job	2026-12-04T20:39:24.9774263Z Ubuntu
+zizmor	Set up job	2026-12-04T20:39:24.9774572Z 24.04.5
+zizmor	Set up job	2026-12-04T20:39:24.9774930Z LTS
+zizmor	Set up job	2026-12-04T20:39:24.9775250Z ##[endgroup]
+zizmor	Set up job	2026-12-04T20:39:24.9775606Z ##[group]Runner Image
+zizmor	Set up job	2026-12-04T20:39:24.9776006Z Image: ubuntu-24.04
+zizmor	Set up job	2026-12-04T20:39:24.9776354Z Version: 20261129.29.1
+zizmor	Set up job	2026-12-04T20:39:24.9776986Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+zizmor	Set up job	2026-12-04T20:39:24.9778302Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+zizmor	Set up job	2026-12-04T20:39:24.9778875Z ##[endgroup]
+zizmor	Set up job	2026-12-04T20:39:24.9779563Z ##[group]GITHUB_TOKEN Permissions
+zizmor	Set up job	2026-12-04T20:39:24.9780890Z Contents: read
+zizmor	Set up job	2026-12-04T20:39:24.9781265Z Metadata: read
+zizmor	Set up job	2026-12-04T20:39:24.9781699Z ##[endgroup]
+zizmor	Set up job	2026-12-04T20:39:24.9782943Z Secret source: Actions
+zizmor	Set up job	2026-12-04T20:39:24.9783527Z Cache mode: write
+zizmor	Set up job	2026-12-04T20:39:24.9784041Z Prepare workflow directory
+zizmor	Set up job	2026-12-04T20:39:25.0013337Z Prepare all required actions
+zizmor	Set up job	2026-12-04T20:39:25.0058558Z Getting action download info
+zizmor	Set up job	2026-12-04T20:39:25.2576446Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+zizmor	Set up job	2026-12-04T20:39:25.3855395Z Download action repository 'zizmorcore/zizmor-action@v0.6.4' (SHA:cc914d7f3750a2d13d75c7f184a1060aa0e9d482)
+zizmor	Set up job	2026-12-04T20:39:25.6786567Z Getting action download info
+zizmor	Set up job	2026-12-04T20:39:25.7766162Z Download action repository 'github/codeql-action@cdf488f595d80d6e07e03d4674febd5ab45fa938' (SHA:cdf488f595d80d6e07e03d4674febd5ab45fa938)
+zizmor	Set up job	2026-12-04T20:39:26.3589785Z Complete job name: zizmor
+zizmor	Run actions/checkout@v7	﻿2026-12-04T20:39:26.4177743Z ##[group]Run actions/checkout@v7
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4178742Z with:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4179279Z   persist-credentials: false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4179979Z   repository: link-foundation/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4185897Z   token: ***
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4186438Z   ssh-strict: true
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4186977Z   ssh-user: git
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4187538Z   clean: true
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4188249Z   sparse-checkout-cone-mode: true
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4188902Z   fetch-depth: 1
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4189436Z   fetch-tags: false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4189987Z   show-progress: true
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4190542Z   lfs: false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4191056Z   submodules: false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4191641Z   set-safe-directory: true
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4192275Z   allow-unsafe-pr-checkout: false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4193124Z env:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4193616Z   GIT_CONFIG_COUNT: 1
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4194213Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4194888Z   GIT_CONFIG_VALUE_0: main
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.4195514Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6154618Z Syncing repository: link-foundation/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6156734Z ##[group]Getting Git version info
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6157695Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6159308Z [command]/usr/bin/git version
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6224866Z git version 2.56.1
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6239554Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6250306Z Temporarily overriding HOME='/home/runner/work/_temp/04ffc5da-495a-4cd3-93f1-5e65999a42c1' before making global git config changes
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6252913Z Adding repository directory to the temporary git global config as a safe directory
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6255228Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6296579Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6301068Z ##[group]Determining repository object format
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6302814Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6304190Z ##[group]Initializing the repository
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6306476Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6414924Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6423827Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6487453Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6489024Z ##[group]Disabling automatic garbage collection
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6490264Z [command]/usr/bin/git config --local gc.auto 0
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6529616Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6530982Z ##[group]Setting up auth
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6531932Z Removing SSH command configuration
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6533710Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6569249Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6882168Z Removing HTTP extra header
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6887532Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.6927105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7121161Z Removing includeIf entries pointing to credentials config files
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7122916Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7159953Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7359905Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7407184Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7449461Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7487962Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7526603Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7563323Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7564657Z ##[group]Fetching the repository
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:26.7568962Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7175878Z From https://github.com/link-foundation/browser-commander
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7176627Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7179548Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7179989Z ##[group]Determining the checkout info
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7180434Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7185035Z [command]/usr/bin/git sparse-checkout disable
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7244572Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7282641Z ##[group]Checking out the ref
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.7285755Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9614309Z Note: switching to 'refs/remotes/pull/199/merge'.
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9614788Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9614983Z You are in 'detached HEAD' state. You can look around, make experimental
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9615352Z changes and commit them, and you can discard any commits you make in this
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9615630Z state without impacting any branches by switching back to a branch.
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9615785Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9615941Z If you want to create a new branch to retain commits you create, you may
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616211Z do so (now or later) by using -c with the switch command. Example:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616359Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616432Z   git switch -c <new-branch-name>
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616540Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616609Z Or undo this operation with:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616718Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616771Z   git switch -
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9616893Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9617293Z Turn off this advice by setting config variable advice.detachedHead to false
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9617506Z 
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9618097Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9654785Z ##[endgroup]
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9707246Z [command]/usr/bin/git log -1 --format=%H
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9740883Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9748164Z ##[group]Removing auth
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9748443Z Removing SSH command configuration
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9751180Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9788131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9984917Z Removing HTTP extra header
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:28.9988248Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0024675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0216647Z Removing includeIf entries pointing to credentials config files
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0218839Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0252116Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0252681Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0253116Z includeif.gitdir:/github/workspace/.git.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0253335Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0258065Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0291604Z /home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0299832Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9c574a76\-592f\-4685\-8efa\-1fbdaef7183e\.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0346262Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0377272Z /home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0384199Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9c574a76\-592f\-4685\-8efa\-1fbdaef7183e\.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0423195Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0457435Z /github/runner_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0462500Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9c574a76\-592f\-4685\-8efa\-1fbdaef7183e\.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0501670Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0532769Z /github/runner_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0539100Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9c574a76\-592f\-4685\-8efa\-1fbdaef7183e\.config
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0579527Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0783676Z Removing credentials config '/home/runner/work/_temp/git-credentials-9c574a76-592f-4685-8efa-1fbdaef7183e.config'
+zizmor	Run actions/checkout@v7	2026-12-04T20:39:29.0792735Z ##[endgroup]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	﻿2026-12-04T20:39:29.1007559Z ##[group]Run zizmorcore/zizmor-action@v0.6.4
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1007749Z with:
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008144Z   advanced-security: false
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008297Z   annotations: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008420Z   config: .github/zizmor.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008557Z   inputs: .github/workflows
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008690Z   min-confidence: low
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008808Z   version: 1.30.1
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1008923Z   collect: default
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1009036Z   online-audits: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1009158Z   persona: regular
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1010419Z   token: ***
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1010529Z   color: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1010646Z   fail-on-no-inputs: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1010773Z env:
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1010879Z   GIT_CONFIG_COUNT: 1
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1011020Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1011176Z   GIT_CONFIG_VALUE_0: main
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1011304Z ##[endgroup]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1050428Z ##[start-action display=Run zizmor;id=__zizmorcore_zizmor-action.run-zizmor]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1080266Z ##[group]Run "${GITHUB_ACTION_PATH}/action.sh"
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1080522Z ^[[36;1m"${GITHUB_ACTION_PATH}/action.sh"^[[0m
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1118704Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1118908Z env:
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119019Z   GIT_CONFIG_COUNT: 1
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119150Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119301Z   GIT_CONFIG_VALUE_0: main
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119436Z   GHA_ZIZMOR_INPUTS: .github/workflows
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119583Z   GHA_ZIZMOR_COLLECT: default
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119718Z   GHA_ZIZMOR_ONLINE_AUDITS: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119856Z   GHA_ZIZMOR_PERSONA: regular
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1119991Z   GHA_ZIZMOR_MIN_SEVERITY: 
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1120138Z   GHA_ZIZMOR_MIN_CONFIDENCE: low
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1120276Z   GHA_ZIZMOR_VERSION: 1.30.1
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1121622Z   GHA_ZIZMOR_TOKEN: ***
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1121763Z   GHA_ZIZMOR_ADVANCED_SECURITY: false
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1121918Z   GHA_ZIZMOR_COLOR: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1122049Z   GHA_ZIZMOR_ANNOTATIONS: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1122194Z   GHA_ZIZMOR_CONFIG: .github/zizmor.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1122349Z   GHA_ZIZMOR_FAIL_ON_NO_INPUTS: true
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1122499Z ##[endgroup]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.1209302Z ##[group]Pulling zizmor image
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.7407442Z ghcr.io/zizmorcore/zizmor@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101: Pulling from zizmorcore/zizmor
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9874112Z 60bbc66affbe: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9874373Z 38dd630df65a: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9874591Z 392fc32e63fc: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9874732Z cdb5af441f92: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9874870Z 0e3a84f7427f: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9875302Z b10d4a946640: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9875437Z ed4725379a22: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9875635Z bc0f2d8a7aba: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9875847Z 8900cb4f88ab: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9875995Z cdea145aa115: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9876316Z b3ca4e6573bf: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9876756Z 0fa1472e71e2: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9877128Z 4f4fb700ef54: Pulling fs layer
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9877337Z 8900cb4f88ab: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9877520Z cdb5af441f92: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9877698Z cdea145aa115: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878016Z 0e3a84f7427f: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878186Z ed4725379a22: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878363Z b10d4a946640: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878538Z bc0f2d8a7aba: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878713Z b3ca4e6573bf: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:29.9878885Z 0fa1472e71e2: Waiting
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.2301742Z 392fc32e63fc: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.2302028Z 392fc32e63fc: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.2622274Z 38dd630df65a: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.2742952Z 60bbc66affbe: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.2743325Z 60bbc66affbe: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.3073525Z 60bbc66affbe: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4551519Z cdb5af441f92: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4551873Z cdb5af441f92: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4694031Z 0e3a84f7427f: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4694895Z 0e3a84f7427f: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4944876Z b10d4a946640: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.4945263Z b10d4a946640: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.7182678Z bc0f2d8a7aba: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.7182975Z bc0f2d8a7aba: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.7185343Z ed4725379a22: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.7185730Z ed4725379a22: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.8079326Z 8900cb4f88ab: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.8079583Z 8900cb4f88ab: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.9579441Z cdea145aa115: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.9579702Z cdea145aa115: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.9579922Z b3ca4e6573bf: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.9580133Z b3ca4e6573bf: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:30.9879770Z 38dd630df65a: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:31.2125272Z 4f4fb700ef54: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:31.2125617Z 4f4fb700ef54: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:31.2205283Z 0fa1472e71e2: Verifying Checksum
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:31.2205496Z 0fa1472e71e2: Download complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.2999518Z 392fc32e63fc: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3123018Z cdb5af441f92: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3450567Z 0e3a84f7427f: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3558935Z b10d4a946640: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3663426Z ed4725379a22: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3742944Z bc0f2d8a7aba: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3897542Z 8900cb4f88ab: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.3984142Z cdea145aa115: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.4467069Z b3ca4e6573bf: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7009163Z 0fa1472e71e2: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7114523Z 4f4fb700ef54: Pull complete
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7153372Z Digest: sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7159881Z Status: Downloaded newer image for ghcr.io/zizmorcore/zizmor@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7166106Z ghcr.io/zizmorcore/zizmor:1.30.1@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.7183994Z ##[endgroup]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:32.8597294Z ^[[32m INFO^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 zizmor v1.30.1
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:33.4603674Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/ci-policy.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:34.0880041Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/docs.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:34.0890996Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/feature-parity.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:34.2909765Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/js.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:34.5935822Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/links.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:34.8067339Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/parity.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:35.2173489Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/python.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:35.2201030Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/quality.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:35.6726080Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/rust.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:35.8814636Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/safari.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:36.2152421Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/security.yml
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:36.2961329Z ##[end-action id=__zizmorcore_zizmor-action.run-zizmor;outcome=success;conclusion=success;duration_ms=7191]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:36.2965860Z ##[start-action display=Upload SARIF file to GitHub Advanced Security;id=__zizmorcore_zizmor-action.__github_codeql-action]
+zizmor	Run zizmorcore/zizmor-action@v0.6.4	2026-12-04T20:39:36.2978664Z ##[end-action id=__zizmorcore_zizmor-action.__github_codeql-action;outcome=skipped;conclusion=skipped;duration_ms=0]
+zizmor	Audit for pedantic-only high-severity findings	﻿2026-12-04T20:39:36.3020718Z ##[group]Run pipx run zizmor==1.30.1 --config .github/zizmor.yml \
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3021005Z ^[[36;1mpipx run zizmor==1.30.1 --config .github/zizmor.yml \^[[0m
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3021266Z ^[[36;1m  --persona pedantic --min-severity high --min-confidence high \^[[0m
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3021484Z ^[[36;1m  .github/workflows^[[0m
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057012Z shell: /usr/bin/bash -e {0}
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057151Z env:
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057260Z   GIT_CONFIG_COUNT: 1
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057420Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057572Z   GIT_CONFIG_VALUE_0: main
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.3057703Z ##[endgroup]
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.4450308Z creating virtual environment...
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:36.5223815Z installing zizmor from spec 'zizmor==1.30.1'...
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.3921233Z ^[[32m INFO^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 zizmor v1.30.1
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4320654Z ^[[33m WARN^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see https://docs.zizmor.sh/usage/#operating-modes for details
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4326978Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/ci-policy.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4333015Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/docs.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4334938Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/feature-parity.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4356545Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/js.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4360527Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/links.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4387661Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/parity.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4412344Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/python.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4417038Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/quality.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4450226Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/rust.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4454184Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/safari.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4459720Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/security.yml
+zizmor	Audit for pedantic-only high-severity findings	2026-12-04T20:39:37.4460574Z ^[[32mNo findings to report. Good job!^[[39m (^[[1m^[[93m40^[[39m ignored, ^[[93m14^[[39m suppressed^[[0m)
+zizmor	Post Run zizmorcore/zizmor-action@v0.6.4	﻿2026-12-04T20:39:37.4597215Z Post job cleanup.
+zizmor	Post Run actions/checkout@v7	﻿2026-12-04T20:39:37.4641425Z Post job cleanup.
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5235104Z [command]/usr/bin/git version
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5269600Z git version 2.56.1
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5292892Z Temporarily overriding HOME='/home/runner/work/_temp/77c841cb-5ba2-4b45-8692-2f656e2812e9' before making global git config changes
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5293579Z Adding repository directory to the temporary git global config as a safe directory
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5296592Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5324357Z Removing SSH command configuration
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5328750Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5357749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5563752Z Removing HTTP extra header
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5568855Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5610728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5807133Z Removing includeIf entries pointing to credentials config files
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5815134Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	Post Run actions/checkout@v7	2026-12-04T20:39:37.5859614Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	Complete job	﻿2026-12-04T20:39:37.6181966Z Cleaning up orphan processes
+Pipeline Status	Set up job	﻿2026-12-04T20:52:01.2072682Z Current runner version: '2.338.2'
+Pipeline Status	Set up job	2026-12-04T20:52:01.2100593Z ##[group]Runner Image Provisioner
+Pipeline Status	Set up job	2026-12-04T20:52:01.2101452Z Hosted Compute Agent
+Pipeline Status	Set up job	2026-12-04T20:52:01.2102147Z Version: 20261111.635
+Pipeline Status	Set up job	2026-12-04T20:52:01.2102759Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	Set up job	2026-12-04T20:52:01.2103521Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	Set up job	2026-12-04T20:52:01.2104243Z Worker ID: {b877f9cb-002b-4417-8edb-bbcbb754bd81}
+Pipeline Status	Set up job	2026-12-04T20:52:01.2104944Z Region: us-east-1
+Pipeline Status	Set up job	2026-12-04T20:52:01.2105527Z Cloud: AWS
+Pipeline Status	Set up job	2026-12-04T20:52:01.2106032Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:52:01.2107494Z ##[group]Operating System
+Pipeline Status	Set up job	2026-12-04T20:52:01.2108121Z Ubuntu
+Pipeline Status	Set up job	2026-12-04T20:52:01.2108626Z 24.04.5
+Pipeline Status	Set up job	2026-12-04T20:52:01.2109337Z LTS
+Pipeline Status	Set up job	2026-12-04T20:52:01.2109867Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:52:01.2110433Z ##[group]Runner Image
+Pipeline Status	Set up job	2026-12-04T20:52:01.2111045Z Image: ubuntu-24.04
+Pipeline Status	Set up job	2026-12-04T20:52:01.2111603Z Version: 20261129.29.1
+Pipeline Status	Set up job	2026-12-04T20:52:01.2112715Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	Set up job	2026-12-04T20:52:01.2114645Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Pipeline Status	Set up job	2026-12-04T20:52:01.2115616Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:52:01.2116708Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	Set up job	2026-12-04T20:52:01.2119286Z Contents: read
+Pipeline Status	Set up job	2026-12-04T20:52:01.2119944Z Metadata: read
+Pipeline Status	Set up job	2026-12-04T20:52:01.2120503Z ##[endgroup]
+Pipeline Status	Set up job	2026-12-04T20:52:01.2122765Z Secret source: Actions
+Pipeline Status	Set up job	2026-12-04T20:52:01.2123756Z Cache mode: write
+Pipeline Status	Set up job	2026-12-04T20:52:01.2124636Z Prepare workflow directory
+Pipeline Status	Set up job	2026-12-04T20:52:01.2517389Z Prepare all required actions
+Pipeline Status	Set up job	2026-12-04T20:52:01.2593457Z Getting action download info
+Pipeline Status	Set up job	2026-12-04T20:52:01.4167679Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Pipeline Status	Set up job	2026-12-04T20:52:02.5397436Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+Pipeline Status	Set up job	2026-12-04T20:52:02.8318949Z Complete job name: Pipeline Status
+Pipeline Status	Run actions/checkout@v7	﻿2026-12-04T20:52:02.9057987Z ##[group]Run actions/checkout@v7
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9059454Z with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9060295Z   persist-credentials: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9061249Z   repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9068027Z   token: ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9068769Z   ssh-strict: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9069714Z   ssh-user: git
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9070493Z   clean: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9071242Z   sparse-checkout-cone-mode: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9072125Z   fetch-depth: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9072959Z   fetch-tags: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9073734Z   show-progress: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9074533Z   lfs: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9075251Z   submodules: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9076013Z   set-safe-directory: true
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9076898Z   allow-unsafe-pr-checkout: false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9077988Z env:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9078687Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9079634Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9080591Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:02.9081549Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.7766552Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.7767857Z ##[group]Getting Git version info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.7768215Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.7768708Z [command]/usr/bin/git version
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9728404Z git version 2.56.1
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9745424Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9753930Z Temporarily overriding HOME='/home/runner/work/_temp/70078ea2-98bd-4697-8ea1-1de8e1ae0406' before making global git config changes
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9754809Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9758783Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9800864Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9803338Z ##[group]Determining repository object format
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9804595Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9805092Z ##[group]Initializing the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:04.9808391Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0236986Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0246119Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0294136Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0294583Z ##[group]Disabling automatic garbage collection
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0296564Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0321106Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0321580Z ##[group]Setting up auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0321941Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0325502Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.0352682Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2672355Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2677659Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2710918Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2859270Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2864317Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.2890316Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3037271Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3068384Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3093812Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3120108Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3140805Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3161842Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3162237Z ##[group]Fetching the repository
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:05.3167626Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3085472Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3086243Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3089527Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3090113Z ##[group]Determining the checkout info
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3090556Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3094225Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3150953Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3173824Z ##[group]Checking out the ref
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.3177143Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5655379Z Note: switching to 'refs/remotes/pull/199/merge'.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5656065Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5656226Z You are in 'detached HEAD' state. You can look around, make experimental
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5656610Z changes and commit them, and you can discard any commits you make in this
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5656947Z state without impacting any branches by switching back to a branch.
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5657134Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5657362Z If you want to create a new branch to retain commits you create, you may
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5657687Z do so (now or later) by using -c with the switch command. Example:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5657871Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5657976Z   git switch -c <new-branch-name>
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658186Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658260Z Or undo this operation with:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658432Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658505Z   git switch -
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658614Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5658804Z Turn off this advice by setting config variable advice.detachedHead to false
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5659027Z 
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5659420Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5683678Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5724100Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5746843Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5754075Z ##[group]Removing auth
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5754341Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5757131Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5782425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5938256Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5940708Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.5964562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6117011Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6118669Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6141601Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6142247Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6142697Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6143048Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6147218Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6164957Z /home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6171845Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-6ed5fe8a\-5e0d\-449f\-b1cc\-8bc6f1869306\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6202938Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6221153Z /home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6227297Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-6ed5fe8a\-5e0d\-449f\-b1cc\-8bc6f1869306\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6251297Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6268040Z /github/runner_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6273750Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6ed5fe8a\-5e0d\-449f\-b1cc\-8bc6f1869306\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6297517Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6315410Z /github/runner_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6320895Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6ed5fe8a\-5e0d\-449f\-b1cc\-8bc6f1869306\.config
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6344435Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6493013Z Removing credentials config '/home/runner/work/_temp/git-credentials-6ed5fe8a-5e0d-449f-b1cc-8bc6f1869306.config'
+Pipeline Status	Run actions/checkout@v7	2026-12-04T20:52:07.6498579Z ##[endgroup]
+Pipeline Status	Setup Node.js	﻿2026-12-04T20:52:07.6685062Z ##[group]Run actions/setup-node@v7
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6685285Z with:
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6685438Z   node-version: 24.x
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6685601Z   check-latest: false
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6685756Z   allow-alpha: false
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6687555Z   token: ***
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6687727Z   package-manager-cache: true
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6687905Z env:
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6688046Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6688214Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6688414Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-12-04T20:52:07.6688576Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-12-04T20:52:08.0013966Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	Setup Node.js	2026-12-04T20:52:09.1675343Z ##[group]Environment details
+Pipeline Status	Setup Node.js	2026-12-04T20:52:11.1738621Z node: v24.22.3
+Pipeline Status	Setup Node.js	2026-12-04T20:52:11.1738908Z npm: 11.19.1
+Pipeline Status	Setup Node.js	2026-12-04T20:52:11.1739056Z yarn: 1.22.22
+Pipeline Status	Setup Node.js	2026-12-04T20:52:11.1739608Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	﻿2026-12-04T20:52:11.1849993Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.1850355Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9125234Z shell: /usr/bin/bash -e {0}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9125511Z env:
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9125678Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9125858Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9126070Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9126504Z   NEEDS_JSON: {
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "check": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "actionlint": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "zizmor": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  }
+Pipeline Status	Fail the run when a required job was cancelled or failed	}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9126965Z   RUN_SHA: 1da7179623d34788b5041854c55c6c78a2b8998b
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9127190Z   BRANCH_NAME: issue-198-267c57281fb5
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9127378Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9887458Z Failed jobs:    <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9887797Z Cancelled jobs: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9888039Z Unexpected job results: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-12-04T20:52:11.9888323Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	Post Setup Node.js	﻿2026-12-04T20:52:11.9964519Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	﻿2026-12-04T20:52:12.1012890Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1728702Z [command]/usr/bin/git version
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1758932Z git version 2.56.1
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1782747Z Temporarily overriding HOME='/home/runner/work/_temp/ca3632b8-6ed2-4c86-862b-c4a8ceefbff3' before making global git config changes
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1783830Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1785374Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1810502Z Removing SSH command configuration
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1815090Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.1839309Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2006188Z Removing HTTP extra header
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2011394Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2046489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2260052Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2261001Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Post Run actions/checkout@v7	2026-12-04T20:52:12.2300632Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Complete job	﻿2026-12-04T20:52:12.2675150Z Cleaning up orphan processes

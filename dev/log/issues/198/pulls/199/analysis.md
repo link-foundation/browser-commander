@@ -478,3 +478,18 @@ alert 81 is fixed and its review thread was resolved after the hosted proof:
 https://github.com/link-foundation/browser-commander/pull/199#discussion_r4806596685.
 The ZIP correction requires another latest-head CI and review verification;
 these earlier successes are historical evidence rather than final acceptance.
+
+
+### Assert the intentional Python profile warning
+
+The same historical run shows one uncaptured `UserWarning` in all four Python
+matrix jobs (log lines 2439–2443, 3407–3411, 4396–4400 and 5411–5415).
+`test_profile_settings_merge_and_named_override` deliberately configures Chrome's
+protected `browser.show_home_button` preference, but did not assert the safety
+warning. The production warning is correct and remains enabled. The test now
+uses `pytest.warns` with its exact preference name rather than hiding warnings
+globally. Running the test with `-W error` fails before this change
+(`python-expected-warning-before.log`); the complete launch-helper test module
+passes afterward with that same strict warning policy
+(`python-expected-warning-after.log`). This verifies that the warning is emitted
+and prevents this intentional case from appearing as unresolved CI noise.

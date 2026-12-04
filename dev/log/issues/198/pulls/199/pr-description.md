@@ -6,7 +6,7 @@ This PR applies the investigation across all 11 workflows and all three implemen
 
 - Prove the cookie advisory's affected `PrivateJar` is absent from the locked, all-feature dependency graph before excluding that exact finding; retain every browser feature and reject all other advisories and warnings.
 - Require complete SARIF results and diagnostics, repair the CodeQL fixture, distinguish disabled dependency graphs from API failures, and audit npm at low severity. The repository dependency graph was enabled through GitHub's documented API; comparison now returns HTTP 200.
-- Scan every tracked plaintext/compressed evidence file, use Secretlint's supported preset, extract verified raw Python artifacts safely, and replace internal deprecated click/fill options while preserving their public compatibility.
+- Scan every tracked plaintext/compressed evidence file, use Secretlint's supported preset, extract verified raw Python artifacts safely, and replace internal deprecated click/fill options while preserving their public compatibility, and explicitly assert the intended Chrome-profile safety warning in its Python test.
 - Share a NUL-safe, complete push/PR change inventory with last-green recovery and a full-tree fallback when that evidence is unavailable. Accept both npm 11 and npm 12 packed-package metadata in every consumer reader. Preserve main, manual and review checks; cancel only superseded PR synchronize jobs. Pin runner versions, update action generations and add scheduled dependency updates.
 - Fail incomplete link verification with an accurate diagnostic, preserve generated/byte-exact fixtures in whitespace hooks, and prepare patch releases through the existing changeset/changelog mechanisms.
 

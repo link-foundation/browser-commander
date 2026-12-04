@@ -111,12 +111,13 @@ preflight and consumer audits rather than relying solely on this lock.
 
 ### RC5: CodeQL upload success was mistaken for a clean analysis
 
-The code-scanning API has one open result (#80), an unused zero key in the
+At intake the code-scanning API had one open result (#80), an unused zero key in the
 missing-source password fixture. Analyzer/upload success does not fail a job on
 findings. Reuse the Rust template SARIF gate: validate every file/run/invocation,
 fail all unresolved severities and extraction/configuration warnings, reject
 missing or malformed evidence. Replace the artificial zero key with the existing
-random-byte fixture helper; honor only exact, documented reviewer false-positive dismissals as detailed below. Keep full scans (disable diff-informed query filtering)
+random-byte fixture helper; honor only exact, documented reviewer false-positive
+dismissals as detailed below. Keep full scans (disable diff-informed query filtering)
 and disable immutable TRAP caching to avoid duplicate cache warnings on retries.
 Preserve SARIF artifacts for review even when the gate fails.
 
@@ -428,3 +429,14 @@ at https://github.com/link-foundation/browser-commander/pull/199#discussion_r480
 for alert 81 on the earlier 1da7179 commit. Commit 5ca0b3b already replaces that
 unused fixed-password fixture with random bytes. The finding's hosted resolution
 and final thread response remain required before acceptance.
+
+The final source correction is 44cb9b038ea35825fce76b16b45eafcfb0cedc79.
+The complete staged scanner passes 2,568 tracked regular files and every applicable
+manual hook passes (`rename-logging-hooks.log`). The PR is ready for review, main
+is an ancestor, and the working tree was clean immediately after that push.
+Final current-head CI and review acceptance will be linked in the PR body and
+conversation, avoiding an endless cycle of evidence-only commits invalidating
+the very CI result they record. Runtime final-head snapshots and logs are stored
+locally in the ignored `sessions/final-validation/` subdirectory of this evidence
+folder; the committed investigation and earlier complete run archives remain
+available on GitHub. Hosted run links provide permanent access to final logs.

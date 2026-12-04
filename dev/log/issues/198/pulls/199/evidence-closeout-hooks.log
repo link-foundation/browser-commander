@@ -1,0 +1,22 @@
+trim trailing whitespace.............................(no files to check)Skipped
+fix end of files.....................................(no files to check)Skipped
+check yaml...........................................(no files to check)Skipped
+check json...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts............................(no files to check)Skipped
+check for added large files..........................(no files to check)Skipped
+detect private key...................................(no files to check)Skipped
+ESLint (js/).........................................(no files to check)Skipped
+Prettier (js/).......................................(no files to check)Skipped
+jscpd duplication baseline (js/).....................(no files to check)Skipped
+Ruff lint (python/)..................................(no files to check)Skipped
+Ruff format check (python/)..........................(no files to check)Skipped
+mypy (python/).......................................(no files to check)Skipped
+mypy (python/scripts)................................(no files to check)Skipped
+rustfmt (rust/)......................................(no files to check)Skipped
+Clippy (rust/)..........................................................Skipped
+File line limits (1500)..................................................Passed
+Shared fingerprint assets are identical..............(no files to check)Skipped
+Required documents and shared README sections........(no files to check)Skipped
+ESLint (scripts outside js/).........................(no files to check)Skipped
+CI workflow policy...................................(no files to check)Skipped

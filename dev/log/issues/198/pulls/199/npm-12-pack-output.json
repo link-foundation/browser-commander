@@ -1,0 +1,2436 @@
+{
+  "browser-commander": {
+    "id": "browser-commander@0.35.1",
+    "name": "browser-commander",
+    "version": "0.35.1",
+    "size": 828124,
+    "unpackedSize": 3227964,
+    "shasum": "68a0a7788d852d73e6f6347a62dab8fcab65385d",
+    "integrity": "sha512-6aXgWdluECRkB9HTikfMk+E7FvqgWyn7nhb37cR5lCsBnzApfBrPWfA9kypc65eev+xWVj4COPu+I6sqEhaFhQ==",
+    "filename": "browser-commander-0.35.1.tgz",
+    "files": [
+      {
+        "path": ".changeset/config.json",
+        "size": 295,
+        "mode": 420
+      },
+      {
+        "path": ".changeset/quiet-ci-audits.md",
+        "size": 139,
+        "mode": 420
+      },
+      {
+        "path": ".changeset/README.md",
+        "size": 510,
+        "mode": 420
+      },
+      {
+        "path": ".jscpd-baseline.json",
+        "size": 7117,
+        "mode": 420
+      },
+      {
+        "path": ".jscpd.json",
+        "size": 390,
+        "mode": 420
+      },
+      {
+        "path": ".prettierignore",
+        "size": 137,
+        "mode": 420
+      },
+      {
+        "path": "CHANGELOG.md",
+        "size": 44516,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 47684,
+        "mode": 420
+      },
+      {
+        "path": "bin/browser-commander.js",
+        "size": 574,
+        "mode": 493
+      },
+      {
+        "path": "bunfig.toml",
+        "size": 136,
+        "mode": 420
+      },
+      {
+        "path": "eslint.config.js",
+        "size": 5695,
+        "mode": 420
+      },
+      {
+        "path": "examples/browser-commander-tests.example.js",
+        "size": 826,
+        "mode": 420
+      },
+      {
+        "path": "examples/pdf-generation.js",
+        "size": 2203,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/index.html",
+        "size": 622,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/package-lock.json",
+        "size": 27494,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/package.json",
+        "size": 351,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/src/App.jsx",
+        "size": 14963,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/src/main.jsx",
+        "size": 236,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/src/styles.css",
+        "size": 4565,
+        "mode": 420
+      },
+      {
+        "path": "examples/react-test-app/vite.config.js",
+        "size": 169,
+        "mode": 420
+      },
+      {
+        "path": "extension/background.js",
+        "size": 483,
+        "mode": 420
+      },
+      {
+        "path": "extension/manifest.json",
+        "size": 411,
+        "mode": 420
+      },
+      {
+        "path": "extension/relay-handler.js",
+        "size": 10280,
+        "mode": 420
+      },
+      {
+        "path": "jsdoc.json",
+        "size": 174,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 4256,
+        "mode": 420
+      },
+      {
+        "path": "scripts/changeset-version.mjs",
+        "size": 1053,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-duplication.mjs",
+        "size": 5706,
+        "mode": 420
+      },
+      {
+        "path": "scripts/check-release-format.mjs",
+        "size": 2742,
+        "mode": 420
+      },
+      {
+        "path": "scripts/clean-npm-config.mjs",
+        "size": 955,
+        "mode": 420
+      },
+      {
+        "path": "scripts/create-github-release.mjs",
+        "size": 3877,
+        "mode": 420
+      },
+      {
+        "path": "scripts/create-manual-changeset.mjs",
+        "size": 2610,
+        "mode": 420
+      },
+      {
+        "path": "scripts/format-github-release.mjs",
+        "size": 2808,
+        "mode": 420
+      },
+      {
+        "path": "scripts/format-release-notes.mjs",
+        "size": 8238,
+        "mode": 420
+      },
+      {
+        "path": "scripts/instant-version-bump.mjs",
+        "size": 3900,
+        "mode": 420
+      },
+      {
+        "path": "scripts/merge-changesets.mjs",
+        "size": 6342,
+        "mode": 420
+      },
+      {
+        "path": "scripts/npm-registry.mjs",
+        "size": 773,
+        "mode": 420
+      },
+      {
+        "path": "scripts/publish-to-npm.mjs",
+        "size": 3503,
+        "mode": 420
+      },
+      {
+        "path": "scripts/run-tests.mjs",
+        "size": 5420,
+        "mode": 420
+      },
+      {
+        "path": "scripts/setup-npm.mjs",
+        "size": 1067,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-changeset.mjs",
+        "size": 8865,
+        "mode": 420
+      },
+      {
+        "path": "scripts/version-and-commit.mjs",
+        "size": 9204,
+        "mode": 420
+      },
+      {
+        "path": "src/ARCHITECTURE.md",
+        "size": 10037,
+        "mode": 420
+      },
+      {
+        "path": "src/bindings.js",
+        "size": 12482,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/differences.js",
+        "size": 5281,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/extension-relay.js",
+        "size": 12842,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/index.js",
+        "size": 3119,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/snapshot-launch.js",
+        "size": 5143,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/snapshot.js",
+        "size": 12298,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/attach/websocket.js",
+        "size": 17673,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookie-cache.js",
+        "size": 7585,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookie-credentials.js",
+        "size": 4465,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookie-crypto.js",
+        "size": 3551,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookie-database.js",
+        "size": 2780,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookie-session.js",
+        "size": 5842,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-cookies.js",
+        "size": 19360,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-handoff.js",
+        "size": 11095,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-profile-files.js",
+        "size": 1034,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-profiles.js",
+        "size": 10006,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-sources.js",
+        "size": 6764,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/browser-sources.json",
+        "size": 33782,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/cdp-browser-endpoint.js",
+        "size": 1879,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/cdp-session.js",
+        "size": 3173,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/chrome-for-testing-cache.js",
+        "size": 6172,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/connection-stage.js",
+        "size": 665,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/connector.js",
+        "size": 14132,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/debugging-port.js",
+        "size": 5472,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/default-browser.js",
+        "size": 5850,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/launch-diagnostics.js",
+        "size": 2966,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/launch-executable.js",
+        "size": 6771,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/launch-options.js",
+        "size": 3913,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/launch-restrictions.json",
+        "size": 6311,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/launcher.js",
+        "size": 20575,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/media.js",
+        "size": 2094,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/bookmarks.js",
+        "size": 2120,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/capabilities.json",
+        "size": 2421,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/chromium-crypto.js",
+        "size": 3660,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/chromium-history.sql",
+        "size": 1380,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/chromium-writers.js",
+        "size": 2505,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/cookies.js",
+        "size": 5737,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/data-classes.js",
+        "size": 2113,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/domains.js",
+        "size": 868,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/extensions.js",
+        "size": 6874,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/firefox-bookmarks.js",
+        "size": 3979,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/firefox-der.js",
+        "size": 2340,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/firefox-history.js",
+        "size": 3121,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/firefox-nss.js",
+        "size": 8764,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/firefox.js",
+        "size": 10817,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/fs-utils.js",
+        "size": 1234,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/history.js",
+        "size": 7932,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/index.js",
+        "size": 14247,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/os-crypt-keys.js",
+        "size": 4808,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/password-metadata.js",
+        "size": 2785,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/password-store.js",
+        "size": 14692,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/passwords.js",
+        "size": 6801,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/preferences.js",
+        "size": 4511,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/safari-import.js",
+        "size": 2774,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/safari.js",
+        "size": 3515,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/sqlite-snapshot.js",
+        "size": 2730,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/migration/validation.js",
+        "size": 1481,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/navigation.js",
+        "size": 22370,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/open-in-user-browser.js",
+        "size": 3899,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/parity.js",
+        "size": 14713,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/pdf.js",
+        "size": 1390,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/persistent-profile.js",
+        "size": 6308,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/persistent-session.js",
+        "size": 11831,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/profile-directory.js",
+        "size": 7868,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/real-browser.js",
+        "size": 32670,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/restrictions.js",
+        "size": 5044,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/safari-access.js",
+        "size": 1310,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/safari-cookies.js",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/safari-launch.js",
+        "size": 1286,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/safari-profiles.js",
+        "size": 2246,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/safari-support.js",
+        "size": 3216,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/session-adoption.js",
+        "size": 3501,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/session-cookies.js",
+        "size": 2578,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/session-persistence.js",
+        "size": 2379,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/session-watchdog.js",
+        "size": 1594,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/session-worker.js",
+        "size": 2526,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/storage-state.js",
+        "size": 6466,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/system-browser.js",
+        "size": 3629,
+        "mode": 420
+      },
+      {
+        "path": "src/browser/webdriver.js",
+        "size": 28189,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/encoding.js",
+        "size": 10617,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/errors.js",
+        "size": 421,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/files.js",
+        "size": 264,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/index.js",
+        "size": 241,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/recording.js",
+        "size": 3539,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/screenshot.js",
+        "size": 7175,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/video.js",
+        "size": 5712,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/viewport.js",
+        "size": 2281,
+        "mode": 420
+      },
+      {
+        "path": "src/capture/worker.js",
+        "size": 817,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/args.js",
+        "size": 11457,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/commands.js",
+        "size": 15093,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/dispatcher.js",
+        "size": 3092,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/handle-methods.js",
+        "size": 5068,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/handles.js",
+        "size": 7567,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/high-level-methods.js",
+        "size": 12347,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/main.js",
+        "size": 1957,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/modules.js",
+        "size": 3711,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/rpc-error.js",
+        "size": 2195,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/script.js",
+        "size": 2535,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/serve.js",
+        "size": 4248,
+        "mode": 420
+      },
+      {
+        "path": "src/cli/sessions.js",
+        "size": 6512,
+        "mode": 420
+      },
+      {
+        "path": "src/core/commander-features.js",
+        "size": 3752,
+        "mode": 420
+      },
+      {
+        "path": "src/core/constants.js",
+        "size": 1285,
+        "mode": 420
+      },
+      {
+        "path": "src/core/dialog-manager.js",
+        "size": 5996,
+        "mode": 420
+      },
+      {
+        "path": "src/core/engine-adapter.js",
+        "size": 20972,
+        "mode": 420
+      },
+      {
+        "path": "src/core/engine-detection.js",
+        "size": 2257,
+        "mode": 420
+      },
+      {
+        "path": "src/core/logger.js",
+        "size": 653,
+        "mode": 420
+      },
+      {
+        "path": "src/core/managed-navigation.js",
+        "size": 3284,
+        "mode": 420
+      },
+      {
+        "path": "src/core/navigation-manager.js",
+        "size": 14556,
+        "mode": 420
+      },
+      {
+        "path": "src/core/navigation-operation.js",
+        "size": 758,
+        "mode": 420
+      },
+      {
+        "path": "src/core/navigation-readiness.js",
+        "size": 5494,
+        "mode": 420
+      },
+      {
+        "path": "src/core/navigation-safety.js",
+        "size": 7091,
+        "mode": 420
+      },
+      {
+        "path": "src/core/network-tracker.js",
+        "size": 8240,
+        "mode": 420
+      },
+      {
+        "path": "src/core/page-session.js",
+        "size": 7313,
+        "mode": 420
+      },
+      {
+        "path": "src/core/page-trigger-manager.js",
+        "size": 18865,
+        "mode": 420
+      },
+      {
+        "path": "src/core/preferences.js",
+        "size": 1226,
+        "mode": 420
+      },
+      {
+        "path": "src/core/readiness.js",
+        "size": 17249,
+        "mode": 420
+      },
+      {
+        "path": "src/core/subscriptions.js",
+        "size": 550,
+        "mode": 420
+      },
+      {
+        "path": "src/core/webdriver-conversions.js",
+        "size": 9864,
+        "mode": 420
+      },
+      {
+        "path": "src/core/webdriver-events.js",
+        "size": 7874,
+        "mode": 420
+      },
+      {
+        "path": "src/core/webdriver-page.js",
+        "size": 24464,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/attach.js",
+        "size": 2113,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/destination.js",
+        "size": 3627,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/manager.js",
+        "size": 15299,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/naming.js",
+        "size": 7980,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/sources.js",
+        "size": 10543,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/staging.js",
+        "size": 5793,
+        "mode": 420
+      },
+      {
+        "path": "src/downloads/store.js",
+        "size": 7566,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/content.js",
+        "size": 7968,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/locators.js",
+        "size": 8791,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/reusable.js",
+        "size": 2867,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/selectors.js",
+        "size": 7143,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/text-selector.js",
+        "size": 818,
+        "mode": 420
+      },
+      {
+        "path": "src/elements/visibility.js",
+        "size": 5865,
+        "mode": 420
+      },
+      {
+        "path": "src/exports.js",
+        "size": 9524,
+        "mode": 420
+      },
+      {
+        "path": "src/factory.js",
+        "size": 9978,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/apply.js",
+        "size": 4723,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/automation-parity.js",
+        "size": 8941,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/cdp-overrides.js",
+        "size": 5264,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/derive.js",
+        "size": 3702,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/init-payload.js",
+        "size": 6467,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/init-script.js",
+        "size": 3788,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/limitations.js",
+        "size": 4382,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/limitations.json",
+        "size": 12937,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/presets.js",
+        "size": 7202,
+        "mode": 420
+      },
+      {
+        "path": "src/fingerprint/profile.js",
+        "size": 13592,
+        "mode": 420
+      },
+      {
+        "path": "src/high-level/universal-logic.js",
+        "size": 7208,
+        "mode": 420
+      },
+      {
+        "path": "src/index.js",
+        "size": 798,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/click-activation.js",
+        "size": 10758,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/click-result.js",
+        "size": 3779,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/click.js",
+        "size": 36965,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/fill.js",
+        "size": 12962,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/keyboard.js",
+        "size": 3289,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/overlays.js",
+        "size": 2100,
+        "mode": 420
+      },
+      {
+        "path": "src/interactions/scroll.js",
+        "size": 11640,
+        "mode": 420
+      },
+      {
+        "path": "src/parity/harness.js",
+        "size": 10336,
+        "mode": 420
+      },
+      {
+        "path": "src/parity/probe.js",
+        "size": 27502,
+        "mode": 420
+      },
+      {
+        "path": "src/parity/version-page.js",
+        "size": 4678,
+        "mode": 420
+      },
+      {
+        "path": "src/README.md",
+        "size": 16898,
+        "mode": 420
+      },
+      {
+        "path": "src/tests/index.js",
+        "size": 20749,
+        "mode": 420
+      },
+      {
+        "path": "src/tests/tracing.js",
+        "size": 6670,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/bundle.js",
+        "size": 11709,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/checkpoints.js",
+        "size": 3173,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/commander-actions.js",
+        "size": 4668,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/deadline.js",
+        "size": 812,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/debug-output.js",
+        "size": 2915,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/debug-session.js",
+        "size": 4819,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/drain-timer.js",
+        "size": 582,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/identity.js",
+        "size": 3797,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/init-script.js",
+        "size": 3227,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/links.js",
+        "size": 24126,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/mutation-stream.js",
+        "size": 7630,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/network.js",
+        "size": 9271,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/observers.js",
+        "size": 9202,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/page-capture.js",
+        "size": 23134,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/reader.js",
+        "size": 6137,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/recorder.js",
+        "size": 14832,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/redaction.js",
+        "size": 9172,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/render.js",
+        "size": 5439,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/rolling-bundle.js",
+        "size": 7244,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/rolling.js",
+        "size": 2428,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/schema.js",
+        "size": 7038,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/start-cleanup.js",
+        "size": 536,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/stop.js",
+        "size": 4405,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/storage.js",
+        "size": 1202,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/user-actions.js",
+        "size": 11640,
+        "mode": 420
+      },
+      {
+        "path": "src/traces/viewer.js",
+        "size": 17798,
+        "mode": 420
+      },
+      {
+        "path": "src/utilities/subprocess.js",
+        "size": 13348,
+        "mode": 420
+      },
+      {
+        "path": "src/utilities/url.js",
+        "size": 956,
+        "mode": 420
+      },
+      {
+        "path": "src/utilities/wait.js",
+        "size": 4428,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/api-coverage.e2e.test.js",
+        "size": 6370,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/browser-handoff.e2e.test.js",
+        "size": 3237,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/capture.e2e.test.js",
+        "size": 3325,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/chrome-for-testing.e2e.test.js",
+        "size": 3568,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/cli.e2e.test.js",
+        "size": 7569,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/click-readiness.e2e.test.js",
+        "size": 8573,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/downloads.e2e.test.js",
+        "size": 10985,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/engine-matrix.e2e.test.js",
+        "size": 3830,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/fingerprint-parity.e2e.test.js",
+        "size": 9658,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/google-signin-probe.e2e.test.js",
+        "size": 4180,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/issue-160.e2e.test.js",
+        "size": 9612,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/issue-162-recording.e2e.test.js",
+        "size": 6855,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/issue-166-policy.e2e.test.js",
+        "size": 5683,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/issue-187-session-cookies.e2e.test.js",
+        "size": 8886,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/measure-parity.e2e.test.js",
+        "size": 3978,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/navigation-budget.e2e.test.js",
+        "size": 4897,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/playwright.e2e.test.js",
+        "size": 16088,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/puppeteer.e2e.test.js",
+        "size": 13490,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/reusable-session.e2e.test.js",
+        "size": 7822,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/safari.e2e.test.js",
+        "size": 3825,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/selector-identity.e2e.test.js",
+        "size": 3720,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/startup-readiness.e2e.test.js",
+        "size": 3455,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/traces.e2e.test.js",
+        "size": 28629,
+        "mode": 420
+      },
+      {
+        "path": "tests/e2e/webdriver.e2e.test.js",
+        "size": 6807,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/browser-cookie-cache-worker.mjs",
+        "size": 618,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/firefox-nss-fixtures.mjs",
+        "size": 6049,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0001.html",
+        "size": 204,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0001.png",
+        "size": 8,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0001.state.json",
+        "size": 1121,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0002.html",
+        "size": 122,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0002.png",
+        "size": 8,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0002.state.json",
+        "size": 1165,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0003.html",
+        "size": 122,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0003.png",
+        "size": 8,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/checkpoints/0003.state.json",
+        "size": 1152,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/events.ndjson",
+        "size": 5677,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/manifest.json",
+        "size": 1582,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/mutations/0001.ndjson",
+        "size": 547,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/mutations/0002.ndjson",
+        "size": 219,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/bundle/viewer.html",
+        "size": 25190,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/redaction.json",
+        "size": 2333,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/expected/trace.lino",
+        "size": 8484,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/traces/conformance/scenario.json",
+        "size": 6721,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/cli-fakes.js",
+        "size": 6470,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/click-fixtures.js",
+        "size": 1727,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/debug-environment.js",
+        "size": 533,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/declared-api.js",
+        "size": 2740,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/download-fixtures.js",
+        "size": 3481,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/download-server.js",
+        "size": 4332,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/e2e-browser.js",
+        "size": 4104,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/fake-cdp-endpoint.js",
+        "size": 2173,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/fake-chrome.js",
+        "size": 3673,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/file-modes.js",
+        "size": 1111,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/fixture-server.js",
+        "size": 2770,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/migration-fixtures.js",
+        "size": 9000,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/mocks.js",
+        "size": 14937,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/readiness-server.js",
+        "size": 2870,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/repo.js",
+        "size": 2692,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/temp-directory.js",
+        "size": 2798,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/trace-fixtures.js",
+        "size": 8696,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/trace-server.js",
+        "size": 6852,
+        "mode": 420
+      },
+      {
+        "path": "tests/helpers/webdriver-mocks.js",
+        "size": 5086,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/bindings.test.js",
+        "size": 10179,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/attach/extension-relay.test.js",
+        "size": 11377,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/attach/snapshot-launch.test.js",
+        "size": 10625,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/attach/snapshot.test.js",
+        "size": 15264,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/attach/websocket.test.js",
+        "size": 7479,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-cookie-lock.test.js",
+        "size": 3015,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-cookies-profiledir.test.js",
+        "size": 1570,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-cookies.test.js",
+        "size": 17948,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-handoff.test.js",
+        "size": 13733,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-profiles-sources.test.js",
+        "size": 4551,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/browser-sources.test.js",
+        "size": 4716,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/catalogue-launch.test.js",
+        "size": 4390,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/cdp-session.test.js",
+        "size": 4813,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/chrome-for-testing-cache.test.js",
+        "size": 4250,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/connection-stage.test.js",
+        "size": 2077,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/connector.test.js",
+        "size": 4414,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/cookie-sources.test.js",
+        "size": 7617,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/credential-catalogue.test.js",
+        "size": 1734,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/default-browser.test.js",
+        "size": 3902,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/firefox-cookie-expiry.test.js",
+        "size": 2886,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/issue-160-connector.test.js",
+        "size": 4954,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/launch-building-blocks.test.js",
+        "size": 12177,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/launch-diagnostics.test.js",
+        "size": 2596,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/launch-executable.test.js",
+        "size": 4116,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/launch-options.test.js",
+        "size": 4245,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/launcher.test.js",
+        "size": 18644,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/media.test.js",
+        "size": 5300,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/bookmarks.test.js",
+        "size": 2023,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/chromium-crypto.test.js",
+        "size": 2812,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/cookies.test.js",
+        "size": 2762,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/data-classes.test.js",
+        "size": 3293,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/domain-isolation.test.js",
+        "size": 7160,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/extensions.test.js",
+        "size": 3413,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/firefox-history.test.js",
+        "size": 4234,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/firefox-nss.test.js",
+        "size": 3728,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/firefox.test.js",
+        "size": 4589,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/history-metadata.test.js",
+        "size": 2447,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/history.test.js",
+        "size": 1665,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/index.test.js",
+        "size": 6265,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/opera-keys.test.js",
+        "size": 844,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/os-crypt-keys.test.js",
+        "size": 4709,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/password-refresh.test.js",
+        "size": 14498,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/passwords.test.js",
+        "size": 4458,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/preferences.test.js",
+        "size": 2771,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/safari-data.test.js",
+        "size": 5950,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/sqlite-snapshot.test.js",
+        "size": 3908,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/validation.test.js",
+        "size": 1960,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/migration/yandex.test.js",
+        "size": 2960,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/navigation.test.js",
+        "size": 11540,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/open-in-user-browser.test.js",
+        "size": 3834,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/parity.test.js",
+        "size": 10842,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/pdf.test.js",
+        "size": 2468,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/persistent-profile.test.js",
+        "size": 13182,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/persistent-session.test.js",
+        "size": 1911,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/quiet-ui.test.js",
+        "size": 1153,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/real-browser.test.js",
+        "size": 26275,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/safari-cookies.test.js",
+        "size": 9250,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/safari-profiles.test.js",
+        "size": 3768,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/safari.test.js",
+        "size": 6376,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/session-workflows.test.js",
+        "size": 5791,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/startup-readiness.test.js",
+        "size": 4262,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/storage-state.test.js",
+        "size": 5175,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/tab-selection.test.js",
+        "size": 1253,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/browser/webdriver.test.js",
+        "size": 27916,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/capture/capture.test.js",
+        "size": 1585,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/capture/cleanup.test.js",
+        "size": 804,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/capture/viewport.test.js",
+        "size": 4903,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/bin.test.js",
+        "size": 2124,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/declared-api.test.js",
+        "size": 1369,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/dispatcher.test.js",
+        "size": 15880,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/handles.test.js",
+        "size": 5371,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/main.test.js",
+        "size": 16362,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/selenium-parity.test.js",
+        "size": 5340,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/cli/serve.test.js",
+        "size": 5260,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/constants.test.js",
+        "size": 2632,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/dialog-manager.test.js",
+        "size": 13518,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/engine-adapter.test.js",
+        "size": 9990,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/engine-detection.test.js",
+        "size": 2346,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/interrupted-navigation.test.js",
+        "size": 976,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/logger.test.js",
+        "size": 2336,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/navigation-budget.test.js",
+        "size": 3608,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/navigation-manager.test.js",
+        "size": 9039,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/navigation-safety.test.js",
+        "size": 9507,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/network-tracker.test.js",
+        "size": 5300,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/page-trigger-manager.test.js",
+        "size": 11429,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/readiness.test.js",
+        "size": 18278,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/trigger-readiness.test.js",
+        "size": 1260,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/trigger-stop-race.test.js",
+        "size": 2333,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/webdriver-conversions.test.js",
+        "size": 7406,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/core/webdriver-page.test.js",
+        "size": 19497,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/attach.test.js",
+        "size": 6855,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/destination.test.js",
+        "size": 3847,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/manager.test.js",
+        "size": 18386,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/naming.test.js",
+        "size": 6189,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/staging.test.js",
+        "size": 4725,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/downloads/store.test.js",
+        "size": 6901,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/content.test.js",
+        "size": 12059,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/locators.test.js",
+        "size": 6997,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/reusable-helpers.test.js",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/selector-identity.test.js",
+        "size": 1431,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/selectors.test.js",
+        "size": 12016,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/visibility.test.js",
+        "size": 6558,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/visible-count.test.js",
+        "size": 674,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/elements/wait-navigation.test.js",
+        "size": 883,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/experiments/fingerprint-parity-harness.test.js",
+        "size": 2812,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/factory.test.js",
+        "size": 7497,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/apply.test.js",
+        "size": 8267,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/automation-parity.test.js",
+        "size": 7221,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/cdp-overrides.test.js",
+        "size": 7251,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/derive.test.js",
+        "size": 3643,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/init-script.test.js",
+        "size": 11086,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/limitations.test.js",
+        "size": 5698,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/presets.test.js",
+        "size": 4584,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/fingerprint/profile.test.js",
+        "size": 8768,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/helpers/fixture-server.test.js",
+        "size": 1970,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/high-level/universal-logic.test.js",
+        "size": 8000,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/click-activation.test.js",
+        "size": 9766,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/click-result.test.js",
+        "size": 3013,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/click.test.js",
+        "size": 18562,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/fill.test.js",
+        "size": 9943,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/keyboard.test.js",
+        "size": 9805,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/navigation-timeout.test.js",
+        "size": 1197,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/overlays.test.js",
+        "size": 1634,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/interactions/scroll.test.js",
+        "size": 9259,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/parity/harness.test.js",
+        "size": 4781,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/playwright-protocol-coverage.test.js",
+        "size": 8332,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/puppeteer-bindings-coverage.test.js",
+        "size": 8045,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/bot-commit-attribution.test.js",
+        "size": 2451,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/browser-support.test.js",
+        "size": 2469,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/cargo-lock-sync.test.js",
+        "size": 4018,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/changed-files.test.js",
+        "size": 4384,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/changelog-collection-order.test.js",
+        "size": 5114,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/changeset-formatter.test.js",
+        "size": 4302,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-codeql-results.test.js",
+        "size": 7392,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-duplication.test.js",
+        "size": 4430,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-pipeline-status.test.js",
+        "size": 12852,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-release-format.test.js",
+        "size": 4719,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-version-modification.test.js",
+        "size": 5061,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/check-web-archive.test.js",
+        "size": 10250,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/ci-security-policy.test.js",
+        "size": 3842,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/ci-timeout-budgets.test.js",
+        "size": 11508,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/ci-workflow-policy.test.js",
+        "size": 14950,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/command-error-text.test.js",
+        "size": 2859,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/command-stream-errexit.test.js",
+        "size": 6298,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/debug-print.test.js",
+        "size": 2156,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/e2e-suite-coverage.test.js",
+        "size": 5664,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/feature-parity.test.js",
+        "size": 10205,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/github-actions-log.test.js",
+        "size": 3149,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/issue-198-security.test.js",
+        "size": 7033,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/jscpd-config.test.js",
+        "size": 4599,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/links-workflow.test.js",
+        "size": 1406,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/migration-support.test.js",
+        "size": 1116,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/npm-release-helpers.test.js",
+        "size": 4101,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/pre-commit-config.test.js",
+        "size": 7425,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/preflight-credentials.test.js",
+        "size": 24657,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/push-failure-classifier.test.js",
+        "size": 5346,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/push-with-rebase-retry.test.js",
+        "size": 9609,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/read-manifest.test.js",
+        "size": 5845,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/release-tags.test.js",
+        "size": 3238,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/required-docs.test.js",
+        "size": 4853,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/run-with-budget-warning.test.js",
+        "size": 9905,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/rust-changelog.test.js",
+        "size": 4461,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/trusted-publishing.test.js",
+        "size": 3616,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/use-module-adoption.test.js",
+        "size": 2505,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/use-module-integration.test.js",
+        "size": 1940,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/use-module.test.js",
+        "size": 5853,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/validate-changeset.test.js",
+        "size": 3821,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/scripts/zizmor-version.test.js",
+        "size": 2756,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/tests/index.test.js",
+        "size": 11708,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/tests/tracing.test.js",
+        "size": 9940,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/bundle.test.js",
+        "size": 9625,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/conformance.test.js",
+        "size": 2919,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-160-privacy.test.js",
+        "size": 3447,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-160-rotation.test.js",
+        "size": 5105,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-162-defaults.test.js",
+        "size": 7529,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-162-user-actions.test.js",
+        "size": 5827,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-166-policy.test.js",
+        "size": 11914,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/issue-180-screenshots.test.js",
+        "size": 7378,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/links-compatibility.test.js",
+        "size": 1889,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/links.test.js",
+        "size": 18633,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/network.test.js",
+        "size": 4678,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/reader.test.js",
+        "size": 6744,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/recorder.test.js",
+        "size": 25749,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/redaction.test.js",
+        "size": 5331,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/schema.test.js",
+        "size": 2825,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/traces/viewer.test.js",
+        "size": 13272,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/utilities/command-stream-only.test.js",
+        "size": 1017,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/utilities/interruption.test.js",
+        "size": 5938,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/utilities/subprocess.test.js",
+        "size": 5918,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/utilities/url.test.js",
+        "size": 2059,
+        "mode": 420
+      },
+      {
+        "path": "tests/unit/utilities/wait.test.js",
+        "size": 6117,
+        "mode": 420
+      }
+    ],
+    "entryCount": 484,
+    "bundled": []
+  }
+}

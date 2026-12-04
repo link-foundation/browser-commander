@@ -8,7 +8,7 @@ trap 'rm -rf "$consumer_dir"' EXIT
 
 cd "$repo_root/js"
 npm pack --ignore-scripts --pack-destination "$consumer_dir" --json > "$consumer_dir/pack.json"
-tarball=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))[0].filename)' "$consumer_dir/pack.json")
+tarball=$(node "$repo_root/scripts/npm-pack-result.mjs" "$consumer_dir/pack.json")
 
 cd "$consumer_dir"
 printf '%s\n' '{"name":"browser-commander-consumer","version":"1.0.0","private":true,"type":"module","allowScripts":{"node-pty":true}}' > package.json

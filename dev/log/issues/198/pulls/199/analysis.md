@@ -245,7 +245,7 @@ byte-exact trace fixtures and an immutable historical experiment transcript.
 Those changes were reverted and narrowly excluded from the applicable whitespace
 hook; all language lint, format, test and security checks still apply.
 
-`focused-validation.log`: 104 JavaScript regressions pass.
+`final-focused-validation.log`: 106 JavaScript regressions pass.
 `policy-regression.log`: 45 policy/hook checks pass.
 `python-focused.log`: 9 extraction regressions pass.
 `full-secrets-scan.log`: all 2,086 then-tracked regular files, including compressed
@@ -261,3 +261,36 @@ retains the newline regression. All four affected test files pass through the
 actual repository runner with its CI isolation/deprecation policy (28 checks),
 and every applicable hook passes again. Production behavior is unchanged by
 this harness correction. Full OS-matrix CI verifies the Windows branch.
+
+
+### RC12: npm 12 changed packed-package JSON metadata
+
+The real packed-consumer audit failed before installation with `TypeError` because
+three experiment readers assumed `npm pack --json` always returned an array.
+The installed npm 12.2.3 returns a package-name map; npm's official 12.0.0 release
+notes explicitly document that breaking change (`npm-12-release-notes.md`). The
+JavaScript template already normalizes both formats in
+`scripts/check-npm-tarball-size.mjs`; its approach informed the shared local
+`scripts/npm-pack-result.mjs` reader. All three readers now accept either format,
+require exactly one safe tarball filename, and reject malformed input. A focused
+regression covers both versions and invalid inputs. The real consumer audit now
+resolves command-stream 3.0.1 and reports zero vulnerabilities at the low threshold
+(`npm-consumer-before.log`, `npm-consumer-after.log`). This is a documented npm API
+change, not an npm defect requiring an upstream report.
+
+The repository-wide final audit also found the historical packed-consumer check
+still used the high threshold. It now matches the low threshold in both security
+and release workflows; an automated check covers all three entry points.
+
+### Conservative recovery when successful-run evidence is unavailable
+
+The last-green optimization cannot safely fall back to only the event's push
+range: a prior failed run may have left earlier source changes unvalidated.
+`getChangedFiles` now inventories the entire tracked tree if the GitHub lookup
+fails or has no successful ancestor. Regression tests simulate both API failure
+and an empty successful-run list and verify the earlier source file is included.
+The default-off diagnostic explains this widening when CI_SCRIPTS_DEBUG=1.
+
+Final focused verification: 106 JavaScript checks through the repository's actual
+runner, 45 workflow/hook checks and 9 Python extraction checks pass. The final
+source-change hook run passes every applicable gate (`completion-hooks.log`).

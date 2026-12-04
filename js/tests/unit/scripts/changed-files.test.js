@@ -60,22 +60,33 @@ test('planner includes every push commit, preserves file names, and widens past 
     writeFileSync(event, JSON.stringify({ before, after: head }));
     mkdirSync(join(dir, 'bin'));
     if (process.platform !== 'win32') {
+      const apiEnv = {
+        PATH: `${dir}/bin:${process.env.PATH}`,
+        GH_TOKEN: 'test',
+        GITHUB_REPOSITORY: 'owner/repo',
+        GITHUB_WORKFLOW_REF:
+          'owner/repo/.github/workflows/js.yml@refs/heads/main',
+        GITHUB_REF_NAME: 'main',
+      };
       writeFileSync(
         join(dir, 'bin/gh'),
         `#!/bin/sh\nprintf '%s' '[{"workflow_runs":[{"head_sha":"${first}","head_branch":"main"}]}]'\n`,
         { mode: 0o755 }
       );
-      assert.deepEqual(
-        check({
-          PATH: `${dir}/bin:${process.env.PATH}`,
-          GH_TOKEN: 'test',
-          GITHUB_REPOSITORY: 'owner/repo',
-          GITHUB_WORKFLOW_REF:
-            'owner/repo/.github/workflows/js.yml@refs/heads/main',
-          GITHUB_REF_NAME: 'main',
-        }).files,
-        [unusualName, 'second.py']
-      );
+      assert.deepEqual(check(apiEnv).files, [unusualName, 'second.py']);
+      for (const command of [
+        `printf '%s' '[{"workflow_runs":[]}]'`,
+        'echo "service unavailable" >&2; exit 1',
+      ]) {
+        writeFileSync(join(dir, 'bin/gh'), `#!/bin/sh\n${command}\n`, {
+          mode: 0o755,
+        });
+        assert.deepEqual(check(apiEnv).files, [
+          unusualName,
+          'first.js',
+          'second.py',
+        ]);
+      }
     }
     const debug = check({ CI_SCRIPTS_DEBUG: '1' });
     assert.match(debug.result.stderr, /CI comparison/);

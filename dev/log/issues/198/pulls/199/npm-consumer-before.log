@@ -1,0 +1,15 @@
+[eval]:1
+console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))[0].filename)
+                                                                                   ^
+
+TypeError: Cannot read properties of undefined (reading 'filename')
+    at [eval]:1:84
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:485:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:483:60)
+    at evalFunction (node:internal/process/execution:317:30)
+    at evalTypeScript (node:internal/process/execution:329:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v26.13.1

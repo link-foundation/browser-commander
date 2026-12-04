@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { packedFilename } from '../../scripts/npm-pack-result.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const scratch = await fs.mkdtemp(path.join(os.tmpdir(), 'bc-package-160-'));
@@ -19,7 +20,7 @@ try {
   );
   execFileSync('tar', [
     '-xzf',
-    path.join(scratch, result[0].filename),
+    path.join(scratch, packedFilename(result)),
     '-C',
     scratch,
   ]);

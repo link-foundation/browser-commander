@@ -43,12 +43,14 @@ function pushBase(before, env) {
       }
     }
   } catch (error) {
-    debug(
-      'Cannot establish last green push; retaining full event range',
-      error.message
-    );
+    debug('Cannot establish last green push', error.message);
+    throw new Error('Last successful workflow push is unavailable', {
+      cause: error,
+    });
   }
-  return before;
+  throw new Error(
+    'No successful ancestor push establishes a safe comparison base'
+  );
 }
 
 export function getChangedFiles(env = process.env) {

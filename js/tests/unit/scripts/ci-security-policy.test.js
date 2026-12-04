@@ -90,3 +90,24 @@ test('security requires validated SARIF and raw verified artifact extraction', (
     assert.equal(step.env.NODE_OPTIONS, '--throw-deprecation');
   }
 });
+
+test('security, release and packed-consumer audits reject every vulnerability severity', () => {
+  const consumer = readFileSync(
+    new URL(
+      '../../../../experiments/issue-164/audit-consumer.sh',
+      import.meta.url
+    ),
+    'utf8'
+  );
+  for (const source of [
+    JSON.stringify(load('security.yml')),
+    JSON.stringify(load('js.yml')),
+    consumer,
+  ]) {
+    const thresholds = [...source.matchAll(/--audit-level=(\w+)/g)].map(
+      (match) => match[1]
+    );
+    assert.ok(thresholds.length, 'the audit must remain present');
+    assert.deepEqual([...new Set(thresholds)], ['low']);
+  }
+});

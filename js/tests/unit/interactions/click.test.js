@@ -380,6 +380,10 @@ describe('click', () => {
     });
 
     it('should click button with full flow', async () => {
+      const log = createMockLogger();
+      const messages = [];
+      log.debug = (message) =>
+        messages.push(typeof message === 'function' ? message() : message);
       const page = createMockPlaywrightPage({
         elements: { button: { visible: true, count: 1 } },
       });
@@ -390,7 +394,7 @@ describe('click', () => {
         const result = await clickButton({
           page,
           engine: 'playwright',
-          log: createMockLogger(),
+          log,
           wait: async () => ({ completed: true, aborted: false }),
           selector: 'button',
           scrollIntoView: false,
@@ -405,6 +409,11 @@ describe('click', () => {
         // May fail due to mock limitations, but we verify the interface works
         assert.ok(e.message);
       }
+      assert.ok(
+        messages.every(
+          (message) => !String(message).includes('noAutoScroll is deprecated')
+        )
+      );
     });
   });
 

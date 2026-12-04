@@ -1,0 +1,20 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded fantoccini v0.22.2
+fantoccini #webdriver #chromedriver #geckodriver #phantomjs #automation
+High-level API for programmatically interacting with web pages through WebDriver.
+version: 0.22.2
+license: MIT OR Apache-2.0
+rust-version: 1.67.0
+documentation: https://docs.rs/fantoccini
+homepage: https://github.com/jonhoo/fantoccini
+repository: https://github.com/jonhoo/fantoccini.git
+crates.io: https://crates.io/crates/fantoccini/0.22.2
+features:
+ +default        = [native-tls]
+  hyper-tls      = [dep:hyper-tls]
+  native-tls     = [hyper-tls, openssl]
+  openssl        = [dep:openssl]
+  hyper-rustls   = [dep:hyper-rustls]
+  openssl-macros = [dep:openssl-macros]
+  rustls-tls     = [hyper-rustls]

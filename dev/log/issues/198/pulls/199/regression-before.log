@@ -1,0 +1,38 @@
+✔ cookie advisory applicability requires exact locked package and safe resolved features (2.157484ms)
+✖ strict audit applies the feature proof to PR and main; all other findings fail (68.055332ms)
+✔ dependency graph distinguishes disabled, permission denied and transient failure (256.471643ms)
+✔ compressed evidence is inspected and malformed or excessive payloads fail closed (3.842377ms)
+✔ pipeline gate understands only the exact synchronize-only cancellation expression (1.040234ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 457.079541
+
+✖ failing tests:
+
+test at js/tests/unit/scripts/issue-198-security.test.js:53:1
+✖ strict audit applies the feature proof to PR and main; all other findings fail (68.055332ms)
+  AssertionError [ERR_ASSERTION]: {"vulnerabilities":{"count":1,"list":[{"advisory":{"id":"RUSTSEC-2026-0594"},"package":{"name":"cookie","version":"0.16.2"}}]},"warnings":{}}::error title=Upgrade Fantoccini to remove cookie 0.16::Upgrade webdriver to cookie 0.18.3 or later and publish a Fantoccini release that uses the updated webdriver crate. Raise the Fantoccini minimum version in rust/Cargo.toml, update Cargo.lock, remove the cookie exception and rerun CI.
+  
+  
+  1 !== 0
+  
+      at check (file:///tmp/gh-issue-solver-1796413194023/js/tests/unit/scripts/issue-198-security.test.js:92:16)
+      at TestContext.<anonymous> (file:///tmp/gh-issue-solver-1796413194023/js/tests/unit/scripts/issue-198-security.test.js:94:7)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

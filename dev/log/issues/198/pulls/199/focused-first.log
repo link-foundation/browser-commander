@@ -1,0 +1,18 @@
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (551.843038ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (1.020763ms)
+✔ SARIF gate rejects missing/invalid reports and checks every file/run/severity (1420.134331ms)
+✔ SARIF invocation diagnostics gate extraction even with no findings (1773.480392ms)
+✔ SARIF collects malformed items, diagnostics and findings across files without workflow commands (54.87175ms)
+✔ cookie advisory applicability requires exact locked package and safe resolved features (18.76285ms)
+✔ strict audit applies the feature proof to PR and main; all other findings fail (494.993878ms)
+✔ dependency graph distinguishes disabled, permission denied and transient failure (235.485399ms)
+✔ compressed evidence is inspected and malformed or excessive payloads fail closed (3.991004ms)
+✔ pipeline gate understands only the exact synchronize-only cancellation expression (1.217409ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3390.643845

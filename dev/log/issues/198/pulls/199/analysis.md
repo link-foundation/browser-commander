@@ -1,0 +1,255 @@
+# Investigation, requirement inventory and solution plan
+
+Tracking: https://github.com/link-foundation/browser-commander/issues/198
+Review: https://github.com/link-foundation/browser-commander/pull/199
+
+## Scope and evidence
+
+The complete issue body and every issue/PR conversation, inline comment and review
+were downloaded before implementation. At intake there were no comments or required
+sub-issues. The issue's prose requires investigating passing workflows as well as
+failures, comparing the **complete trees** and every CI helper in four templates,
+applying the linked best practices throughout this monorepo, and reporting defects
+shared with those templates. This document and the plan track those requirements;
+passing only the three red workflows would not satisfy them.
+
+`main-runs.json` contains all 420 runs returned by the paginated API. The eleven
+latest-per-workflow records are in `main-latest-runs.json`. Each has a full log and
+paginated job metadata under `ci-logs/`. File names retain run IDs. `templates/`
+contains recursive, untruncated tree responses, pinned commit metadata and complete
+source archives for all four repositories; `template-file-comparison.csv` inventories
+every file and `template-comparison.diff` compares matching CI implementations.
+Large evidence files are immutable inputs, not production source.
+
+## Timeline reconstructed from SHAs and timestamps
+
+| Time (UTC) | Event | Meaning |
+| --- | --- | --- |
+| 2026-11-20 | Python 44687134125 passes at `5e8b249` | Older Python result; it cannot establish current Python correctness. |
+| 2026-11-30 16:57:34 | Browser Parity 46467828039 starts at `e486fa5` | `chromium: an engine launch is explained by the catalogue` fails; GPC differs under the disabled engine field trial. |
+| 2026-12-03 03:42:55 | Rust 47029755896 and Security 47029755910 start at `f3f8e02` | Both reject RUSTSEC-2026-0594 in cookie 0.16.2. These are the same dependency finding, not two independent vulnerabilities. |
+| 2026-12-03 | PR 196 is included in `f3f8e02` | Updates SQLite/cookie direct dependencies and GPC limitations, preserves default WebDriver support, but leaves a PR-only audit exception and deliberately fails strict main/release audits. |
+| 2026-12-03 | Release `670ca14` updates JS to 0.35.1 | Latest main at intake; older green workflow runs must not be attributed to this SHA. |
+| 2026-12-04 19:39:33 | Issue 198 created | Requests complete investigation and one fully verified PR. |
+| 2026-12-04 | PR 199 prepared at `99e315b` | Draft initially contains only evidence directory placeholder. |
+
+## Requirements and implementation/verification mapping
+
+| ID | Requirement | Implementation / verification |
+| --- | --- | --- |
+| R1 | Read all issue details, comments, reviews and required issues | Saved JSON for all three PR comment types and issue comments; refresh before finalization. No required child issues at intake. |
+| R2 | Investigate every red and green workflow, including warnings and false passes | All eleven full logs plus job metadata; diagnoses below; current-SHA CI is the final authority. |
+| R3 | Compare complete trees and every CI script in all four templates | Pinned archives, 1,856-file inventory, hashes, source diff and template-comparison.md. |
+| R4 | Apply all applicable linked best practices across the codebase | Seventeen-principle mapping below; shared policies applied to all eleven workflows and all three planners. |
+| R5 | Fix the Rust audit failure without removing existing features | Locked, all-feature proof of advisory applicability, then a second strict audit. Shell regression fails before/passes after; real Cargo metadata retained. |
+| R6 | Verify Browser Parity on current code | Preserve PR 196's GPC fix, assertions and limitations; rerun the real-Chrome parity workflow on this PR. |
+| R7 | Remove security false negatives | Gate every CodeQL SARIF run/result/diagnostic; fix unused zero-key fixture; reject unknown dependency-graph status; audit npm at low severity. |
+| R8 | Remove warnings at their cause | Secretlint 14 built-in preset; supported action generations; raw verified artifact extraction avoids DEP0005; pin runner OS; replace internal deprecated click alias while preserving public compatibility. |
+| R9 | Missing evidence must not silently pass | Failed Git diff schedules full tracked tree; missing/unparseable lychee reports fail; unresolved host errors remain incomplete verification. |
+| R10 | Add minimal regression tests and default-off diagnostics | JS Node tests, mocked cargo/gh, temporary Git history, Python ZIP tests, CI_SCRIPTS_DEBUG/DEPENDENCY_GRAPH_DEBUG retained off by default. |
+| R11 | Report shared upstream defects with reproducible cases/workarounds/code suggestions | Four template reports, preserved bodies and URLs; Fantoccini dependency report, and existing download-artifact issue 484. |
+| R12 | Prepare releases, preserve history, update existing PR, no direct merge | JS patch changeset and Python/Rust changelog fragments; atomic commits only on prepared branch; final title/body and positive Fixes #198. |
+| R13 | Verify latest main, clean tree, all latest-SHA CI and review findings | Final acceptance ledger records exact SHA, run timestamps/results, review status and clean git status. Still pending until recorded. |
+
+## Root causes, alternatives and selected solutions
+
+### RC1: version-only RustSec result is inapplicable to this compiled feature graph
+
+Rust log lines 217-219 and Security's Cargo audit job show cookie 0.16.2 through
+`fantoccini -> webdriver`. The advisory affects `PrivateJar` AES-GCM nonce reuse.
+Official RustSec advisory source is preserved in `cookie-advisory.md`; the affected
+module is conditional on cookie's `private` feature. `cargo-metadata-all-features.json`
+proves cookie 0.16.2 has **no enabled features**, even with all Browser Commander
+features/targets resolved. webdriver explicitly disables cookie default features.
+Fantoccini 0.22.2 uses webdriver 0.54, which still declares cookie 0.16; simply
+upgrading the top-level client does not remove the audit result. Registry manifests
+and `cargo info` output are preserved.
+
+Alternatives: remove WebDriver from defaults (breaks existing support); blanket
+ignore (hides future feature changes); vendor/fork webdriver (large maintenance
+burden); wait for upstream (leaves main blocked); validate exact applicability.
+Selected: audit the complete lock with warnings denied first. Only the exact sole
+known cookie/version finding can enter the proof path. Resolve `--locked
+--all-features`, require exactly the audited crates.io package and resolution node,
+reject private/secure/unknown features and invalid metadata, then rerun the full
+strict audit with only this proven-inapplicable advisory excluded. A new advisory,
+warning, changed package, failing resolver or audit process still fails. Main,
+PR and release use the same path. No code is compiled by the proof.
+
+The shell regression succeeds against the new script and fails against the original
+script (`regression-before.log`); it also proves unrelated advisories, warnings,
+process failures, unsafe features and second-audit failures remain fatal.
+
+### RC2: stale parity failure and intentional deprecation noise
+
+Parity log 2843-2898 identifies the catalogue assertion; PR 196 already added the
+missing GPC explanation before this branch was created. Removing the assertion or
+allowing arbitrary parity differences would hide real regressions, so current-SHA
+real-Chrome CI must verify the inherited fix. Multiple `noAutoScroll` debug warnings
+come from internal click/fill adapters using the public deprecated alias, not from
+engine instability. Replace internal calls with `scroll` values; keep the explicit
+legacy regression and public alias so compatibility is preserved.
+
+### RC3: green secret scan omitted ignored evidence and used a deprecated preset
+
+Quality log line 328 reports the deprecated 13.x standalone preset. The old glob
+honors .gitignore and misses force-added evidence, including compressed source
+archives. Secretlint 14 embeds the recommended preset. Reuse the JS template's
+tracked-file and bounded gzip/tar scanner, including metadata/member names. Batch
+complete members into bounded inputs rather than launching a process per small
+file; retain aggregate size, depth and entry limits, fail malformed formats.
+Verify planted ignored plaintext and compressed secrets with the actual scanner.
+
+### RC4: npm severity threshold concealed three moderate findings
+
+`npm-audit-before.json` records vulnerable @eslint/config-array, eslint and minimatch
+resolutions (GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4). An audit at high severity
+reported success for those moderate findings. `npm audit fix --ignore-scripts`
+updates the lock without changing package versions by hand. Audit at low severity
+throughout the repository, including existing consumer checks. Keep release
+preflight and consumer audits rather than relying solely on this lock.
+
+### RC5: CodeQL upload success was mistaken for a clean analysis
+
+The code-scanning API has one open result (#80), an unused zero key in the
+missing-source password fixture. Analyzer/upload success does not fail a job on
+findings. Reuse the Rust template SARIF gate: validate every file/run/invocation,
+fail all unresolved severities and extraction/configuration warnings, reject
+missing or malformed evidence. Replace the artificial zero key with the existing
+fixture derivation helper. Keep full scans (disable diff-informed query filtering)
+and disable immutable TRAP caching to avoid duplicate cache warnings on retries.
+Preserve SARIF artifacts for review even when the gate fails.
+
+### RC6: all dependency-graph API errors were treated as disabled settings
+
+The old job suppressed error response bodies and skipped review on any failure.
+Initial direct API evidence was 403 for compare, 404 for SBOM. These were insufficient
+to establish the setting: a permission failure can look the same. The shared
+classifier retries 429/5xx/network errors, distinguishes explicit disabled-setting
+messages from unknown, and fails unknown after retries on all events. Only an
+explicit prerequisite failure can skip review on PRs; main/schedules/manual runs
+require it and explain the administrator action. Never label an unknown as enabled.
+Template-specific versions of this defect are reported upstream.
+
+The official REST documentation explicitly says enabling vulnerability alerts
+also enables the dependency graph. With repository administration permission,
+`PUT /repos/link-foundation/browser-commander/vulnerability-alerts` returned 204
+at 2026-12-04 20:09:46 UTC. The identical dependency comparison now returns 200
+and an empty result, proving the prerequisite is repaired rather than silently
+skipped. Responses are retained in `enable-dependency-graph-response.txt` and
+`dependency-graph-after-enable.txt`. Documentation:
+https://docs.github.com/en/rest/repos/repos#enable-vulnerability-alerts
+
+### RC7: incomplete push range and swallowed Git failure
+
+JS and Python helpers compared HEAD^ to HEAD and returned an empty string after a
+failed Git command. Their outer fallback could never run. One push with source in
+its first commit and docs in its last omitted checks. The shared NUL-safe planner
+uses the event range, widens to the last successful ancestor for that workflow,
+uses a PR merge base and falls back to the full tracked tree on unavailable history.
+All three languages use it; Cargo.lock, JS lockfile and shared script changes count.
+Default-off diagnostics print the chosen base/head and fallback evidence. JSON stays
+on stdout while debug output uses stderr, including the Python adapter.
+
+### RC8: check concurrency could cancel main and full review runs
+
+Every job used workflow/ref + cancel=true. This could interrupt main validation and
+a ready/manual full check. All eleven workflows now cancel only PR synchronize
+checks; synchronize groups use PR ref, pushes use SHA, full/manual/review runs use
+run ID. Writers retain the shared noncanceling main lock. The cancellation-status
+parser recognizes only the exact policy expression and event, failing closed for
+arbitrary expressions. All PR workflows also run on ready_for_review. Existing
+opened/reopened coverage is preserved; no heavy coverage is removed from current
+commit validation merely to implement the template's optional event-tier optimization.
+
+### RC9: manual dispatch and mutable infrastructure
+
+Every required bump_type input lacked a default, so API dispatch without a value
+failed before any validation. Set patch defaults in all three language workflows.
+Replace moving macOS/Windows labels with supported macos-15/windows-2025 (official
+runner image inventory preserved). Update official action generations consistently.
+
+### RC10: release artifact downloader uses a deprecated Buffer constructor
+
+The upstream download-artifact v8 issue is already reported at
+https://github.com/actions/download-artifact/issues/484 (saved JSON). Use the Rust
+template's skip-decompress transport with digest-mismatch=error and
+NODE_OPTIONS=--throw-deprecation, then stream safe ZIP extraction in Python. Reject
+traversal, drive paths, symlinks, special files and collisions before writing.
+Regression tests use tiny ZIPs and no publish operation.
+
+### RC11: link-check fallback invented success without verification
+
+A missing report or zero parseable error URLs passed even after lychee failed;
+repeated 429/5xx/timeouts also set all_archived=true. Missing/malformed evidence
+must fail, and exhausted host errors must explicitly report incomplete verification.
+Recovered links are notices, not warnings. Keep checkout-aware unmerged-document
+resolution and real archive suggestions; don't call an unavailable host a broken URL.
+
+## Best-practice mapping
+
+| Principle | Repository decision |
+| --- | --- |
+| 1 Relevant changes | Shared full-event/last-green planner; every language receives shared inputs; preserve full current-commit tests and add ready_for_review. |
+| 2 File limits | Existing tracked-source 1500-line gate and hooks preserved; generated inventories/logs are evidence, not source. |
+| 3 Formatting | ESLint/Prettier, Ruff and rustfmt remain blocking; run applicable hooks manually in this environment. |
+| 4 Static analysis | Existing lint/mypy/clippy plus strict SARIF result gate; no broad finding allow list. |
+| 5 Fast failure | Existing lint-before-test/build dependencies, bounded step budgets and job timeouts preserved. |
+| 6 Changesets | Add per-language fragments; prohibit manual package version edits. |
+| 7 Actual merge | Existing fresh-merge simulation retained in lint and matrix jobs. |
+| 8 Hooks | Keep .pre-commit-config.yaml; disclose missing executable and manual equivalents with CI Rust validation. |
+| 9 Release automation | Existing OIDC and token preflight, registry polling, publish retry, GitHub release repair and metadata-only commits retained; raw artifact extraction hardened. |
+| 10 Concurrency | All checks use event-sensitive groups/cancellation; main writers keep one shared noncanceling group. |
+| 11 Secrets | Git inventory includes ignored tracked paths; compressed evidence scanned with finite budgets. |
+| 12 Documentation | Required docs, generated matrices, three API doc builds and link checks preserved; missing link evidence fails. |
+| 13 Containers | No container image is built/published by this repository. Do not copy template application Docker/Pages/desktop release jobs for packages we do not ship. |
+| 14 Workflow lint | Existing actionlint (with shellcheck), zizmor and repository policy gates preserved; update their regression coverage for new policy. |
+| 15 Dependency tree | npm/cargo/pip audits retained, npm threshold tightened, feature proof conservative; optional/default features preserved. |
+| 16 Publish before build | Existing per-registry credential probes remain before release builds; PR report mode and main strict mode retained. |
+| 17 Changed world | Bounded retry and explicit unknown state for APIs; strict evidence gates; save complete logs and exact commit IDs rather than relying on stale green checks. |
+
+## Verification still required
+
+See PLAN.md and the final acceptance ledger. Local focused results do not replace
+current-SHA hosted Rust, browser, OS matrix, docs and security checks. The container's
+2.92 GiB limit cannot compile chromiumoxide_cdp reliably; full Rust compilation and
+Clippy run on CI. Do not mark this objective complete until those checks and review
+findings are resolved.
+
+
+### Additional full-tree applicability findings
+
+The four templates include Dependabot configuration while this repository had
+none. `.github/dependabot.yml` now schedules weekly GitHub Actions, npm, pip and
+Cargo updates in their actual monorepo directories. It does not enable automatic
+merges. Historical logs' navigation cancellation, failed-click and public legacy
+alias warnings are deliberate negative-test assertions; their safety diagnostics
+and compatibility tests remain. Production internal adapters no longer generate
+the deprecated alias warning.
+
+External primary sources were read through GitHub APIs, package registries and
+Playwright after the web-search service returned internal errors. GitHub's REST
+documentation states: “Enables dependency alerts and the dependency graph for a
+repository.” No browser location access was requested. Nonessential response
+routing headers were omitted from the saved API responses.
+
+## Local verification and hook handling
+
+The development environment initially lacked pre-commit. Installing the Python
+development tools made it available, so the complete hook suite was run manually.
+All gates pass with only `rust-clippy` skipped, as explicitly documented by this
+repository's configuration. Full Rust compilation exceeds the supplied 2.92 GiB
+budget and is reserved for the existing CI runners. No `--no-verify` was used.
+The initial whitespace hooks attempted to rewrite generated protocol output,
+byte-exact trace fixtures and an immutable historical experiment transcript.
+Those changes were reverted and narrowly excluded from the applicable whitespace
+hook; all language lint, format, test and security checks still apply.
+
+`focused-validation.log`: 104 JavaScript regressions pass.
+`policy-regression.log`: 45 policy/hook checks pass.
+`python-focused.log`: 9 extraction regressions pass.
+`full-secrets-scan.log`: all 2,086 then-tracked regular files, including compressed
+archives, pass the actual pinned scanner.
+`npm-audit-after.json`: zero vulnerabilities at the low threshold.
+`cookie-feature-proof.log`: the real locked all-feature graph passes the exact
+applicability validator. `pre-commit-final.log`: every applicable hook passes.

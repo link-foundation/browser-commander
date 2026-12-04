@@ -1,0 +1,121 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  mkdtempSync,
+  writeFileSync,
+  rmSync,
+  mkdirSync,
+  readFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const helper = new URL('../../../../scripts/changed-files.mjs', import.meta.url)
+  .pathname;
+test('planner includes every push commit, preserves file names, and widens past failed pushes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ci-diff-'));
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  const commit = (file) => {
+    writeFileSync(join(dir, file), 'test');
+    git('add', '--', file);
+    git(
+      '-c',
+      'user.name=CI test',
+      '-c',
+      'user.email=ci@example.com',
+      'commit',
+      '-qm',
+      file
+    );
+    return git('rev-parse', 'HEAD');
+  };
+  try {
+    git('init', '-q', '--initial-branch=main');
+    const first = commit('first.js');
+    const before = commit('second.py');
+    const head = commit('a\nb.rs');
+    const event = join(dir, 'event.json');
+    writeFileSync(event, JSON.stringify({ before: first, after: head }));
+    const check = (extra = {}) => {
+      const result = spawnSync(process.execPath, [helper], {
+        cwd: dir,
+        env: {
+          ...process.env,
+          GH_TOKEN: '',
+          GITHUB_EVENT_NAME: 'push',
+          GITHUB_EVENT_PATH: event,
+          ...extra,
+        },
+        encoding: 'utf8',
+      });
+      assert.equal(result.status, 0, result.stderr);
+      return { files: JSON.parse(result.stdout), result };
+    };
+    assert.deepEqual(check().files, ['a\nb.rs', 'second.py']);
+    writeFileSync(event, JSON.stringify({ before, after: head }));
+    mkdirSync(join(dir, 'bin'));
+    if (process.platform !== 'win32') {
+      writeFileSync(
+        join(dir, 'bin/gh'),
+        `#!/bin/sh\nprintf '%s' '[{"workflow_runs":[{"head_sha":"${first}","head_branch":"main"}]}]'\n`,
+        { mode: 0o755 }
+      );
+      assert.deepEqual(
+        check({
+          PATH: `${dir}/bin:${process.env.PATH}`,
+          GH_TOKEN: 'test',
+          GITHUB_REPOSITORY: 'owner/repo',
+          GITHUB_WORKFLOW_REF:
+            'owner/repo/.github/workflows/js.yml@refs/heads/main',
+          GITHUB_REF_NAME: 'main',
+        }).files,
+        ['a\nb.rs', 'second.py']
+      );
+    }
+    const debug = check({ CI_SCRIPTS_DEBUG: '1' });
+    assert.match(debug.result.stderr, /CI comparison/);
+    writeFileSync(
+      event,
+      JSON.stringify({ before: '0'.repeat(40), after: head })
+    );
+    const fallback = check();
+    assert.deepEqual(fallback.files, ['a\nb.rs', 'first.js', 'second.py']);
+    assert.match(fallback.result.stderr, /entire tracked tree/);
+    writeFileSync(
+      event,
+      JSON.stringify({ before: 'f'.repeat(40), after: head })
+    );
+    assert.deepEqual(check().files, ['a\nb.rs', 'first.js', 'second.py']);
+    writeFileSync(
+      event,
+      JSON.stringify({
+        pull_request: { base: { sha: first }, head: { sha: head } },
+      })
+    );
+    assert.deepEqual(check({ GITHUB_EVENT_NAME: 'pull_request' }).files, [
+      'a\nb.rs',
+      'second.py',
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('all language planners consume the shared inventory and lock/shared inputs', () => {
+  const root = new URL('../../../../', import.meta.url);
+  const js = readFileSync(
+    new URL('scripts/detect-code-changes.mjs', root),
+    'utf8'
+  );
+  const py = readFileSync(
+    new URL('python/scripts/detect_code_changes.py', root),
+    'utf8'
+  );
+  assert.match(js, /getChangedFiles/);
+  assert.match(js, /rust\/Cargo\.lock/);
+  assert.match(js, /js\/package-lock\.json/);
+  assert.match(py, /changed-files\.mjs/);
+  assert.match(py, /startswith\("scripts\/"\)/);
+});

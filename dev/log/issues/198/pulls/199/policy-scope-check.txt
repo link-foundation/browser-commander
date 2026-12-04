@@ -1,0 +1,9 @@
+scripts/check-ci-workflows.mjs:26:    replacement: 'actions/checkout@v6',
+scripts/check-ci-workflows.mjs:30:    replacement: 'actions/setup-node@v6',
+scripts/check-ci-workflows.mjs:58:    replacement: 'actions/setup-python@v6',
+scripts/push-with-rebase-retry.mjs:12: * safe, because `actions/checkout@v6` checks out `github.sha` — the commit that
+experiments/issue-198/update-workflows.py:11:    text = text.replace('macos-latest', 'macos-15').replace('windows-latest', 'windows-2025')
+experiments/issue-198/update-workflows.py:70:        text = text.replace('npm audit --package-lock-only --audit-level=high', 'npm audit --package-lock-only --audit-level=low')
+python/scripts/git_push.py:8:run at the same time. They are still not safe, because ``actions/checkout@v6``
+.github/workflows/js.yml:308:          npm audit --package-lock-only --audit-level=low
+.github/workflows/security.yml:147:        run: npm audit --package-lock-only --audit-level=low

@@ -1,0 +1,44 @@
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+trim trailing whitespace.................................................Failed
+- hook id: trailing-whitespace
+- exit code: 1
+- files were modified by this hook
+
+Fixing experiments/rust-engine-before-main.txt
+
+fix end of files.........................................................Failed
+- hook id: end-of-file-fixer
+- exit code: 1
+- files were modified by this hook
+
+Fixing .gitkeep
+Fixing js/tests/fixtures/traces/conformance/expected/bundle/checkpoints/0002.html
+Fixing rust/src/playwright/protocol/page.rs
+Fixing rust/protocol/playwright/electron.yml
+Fixing js/tests/fixtures/traces/conformance/expected/bundle/checkpoints/0003.html
+Fixing js/tests/fixtures/traces/conformance/expected/bundle/checkpoints/0001.html
+Fixing rust/src/playwright/protocol/frame.rs
+
+check yaml...............................................................Passed
+check json...............................................................Passed
+check toml...............................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+detect private key.......................................................Passed
+ESLint (js/).............................................................Passed
+Prettier (js/)...........................................................Passed
+jscpd duplication baseline (js/).........................................Passed
+Ruff lint (python/)......................................................Passed
+Ruff format check (python/)..............................................Passed
+mypy (python/)...........................................................Passed
+mypy (python/scripts)....................................................Passed
+rustfmt (rust/)..........................................................Passed
+Clippy (rust/)..........................................................Skipped
+File line limits (1500)..................................................Passed
+Shared fingerprint assets are identical..................................Passed
+Required documents and shared README sections............................Passed
+ESLint (scripts outside js/).............................................Passed
+CI workflow policy.......................................................Passed

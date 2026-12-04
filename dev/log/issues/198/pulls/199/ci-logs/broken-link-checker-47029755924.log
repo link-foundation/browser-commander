@@ -1,0 +1,557 @@
+Check Links	UNKNOWN STEP	﻿2026-12-03T03:45:17.3206386Z Current runner version: '2.338.2'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3224383Z ##[group]Runner Image Provisioner
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3225001Z Hosted Compute Agent
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3225406Z Version: 20261111.635
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3225917Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3226462Z Build Date: 2026-11-11T01:49:01Z
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3226950Z Worker ID: {06b89099-52e9-4634-b777-335978236ba9}
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3227526Z Region: us-east-1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3227912Z Cloud: AWS
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3228349Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3229593Z ##[group]Operating System
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3230061Z Ubuntu
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3230434Z 24.04.5
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3230779Z LTS
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3231180Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3231566Z ##[group]Runner Image
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3231996Z Image: ubuntu-24.04
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3232414Z Version: 20261129.29.1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3233409Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3234625Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3235362Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3236191Z ##[group]GITHUB_TOKEN Permissions
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3237919Z Contents: read
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3238356Z Metadata: read
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3238761Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3240440Z Secret source: Actions
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3241107Z Cache mode: write
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3241785Z Prepare workflow directory
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3498072Z Prepare all required actions
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.3547789Z Getting action download info
+Check Links	UNKNOWN STEP	2026-12-03T03:45:17.6623195Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.2463979Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.3684904Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.6392843Z Download action repository 'lycheeverse/lychee-action@v2' (SHA:e7477775783ea5526144ba13e8db5eec57747ce8)
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.8910822Z Complete job name: Check Links
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9626167Z ##[group]Run actions/checkout@v6
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9627400Z with:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9628165Z   persist-credentials: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9629348Z   repository: link-foundation/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9635161Z   token: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9635988Z   ssh-strict: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9636732Z   ssh-user: git
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9637448Z   clean: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9638197Z   sparse-checkout-cone-mode: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9639236Z   fetch-depth: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9640000Z   fetch-tags: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9640753Z   show-progress: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9641503Z   lfs: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9642200Z   submodules: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9642946Z   set-safe-directory: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9643824Z   allow-unsafe-pr-checkout: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9644918Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9645596Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9646401Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9647380Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:19.9648168Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:21.9357174Z Syncing repository: link-foundation/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:21.9358554Z ##[group]Getting Git version info
+Check Links	UNKNOWN STEP	2026-12-03T03:45:21.9359156Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:21.9359938Z [command]/usr/bin/git version
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1334442Z git version 2.56.1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1349074Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1359786Z Temporarily overriding HOME='/home/runner/work/_temp/c8c15c16-81bc-4c30-a5aa-8382b2fd5da1' before making global git config changes
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1360808Z Adding repository directory to the temporary git global config as a safe directory
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1363658Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1700953Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1703831Z ##[group]Determining repository object format
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1705098Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1705810Z ##[group]Initializing the repository
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.1708846Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2487396Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2494219Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2544029Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2544703Z ##[group]Disabling automatic garbage collection
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2546581Z [command]/usr/bin/git config --local gc.auto 0
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2567280Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2567783Z ##[group]Setting up auth
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2568224Z Removing SSH command configuration
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2572694Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.2597236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.5830277Z Removing HTTP extra header
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.5832291Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.5861511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.5997379Z Removing includeIf entries pointing to credentials config files
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6001982Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6024256Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6173064Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6198018Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6219172Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6246731Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6268125Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6287727Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6288234Z ##[group]Fetching the repository
+Check Links	UNKNOWN STEP	2026-12-03T03:45:22.6294177Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5517274Z From https://github.com/link-foundation/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5517957Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5527448Z [command]/usr/bin/git branch --list --remote origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5574931Z   origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5582132Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5600298Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5606656Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5607645Z ##[group]Determining the checkout info
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5608176Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5608539Z [command]/usr/bin/git sparse-checkout disable
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5661087Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5680811Z ##[group]Checking out the ref
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.5682871Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7484384Z Reset branch 'main'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7497998Z branch 'main' set up to track 'origin/main'.
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7509548Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7544801Z [command]/usr/bin/git log -1 --format=%H
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7567709Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7576087Z ##[group]Removing auth
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7576418Z Removing SSH command configuration
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7580543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7603330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7750241Z Removing HTTP extra header
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7753120Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7774309Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7917204Z Removing includeIf entries pointing to credentials config files
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7921662Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7960316Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7960872Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7961292Z includeif.gitdir:/github/workspace/.git.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7961614Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7966222Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7982262Z /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.7989087Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8014451Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8028662Z /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8035457Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8064040Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8080367Z /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8084889Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8106993Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8122750Z /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8127475Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8149977Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8289644Z Removing credentials config '/home/runner/work/_temp/git-credentials-99fc5830-aae0-47d3-935f-2272cd727b8c.config'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8294648Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8486979Z ##[group]Run actions/setup-node@v6
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8487259Z with:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8487494Z   node-version: 24.x
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8487710Z   check-latest: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8489604Z   token: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8489832Z   package-manager-cache: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8490065Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8490337Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8490561Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8490831Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:23.8491059Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:24.1606637Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Check Links	UNKNOWN STEP	2026-12-03T03:45:24.1608061Z ##[group]Environment details
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.0981546Z node: v24.22.3
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.0981910Z npm: 11.19.1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.0982286Z yarn: 1.22.22
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.0982762Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1112245Z ##[group]Run actions/cache@v5
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1112529Z with:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1112736Z   path: .lycheecache
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1112992Z   key: lychee-f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1113321Z   restore-keys: lychee-
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1113561Z   enableCrossOsArchive: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1113816Z   fail-on-cache-miss: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1114046Z   lookup-only: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1114256Z   save-always: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1114463Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1114671Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1114913Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1115166Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.1115415Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2673006Z Cache not found for input keys: lychee-f3f8e029488fa581a5d23c4f5eab6f8eb063882c, lychee-
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2844577Z ##[group]Run lycheeverse/lychee-action@v2
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2844875Z with:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2845291Z   args: --verbose --no-progress --cache --max-cache-age 1d --max-retries 3 --timeout 30 --exclude-path dev/log './**/*.md' './**/*.html'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2845764Z   fail: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2845972Z   output: lychee/out.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2846195Z   jobSummary: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2846401Z   debug: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2846598Z   failIfEmpty: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2846821Z   format: markdown
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2847022Z   lycheeVersion: v0.24.2
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2847266Z   checkbox: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2849155Z   token: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2849364Z   workingDirectory: .
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2849601Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2849790Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2850002Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2850288Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2851837Z   GITHUB_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2852148Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2900242Z ##[start-action display=Set up environment;id=lychee.__run]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2930388Z ##[group]Run # Install into $RUNNER_TEMP (not $HOME) so the install path is stable
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2930896Z ^[[36;1m# Install into $RUNNER_TEMP (not $HOME) so the install path is stable^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2931335Z ^[[36;1m# across composite steps. On some runners $HOME is overridden per step^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2931763Z ^[[36;1m# (e.g. actions/checkout temporarily sets it), which made the PATH^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2932145Z ^[[36;1m# entry from one step and the install in another step diverge.^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2932608Z ^[[36;1mecho "$RUNNER_TEMP/lychee/bin" >> "$GITHUB_PATH"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.2932917Z ^[[36;1mmkdir -p "$RUNNER_TEMP/lychee/bin"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8716464Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8716804Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8717240Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8717491Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8717793Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8719878Z   GITHUB_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8720085Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8804151Z ##[end-action id=lychee.__run;outcome=success;conclusion=success;duration_ms=590]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8807258Z ##[start-action display=Download and extract lychee in temp directory;id=lychee.lychee-setup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8823148Z ##[group]Run # Create a temporary directory for downloads and extraction
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8823620Z ^[[36;1m# Create a temporary directory for downloads and extraction^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8824000Z ^[[36;1mTEMP_DIR="${RUNNER_TEMP}/lychee-download"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8824368Z ^[[36;1mrm -rf "${TEMP_DIR}" && mkdir -p "${TEMP_DIR}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8824657Z ^[[36;1mcd "${TEMP_DIR}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8824890Z ^[[36;1m^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8825088Z ^[[36;1mARCH=$(uname -m)^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8825389Z ^[[36;1m# Determine filename and download URL based on version^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8825747Z ^[[36;1mif [[ "${LYCHEE_VERSION}" =~ ^v0\.0|^v0\.1[0-5]\. ]]; then^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8826145Z ^[[36;1m  FILENAME="lychee-${LYCHEE_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8826648Z ^[[36;1m  DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/${LYCHEE_VERSION}/${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8827036Z ^[[36;1melse^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8827302Z ^[[36;1m  FILENAME="lychee-${ARCH}-unknown-linux-gnu.tar.gz"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8827645Z ^[[36;1m  if [[ "${LYCHEE_VERSION}" == 'nightly' ]]; then^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8828053Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/nightly/${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8828464Z ^[[36;1m  elif [[ "${LYCHEE_VERSION}" == 'latest' ]]; then^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8829075Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/latest/download/${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8829469Z ^[[36;1m  else^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8829986Z ^[[36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8830399Z ^[[36;1m  fi^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8830599Z ^[[36;1mfi^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8830800Z ^[[36;1m^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8831043Z ^[[36;1mecho "Downloading from: ${DOWNLOAD_URL}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8831345Z ^[[36;1mcurl -sfLO "${DOWNLOAD_URL}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8831601Z ^[[36;1m^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8831813Z ^[[36;1mecho "Extracting ${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8832077Z ^[[36;1mtar -xvzf "${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8832335Z ^[[36;1mrm -rv "${FILENAME}"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8832568Z ^[[36;1m^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8832819Z ^[[36;1m# Detect if lychee binary is in a subfolder within the tar.gz^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8833124Z ^[[36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8833476Z ^[[36;1m  TEMP_DIR="$(echo "${TEMP_DIR}"/lychee-*)"  # need `echo` to evaluate glob^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8833841Z ^[[36;1mfi^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8834068Z ^[[36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8834430Z ^[[36;1m  echo "Cannot find lychee binary in $TEMP_DIR. Did the archive structure change?" >&2^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8834763Z ^[[36;1m  exit 1^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8834996Z ^[[36;1mfi^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8835203Z ^[[36;1m^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8835433Z ^[[36;1m# Output temp directory for use in later steps^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8835747Z ^[[36;1mecho "temp_dir=${TEMP_DIR}" >> $GITHUB_OUTPUT^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8859343Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8859652Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8859882Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8860120Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8860369Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8862160Z   GITHUB_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8862380Z   LYCHEE_VERSION: v0.24.2
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8862751Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.8930973Z Downloading from: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9814444Z Extracting lychee-x86_64-unknown-linux-gnu.tar.gz
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9832984Z lychee-x86_64-unknown-linux-gnu/
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9833433Z lychee-x86_64-unknown-linux-gnu/README.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9833902Z lychee-x86_64-unknown-linux-gnu/docs/
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9834410Z lychee-x86_64-unknown-linux-gnu/docs/lychee.1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9834879Z lychee-x86_64-unknown-linux-gnu/docs/TROUBLESHOOTING.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9835423Z lychee-x86_64-unknown-linux-gnu/docs/PRE_COMMIT.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9835844Z lychee-x86_64-unknown-linux-gnu/complete/
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9836225Z lychee-x86_64-unknown-linux-gnu/complete/_lychee.ps1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9836763Z lychee-x86_64-unknown-linux-gnu/complete/lychee.elv
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9837100Z lychee-x86_64-unknown-linux-gnu/complete/lychee.fish
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9837483Z lychee-x86_64-unknown-linux-gnu/complete/lychee.bash
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9837917Z lychee-x86_64-unknown-linux-gnu/complete/_lychee
+Check Links	UNKNOWN STEP	2026-12-03T03:45:28.9838237Z lychee-x86_64-unknown-linux-gnu/lychee
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1035419Z removed 'lychee-x86_64-unknown-linux-gnu.tar.gz'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1061760Z ##[end-action id=lychee.lychee-setup;outcome=success;conclusion=success;duration_ms=225]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1065570Z ##[start-action display=Install lychee;id=lychee.__run_2]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1081888Z ##[group]Run # Install lychee from the temporary directory
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1082244Z ^[[36;1m# Install lychee from the temporary directory^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1082734Z ^[[36;1minstall -t "$RUNNER_TEMP/lychee/bin" -D "/home/runner/work/_temp/lychee-download/lychee-x86_64-unknown-linux-gnu/lychee"^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1107659Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1108015Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1108239Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1108519Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1109000Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1110830Z   GITHUB_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1111059Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1239847Z ##[end-action id=lychee.__run_2;outcome=success;conclusion=success;duration_ms=17]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1245644Z ##[start-action display=Run Lychee;id=lychee.run-lychee]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1261096Z ##[group]Run /home/runner/work/_actions/lycheeverse/lychee-action/v2/entrypoint.sh
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1261543Z ^[[36;1m/home/runner/work/_actions/lycheeverse/lychee-action/v2/entrypoint.sh^[[0m
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1282088Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1282419Z env:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1282658Z   GIT_CONFIG_COUNT: 1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1282893Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1283156Z   GIT_CONFIG_VALUE_0: main
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1284832Z   GITHUB_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1286380Z   INPUT_TOKEN: ***
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1286859Z   INPUT_ARGS: --verbose --no-progress --cache --max-cache-age 1d --max-retries 3 --timeout 30 --exclude-path dev/log './**/*.md' './**/*.html'
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1287324Z   INPUT_DEBUG: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1287578Z   INPUT_FAIL: false
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1287793Z   INPUT_FAILIFEMPTY: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1288021Z   INPUT_FORMAT: markdown
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1288266Z   INPUT_JOBSUMMARY: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1288484Z   INPUT_CHECKBOX: true
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1288722Z   INPUT_OUTPUT: lychee/out.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1289444Z   SUMMARY_URL: https://github.com/link-foundation/browser-commander/actions/runs/47029755924#summary-143991409711
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.1289866Z ##[endgroup]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.3727605Z [EXCLUDED] https://www.npmjs.com/package/browser-commander (at 9:27) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.3760856Z [EXCLUDED] https://www.npmjs.com/package/browser-commander (at 9:98) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.3969273Z [EXCLUDED] https://www.npmjs.com/package/test-anywhere (at 55:96) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.4211543Z [EXCLUDED] edge://welcome-edge (at 385:378) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.4212724Z [EXCLUDED] edge://welcome-new-profile (at 386:89) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:29.8602102Z [EXCLUDED] https://www.npmjs.com/package/command-stream (at 263:3) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:30.2447012Z [EXCLUDED] chrome://version (at 301:3) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:30.3113180Z [EXCLUDED] https://www.npmjs.com/package/links-notation (at 1026:1) | This is due to your 'exclude' values
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7658289Z # Summary
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7658545Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7658801Z | Status         | Count |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7659640Z |----------------|-------|
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7660230Z | 🔍 Total       | 519   |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7660497Z | 🔗 Unique      | 376   |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7660889Z | ✅ Successful  | 511   |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7661190Z | ⏳ Timeouts    | 0     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7661443Z | 🔀 Redirected  | 3     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7661756Z | 👻 Excluded    | 8     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662011Z | ❓ Unknown     | 0     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662271Z | 🚫 Errors      | 0     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662552Z | ⛔ Unsupported | 0     |
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662704Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662791Z ## Redirects per input
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7662962Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7663150Z ### Redirects in docs/case-studies/issue-55/README.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7663337Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7663996Z * https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/ --[301]--> https://blog.github.com/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7664566Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7664715Z ### Redirects in docs/CI-TIMEOUT-BUDGETS.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7664921Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7665461Z * https://pypi.org/manage/account/publishing/ --[303]--> https://pypi.org/account/login/?next=%2Fmanage%2Faccount%2Fpublishing%2F
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7665832Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7665988Z ### Redirects in docs/PUBLISHING.md
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7666142Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7666516Z * https://pypi.org/manage/account/publishing/ --[303]--> https://pypi.org/account/login/?next=%2Fmanage%2Faccount%2Fpublishing%2F
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7666915Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7666920Z 
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7686344Z ##[notice]Summary report available at: https://github.com/link-foundation/browser-commander/actions/runs/47029755924#summary-143991409711
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7702339Z ##[end-action id=lychee.run-lychee;outcome=success;conclusion=success;duration_ms=8645]
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.7814993Z Post job cleanup.
+Check Links	UNKNOWN STEP	2026-12-03T03:45:37.8857044Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/browser-commander/browser-commander --files-from manifest.txt --use-compress-program zstdmt
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.0552857Z Sent 4255 of 4255 (100.0%), 0.0 MBs/sec
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.1442809Z Cache saved with key: lychee-f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.1546026Z Post job cleanup.
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.2550513Z Post job cleanup.
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3207683Z [command]/usr/bin/git version
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3240286Z git version 2.56.1
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3272816Z Temporarily overriding HOME='/home/runner/work/_temp/9be5befe-c10f-407b-9c0c-edc6c6a8f4d7' before making global git config changes
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3273741Z Adding repository directory to the temporary git global config as a safe directory
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3277496Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3302138Z Removing SSH command configuration
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3307661Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3331367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3487047Z Removing HTTP extra header
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3491222Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3514197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3681098Z Removing includeIf entries pointing to credentials config files
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3683764Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3703695Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check Links	UNKNOWN STEP	2026-12-03T03:45:38.3975438Z Cleaning up orphan processes
+Pipeline Status	UNKNOWN STEP	﻿2026-12-03T03:53:25.9923267Z Current runner version: '2.338.2'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9951512Z ##[group]Runner Image Provisioner
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9952655Z Hosted Compute Agent
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9953256Z Version: 20261111.635
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9953810Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9954427Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9955057Z Worker ID: {c3165be8-6fee-4b3b-b908-42928ce889b8}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9955663Z Region: eastus2
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9956224Z Cloud: Azure
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9956745Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9958215Z ##[group]Operating System
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9958780Z Ubuntu
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9959286Z 24.04.5
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9959736Z LTS
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9960249Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9960714Z ##[group]Runner Image
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9961231Z Image: ubuntu-24.04
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9961721Z Version: 20261122.23.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9963106Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9964372Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9965173Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9966157Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9967768Z Contents: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9968291Z Metadata: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9968796Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9970585Z Secret source: Actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9971415Z Cache mode: write
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:25.9972442Z Prepare workflow directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.0297408Z Prepare all required actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.0374582Z Getting action download info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.3545794Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.4516539Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.6403861Z Complete job name: Pipeline Status
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7122385Z ##[group]Run actions/checkout@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7123192Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7123586Z   persist-credentials: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7124098Z   repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7127821Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7128206Z   ssh-strict: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7128600Z   ssh-user: git
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7128975Z   clean: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7129363Z   sparse-checkout-cone-mode: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7129833Z   fetch-depth: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7130220Z   fetch-tags: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7130615Z   show-progress: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7131018Z   lfs: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7131380Z   submodules: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7131901Z   set-safe-directory: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7132346Z   allow-unsafe-pr-checkout: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7132981Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7133343Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7133767Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7134305Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:26.7134728Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2366733Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2370204Z ##[group]Getting Git version info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2371883Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2374643Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2453440Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2472484Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2486805Z Temporarily overriding HOME='/home/runner/work/_temp/1c668ba2-1ddd-4450-8576-b5613c9f0820' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2490642Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2494343Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2539157Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2542658Z ##[group]Determining repository object format
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2545781Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2547801Z ##[group]Initializing the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.2550453Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3033088Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3042097Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3117911Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3120084Z ##[group]Disabling automatic garbage collection
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3122330Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3165362Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3167224Z ##[group]Setting up auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3170306Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3172580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3216559Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3597274Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3603371Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3643513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3870333Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3875836Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.3915347Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4126840Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4167932Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4209383Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4252809Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4289127Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4322601Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4324546Z ##[group]Fetching the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:27.4331552Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4337525Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4338722Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4345277Z [command]/usr/bin/git branch --list --remote origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4386715Z   origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4393222Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4420501Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4429357Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4429734Z ##[group]Determining the checkout info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4430114Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4431424Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.4490427Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.6022010Z ##[group]Checking out the ref
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.6022695Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8067648Z Reset branch 'main'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8071145Z branch 'main' set up to track 'origin/main'.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8092172Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8143156Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8174291Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8183796Z ##[group]Removing auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8184213Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8188800Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8225328Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8433890Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8437887Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8474935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8685877Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8686878Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8721443Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8722487Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8723197Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8723757Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8730839Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8759750Z /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8769315Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8809195Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8838810Z /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8852949Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8892335Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8920014Z /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.8927071Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9316402Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9347845Z /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9355602Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9393624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9598502Z Removing credentials config '/home/runner/work/_temp/git-credentials-59cbb256-e2cb-4832-b657-17c581160778.config'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9607704Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9900904Z ##[group]Run actions/setup-node@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9901172Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9901351Z   node-version: 24.x
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9901545Z   check-latest: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9904083Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9904293Z   package-manager-cache: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9904500Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9904658Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9904856Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9905083Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:28.9905281Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.1155052Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.1157962Z ##[group]Environment details
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6409907Z node: v24.22.3
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6410232Z npm: 11.19.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6410472Z yarn: 1.22.22
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6411583Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6559798Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6560175Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6610818Z shell: /usr/bin/bash -e {0}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6611046Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6611220Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6611428Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6611662Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6612094Z   NEEDS_JSON: {
+Pipeline Status	UNKNOWN STEP	  "link-checker": {
+Pipeline Status	UNKNOWN STEP	    "result": "success",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  }
+Pipeline Status	UNKNOWN STEP	}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6612439Z   RUN_SHA: f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6612681Z   BRANCH_NAME: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.6612855Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.7515665Z Failed jobs:    <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.7516076Z Cancelled jobs: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.7516483Z Unexpected job results: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.7516856Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.7599713Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.8709179Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9488982Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9529975Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9565400Z Temporarily overriding HOME='/home/runner/work/_temp/872ebc9f-9aca-412d-9654-8f9531ea9968' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9566700Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9570688Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9605236Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9612344Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9653033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9885998Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9890966Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:29.9926174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:30.0199227Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:30.0214679Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:30.0262889Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:53:30.0690160Z Cleaning up orphan processes

@@ -42,7 +42,7 @@ function workflow({ on = 'push', preamble = '', job = 'test', steps }) {
     `      group: \${{ github.workflow }}-\${{ github.ref }}-${job}`,
     '      cancel-in-progress: true',
     '    steps:',
-    '      - uses: actions/checkout@v6',
+    '      - uses: actions/checkout@v7',
     '        with:',
     '          persist-credentials: false',
     steps,
@@ -104,7 +104,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - run: npm install
@@ -176,7 +176,7 @@ jobs:
       steps: [
         '    strategy:',
         '      matrix:',
-        '        os: [ubuntu-latest, windows-latest]',
+        '        os: [ubuntu-latest, windows-2025]',
       ].join('\n'),
     }).replace('    runs-on: ubuntu-24.04', '    runs-on: ubuntu-latest');
 
@@ -372,7 +372,7 @@ function lintAndTest({ needs, condition = '' }) {
     '      group: ${{ github.workflow }}-${{ github.ref }}-lint',
     '      cancel-in-progress: true',
     '    steps:',
-    '      - uses: actions/checkout@v6',
+    '      - uses: actions/checkout@v7',
     '        with:',
     '          persist-credentials: false',
     '  test:',
@@ -384,7 +384,7 @@ function lintAndTest({ needs, condition = '' }) {
     `    needs: [${needs}]`,
     condition,
     '    steps:',
-    '      - uses: actions/checkout@v6',
+    '      - uses: actions/checkout@v7',
     '        with:',
     '          persist-credentials: false',
     '  pipeline-status:',

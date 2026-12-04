@@ -15,7 +15,7 @@ on:
     branches:
       - main
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     # Monday 06:00 UTC. A new advisory against an unchanged lock file is the
     # normal case, so waiting for the next push would hide it indefinitely.
@@ -35,11 +35,13 @@ env:
 jobs:
   codeql:
     name: CodeQL (${{ matrix.language }})
+    env:
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-codeql-${{ matrix.language }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-codeql-${{ matrix.language }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     permissions:
       actions: read
       contents: read
@@ -51,7 +53,7 @@ jobs:
         # repository's CI/CD defects actually lived.
         language: [javascript-typescript, python, rust, actions]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -63,60 +65,60 @@ jobs:
           # and makes the CodeQL paths-ignore configuration apply to Rust too.
           build-mode: none
           config-file: ./.github/codeql/codeql-config.yml
+          # Retries and schedules must not try to overwrite immutable TRAP caches.
+          trap-caching: false
 
       - name: Analyze
         uses: github/codeql-action/analyze@v4
+        with:
+          output: codeql-results
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+
+      - name: Fail on CodeQL findings or incomplete analysis
+        if: ${{ !cancelled() }}
+        run: node scripts/check-codeql-results.mjs codeql-results
+
+      - name: Preserve CodeQL reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-results-${{ matrix.language }}
+          path: codeql-results
+          if-no-files-found: error
 
   dependency-review:
     name: Dependency Review
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-dependency-review
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-dependency-review
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      # `actions/dependency-review-action` fails outright - "Dependency review
-      # is not supported on this repository" - when the dependency graph is off,
-      # which it is here: the same token reads
-      # `/repos/link-foundation/js-ai-driven-development-pipeline-template/dependency-graph/sbom`
-      # but gets 404 for this repository. A job that can only ever be red is the
-      # false positive this pull request exists to remove, and deleting the job
-      # would trade it for a silent gap, so the availability is probed first and
-      # the miss is reported as a warning a maintainer can act on. Enabling
-      # Settings -> Code security -> Dependency graph turns the review on with
-      # no further change here.
       - name: Check whether the dependency graph is enabled
         id: probe
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPOSITORY: ${{ github.repository }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          # `gh api --silent` exits 0 only on a 2xx, so the exit status is the
-          # whole test; the response body is of no interest here.
-          if gh api "repos/${REPOSITORY}/dependency-graph/compare/${BASE_SHA}...${HEAD_SHA}" --silent; then
-            echo 'dependency graph: available'
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo 'dependency graph: unavailable'
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Dependency review skipped::The dependency graph is disabled for ${REPOSITORY}, so actions/dependency-review-action cannot run. Enable Settings -> Code security -> Dependency graph. The npm, cargo and pip-audit jobs in this workflow still cover published advisories."
-          fi
+          REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REQUIRE_GRAPH: ${{ github.event_name != 'pull_request' && '--require' || '' }}
+        run: bash scripts/check-dependency-graph.sh "$BASE_SHA" "$HEAD_SHA" "$REQUIRE_GRAPH"
 
       - name: Review dependency changes
-        if: steps.probe.outputs.available == 'true'
+        if: github.event_name == 'pull_request' && steps.probe.outputs.enabled == 'true'
         uses: actions/dependency-review-action@v5
         with:
-          fail-on-severity: high
+          fail-on-severity: low
           comment-summary-in-pr: on-failure
 
   npm-audit:
@@ -127,14 +129,14 @@ jobs:
       run:
         working-directory: js
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-npm-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-npm-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24.x'
 
@@ -142,7 +144,7 @@ jobs:
       # install scripts, so the gate cannot be influenced by the packages it is
       # auditing.
       - name: Audit current lock
-        run: npm audit --package-lock-only --audit-level=high
+        run: npm audit --package-lock-only --audit-level=low
 
       # The published range can resolve differently from this repository's
       # lock (issue #164). Audit a fresh consumer of the actual packed package.
@@ -160,10 +162,10 @@ jobs:
       run:
         working-directory: rust
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-cargo-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-cargo-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -185,15 +187,15 @@ jobs:
       run:
         working-directory: python
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-python-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-python-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
@@ -213,8 +215,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-pipeline-status
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs:
       - codeql
       - dependency-review
@@ -228,12 +230,12 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24.x'
 

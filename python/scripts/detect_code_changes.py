@@ -7,7 +7,7 @@ and outputs the results for use in GitHub Actions workflow conditions.
 
 Key behavior:
 - For PRs: compares PR head against base branch
-- For pushes: compares HEAD against HEAD^
+- For pushes: compares the full event range, widened to a known green ancestor
 - Excludes certain folders and file types from "code changes" detection
 - Only considers changes in the python/ folder for this workflow
 
@@ -37,28 +37,12 @@ Outputs (written to GITHUB_OUTPUT):
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
 import sys
 from pathlib import Path
-
-
-def exec_command(command: str) -> str:
-    """Execute a shell command and return trimmed output."""
-    try:
-        result = subprocess.run(
-            command,
-            shell=True,
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        return result.stdout.strip()
-    except subprocess.CalledProcessError as e:
-        print(f"Error executing command: {command}", file=sys.stderr)
-        print(f"stderr: {e.stderr}", file=sys.stderr)
-        return ""
 
 
 def set_output(name: str, value: str) -> None:
@@ -71,52 +55,17 @@ def set_output(name: str, value: str) -> None:
 
 
 def get_changed_files() -> list[str]:
-    """Get the list of changed files between two commits."""
-    event_name = os.environ.get("GITHUB_EVENT_NAME", "local")
-
-    if event_name == "pull_request":
-        base_sha = os.environ.get("GITHUB_BASE_SHA")
-        head_sha = os.environ.get("GITHUB_HEAD_SHA")
-
-        if base_sha and head_sha:
-            print(f"Comparing PR: {base_sha}...{head_sha}")
-            try:
-                # Ensure we have the base commit
-                try:
-                    subprocess.run(
-                        f"git cat-file -e {base_sha}",
-                        shell=True,
-                        check=True,
-                        capture_output=True,
-                    )
-                except subprocess.CalledProcessError:
-                    print("Base commit not available locally, attempting fetch...")
-                    subprocess.run(
-                        f"git fetch origin {base_sha}",
-                        shell=True,
-                        check=False,
-                    )
-
-                output = exec_command(f"git diff --name-only {base_sha} {head_sha}")
-                if output:
-                    return [f for f in output.split("\n") if f]
-            except Exception as e:
-                print(f"Git diff failed: {e}", file=sys.stderr)
-
-    # For push events or fallback
-    print("Comparing HEAD^ to HEAD")
-    try:
-        output = exec_command("git diff --name-only HEAD^ HEAD")
-        if output:
-            return [f for f in output.split("\n") if f]
-    except Exception:
-        # If HEAD^ doesn't exist (first commit), list all files in HEAD
-        print("HEAD^ not available, listing all files in HEAD")
-        output = exec_command("git ls-tree --name-only -r HEAD")
-        if output:
-            return [f for f in output.split("\n") if f]
-
-    return []
+    """Use the same fail-closed, NUL-safe Git planner as JS and Rust."""
+    helper = Path(__file__).resolve().parents[2] / "scripts" / "changed-files.mjs"
+    result = subprocess.run(
+        ["node", str(helper)], capture_output=True, text=True, check=True
+    )
+    if result.stderr:
+        sys.stderr.write(result.stderr)
+    files = json.loads(result.stdout)
+    if not isinstance(files, list) or not all(isinstance(item, str) for item in files):
+        raise ValueError("Invalid shared CI change inventory")
+    return files
 
 
 def is_python_file(file_path: str) -> bool:
@@ -183,7 +132,8 @@ def detect_changes() -> None:
 
     # Detect Python workflow changes
     workflow_changed = any(
-        f == ".github/workflows/python.yml" for f in all_changed_files
+        f == ".github/workflows/python.yml" or f.startswith("scripts/")
+        for f in all_changed_files
     )
     set_output("workflow-changed", "true" if workflow_changed else "false")
 

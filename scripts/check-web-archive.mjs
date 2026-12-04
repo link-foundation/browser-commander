@@ -28,8 +28,8 @@
  *      repository's main branch is checked against the checkout instead.
  *
  * So: only the errors section is read, every rejected URL is re-checked from
- * this script, and a URL is only ever fatal when the second look agrees it is
- * gone and the Wayback Machine has nothing.
+ * this script. Confirmed failures without an archive and incomplete verification
+ * both fail the gate, with different diagnostics so maintainers can act on them.
  *
  * Usage:
  *   node scripts/check-web-archive.mjs
@@ -44,8 +44,8 @@
  *   - all_archived: 'true' when nothing needs a human
  *
  * Exit codes:
- *   - 0: no link is known to be gone
- *   - 1: at least one link is gone with no archived copy
+ *   - 0: every rejected link is recovered, archived or present in this checkout
+ *   - 1: at least one link is gone or could not be verified
  */
 
 import { readFileSync, appendFileSync, existsSync } from 'fs';
@@ -288,11 +288,7 @@ export async function judge(link, deps = {}) {
 
   // After a 429 or 5xx, a second refusal or no answer at all (a timeout)
   // still says nothing about the link, and a host that answered resolves.
-  const kind = classifyStatus(link.status);
-  if (
-    kind === 'transient' &&
-    (second.status === null || second.status >= 500 || second.status === 429)
-  ) {
+  if (second.status === null || second.status >= 500 || second.status === 429) {
     return { ...link, verdict: 'transient' };
   }
 
@@ -316,17 +312,17 @@ async function main() {
   console.log(`Reading lychee output from: ${lycheeOutput}\n`);
 
   if (!existsSync(lycheeOutput)) {
-    console.log('No lychee output file found. Skipping web archive check.');
-    setOutput('all_archived', 'true');
-    process.exit(0);
+    throw new Error(
+      'Missing lychee report after a failed link check; verification is incomplete.'
+    );
   }
 
   const rejected = extractRejectedLinks(readFileSync(lycheeOutput, 'utf-8'));
 
   if (rejected.length === 0) {
-    console.log('No rejected URLs found in lychee output.');
-    setOutput('all_archived', 'true');
-    process.exit(0);
+    throw new Error(
+      'Failed lychee check has no parseable rejected URLs; verification is incomplete.'
+    );
   }
 
   console.log(`Found ${rejected.length} rejected URL(s). Re-checking...\n`);
@@ -343,7 +339,7 @@ async function main() {
 
   for (const { url, status } of verdicts.filter((v) => v.verdict === 'alive')) {
     console.log(
-      `::warning title=Link recovered on re-check::${url} was reported as [${status}] ` +
+      `::notice title=Link recovered on re-check::${url} was reported as [${status}] ` +
         `by lychee but answered normally on a second request. Nothing to fix here; ` +
         `the first check hit a transient failure.`
     );
@@ -353,9 +349,9 @@ async function main() {
     (v) => v.verdict === 'transient'
   )) {
     console.log(
-      `::warning title=Link host unavailable::${url} answered [${status}] twice. ` +
-        `A 429 or 5xx is the host reporting its own problem, so this run cannot ` +
-        `say whether the link is valid and does not fail because of it.`
+      `::error title=Link verification incomplete::${url} was reported as [${status}] ` +
+        `and could not be verified on re-check. This run cannot ` +
+        `say whether the link is valid. Retry the workflow after the host recovers.`
     );
   }
 
@@ -395,10 +391,16 @@ async function main() {
     console.log(`  ${verdict.padEnd(9)} ${url}`);
   }
 
-  setOutput('all_archived', gone.length === 0 ? 'true' : 'false');
+  const incomplete = verdicts.some((v) => v.verdict === 'transient');
+  setOutput(
+    'all_archived',
+    gone.length === 0 && !incomplete ? 'true' : 'false'
+  );
 
-  if (gone.length > 0) {
-    console.log('\nAction required: fix or remove the broken links above.');
+  if (gone.length > 0 || incomplete) {
+    console.log(
+      '\nAction required: resolve confirmed broken links or retry incomplete checks.'
+    );
     process.exit(1);
   }
   process.exit(0);

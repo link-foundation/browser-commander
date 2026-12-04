@@ -11,6 +11,10 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import {
   classifyStatus,
@@ -187,7 +191,7 @@ describe('judging one rejected link', () => {
     assert.equal(verdict.verdict, 'gone');
   });
 
-  it('still fails on a domain that no longer resolves', async () => {
+  it('keeps an unreachable domain unverified rather than claiming a confirmed 404', async () => {
     // A dead domain and a runner with no DNS look identical to lychee, so an
     // unreachable host is not waved through the way a 5xx is.
     const verdict = await verdictFor(
@@ -195,7 +199,38 @@ describe('judging one rejected link', () => {
       unreachable(),
       waybackNothing()
     );
-    assert.equal(verdict.verdict, 'gone');
+    assert.equal(verdict.verdict, 'transient');
+  });
+
+  it('does not claim a 404 was confirmed when the second request times out', async () => {
+    const verdict = await verdictFor(gone, unreachable(), waybackNever());
+    assert.equal(verdict.verdict, 'transient');
+  });
+});
+
+describe('incomplete link reports fail the CLI', () => {
+  it('rejects missing and unparseable reports without making network requests', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'link-report-'));
+    const report = join(dir, 'report.md');
+    const helper = new URL(
+      '../../../../scripts/check-web-archive.mjs',
+      import.meta.url
+    );
+    try {
+      for (const content of [null, '# Summary\nNo rejected URL records']) {
+        if (content !== null) {
+          writeFileSync(report, content);
+        }
+        const result = spawnSync(process.execPath, [helper.pathname], {
+          encoding: 'utf8',
+          env: { ...process.env, LYCHEE_OUTPUT: report },
+        });
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /verification is incomplete/);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

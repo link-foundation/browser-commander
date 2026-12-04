@@ -1,0 +1,16 @@
+156:Release Preflight	UNKNOWN STEP	2026-12-03T03:54:07.1196962Z ^[[36;1m  printf '::error::install-action: %s\n' "$*"^[[0m
+218:Release Preflight	UNKNOWN STEP	2026-12-03T03:54:14.5051534Z ##[error]Upgrade webdriver to cookie 0.18.3 or later and publish a Fantoccini release that uses the updated webdriver crate. Raise the Fantoccini minimum version in rust/Cargo.toml, update Cargo.lock, remove the cookie exception and rerun CI.
+219:Release Preflight	UNKNOWN STEP	2026-12-03T03:54:14.5058703Z ##[error]Process completed with exit code 1.
+580:Detect Changes	UNKNOWN STEP	2026-12-03T03:54:27.4320055Z   docs/CI-TIMEOUT-BUDGETS.md
+802:OpenSSL-free Build	UNKNOWN STEP	2026-12-03T03:55:09.5216564Z ^[[36;1m  echo "::error::openssl-sys is back in the dependency tree:"^[[0m
+5109:Test (macos-latest)	UNKNOWN STEP	2026-12-03T04:04:11.6673010Z test browser::persistent_profile::tests::warnings_serialize_like_the_other_bindings ... ok
+5500:Test (macos-latest)	UNKNOWN STEP	2026-12-03T04:04:17.2709800Z test puppeteer::bridge::tests::errors_carry_the_engine_error_name ... ok
+7885:Test (windows-latest)	UNKNOWN STEP	2026-12-03T04:04:03.4392492Z test browser::persistent_profile::tests::warnings_serialize_like_the_other_bindings ... ok
+8274:Test (windows-latest)	UNKNOWN STEP	2026-12-03T04:04:10.1673713Z test puppeteer::bridge::tests::errors_carry_the_engine_error_name ... ok
+10279:Test (ubuntu-24.04)	UNKNOWN STEP	2026-12-03T04:03:49.5100519Z test browser::persistent_profile::tests::warnings_serialize_like_the_other_bindings ... ok
+10670:Test (ubuntu-24.04)	UNKNOWN STEP	2026-12-03T04:03:55.5917803Z test puppeteer::bridge::tests::errors_carry_the_engine_error_name ... ok
+13543:Code Coverage	UNKNOWN STEP	2026-12-03T04:08:54.8021617Z ^[[36;1m  printf '::error::install-action: %s\n' "$*"^[[0m
+14604:Code Coverage	UNKNOWN STEP	2026-12-03T04:12:06.1264649Z test browser::persistent_profile::tests::warnings_serialize_like_the_other_bindings ... ok
+14995:Code Coverage	UNKNOWN STEP	2026-12-03T04:12:11.2002989Z test puppeteer::bridge::tests::errors_carry_the_engine_error_name ... ok
+15592:Pipeline Status	UNKNOWN STEP	2026-12-03T04:13:38.6702576Z ##[error]Pipeline failed. Failing jobs: release-preflight
+15593:Pipeline Status	UNKNOWN STEP	2026-12-03T04:13:38.6711144Z ##[error]Process completed with exit code 1.

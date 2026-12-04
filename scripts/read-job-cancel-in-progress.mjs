@@ -13,7 +13,9 @@
  *                 a block without the key both mean GitHub's default, false)
  *   none          neither the job nor the workflow declares a group
  *   missing       the workflow has no job by that name
- *   unknown       an `${{ }}` expression or another value read as neither
+ *   unknown       an unsupported expression, missing event context or another
+ *                 value read as neither; the exact synchronize-only policy is
+ *                 evaluated using the current event name and action
  *
  * Everything except `true` reads as "not a supersede" to the gate, so it fails
  * closed. The parser is line-based on purpose: the gate job runs before any
@@ -33,7 +35,20 @@ import { fileURLToPath } from 'node:url';
 const indentation = (line) => line.length - line.trimStart().length;
 const isBlank = (line) => !line.trim() || line.trim().startsWith('#');
 
-function normalise(raw) {
+function normalise(raw, context) {
+  const syncOnly =
+    "${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}";
+  if (raw.trim() === syncOnly) {
+    if (
+      !context.eventName ||
+      (context.eventName === 'pull_request' && !context.action)
+    ) {
+      return 'unknown';
+    }
+    return String(
+      context.eventName === 'pull_request' && context.action === 'synchronize'
+    );
+  }
   if (raw.includes('${{')) {
     return 'unknown';
   }
@@ -45,7 +60,7 @@ function normalise(raw) {
   return value === 'true' || value === 'false' ? value : 'unknown';
 }
 
-function readConcurrency(lines, start, indent) {
+function readConcurrency(lines, start, indent, context) {
   const rest = lines[start].split(':').slice(1).join(':').trim();
   if (rest && !rest.startsWith('#')) {
     return 'false';
@@ -63,7 +78,7 @@ function readConcurrency(lines, start, indent) {
       value = found[1];
     }
   }
-  return value === undefined ? 'false' : normalise(value);
+  return value === undefined ? 'false' : normalise(value, context);
 }
 
 /**
@@ -71,12 +86,14 @@ function readConcurrency(lines, start, indent) {
  * @param {string[]} names job ids (the keys of `needs`)
  * @returns {Map<string, string>}
  */
-export function readCancelInProgress(source, names) {
+export function readCancelInProgress(source, names, context = {}) {
   const lines = source.replaceAll('\r\n', '\n').split('\n');
 
   const workflowStart = lines.findIndex((line) => /^concurrency:/.test(line));
   const workflowLevel =
-    workflowStart === -1 ? null : readConcurrency(lines, workflowStart, 0);
+    workflowStart === -1
+      ? null
+      : readConcurrency(lines, workflowStart, 0, context);
 
   const jobs = new Map();
   let inJobs = false;
@@ -98,7 +115,7 @@ export function readCancelInProgress(source, names) {
       current = declared[1];
       jobs.set(current, null);
     } else if (current !== null && /^ {4}concurrency:/.test(line)) {
-      jobs.set(current, readConcurrency(lines, index, 4));
+      jobs.set(current, readConcurrency(lines, index, 4, context));
     }
   });
 
@@ -119,9 +136,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(2);
   }
   const names = (process.env.JOB_NAMES ?? '').split('\n').filter(Boolean);
+  let action;
+  if (process.env.GITHUB_EVENT_PATH) {
+    action = JSON.parse(
+      readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')
+    ).action;
+  }
   for (const [name, value] of readCancelInProgress(
     readFileSync(file, 'utf8'),
-    names
+    names,
+    { eventName: process.env.GITHUB_EVENT_NAME, action }
   )) {
     console.log(`${name}\t${value}`);
   }

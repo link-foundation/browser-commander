@@ -1,0 +1,17 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded webdriver v0.53.0
+webdriver #automation #browser #protocol #w3c #webdriver
+Library implementing the wire protocol for the W3C WebDriver specification.
+version: 0.53.0 (latest 0.54.0)
+license: MPL-2.0
+rust-version: unknown
+documentation: https://docs.rs/webdriver
+repository: https://hg.mozilla.org/mozilla-central/file/tip/testing/webdriver
+crates.io: https://crates.io/crates/webdriver/0.53.0
+features:
+ +default      = [server]
+  server       = [tokio, tokio-stream, warp]
+  tokio        = [dep:tokio]
+  tokio-stream = [dep:tokio-stream]
+  warp         = [dep:warp]

@@ -1,0 +1,2 @@
+npm notice run browser-commander@0.35.1 lint
+npm notice run eslint . --max-warnings 0 --fix

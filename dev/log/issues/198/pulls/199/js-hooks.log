@@ -1,0 +1,9 @@
+npm notice run browser-commander@0.35.1 lint:fix
+npm notice run eslint . --fix
+npm notice run browser-commander@0.35.1 format:check
+npm notice run prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run browser-commander@0.35.1 check:duplication
+npm notice run node scripts/check-duplication.mjs
+jscpd: 259 clones, 0 new (the rest are accepted in .jscpd-baseline.json).

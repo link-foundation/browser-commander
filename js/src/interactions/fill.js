@@ -328,7 +328,7 @@ export async function fillTextArea(options = {}) {
       engine,
       log,
       locatorOrElement,
-      noAutoScroll: !shouldScroll,
+      scroll: shouldScroll ? 'auto' : 'none',
     });
     if (!clicked) {
       return { filled: false, verified: false, skipped: false }; // Navigation occurred

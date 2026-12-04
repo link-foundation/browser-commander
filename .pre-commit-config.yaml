@@ -34,7 +34,12 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        # A recorded experiment transcript is immutable evidence.
+        exclude: ^experiments/rust-engine-before-main\.txt$
       - id: end-of-file-fixer
+        # Generated protocol bindings and byte-exact trace fixtures must retain
+        # their generator's output; language linters still check their source.
+        exclude: ^(rust/protocol/|rust/src/playwright/protocol/|js/tests/fixtures/traces/conformance/expected/)
       - id: check-yaml
       - id: check-json
       - id: check-toml

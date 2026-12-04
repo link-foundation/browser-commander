@@ -2,6 +2,7 @@ name: Safari WebDriver
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'js/**'
       - 'python/**'
@@ -27,21 +28,21 @@ env:
 jobs:
   smoke:
     name: Safari (${{ matrix.language }})
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         language: [javascript, python, rust]
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-${{ matrix.language }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-${{ matrix.language }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     env:
       RUN_SAFARI_E2E: 'true'
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Enable Safari automation on the disposable runner
@@ -49,7 +50,7 @@ jobs:
           sudo /usr/bin/safaridriver --enable &
           driver_setup=$!
           wait "$driver_setup"
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: matrix.language == 'javascript'
         with:
           node-version: '24.x'
@@ -61,7 +62,7 @@ jobs:
         if: matrix.language == 'javascript'
         working-directory: js
         run: node scripts/run-tests.mjs tests/e2e/safari.e2e.test.js
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: matrix.language == 'python'
         with:
           python-version: '3.13'
@@ -90,16 +91,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}-pipeline-status
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [smoke]
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24.x'
       - name: Report failed or cancelled jobs

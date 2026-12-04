@@ -282,11 +282,15 @@ describe('check-pipeline-status.sh', { skip: !BASH_AVAILABLE }, () => {
   it('finds its workflow through GITHUB_WORKFLOW_REF, from the repository root', () => {
     // ci-policy.yml's `check` job cancels in progress; `pipeline-status` reads
     // it from the checkout whichever directory the step runs in.
+    const eventFile = path.join(directory, 'synchronize.json');
+    writeFileSync(eventFile, JSON.stringify({ action: 'synchronize' }));
     const { status, output } = runGate(
       results({ check: 'cancelled' }),
       {
         ...superseded,
         WORKFLOW_FILE: '',
+        GITHUB_EVENT_NAME: 'pull_request',
+        GITHUB_EVENT_PATH: eventFile,
         GITHUB_WORKFLOW_REF:
           'link-foundation/browser-commander/.github/workflows/ci-policy.yml@refs/pull/129/merge',
       },
@@ -368,7 +372,12 @@ describe('workflows that run the gate', () => {
       const jobs = [
         ...jobsBlock.matchAll(/^ {2}([A-Za-z_][\w.-]*):\s*$/gm),
       ].map((match) => match[1]);
-      const unreadable = [...readCancelInProgress(source, jobs)]
+      const unreadable = [
+        ...readCancelInProgress(source, jobs, {
+          eventName: 'pull_request',
+          action: 'synchronize',
+        }),
+      ]
         .filter(([, value]) => !['true', 'false'].includes(value))
         .map(([job, value]) => `${job}=${value}`);
       assert.deepEqual(unreadable, []);

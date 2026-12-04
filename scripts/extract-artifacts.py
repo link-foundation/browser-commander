@@ -76,7 +76,8 @@ def extract_artifacts(
                     raise ValueError(
                         f"Unsupported artifact member type: {member.filename}"
                     )
-                target = safe_destination(output, member.filename)
+                # ZipInfo.filename truncates NULs and normalizes Windows separators.
+                target = safe_destination(output, member.orig_filename)
                 key = str(target).casefold()
                 if not member.is_dir() and (key in seen or target.exists()):
                     raise ValueError(f"Duplicate artifact destination: {target}")

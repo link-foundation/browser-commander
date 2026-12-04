@@ -1,0 +1,39 @@
+.....FF....                                                              [100%]
+=================================== FAILURES ===================================
+_________ test_rejects_unsafe_paths_before_writing[truncated\x00.whl] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-4/test_rejects_unsafe_paths_befo4')
+name = 'truncated\x00.whl'
+
+    @pytest.mark.parametrize(
+        "name", ["../escape", "/absolute", "C:/drive", "back\\slash", "truncated\x00.whl"]
+    )
+    def test_rejects_unsafe_paths_before_writing(tmp_path: Path, name: str) -> None:
+        raw = make_archive(tmp_path, ["valid.whl", name])
+        with zipfile.ZipFile(raw / "python-dist.zip") as archive:
+            assert archive.infolist()[-1].orig_filename == name
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+python/tests/unit/scripts/test_extract_artifacts.py:46: Failed
+_____________ test_rejects_names_normalized_by_windows_zip_reader ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-4/test_rejects_names_normalized_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786695b5ba80>
+
+    def test_rejects_names_normalized_by_windows_zip_reader(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        raw = make_archive(tmp_path, ["valid.whl", "back\\slash"])
+        # Exercise Windows' reader normalization on every OS, including Linux CI.
+        with monkeypatch.context() as context:
+            context.setattr(zipfile.os, "sep", "\\")
+>           with pytest.raises(ValueError, match="Unsafe artifact member"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+python/tests/unit/scripts/test_extract_artifacts.py:58: Failed
+=========================== short test summary info ============================
+FAILED python/tests/unit/scripts/test_extract_artifacts.py::test_rejects_unsafe_paths_before_writing[truncated\x00.whl]
+FAILED python/tests/unit/scripts/test_extract_artifacts.py::test_rejects_names_normalized_by_windows_zip_reader

@@ -440,3 +440,41 @@ the very CI result they record. Runtime final-head snapshots and logs are stored
 locally in the ignored `sessions/final-validation/` subdirectory of this evidence
 folder; the committed investigation and earlier complete run archives remain
 available on GitHub. Hosted run links provide permanent access to final logs.
+
+
+## ZIP original-name validation and Windows fixture correction (22:14–22:20 UTC)
+
+The final all-branch log collection uncovered Python run 47416565026 at
+`ec438f6`, created 20:14:35 UTC. Its Windows Python 3.13 job failed at
+20:59:23 UTC: `test_rejects_unsafe_paths_before_writing[back\\slash]` did not
+raise (full log lines 4379–4400; summary line 4627). Linux and macOS passed.
+That failure was collected after the source closeout rather than assumed to be
+superseded by unrelated changes. The final acceptance remains pending.
+
+Two linked causes were reproduced. `ZipFile.writestr(str, ...)` constructs
+`ZipInfo`, which normalizes Windows separators before writing the test fixture.
+The reader also constructs `ZipInfo`: `filename` normalizes separators and
+truncates NULs, while `orig_filename` preserves the archive entry verbatim.
+Validating `filename` therefore allowed the normalized variants through the
+new adapter even when the fixture was written verbatim. This is documented
+implementation behavior in the pinned CPython 3.13.17 source, not a CPython bug;
+`cpython-zipinfo-original-name.json` preserves the primary-source URL, blob SHA
+and constructor excerpt. No unsupported upstream bug report is appropriate.
+
+The fixture now supplies a `ZipInfo` whose filename is assigned verbatim, and
+asserts that the original entry survives a round trip. The shared extractor
+validates `orig_filename` before planning any writes. Existing unsafe-path cases
+run on every OS; an added NUL case and a narrow simulation of Windows reader
+normalization fail before the production change (two failures in
+`zip-original-name-before.log`) and pass afterward. All 64 Python CI-helper
+checks pass in `zip-original-name-after.log`. The single shared adapter serves
+all raw Python artifact extraction call sites. Valid artifact behavior and the
+other traversal, collision and special-member checks remain covered.
+
+The previous head `0212090` passed all four CodeQL jobs, their exact-review
+SARIF gates and GitHub's aggregate check. Rust analysis 2320962685 examined
+merge `028abe98b5439faa051dcd39be31c4ef745834b7` without errors or warnings;
+alert 81 is fixed and its review thread was resolved after the hosted proof:
+https://github.com/link-foundation/browser-commander/pull/199#discussion_r4806596685.
+The ZIP correction requires another latest-head CI and review verification;
+these earlier successes are historical evidence rather than final acceptance.

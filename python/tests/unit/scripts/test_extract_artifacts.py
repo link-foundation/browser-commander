@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import stat
 import zipfile
 from pathlib import Path
@@ -23,7 +24,10 @@ def make_archive(root: Path, members: list[str]) -> Path:
     raw.mkdir()
     with zipfile.ZipFile(raw / "python-dist.zip", "w") as archive:
         for name in members:
-            archive.writestr(name, b"distribution")
+            member = zipfile.ZipInfo()
+            # Preserve malicious names that ZipInfo's constructor sanitizes.
+            member.filename = name
+            archive.writestr(member, b"distribution")
     return raw
 
 
@@ -33,11 +37,27 @@ def test_extracts_distribution(tmp_path: Path) -> None:
     assert (tmp_path / "dist/browser_commander.whl").read_bytes() == b"distribution"
 
 
-@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/drive", "back\\slash"])
+@pytest.mark.parametrize(
+    "name", ["../escape", "/absolute", "C:/drive", "back\\slash", "truncated\x00.whl"]
+)
 def test_rejects_unsafe_paths_before_writing(tmp_path: Path, name: str) -> None:
     raw = make_archive(tmp_path, ["valid.whl", name])
+    with zipfile.ZipFile(raw / "python-dist.zip") as archive:
+        assert archive.infolist()[-1].orig_filename == name
     with pytest.raises(ValueError):
         MODULE.extract_artifacts(raw, tmp_path / "dist")
+    assert not (tmp_path / "dist").exists()
+
+
+def test_rejects_names_normalized_by_windows_zip_reader(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = make_archive(tmp_path, ["valid.whl", "back\\slash"])
+    # Exercise Windows' reader normalization on every OS, including Linux CI.
+    with monkeypatch.context() as context:
+        context.setattr(os, "sep", "\\")
+        with pytest.raises(ValueError, match="Unsafe artifact member"):
+            MODULE.extract_artifacts(raw, tmp_path / "dist")
     assert not (tmp_path / "dist").exists()
 
 

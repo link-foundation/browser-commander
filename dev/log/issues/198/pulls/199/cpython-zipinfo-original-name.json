@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/python/cpython/blob/v3.13.17/Lib/zipfile/__init__.py",
+  "blob_sha": "a64f831ecddac349eab0909535bd554dab7bae8f",
+  "first_line": 418,
+  "excerpt": "        self.orig_filename = filename   # Original file name in archive\n\n        # Terminate the file name at the first null byte and\n        # ensure paths always use forward slashes as the directory separator.\n        filename = _sanitize_filename(filename)\n\n        self.filename = filename        # Normalized file name\n        self.date_time = date_time      # year, month, day, hour, min, sec\n\n        if date_time[0] < 1980:\n            raise ValueError('ZIP does not support timestamps before 1980')\n\n        # Standard values:\n        self.compress_type = ZIP_STORED # Type of compression for the file\n        self.compress_level = None      # Level for the compressor\n        self.comment = b\"\"              # Comment for each file\n        self.extra = b\"\"                # ZIP extra data\n        if sys.platform == 'win32':\n            self.create_system = 0          # System which created ZIP archive\n        else:\n            # Assume everything else is unix-y\n            self.create_system = 3          # System which created ZIP archive"
+}

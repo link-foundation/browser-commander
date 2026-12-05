@@ -64,7 +64,7 @@ jobs:
       # saves a new entry each run, and the prefix restores the newest one;
       # `--max-cache-age` still expires individual results.
       - name: Restore lychee cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .lycheecache
           key: lychee-${{ github.sha }}

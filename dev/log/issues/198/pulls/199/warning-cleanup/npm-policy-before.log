@@ -1,0 +1,31 @@
+✖ consumer rebuild allows the PTY and blocks unused SQLite without warnings (1965.978891ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2069.657309
+
+✖ failing tests:
+
+test at js/tests/unit/scripts/consumer-script-policy.test.js:12:1
+✖ consumer rebuild allows the PTY and blocks unused SQLite without warnings (1965.978891ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /npm warn/. Input:
+  
+  'rebuilt dependencies successfully\n' +
+    'npm warn rebuild 1 package had install scripts blocked because they are not covered by allowScripts. Run `npm install-scripts ls` to review.\n'
+  
+      at TestContext.<anonymous> (file:///tmp/gh-issue-solver-1796413194023/js/tests/unit/scripts/consumer-script-policy.test.js:58:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rebuilt dependencies successfully\nnpm warn rebuild 1 package had install scripts blocked because they are not covered by allowScripts. Run `npm install-scripts ls` to review.\n',
+    expected: /npm warn/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

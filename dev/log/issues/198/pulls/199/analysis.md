@@ -629,3 +629,54 @@ raised and no failure is retried or ignored. Latest-head CI must verify this
 instrumented path; another occurrence will carry the missing phase evidence.
 The complete original failed-job logs, reproducible Windows-equivalent probe,
 and focused passing checks are in `launch-diagnostics/`.
+
+## Final warning review after a8f510f
+
+The broader log scan includes every `npm warn`, rather than only deprecations.
+It found one npm rebuild policy warning in job 145486036261, line 211, and an
+unasserted JavaScript protected-profile warning in job 145489122076, line 483.
+Both jobs passed, so check conclusions alone would conceal these omissions.
+
+The packed recording consumer already allows node-pty's required native build,
+but omitted a decision for optional better-sqlite3. npm 11.19.1's rebuild command
+walks the complete installed tree after the selected rebuild, including scripts
+that would have run; the unreviewed SQLite package therefore warns even though
+only the PTY is rebuilt. The consumer now explicitly denies SQLite scripts,
+preserving its ignored install and the required PTY build. An existing-platform
+Node test exercises the actual npm CLI with two tiny non-native package fixtures:
+it runs the allowed PTY marker, blocks the SQLite marker, and rejects warnings.
+The original policy fails and the corrected policy passes. npm 12's trusted
+registry identity checks are preserved in the fixture's lock URLs and dependency
+edges; no broad allow flag, network download or native compilation is needed.
+The original npm 11 source and npm 12 resolver are retained as primary evidence.
+The test runs on Unix, where the Bash consumer is supported.
+
+The JavaScript deep-merge test intentionally sets browser.show_home_button.
+Its expected public safety warning was not asserted, and Node emitted it later
+among unrelated test names. A scoped test mock now asserts the exact warning
+message and code, including its single occurrence. Production warning behavior
+is retained. A strict warning-event preload reproduces the original failure;
+the corrected test and its complete 20-test module pass.
+
+Dependency Review also emitted five OpenSSF health warnings (job 145486036358,
+lines 423–427): allocator-api2 2.6, counter 2.9, maplit 2.3, r-efi 2.8 and
+streaming-iterator 2.3. The action enables Scorecard by default and warns below
+its default threshold of 3; its pinned README and sources document that these
+are informational project-health scores, separate from vulnerability severity.
+Every exact version is already present in main's core Cargo.lock; the refreshed
+harness makes those existing dependencies appear in this PR's comparison.
+`scorecard-review.json` records that version equality and each score. These are
+accurate monitoring signals, not malformed reports or ignored vulnerabilities.
+Their threshold and warnings remain enabled; zero known advisories does not
+remove the independent project-health concern. No dependency feature is removed
+and no security gate is weakened to hide them. They are explicitly retained in
+final diagnostic review alongside the documented execution-budget monitor.
+There is no reproducible component defect to justify a new upstream bug report
+for an accurate health score. Earlier upstream reports cover actual shared bugs.
+
+`warning-cleanup/` preserves all three original job logs, exact primary-source
+versions, before/after regressions and focused verification. Web search returned
+an internal error; the official action README was opened in Playwright and the
+browser closed, then authenticated GitHub APIs supplied the pinned source files.
+Current-head acceptance still requires all CI and review evidence after the
+warning corrections are pushed.

@@ -1,0 +1,6 @@
+{
+  "npm_11": "https://github.com/npm/cli/blob/v11.19.1/lib/commands/rebuild.js",
+  "npm_12": "https://github.com/npm/cli/blob/v12.2.3/lib/utils/resolve-allow-scripts.js",
+  "action": "https://github.com/actions/dependency-review-action/tree/bbc44d14a204704ccc493733616cd1e93a0321ec",
+  "browser_fallback": "Web search returned internal_error; opened official action README through Playwright, then closed browser. Authenticated GitHub source APIs succeeded."
+}

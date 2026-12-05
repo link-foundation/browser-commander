@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.35.3
+
+### Patch Changes
+
+- ec438f6: Harden CI audit, change detection and security result gates; audit nested projects and refresh vulnerable development dependencies.
+
 ## 0.35.2
 
 ### Patch Changes

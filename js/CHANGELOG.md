@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.35.2
+
+### Patch Changes
+
+- 62bccc5: Document hosted Chrome CDP attachment, endpoint privacy, tab selection, and engine-specific disconnect behavior. Align the shared and language guides and execute the README example in the unit suite.
+
 ## 0.35.1
 
 ### Patch Changes

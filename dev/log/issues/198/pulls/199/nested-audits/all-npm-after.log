@@ -1,0 +1,6 @@
+::group::Auditing js/examples/react-test-app/package-lock.json
+found 0 vulnerabilities
+::endgroup::
+::group::Auditing js/package-lock.json
+found 0 vulnerabilities
+::endgroup::

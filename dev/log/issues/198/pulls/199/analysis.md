@@ -523,3 +523,73 @@ monitoring feature in `docs/CI-TIMEOUT-BUDGETS.md`, not a compiler warning or an
 ignored failure. Keep the early warning and hard deadline: suppressing it or
 increasing the budget would remove useful existing behavior. Raw logs and the
 cache snapshot are preserved in `sessions/final-validation/`.
+
+
+## Final nested-project audit inventory (2026-12-05 00:58–01:16 UTC)
+
+The push after merging main's 0.35.2 release reported nine open default-branch
+Dependabot alerts. The paginated alert inventory in
+`nested-audits/default-branch-alerts.json` distinguishes the already addressed
+root minimatch findings and proven-inapplicable cookie finding from six Vite
+advisories in `js/examples/react-test-app/package-lock.json`. A root `npm audit`
+never traverses independent nested projects. The old green npm job therefore
+proved only the main package, even at its newly corrected low threshold.
+
+The same complete tracked manifest/lock inventory found two runnable Rust
+harnesses outside `rust/`. Their locks had not been refreshed with their
+manifests. The Playwright harness still resolved command-stream 1.1.1 and Tokio
+1.53.1 despite manifest minimums of 1.3.0 and 1.53.2; its strict audit failed on
+unmaintained chrono (RUSTSEC-2026-0543), unsound rustix (RUSTSEC-2026-0486), unsound
+Tokio (RUSTSEC-2026-0386), and yanked pin-project-lite 0.2.17. The trace harness
+also contained Tokio/pin-project-lite warnings and the genuine url 2.5.8
+RUSTSEC-2026-0592 advisory: nested blob origins recursively consume stack frames.
+No stack-stressing execution is needed: the official advisory and exact locked
+package audit establish applicability, and url 2.5.9 is patched.
+
+Shared helpers now enumerate Git-tracked lock paths with NUL delimiters, include
+all active standalone projects, require regular paired manifests, continue
+checking every project after a failure, and propagate any nonzero audit result.
+Frozen logs/template snapshots and the exact manifestless issue-128 warning
+regression input remain immutable evidence. The core Cargo lock retains the
+same locked all-feature cookie proof; other locks receive unmodified strict
+`--deny warnings` audits. Security and release preflight call these same helpers.
+Weekly Dependabot covers each active project, including the private fixture.
+
+The reusable cookie-equivalence Rust experiment had a manifest but no committed
+lock and told users to copy the main lock. It now has its own audited lock and
+uses `cargo run --locked --offline`, so every runnable tracked Rust manifest is
+covered. Final inventory: two npm locks, four Cargo locks, and the Python package
+with every declared extra; packed-consumer audits remain required separately.
+No browser engines or optional package features are removed.
+
+The React manifest minimum is the first patched Vite 8.3.3; its refreshed
+semver-compatible lock resolves 8.4.1. Harness locks refresh within existing
+manifest constraints. The Playwright diff is larger because correcting the
+already-stale command-stream selection brings the current compatible 1.14.0
+dependency graph, also used by the main crate; no new manifest capability is
+introduced. Locked Cargo metadata resolves each harness without a source build.
+
+`reproduce-locked-project-audits.py` runs the new regression against the exact
+former root-only commands (both fail) and shared helpers (both pass). It also
+checks filenames with spaces/newlines, evidence isolation, missing manifests,
+propagation of nested failures, and retention of the core applicability proof.
+Real before/after npm and cargo-audit JSON/logs, refreshed lock commands, compact
+locked resolution graphs, and all six authenticated GitHub advisory responses
+are under `nested-audits/`; RustSec primary descriptions are copied at the exact
+recorded advisory database commit. All nested audits pass with zero findings
+or warnings after these changes. The main cookie proof still rejects every
+unproven or unrelated finding.
+
+The complete pinned templates already contain useful solutions for this gap:
+JavaScript audits an explicit matrix of nested projects; Rust inventories tracked
+locks. The shared implementation adapts those existing components. This local
+omission is not another defect in those templates, and published advisories
+already have upstream reports and patched releases. No duplicate issue is
+opened for them. The full template applicability inventory is updated accordingly.
+Web search/open returned an internal tool error and a browser project-advisory
+lookup returned 404; authenticated GitHub global advisory APIs succeeded and
+provide the archived primary-source evidence. The browser was closed.
+
+Latest-head acceptance remains pending: the pre-fix d3bf5b3 run also exposed
+Windows test scheduling and Firefox cold-start failures, which are being
+investigated independently rather than treating this audit correction as their fix.

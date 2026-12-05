@@ -7,8 +7,8 @@ name: Security
 # file until this pull request. Best practice #7 -- audit dependencies on a
 # schedule, not only when somebody remembers.
 #
-# The audits run per language directory because this is a monorepo: js/,
-# python/ and rust/ each carry their own manifest and lock file.
+# Tracked-lock inventories include nested examples and active Rust harnesses.
+# Python resolves every declared extra; frozen evidence remains immutable.
 
 on:
   push:
@@ -147,8 +147,8 @@ jobs:
       # `--package-lock-only` audits what is committed, with no install and no
       # install scripts, so the gate cannot be influenced by the packages it is
       # auditing.
-      - name: Audit current lock
-        run: npm audit --package-lock-only --audit-level=low
+      - name: Audit all active npm locks
+        run: bash ../scripts/audit-npm-locks.sh
 
       # The published range can resolve differently from this repository's
       # lock (issue #164). Audit a fresh consumer of the actual packed package.
@@ -177,8 +177,8 @@ jobs:
         with:
           tool: cargo-audit@0.22.2
 
-      - name: Audit committed Cargo.lock
-        run: bash scripts/audit-lockfile.sh
+      - name: Audit all active Cargo locks
+        run: bash ../scripts/audit-cargo-locks.sh
 
       - name: Audit the consumer without WebDriver
         run: bash ../experiments/issue-195/check-consumer.sh

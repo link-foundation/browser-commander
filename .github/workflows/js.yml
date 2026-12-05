@@ -305,7 +305,7 @@ jobs:
           (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
           (github.event_name == 'workflow_dispatch' && github.event.inputs.release_mode == 'instant')
         run: |
-          npm audit --package-lock-only --audit-level=low
+          bash ../scripts/audit-npm-locks.sh
           bash ../experiments/issue-164/audit-consumer.sh
 
       - name: Probe the npm trusted publisher

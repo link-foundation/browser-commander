@@ -494,7 +494,7 @@ jobs:
 
       - name: Require a strict audit before release
         if: github.event_name != 'pull_request'
-        run: bash scripts/audit-lockfile.sh
+        run: bash ../scripts/audit-cargo-locks.sh
 
       - name: Probe crates.io trusted publishing
         env:

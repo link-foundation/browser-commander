@@ -113,8 +113,10 @@ test('security, release and packed-consumer audits reject every vulnerability se
     'utf8'
   );
   for (const source of [
-    JSON.stringify(load('security.yml')),
-    JSON.stringify(load('js.yml')),
+    readFileSync(
+      new URL('../../../../scripts/audit-npm-locks.sh', import.meta.url),
+      'utf8'
+    ),
     consumer,
   ]) {
     const thresholds = [...source.matchAll(/--audit-level=(\w+)/g)].map(
@@ -122,5 +124,19 @@ test('security, release and packed-consumer audits reject every vulnerability se
     );
     assert.ok(thresholds.length, 'the audit must remain present');
     assert.deepEqual([...new Set(thresholds)], ['low']);
+  }
+  for (const name of ['security.yml', 'js.yml']) {
+    assert.ok(
+      JSON.stringify(load(name)).includes('bash ../scripts/audit-npm-locks.sh'),
+      name
+    );
+  }
+  for (const name of ['security.yml', 'rust.yml']) {
+    assert.ok(
+      JSON.stringify(load(name)).includes(
+        'bash ../scripts/audit-cargo-locks.sh'
+      ),
+      name
+    );
   }
 });

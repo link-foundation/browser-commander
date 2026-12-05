@@ -29,7 +29,7 @@ def decision(language, file, counterpart):
     if file.startswith('.github/secretlint/') or file.startswith('.github/scripts/check-secrets') or 'secretlint' in file:
         return 'Use one shared pinned Secretlint 14 scanner with built-in preset and bounded tracked/archive inventory; avoid independent per-language rule engines and locks.'
     if 'dependency-policy' in file or 'dependency-audit' in file or 'audit-npm-locks' in file:
-        return 'Central Security workflow audits all three manifests and actual consumers. No additional nested action package locks are introduced; do not duplicate audits once per template.'
+        return 'Reuse the Rust template tracked-lock inventory and JS nested-project coverage: shared Security and release gates audit both npm projects, all active Cargo locks and Python with every extra, plus actual consumers. Frozen snapshots and the exact manifestless warning-regression input remain evidence.'
     if 'accepted-findings' in file:
         return 'No broad SARIF acceptance list: use a random unused fixture key, honor exact current-commit GitHub false-positive reviews and fail every unresolved result/diagnostic across all languages.'
     if file.startswith('.github/workflows/'):

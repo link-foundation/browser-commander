@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- changelog-insert-here -->
+## [0.23.0] - 2026-12-05
+
+Fix RustSec advisory applicability checks using locked all-feature resolution while preserving strict audits and WebDriver support. Verify security analysis results and CI change ranges.
+
+### Added
+
+- Add the opt-in `no-promos` Chrome launch restriction to suppress product
+  promos and accidental split-view drag-and-drop while preserving password
+  autofill.
+
+### Security
+
+- Update bundled SQLite and the locked `rustix` version to address
+  RUSTSEC-2026-0459 and RUSTSEC-2026-0486.
+
+### Security
+
+- Require `cookie 0.18.3` (RUSTSEC-2026-0594).
+- Consumers that use Chromium or installed-browser profiles can set `default-features = false` to omit the WebDriver dependency on `cookie 0.16.2`. Default builds still include WebDriver for Chrome, Firefox and Safari.
+- Require `url 2.5.9` (RUSTSEC-2026-0592).
+- Upgrade Command Stream to 1.14.0 to remove the unmaintained Chrono dependency (RUSTSEC-2026-0543).
+
 ## [0.22.1] - 2026-10-29
 
 ### Fixed

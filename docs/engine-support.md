@@ -22,6 +22,15 @@ or Firefox. `connectBrowser({engine: 'selenium', serverUrl, capabilities})`
 creates a session on an existing driver server or Selenium Grid. `driverPath`
 selects a driver explicitly; otherwise PATH and Selenium Manager are used.
 
+For provider-managed Chrome, the CDP connectors accept the provider's full
+browser WebSocket URL with the engine-specific limitations described in the
+[hosted-browser contract](navigation-launch-and-sessions.md#attach-to-a-hosted-browser).
+JavaScript and Python Playwright use `connectOverCDP`/`connect_over_cdp`, rather
+than the Playwright protocol `connect` API. See the
+[JavaScript example](../js/README.md#attach-to-hosted-chrome-with-playwright)
+for endpoint handling and client cleanup. A remote WebDriver server is a
+separate provider integration.
+
 The common commander API covers navigation, selectors, input, clicking,
 evaluation, keyboard operations, and PDF printing. Python Selenium invokes
 JavaScript function probes in the same way as Playwright and reads DOM
@@ -50,8 +59,8 @@ See [the bridge contract](cli-and-bridge.md) for value encoding and errors.
 
 All direct npm, Python, and Cargo dependencies were audited against the current
 stable registry releases. The reproducible registry snapshot and audit scripts
-are in `experiments/issue-124/`. CLI subprocesses use the latest published
-`command-stream` for their language: JavaScript 1.4.0 and Rust 1.3.0. Upstream
+are in `experiments/issue-124/`. CLI subprocesses use
+`command-stream` for their language: JavaScript `^3.0.1` and Rust `1.14.0`. Upstream
 does not publish a Python package; Python retains its native subprocess helper.
 Puppeteer bindings and the vendored Playwright protocol are regenerated from
 the upgraded engines. The declaration generator uses TypeScript 7's native API.

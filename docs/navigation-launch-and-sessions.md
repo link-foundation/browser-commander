@@ -84,6 +84,62 @@ with `executablePath`/`executable_path` when discovery fails. `--no-sandbox` or
 `sandbox(false)` is an explicit caller choice for a controlled container.
 The library does not apply it automatically or enable privileged cookie imports.
 
+## Attach to a hosted browser
+
+The connectors can attach to provider-managed Chrome using the provider's
+complete browser-level CDP WebSocket URL (`wss://`), preserving its path and
+query string. The provider must expose CDP; a page-target WebSocket or a
+Playwright protocol endpoint is a different connection contract. CDP attachment
+supports Chromium-family browsers. Playwright documents it as lower fidelity
+than its own protocol; provider capabilities may further limit context,
+download, or other browser operations.
+
+| Library    | WebSocket option                   | HTTP discovery option               | CDP engines                                               |
+| ---------- | ---------------------------------- | ----------------------------------- | --------------------------------------------------------- |
+| JavaScript | `wsEndpoint`                       | `cdpEndpoint`                       | Playwright, Puppeteer; Selenium accepts HTTP only         |
+| Python     | `ConnectOptions(ws_endpoint=...)`  | `ConnectOptions(cdp_endpoint=...)`  | Playwright; Selenium uses a ChromeDriver debugger address |
+| Rust       | `ConnectOptions::ws_endpoint(...)` | `ConnectOptions::cdp_endpoint(...)` | Chromiumoxide, Playwright, Puppeteer bridge               |
+
+Pass exactly one endpoint. An HTTP endpoint must support DevTools discovery;
+do not derive it by stripping the path from an authenticated WebSocket URL.
+Selenium's debugger-address route does not forward a provider's CDP WebSocket
+path, query, or authentication. JavaScript can instead create a remote
+WebDriver session using `serverUrl` and `capabilities`, if the provider offers
+one; that is separate from CDP attachment.
+
+The [JavaScript hosted Chrome example](../js/README.md#attach-to-hosted-chrome-with-playwright)
+reads `BROWSER_CDP_URL` from the environment, reads the selected page title,
+and disconnects in `finally`. The connector selects an existing tab, preferring
+a visible page, and creates a blank page if none exists. JavaScript and Python
+Playwright use the default context.
+Use `targetId`/`target_id` or `url` for a specific existing tab. Attachment
+cannot change the remote process's launch arguments or profile settings;
+configure those with the provider. Local debugging-port and dedicated-profile
+instructions apply when you start Chrome yourself.
+
+Treat the full endpoint as a credential. Keep it in a secret and avoid raw
+engine errors and protocol/debug logs, which can include it. The example's
+generic error suppresses those details; the connector itself does not promise
+to redact engine errors. Playwright's `timeout` limits connection setup, not
+all subsequent page operations.
+
+With JavaScript `connectBrowser()`, `detach()` disconnects either Playwright
+or Puppeteer. The raw Playwright `browser.close()` disconnects from an attached
+browser; the raw Puppeteer equivalent is `browser.disconnect()`.
+Puppeteer's `browser.close()` shuts down Chrome. Python Playwright attachments
+use `await result.browser.close()` to disconnect and stop the local Playwright
+driver. Rust's attached `LaunchResult::close()` has no owned process to close
+and does nothing; do not infer JavaScript's raw-handle behavior from that API.
+Use the provider's lifecycle controls to stop or delete its browser and manage
+its storage. Disconnecting a client does not guarantee that a hosted session
+has stopped or that billing has ended. In contrast, the real-browser launchers
+own the local processes they start and shut them down through their returned
+`close()`.
+
+See [Playwright CDP attachment](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp),
+[Playwright browser close](https://playwright.dev/docs/api/class-browser#browser-close),
+and [Puppeteer browser management](https://pptr.dev/guides/browser-management).
+
 ## Reusable helpers
 
 ```javascript
@@ -218,7 +274,7 @@ continues to return `null`/`None`.
 require its native build. Node's built-in SQLite handles supported reads; online
 backup requires Node 22.16 or later. Older runtimes need the optional addon for
 SQLite workflows and receive an installation hint when it is unavailable.
-`command-stream` uses `^3.0.0` and `links-notation` uses `^0.31.8`. A consumer
+`command-stream` uses `^3.0.1` and `links-notation` uses `^0.31.8`. A consumer
 with compatible direct dependencies can share Browser Commander's copies after
 refreshing its lockfile. Run `npm dedupe` if the installation retains a nested
 copy.
@@ -248,19 +304,19 @@ encryption provenance.
 
 ## Upstream research and component choices
 
-| Source                                                                                                                                            | Finding and decision                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Playwright page API](https://playwright.dev/python/docs/api/class-page)                                                                          | Network idle is discouraged as a universal readiness signal; reuse positive checks and explicit policies.                                                                                                                      |
-| [Playwright BrowserContext](https://playwright.dev/python/docs/api/class-browsercontext)                                                          | Reuse add/cookies/clear and portable storage state, preserving HttpOnly and cross-origin scope.                                                                                                                                |
-| [WebDriver BiDi cookies](https://www.w3.org/TR/webdriver-bidi/#command-storage-setCookie)                                                         | BiDi requires a domain; translate URL/current-page cookie scope and preserve explicit security attributes.                                                                                                                     |
-| [Puppeteer Page](https://pptr.dev/api/puppeteer.page)                                                                                             | Page cookie methods are deprecated; prefer BrowserContext cookie methods with compatibility fallback.                                                                                                                          |
-| [Node SQLite](https://nodejs.org/api/sqlite.html), [SQLite backup](https://www.sqlite.org/backup.html)                                            | Reuse online backup rather than copying a live WAL independently; make the native addon optional.                                                                                                                              |
-| [Apple active URL application](https://developer.apple.com/documentation/appkit/nsworkspace/urlforapplication%28toopen%3A%29-7qkzf?language=objc) | Query the OS's active handler rather than assuming legacy plist entries are present; AppKit supplies the current URL application.                                                                                              |
-| [Chromium macOS OS crypt](https://chromium.googlesource.com/chromium/chromium/%2B/trunk/components/os_crypt/os_crypt_mac.mm)                      | macOS mock keychain uses `mock_password`, salt `saltysalt`, PBKDF2-SHA1 with 1,003 iterations. Linux basic-store derivation differs.                                                                                           |
-| [Chromium Linux OS crypt](https://chromium.googlesource.com/chromium/src/%2B/refs/tags/99.0.4761.0/components/os_crypt/os_crypt_linux.cc)         | The basic-store v10 format uses the public `peanuts` derivation value. Reading existing mock profiles must preserve it.                                                                                                        |
-| [browser-cookie3](https://github.com/borisbabic/browser_cookie3)                                                                                  | Existing direct-decryption library still requires OS credential access. Adding it would not solve the prompt requirement; reuse protected browser snapshots.                                                                   |
-| [Bun CDP issue](https://github.com/oven-sh/bun/issues/9911), [Bun releases](https://bun.sh/)                                                      | Document the consumer-confirmed runtime minimum and Node fallback; retain explicit launch selection.                                                                                                                           |
-| [command-stream](https://www.npmjs.com/package/command-stream)                                                                                    | The prepared lock resolves 1.4.0 and production audit already reports zero vulnerabilities. The reported five highs could not be reproduced in this tree; retain the compatible process-runner API and verify the final graph. |
+| Source                                                                                                                                            | Finding and decision                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Playwright page API](https://playwright.dev/python/docs/api/class-page)                                                                          | Network idle is discouraged as a universal readiness signal; reuse positive checks and explicit policies.                                                                                                 |
+| [Playwright BrowserContext](https://playwright.dev/python/docs/api/class-browsercontext)                                                          | Reuse add/cookies/clear and portable storage state, preserving HttpOnly and cross-origin scope.                                                                                                           |
+| [WebDriver BiDi cookies](https://www.w3.org/TR/webdriver-bidi/#command-storage-setCookie)                                                         | BiDi requires a domain; translate URL/current-page cookie scope and preserve explicit security attributes.                                                                                                |
+| [Puppeteer Page](https://pptr.dev/api/puppeteer.page)                                                                                             | Page cookie methods are deprecated; prefer BrowserContext cookie methods with compatibility fallback.                                                                                                     |
+| [Node SQLite](https://nodejs.org/api/sqlite.html), [SQLite backup](https://www.sqlite.org/backup.html)                                            | Reuse online backup rather than copying a live WAL independently; make the native addon optional.                                                                                                         |
+| [Apple active URL application](https://developer.apple.com/documentation/appkit/nsworkspace/urlforapplication%28toopen%3A%29-7qkzf?language=objc) | Query the OS's active handler rather than assuming legacy plist entries are present; AppKit supplies the current URL application.                                                                         |
+| [Chromium macOS OS crypt](https://chromium.googlesource.com/chromium/chromium/%2B/trunk/components/os_crypt/os_crypt_mac.mm)                      | macOS mock keychain uses `mock_password`, salt `saltysalt`, PBKDF2-SHA1 with 1,003 iterations. Linux basic-store derivation differs.                                                                      |
+| [Chromium Linux OS crypt](https://chromium.googlesource.com/chromium/src/%2B/refs/tags/99.0.4761.0/components/os_crypt/os_crypt_linux.cc)         | The basic-store v10 format uses the public `peanuts` derivation value. Reading existing mock profiles must preserve it.                                                                                   |
+| [browser-cookie3](https://github.com/borisbabic/browser_cookie3)                                                                                  | Existing direct-decryption library still requires OS credential access. Adding it would not solve the prompt requirement; reuse protected browser snapshots.                                              |
+| [Bun CDP issue](https://github.com/oven-sh/bun/issues/9911), [Bun releases](https://bun.sh/)                                                      | Document the consumer-confirmed runtime minimum and Node fallback; retain explicit launch selection.                                                                                                      |
+| [command-stream](https://www.npmjs.com/package/command-stream)                                                                                    | JavaScript requires `^3.0.1`; both the repository lock and fresh packed-consumer graph are audited in CI. The earlier 1.4.0 investigation is historical evidence, not the current dependency requirement. |
 
 Automated local browser checks use authored pages and artificial cookies on
 Linux. Mocked macOS/Windows tests validate catalogue resolution, derivation, and

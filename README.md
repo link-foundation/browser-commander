@@ -32,6 +32,11 @@ safe, dedicated automation profile before attaching. Use
 `launchRealBrowser()` in JavaScript and `launch_real_browser()` in Python or
 Rust.
 
+For provider-managed Chrome, pass the provider's complete browser CDP
+WebSocket URL to the connector. See the
+[hosted Chrome example](js/README.md#attach-to-hosted-chrome-with-playwright)
+and the [shared connection and lifecycle contract](docs/navigation-launch-and-sessions.md#attach-to-a-hosted-browser).
+
 All implementations also expose installed-browser profile discovery and local
 cookie import for Chrome, Edge, Brave, Chromium, and Firefox. Cookie values are
 returned in the automation-engine shape and cached locally with owner-only

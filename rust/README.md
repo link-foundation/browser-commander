@@ -381,12 +381,27 @@ let playwright = connect_browser(
 native.page.goto("https://example.com").await?;
 ```
 
-Exactly one endpoint is required. When starting Chrome 136 or newer yourself,
+Exactly one endpoint is required. For hosted Chrome, read the full provider CDP
+WebSocket URL from a secret such as `std::env::var("BROWSER_CDP_URL")?` and pass
+it to `.ws_endpoint(...)`, preserving the path/query. Keep the URL and raw
+connection errors out of logs. A provider must expose browser-level CDP;
+a Playwright protocol endpoint is not interchangeable. The connector selects
+an existing tab (preferring a visible one), or creates a blank page if none
+exists. `target_id` and `url` select a specific existing tab.
+
+The provider owns the browser process and storage. `LaunchResult::close()` is
+a no-op for `connect_browser()` results; use the provider's lifecycle controls
+to stop or delete its browser. JavaScript's raw Playwright `browser.close()`
+example is not the Rust `LaunchResult::close()` contract. See the
+[shared hosted-browser contract](../docs/navigation-launch-and-sessions.md#attach-to-a-hosted-browser).
+
+When starting Chrome 136 or newer yourself,
 pass a non-default `--user-data-dir` together with the remote-debugging flag;
 Chrome intentionally disables remote debugging for its default data directory.
 Cookies can be supplied explicitly with `ConnectOptions::seed_cookies()`.
-Because connection is attach-only, it cannot retrofit launch flags. Start the
-external process with the documented defaults or use `launch_real_browser()`.
+Because connection is attach-only, it cannot retrofit launch flags. Configure
+hosted launch settings through the provider; start local Chrome with a dedicated
+debugging profile or use `launch_real_browser()`.
 
 ### Installed browser cookies
 

@@ -1,0 +1,221 @@
+▶ click activation
+  ▶ resolveActivationOptions
+    ✔ should default to a pointer click that may scroll (1.032622ms)
+    ✔ should map the deprecated noAutoScroll onto scroll semantics (1.567306ms)
+    ✔ should let an explicit scroll option win over noAutoScroll (0.49841ms)
+    ✔ should log the deprecation notice when a logger is supplied (0.41256ms)
+    ✔ should reject unknown values on every axis (2.643524ms)
+  ✔ resolveActivationOptions (10.669896ms)
+  ▶ measureClickPoint
+    ✔ should report the element centre and hit-test result (1.659013ms)
+  ✔ measureClickPoint (1.982139ms)
+  ▶ scroll position helpers
+    ✔ should tolerate an adapter without evaluateOnPage (1.927016ms)
+    ✔ should tolerate an adapter that throws (1.313825ms)
+    ✔ should do nothing when there is no position to restore (0.191598ms)
+  ✔ scroll position helpers (5.178903ms)
+  ▶ dispatchClick
+    ✔ should send force to the engine only for actionability: force (4.089576ms)
+    ✔ should restore the scroll position for scroll: preserve (0.298678ms)
+    ✔ should use a real pointer at the element point for scroll: none (8.884864ms)
+    ✔ should refuse scroll: none when the element is off-screen (1.675478ms)
+    ✔ should refuse scroll: none when another element covers the target (0.251437ms)
+    ✔ should dispatch an untrusted DOM click for activation: dom (2.045946ms)
+  ✔ dispatchClick (19.948611ms)
+✔ click activation (38.450349ms)
+▶ click
+  ▶ defaultClickVerification
+    ✔ should verify click by checking element state (2.982923ms)
+    ✔ should verify when className changed (0.215483ms)
+    ✔ should NOT claim success when nothing about the element changed (0.264689ms)
+    ✔ should report not-observed when no pre-click state was captured (0.172409ms)
+    ✔ should verify when element removed from DOM (0.144287ms)
+    ✔ should not treat a destroyed execution context as proof of effect (3.575413ms)
+    ✔ should attach evidence to every verdict (0.245438ms)
+  ✔ defaultClickVerification (8.826216ms)
+  ▶ capturePreClickState
+    ✔ should capture element state (0.220641ms)
+    ✔ should return empty object on navigation error (0.883608ms)
+  ✔ capturePreClickState (1.307135ms)
+  ▶ verifyClick
+    ✔ should use custom verify function (0.534964ms)
+    ✔ should derive an effect for custom verifiers that do not set one (0.263155ms)
+  ✔ verifyClick (0.96481ms)
+  ▶ clickElement
+    ✔ should throw when locatorOrElement is not provided (3.691698ms)
+    ✔ should report unverified when verification was not requested (3.772409ms)
+    ✔ should not route noAutoScroll through Playwright force, which still scrolls (0.555264ms)
+    ✔ should pass force to the engine only for actionability: force (2.662742ms)
+    ✔ should fail clearly when scroll: none cannot be honored (0.515445ms)
+    ✔ should restore the scroll position for scroll: preserve (5.239224ms)
+    ✔ should report interrupted, not verified, when navigation cuts in (0.569505ms)
+    ✔ should carry an action id for navigation correlation (1.138011ms)
+  ✔ clickElement (22.565485ms)
+  ▶ clickButton
+    ✔ should throw when selector is not provided (0.816427ms)
+    ✔ should click button with full flow (1.755267ms)
+  ✔ clickButton (4.798122ms)
+  ▶ click deadlines
+    ✔ should stop probing when the click budget is spent (43.418286ms)
+    ✔ should report timed_out rather than unverified for an unreadable effect (63.360598ms)
+    ✔ should stop waiting on a dispatch that outlives the budget (61.305369ms)
+    ✔ should measure elapsed time monotonically, not by the wall clock (1.040514ms)
+    ✔ should give up on a target the page navigated away from (99.206442ms)
+  ✔ click deadlines (269.397501ms)
+✔ click (314.331165ms)
+⚠️  Navigation detected during getInputValue, returning empty string
+▶ fill
+  ▶ defaultFillVerification
+    ✔ should verify exact match (2.024864ms)
+    ✔ should verify partial match (0.162304ms)
+    ✔ should fail verification on mismatch (0.232529ms)
+    ✔ should handle navigation errors (2.410593ms)
+  ✔ defaultFillVerification (6.119828ms)
+  ▶ verifyFill
+    ✔ should verify fill with retry logic (0.557297ms)
+⚠️  Navigation detected during checkIfElementEmpty, returning true
+⚠️  Navigation detected during performFill, recovering gracefully
+    ✔ should fail after timeout (57.861042ms)
+  ✔ verifyFill (60.854891ms)
+  ▶ checkIfElementEmpty
+    ✔ should throw when locatorOrElement is not provided (1.199132ms)
+    ✔ should throw when page is not provided and no adapter (0.706702ms)
+    ✔ should return true for empty element (0.859582ms)
+    ✔ should return true for whitespace-only element (0.840032ms)
+    ✔ should return false for element with content (0.217657ms)
+    ✔ should handle navigation errors (0.349074ms)
+  ✔ checkIfElementEmpty (10.893743ms)
+  ▶ performFill
+    ✔ should throw when text is not provided (0.492651ms)
+    ✔ should throw when locatorOrElement is not provided (0.192018ms)
+    ✔ should fill with typing simulation (0.233692ms)
+    ✔ should fill without typing simulation (0.569226ms)
+    ✔ should handle navigation errors (0.322526ms)
+  ✔ performFill (2.2423ms)
+  ▶ fillTextArea
+    ✔ should throw when selector is not provided (1.418071ms)
+    ✔ should throw when text is not provided (0.502936ms)
+    ✔ should throw when page is not provided (0.272659ms)
+  ✔ fillTextArea (2.462611ms)
+✔ fill (89.315067ms)
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (780.586271ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (2.486067ms)
+✔ SARIF gate rejects missing/invalid reports and checks every file/run/severity (1689.224418ms)
+✔ SARIF invocation diagnostics gate extraction even with no findings (1916.071431ms)
+✔ SARIF collects malformed items, diagnostics and findings across files without workflow commands (50.111133ms)
+▶ readCancelInProgress
+  ✔ reads a literal job-level value, comments and all (1.43804ms)
+  ✔ reports an expression as unknown instead of guessing (0.306801ms)
+  ✔ falls back to the workflow-level group, and to false for a bare group (0.16645ms)
+  ✔ says when the workflow has no such job (0.414814ms)
+  ✔ says when neither the job nor the workflow has a group (0.20614ms)
+✔ readCancelInProgress (3.967122ms)
+▶ check-pipeline-status.sh
+  ✔ passes when every job succeeded or was legitimately skipped (208.99583ms)
+  ✔ fails on a failed job and names it (199.562252ms)
+  ✔ fails on an abandoned runner job (branch head abc) (204.69725ms)
+  ✔ fails on an abandoned runner job (branch head def) (186.520471ms)
+  ✔ rejects an unexpected result of timed_out (187.726383ms)
+  ✔ rejects an unexpected result of null (194.880464ms)
+  ✔ rejects an unexpected result of undefined (185.121818ms)
+  ✔ fails on a cancellation in a pull request run that nothing overtook (243.962984ms)
+  ✔ fails on a cancellation at the default branch head (202.034927ms)
+  ✔ only warns when a newer commit overtook a job that cancels in progress (245.924372ms)
+  ✔ fails on a superseded run's cancelled release job, which no supersede explains (249.333696ms)
+  ✔ fails on a superseded run's cancelled dynamic job, which no supersede explains (241.036695ms)
+  ✔ fails on a superseded run's cancelled inherits job, which no supersede explains (200.029253ms)
+  ✔ fails on a superseded run's cancelled absent job, which no supersede explains (233.86771ms)
+  ✔ fails closed when it cannot tell which workflow it is gating (147.101215ms)
+  ✖ finds its workflow through GITHUB_WORKFLOW_REF, from the repository root (205.058802ms)
+  ✔ fails rather than guesses when the branch head cannot be resolved (212.539425ms)
+  ✔ prints the classification trace only when asked (418.186782ms)
+  ✔ refuses to run without the job results (7.683738ms)
+✖ check-pipeline-status.sh (3979.456722ms)
+▶ workflows that run the gate
+  ✔ exist (0.441103ms)
+  ✔ ci-policy.yml tells the gate which commit and branch the run tests (0.131978ms)
+  ✔ ci-policy.yml gives every job a cancel-in-progress the gate can read (1.104601ms)
+  ✔ docs.yml tells the gate which commit and branch the run tests (0.082284ms)
+  ✔ docs.yml gives every job a cancel-in-progress the gate can read (0.782956ms)
+  ✔ feature-parity.yml tells the gate which commit and branch the run tests (0.064647ms)
+  ✔ feature-parity.yml gives every job a cancel-in-progress the gate can read (0.234853ms)
+  ✔ js.yml tells the gate which commit and branch the run tests (3.458598ms)
+  ✔ js.yml gives every job a cancel-in-progress the gate can read (0.618891ms)
+  ✔ links.yml tells the gate which commit and branch the run tests (0.061262ms)
+  ✔ links.yml gives every job a cancel-in-progress the gate can read (0.163806ms)
+  ✔ parity.yml tells the gate which commit and branch the run tests (0.056745ms)
+  ✔ parity.yml gives every job a cancel-in-progress the gate can read (0.390908ms)
+  ✔ python.yml tells the gate which commit and branch the run tests (0.06702ms)
+  ✔ python.yml gives every job a cancel-in-progress the gate can read (0.759312ms)
+  ✔ quality.yml tells the gate which commit and branch the run tests (0.057196ms)
+  ✔ quality.yml gives every job a cancel-in-progress the gate can read (0.150195ms)
+  ✔ rust.yml tells the gate which commit and branch the run tests (0.201483ms)
+  ✔ rust.yml gives every job a cancel-in-progress the gate can read (0.348193ms)
+  ✔ safari.yml tells the gate which commit and branch the run tests (0.114482ms)
+  ✔ safari.yml gives every job a cancel-in-progress the gate can read (0.116486ms)
+  ✔ security.yml tells the gate which commit and branch the run tests (0.032018ms)
+  ✔ security.yml gives every job a cancel-in-progress the gate can read (1.140654ms)
+✔ workflows that run the gate (11.629289ms)
+▶ reading lychee’s report
+  ✔ takes the rejected links from the errors section only (2.485274ms)
+  ✔ never reports a redirect as broken (0.448114ms)
+  ✔ collects every input listed under the errors section (0.308444ms)
+✔ reading lychee’s report (4.6436ms)
+▶ classifying a lychee status
+  ✔ treats a refusal to answer as saying nothing about the link (0.616928ms)
+  ✔ treats a 4xx answer as the resource being gone (0.185779ms)
+  ✔ keeps network-level failures out of both buckets (0.410377ms)
+✔ classifying a lychee status (1.600556ms)
+▶ judging one rejected link
+  ✔ clears a link that answers on the second look (1.081124ms)
+  ✔ does not fail for a host that is down twice (0.21973ms)
+  ✔ does not fail for a host that answered 5xx and then timed out (0.33347ms)
+  ✔ does not fail for a host that keeps rate-limiting the runner (0.682597ms)
+  ✔ suggests the snapshot when a confirmed 404 is archived (0.979413ms)
+  ✔ fails on a confirmed 404 with no snapshot (0.249865ms)
+  ✔ still fails on a domain that no longer resolves (0.182576ms)
+✔ judging one rejected link (7.178398ms)
+▶ a link to a file this branch adds
+  ✔ maps this repository’s main-branch links to checkout paths (0.509766ms)
+  ✔ does not fail when the checkout has the file main is about to get (0.206231ms)
+  ✔ still fails when the checkout does not have the file either (0.164607ms)
+✔ a link to a file this branch adds (1.108176ms)
+✔ cookie advisory applicability requires exact locked package and safe resolved features (3.10701ms)
+✔ strict audit applies the feature proof to PR and main; all other findings fail (615.150129ms)
+✔ dependency graph distinguishes disabled, permission denied and transient failure (275.355064ms)
+✔ compressed evidence is inspected and malformed or excessive payloads fail closed (3.851148ms)
+✔ pipeline gate understands only the exact synchronize-only cancellation expression (1.181906ms)
+ℹ tests 134
+ℹ suites 25
+ℹ pass 133
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5368.965799
+
+✖ failing tests:
+
+test at js/tests/unit/scripts/check-pipeline-status.test.js:282:3
+✖ finds its workflow through GITHUB_WORKFLOW_REF, from the repository root (205.058802ms)
+  AssertionError [ERR_ASSERTION]: Failed jobs:    <none>
+  Cancelled jobs: check
+  Unexpected job results: <none>
+  This run tests abc; main is at def.
+    check: its cancel-in-progress is an expression or otherwise unreadable
+  ::error::Pipeline has cancelled jobs: check. No supersede accounts for them; a job killed by 'timeout-minutes' is reported as cancelled, which would otherwise hide the failure (see docs/CI-TIMEOUT-BUDGETS.md).
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///tmp/gh-issue-solver-1796413194023/js/tests/unit/scripts/check-pipeline-status.test.js:296:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

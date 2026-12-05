@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /js
+    schedule:
+      interval: weekly
+    groups:
+      development:
+        dependency-type: development
+  - package-ecosystem: npm
+    directory: /js/examples/react-test-app
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /python
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /experiments/playwright-harness
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /experiments/trace-harness
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /experiments/issue-128/cookie-fixture-equivalence
+    schedule:
+      interval: weekly

@@ -1,0 +1,256 @@
+[
+  {
+    "total_count": 5,
+    "jobs": [
+      {
+        "id": 145341857692,
+        "run_id": 47418889756,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889756",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wy_nA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341857692",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889756/job/145341857692",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:47:02Z",
+        "completed_at": "2026-12-04T20:47:17Z",
+        "name": "Detect Changes",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:47:03Z",
+            "completed_at": "2026-12-04T20:47:04Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:47:05Z",
+            "completed_at": "2026-12-04T20:47:10Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:47:10Z",
+            "completed_at": "2026-12-04T20:47:14Z"
+          },
+          {
+            "name": "Detect changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:47:14Z",
+            "completed_at": "2026-12-04T20:47:15Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:47:15Z",
+            "completed_at": "2026-12-04T20:47:15Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:47:15Z",
+            "completed_at": "2026-12-04T20:47:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:47:15Z",
+            "completed_at": "2026-12-04T20:47:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341857692",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338460,
+        "runner_name": "GitHub Actions 1000338460",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341858423,
+        "run_id": 47418889756,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889756",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzCdw",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858423",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889756/job/145341858423",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:49:45Z",
+        "completed_at": "2026-12-04T20:49:53Z",
+        "name": "Release Preflight",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:49:46Z",
+            "completed_at": "2026-12-04T20:49:47Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:49:47Z",
+            "completed_at": "2026-12-04T20:49:51Z"
+          },
+          {
+            "name": "Install Cargo audit for release",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3,
+            "started_at": "2026-12-04T20:49:51Z",
+            "completed_at": "2026-12-04T20:49:51Z"
+          },
+          {
+            "name": "Require a strict audit before release",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:49:51Z",
+            "completed_at": "2026-12-04T20:49:51Z"
+          },
+          {
+            "name": "Probe crates.io trusted publishing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:49:51Z",
+            "completed_at": "2026-12-04T20:49:51Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:49:51Z",
+            "completed_at": "2026-12-04T20:49:52Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:49:52Z",
+            "completed_at": "2026-12-04T20:49:52Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858423",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338485,
+        "runner_name": "GitHub Actions 1000338485",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145353076619,
+        "run_id": 47418889756,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889756",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh17fviw",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353076619",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889756/job/145353076619",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:47:17Z",
+        "started_at": "2026-12-04T20:47:17Z",
+        "completed_at": null,
+        "name": "Changelog Fragment Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353076619",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145353076854,
+        "run_id": 47418889756,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889756",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh17fwdg",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353076854",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889756/job/145353076854",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:47:17Z",
+        "started_at": "2026-12-04T20:47:17Z",
+        "completed_at": null,
+        "name": "Lint and Format Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353076854",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145353076924,
+        "run_id": 47418889756,
+        "workflow_name": "Rust CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889756",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh17fwvA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145353076924",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889756/job/145353076924",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:47:17Z",
+        "started_at": "2026-12-04T20:47:17Z",
+        "completed_at": null,
+        "name": "OpenSSL-free Build",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145353076924",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

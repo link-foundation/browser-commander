@@ -1,0 +1,1039 @@
+﻿2026-12-05T01:07:19.5637175Z Current runner version: '2.338.2'
+2026-12-05T01:07:19.5663747Z ##[group]Runner Image Provisioner
+2026-12-05T01:07:19.5664608Z Hosted Compute Agent
+2026-12-05T01:07:19.5665200Z Version: 20261111.635
+2026-12-05T01:07:19.5665775Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:07:19.5666470Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:07:19.5667132Z Worker ID: {fef98676-3b95-4dc1-bf3c-79c87aa3483c}
+2026-12-05T01:07:19.5667834Z Region: northcentralus
+2026-12-05T01:07:19.5668383Z Cloud: Azure
+2026-12-05T01:07:19.5668882Z ##[endgroup]
+2026-12-05T01:07:19.5670114Z ##[group]Operating System
+2026-12-05T01:07:19.5670725Z Microsoft Windows Server 2025
+2026-12-05T01:07:19.5671310Z 10.0.26100
+2026-12-05T01:07:19.5671838Z Datacenter
+2026-12-05T01:07:19.5672325Z ##[endgroup]
+2026-12-05T01:07:19.5672819Z ##[group]Runner Image
+2026-12-05T01:07:19.5673401Z Image: windows-2025-vs2026
+2026-12-05T01:07:19.5673970Z Version: 20261129.326.1
+2026-12-05T01:07:19.5675477Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-05T01:07:19.5677087Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-05T01:07:19.5678033Z ##[endgroup]
+2026-12-05T01:07:19.5679055Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:07:19.5680833Z Contents: read
+2026-12-05T01:07:19.5681374Z Metadata: read
+2026-12-05T01:07:19.5681859Z ##[endgroup]
+2026-12-05T01:07:19.5684424Z Secret source: Actions
+2026-12-05T01:07:19.5685291Z Cache mode: write
+2026-12-05T01:07:19.5685947Z Prepare workflow directory
+2026-12-05T01:07:19.6196062Z Prepare all required actions
+2026-12-05T01:07:19.6267538Z Getting action download info
+2026-12-05T01:07:19.8504075Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-05T01:07:19.9604736Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-05T01:07:20.0948427Z Download action repository 'codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f' (SHA:fb8b3582c8e4def4969c97caa2f19720cb33a72f)
+2026-12-05T01:07:20.3857578Z Getting action download info
+2026-12-05T01:07:20.5047007Z Download action repository 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd' (SHA:ed597411d8f924073f98dfc5c65a23a2325f34cd)
+2026-12-05T01:07:20.9093298Z Complete job name: Test (Python 3.13 on windows-2025)
+2026-12-05T01:07:21.0928003Z ##[group]Run actions/checkout@v7
+2026-12-05T01:07:21.0929832Z with:
+2026-12-05T01:07:21.0930645Z   fetch-depth: 0
+2026-12-05T01:07:21.0931466Z   persist-credentials: false
+2026-12-05T01:07:21.0932438Z   repository: link-foundation/browser-commander
+2026-12-05T01:07:21.0938981Z   token: ***
+2026-12-05T01:07:21.0939760Z   ssh-strict: true
+2026-12-05T01:07:21.0940581Z   ssh-user: git
+2026-12-05T01:07:21.0941349Z   clean: true
+2026-12-05T01:07:21.0942141Z   sparse-checkout-cone-mode: true
+2026-12-05T01:07:21.0943078Z   fetch-tags: false
+2026-12-05T01:07:21.0943898Z   show-progress: true
+2026-12-05T01:07:21.0945216Z   lfs: false
+2026-12-05T01:07:21.0946044Z   submodules: false
+2026-12-05T01:07:21.0946887Z   set-safe-directory: true
+2026-12-05T01:07:21.0947830Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:07:21.0949146Z env:
+2026-12-05T01:07:21.0949914Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:07:21.0950806Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:07:21.0951907Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:07:21.0953206Z   CODECOV_TOKEN: 
+2026-12-05T01:07:21.0954035Z ##[endgroup]
+2026-12-05T01:07:21.2576315Z Syncing repository: link-foundation/browser-commander
+2026-12-05T01:07:21.2579206Z ##[group]Getting Git version info
+2026-12-05T01:07:21.2580749Z Working directory is 'D:\a\browser-commander\browser-commander'
+2026-12-05T01:07:21.3340832Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T01:07:21.6722623Z git version 2.56.1.windows.1
+2026-12-05T01:07:21.6787171Z ##[endgroup]
+2026-12-05T01:07:21.6803568Z Temporarily overriding HOME='D:\a\_temp\410e6bdc-e5cf-492d-b61e-f4b59c871314' before making global git config changes
+2026-12-05T01:07:21.6817493Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:07:21.6820105Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\browser-commander\browser-commander
+2026-12-05T01:07:21.7539239Z Deleting the contents of 'D:\a\browser-commander\browser-commander'
+2026-12-05T01:07:21.7545608Z ##[group]Determining repository object format
+2026-12-05T01:07:21.7548032Z ##[endgroup]
+2026-12-05T01:07:21.7549424Z ##[group]Initializing the repository
+2026-12-05T01:07:21.7558496Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\browser-commander\browser-commander
+2026-12-05T01:07:21.8520026Z Initialized empty Git repository in D:/a/browser-commander/browser-commander/.git/
+2026-12-05T01:07:21.8585110Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/link-foundation/browser-commander
+2026-12-05T01:07:21.9240291Z ##[endgroup]
+2026-12-05T01:07:21.9241670Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:07:21.9249037Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T01:07:21.9639457Z ##[endgroup]
+2026-12-05T01:07:21.9640777Z ##[group]Setting up auth
+2026-12-05T01:07:21.9641723Z Removing SSH command configuration
+2026-12-05T01:07:21.9649711Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:07:22.0044531Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T01:07:23.4929655Z Removing HTTP extra header
+2026-12-05T01:07:23.4941131Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:07:23.5346841Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T01:07:24.1013668Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:07:24.1028850Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:07:24.1427785Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T01:07:24.7152439Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T01:07:24.7562215Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/browser-commander/browser-commander/.git.path D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:24.7952874Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/browser-commander/browser-commander/.git/worktrees/*.path D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:24.8402319Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:24.8808473Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:24.9218242Z ##[endgroup]
+2026-12-05T01:07:24.9219099Z ##[group]Fetching the repository
+2026-12-05T01:07:24.9231697Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +63233a20908900b6214611e6cabca983b6a81ef4:refs/remotes/pull/199/merge
+2026-12-05T01:07:28.5490837Z From https://github.com/link-foundation/browser-commander
+2026-12-05T01:07:28.5491962Z  * [new branch]      crates-oidc-token-fallback               -> origin/crates-oidc-token-fallback
+2026-12-05T01:07:28.5492959Z  * [new branch]      issue-1-315bb6a09057                     -> origin/issue-1-315bb6a09057
+2026-12-05T01:07:28.5493811Z  * [new branch]      issue-105-4961fb1086c0                   -> origin/issue-105-4961fb1086c0
+2026-12-05T01:07:28.5494619Z  * [new branch]      issue-11-f0db41c23d6b                    -> origin/issue-11-f0db41c23d6b
+2026-12-05T01:07:28.5495556Z  * [new branch]      issue-110-1b63faff9765                   -> origin/issue-110-1b63faff9765
+2026-12-05T01:07:28.5496413Z  * [new branch]      issue-112-8df8c649a6d8                   -> origin/issue-112-8df8c649a6d8
+2026-12-05T01:07:28.5497356Z  * [new branch]      issue-114-96c8163abda9                   -> origin/issue-114-96c8163abda9
+2026-12-05T01:07:28.5498385Z  * [new branch]      issue-114-f6f9ffcd9d74                   -> origin/issue-114-f6f9ffcd9d74
+2026-12-05T01:07:28.5499247Z  * [new branch]      issue-122-35d45f7a9d0c                   -> origin/issue-122-35d45f7a9d0c
+2026-12-05T01:07:28.5500074Z  * [new branch]      issue-124-43453cfc5558                   -> origin/issue-124-43453cfc5558
+2026-12-05T01:07:28.5500921Z  * [new branch]      issue-126-f7c151d328c8                   -> origin/issue-126-f7c151d328c8
+2026-12-05T01:07:28.5501790Z  * [new branch]      issue-128-ae7261d9fb8b                   -> origin/issue-128-ae7261d9fb8b
+2026-12-05T01:07:28.5502872Z  * [new branch]      issue-13-d9daf7ca6ef8                    -> origin/issue-13-d9daf7ca6ef8
+2026-12-05T01:07:28.5503731Z  * [new branch]      issue-130-94ad5f4a9e3b                   -> origin/issue-130-94ad5f4a9e3b
+2026-12-05T01:07:28.5504621Z  * [new branch]      issue-132-6d1f33365f22                   -> origin/issue-132-6d1f33365f22
+2026-12-05T01:07:28.5505395Z  * [new branch]      issue-138-e1313c36b251                   -> origin/issue-138-e1313c36b251
+2026-12-05T01:07:28.5506013Z  * [new branch]      issue-146-c162424fb5ec                   -> origin/issue-146-c162424fb5ec
+2026-12-05T01:07:28.5506611Z  * [new branch]      issue-15-85e23cad40a2                    -> origin/issue-15-85e23cad40a2
+2026-12-05T01:07:28.5508495Z  * [new branch]      issue-160-07f584e2bacf                   -> origin/issue-160-07f584e2bacf
+2026-12-05T01:07:28.5509176Z  * [new branch]      issue-162-07bd4fdb83ea                   -> origin/issue-162-07bd4fdb83ea
+2026-12-05T01:07:28.5510036Z  * [new branch]      issue-164-fb6733f4ebc6                   -> origin/issue-164-fb6733f4ebc6
+2026-12-05T01:07:28.5512037Z  * [new branch]      issue-166-642023816daa                   -> origin/issue-166-642023816daa
+2026-12-05T01:07:28.5513075Z  * [new branch]      issue-168-4e82ff2602cd                   -> origin/issue-168-4e82ff2602cd
+2026-12-05T01:07:28.5514084Z  * [new branch]      issue-17-4fb92dabeabb                    -> origin/issue-17-4fb92dabeabb
+2026-12-05T01:07:28.5515021Z  * [new branch]      issue-172-a9f96de6a00d                   -> origin/issue-172-a9f96de6a00d
+2026-12-05T01:07:28.5515925Z  * [new branch]      issue-176-9aa2b52b0165                   -> origin/issue-176-9aa2b52b0165
+2026-12-05T01:07:28.5516840Z  * [new branch]      issue-181-77f3853938b6                   -> origin/issue-181-77f3853938b6
+2026-12-05T01:07:28.5517746Z  * [new branch]      issue-183-46f51c531344                   -> origin/issue-183-46f51c531344
+2026-12-05T01:07:28.5518683Z  * [new branch]      issue-185-5f651a6bf157                   -> origin/issue-185-5f651a6bf157
+2026-12-05T01:07:28.5519566Z  * [new branch]      issue-187-ac97648aa141                   -> origin/issue-187-ac97648aa141
+2026-12-05T01:07:28.5520473Z  * [new branch]      issue-189-73b0dec0b70f                   -> origin/issue-189-73b0dec0b70f
+2026-12-05T01:07:28.5521683Z  * [new branch]      issue-19-bef12b396c1f                    -> origin/issue-19-bef12b396c1f
+2026-12-05T01:07:28.5522538Z  * [new branch]      issue-191-842a06a1acdf                   -> origin/issue-191-842a06a1acdf
+2026-12-05T01:07:28.5523476Z  * [new branch]      issue-193-ab022bc6d11f                   -> origin/issue-193-ab022bc6d11f
+2026-12-05T01:07:28.5524385Z  * [new branch]      issue-195-e5e0b81e8610                   -> origin/issue-195-e5e0b81e8610
+2026-12-05T01:07:28.5525226Z  * [new branch]      issue-198-267c57281fb5                   -> origin/issue-198-267c57281fb5
+2026-12-05T01:07:28.5526059Z  * [new branch]      issue-21-dee364614118                    -> origin/issue-21-dee364614118
+2026-12-05T01:07:28.5527302Z  * [new branch]      issue-23-4ea2027e76ed                    -> origin/issue-23-4ea2027e76ed
+2026-12-05T01:07:28.5528153Z  * [new branch]      issue-25-1aef64a7e9ec                    -> origin/issue-25-1aef64a7e9ec
+2026-12-05T01:07:28.5529072Z  * [new branch]      issue-27-4fd8f05681d7                    -> origin/issue-27-4fd8f05681d7
+2026-12-05T01:07:28.5529977Z  * [new branch]      issue-29-ce573bdf1462                    -> origin/issue-29-ce573bdf1462
+2026-12-05T01:07:28.5531128Z  * [new branch]      issue-3-8cd3d07cda8b                     -> origin/issue-3-8cd3d07cda8b
+2026-12-05T01:07:28.5531784Z  * [new branch]      issue-31-182c0e5f23ed                    -> origin/issue-31-182c0e5f23ed
+2026-12-05T01:07:28.5532355Z  * [new branch]      issue-33-c92d3b8449d2                    -> origin/issue-33-c92d3b8449d2
+2026-12-05T01:07:28.5532952Z  * [new branch]      issue-35-f4eb7dd30787                    -> origin/issue-35-f4eb7dd30787
+2026-12-05T01:07:28.5533523Z  * [new branch]      issue-36-968302a2e3f5                    -> origin/issue-36-968302a2e3f5
+2026-12-05T01:07:28.5534154Z  * [new branch]      issue-37-ba59f40c5a7a                    -> origin/issue-37-ba59f40c5a7a
+2026-12-05T01:07:28.5534749Z  * [new branch]      issue-38-286678a334ba                    -> origin/issue-38-286678a334ba
+2026-12-05T01:07:28.5535312Z  * [new branch]      issue-39-3e80e8af995c                    -> origin/issue-39-3e80e8af995c
+2026-12-05T01:07:28.5535916Z  * [new branch]      issue-45-3c5a6e3a096b                    -> origin/issue-45-3c5a6e3a096b
+2026-12-05T01:07:28.5536499Z  * [new branch]      issue-47-e0d425c48e8d                    -> origin/issue-47-e0d425c48e8d
+2026-12-05T01:07:28.5537288Z  * [new branch]      issue-49-2ea16458d451                    -> origin/issue-49-2ea16458d451
+2026-12-05T01:07:28.5538027Z  * [new branch]      issue-5-6ad76e6429cf                     -> origin/issue-5-6ad76e6429cf
+2026-12-05T01:07:28.5538634Z  * [new branch]      issue-51-f2a446afa3b9                    -> origin/issue-51-f2a446afa3b9
+2026-12-05T01:07:28.5539238Z  * [new branch]      issue-53-a5b1fc1e8376                    -> origin/issue-53-a5b1fc1e8376
+2026-12-05T01:07:28.5539810Z  * [new branch]      issue-55-7cb0893ca811                    -> origin/issue-55-7cb0893ca811
+2026-12-05T01:07:28.5540384Z  * [new branch]      issue-57-e85104965f87                    -> origin/issue-57-e85104965f87
+2026-12-05T01:07:28.5540982Z  * [new branch]      issue-58-e6673ea5b18c                    -> origin/issue-58-e6673ea5b18c
+2026-12-05T01:07:28.5541565Z  * [new branch]      issue-59-c78546ebf3ab                    -> origin/issue-59-c78546ebf3ab
+2026-12-05T01:07:28.5543309Z  * [new branch]      issue-60-e8d5faf5f51d                    -> origin/issue-60-e8d5faf5f51d
+2026-12-05T01:07:28.5544327Z  * [new branch]      issue-65-5d65627189fb                    -> origin/issue-65-5d65627189fb
+2026-12-05T01:07:28.5545195Z  * [new branch]      issue-66-5981186aa8ce                    -> origin/issue-66-5981186aa8ce
+2026-12-05T01:07:28.5546095Z  * [new branch]      issue-68-710e9903a1a4                    -> origin/issue-68-710e9903a1a4
+2026-12-05T01:07:28.5546947Z  * [new branch]      issue-69-d8df3ab30de1                    -> origin/issue-69-d8df3ab30de1
+2026-12-05T01:07:28.5548388Z  * [new branch]      issue-7-895bb7f9c584                     -> origin/issue-7-895bb7f9c584
+2026-12-05T01:07:28.5549269Z  * [new branch]      issue-70-2777eb370ebe                    -> origin/issue-70-2777eb370ebe
+2026-12-05T01:07:28.5550218Z  * [new branch]      issue-75-bea1ba5d2c9e                    -> origin/issue-75-bea1ba5d2c9e
+2026-12-05T01:07:28.5551107Z  * [new branch]      issue-77-5a236e48ec8f                    -> origin/issue-77-5a236e48ec8f
+2026-12-05T01:07:28.5552334Z  * [new branch]      issue-79-694d5f8686e2                    -> origin/issue-79-694d5f8686e2
+2026-12-05T01:07:28.5553247Z  * [new branch]      issue-81-9d4c346eb143                    -> origin/issue-81-9d4c346eb143
+2026-12-05T01:07:28.5554069Z  * [new branch]      issue-83-4fe3846113f5                    -> origin/issue-83-4fe3846113f5
+2026-12-05T01:07:28.5554641Z  * [new branch]      issue-85-0764aad40b22                    -> origin/issue-85-0764aad40b22
+2026-12-05T01:07:28.5555276Z  * [new branch]      issue-9-337c4cdf1be2                     -> origin/issue-9-337c4cdf1be2
+2026-12-05T01:07:28.5556476Z  * [new branch]      issue-90-82dfe5010a77                    -> origin/issue-90-82dfe5010a77
+2026-12-05T01:07:28.5557754Z  * [new branch]      issue-95-cd08931262d7                    -> origin/issue-95-cd08931262d7
+2026-12-05T01:07:28.5558771Z  * [new branch]      issue-97-07ae86e55680                    -> origin/issue-97-07ae86e55680
+2026-12-05T01:07:28.5559671Z  * [new branch]      issue-99-700c278c07b6                    -> origin/issue-99-700c278c07b6
+2026-12-05T01:07:28.5560436Z  * [new branch]      main                                     -> origin/main
+2026-12-05T01:07:28.5561335Z  * [new branch]      recovery/issue-105-4961fb1086c0          -> origin/recovery/issue-105-4961fb1086c0
+2026-12-05T01:07:28.5562424Z  * [new branch]      recovery/issue-110-1b63faff9765          -> origin/recovery/issue-110-1b63faff9765
+2026-12-05T01:07:28.5563486Z  * [new branch]      recovery/issue-181-77f3853938b6          -> origin/recovery/issue-181-77f3853938b6
+2026-12-05T01:07:28.5564389Z  * [new tag]         python-v0.5.4                            -> python-v0.5.4
+2026-12-05T01:07:28.5565220Z  * [new tag]         rust-v0.10.12                            -> rust-v0.10.12
+2026-12-05T01:07:28.5566004Z  * [new tag]         rust-v0.11.0                             -> rust-v0.11.0
+2026-12-05T01:07:28.5567491Z  * [new tag]         rust-v0.12.0                             -> rust-v0.12.0
+2026-12-05T01:07:28.5568213Z  * [new tag]         rust-v0.12.1                             -> rust-v0.12.1
+2026-12-05T01:07:28.5568926Z  * [new tag]         rust-v0.13.0                             -> rust-v0.13.0
+2026-12-05T01:07:28.5569627Z  * [new tag]         rust-v0.14.0                             -> rust-v0.14.0
+2026-12-05T01:07:28.5570342Z  * [new tag]         rust-v0.14.1                             -> rust-v0.14.1
+2026-12-05T01:07:28.5571003Z  * [new tag]         rust-v0.15.0                             -> rust-v0.15.0
+2026-12-05T01:07:28.5571685Z  * [new tag]         rust-v0.16.0                             -> rust-v0.16.0
+2026-12-05T01:07:28.5572364Z  * [new tag]         rust-v0.17.0                             -> rust-v0.17.0
+2026-12-05T01:07:28.5573418Z  * [new tag]         rust-v0.18.0                             -> rust-v0.18.0
+2026-12-05T01:07:28.5573989Z  * [new tag]         rust-v0.19.0                             -> rust-v0.19.0
+2026-12-05T01:07:28.5574501Z  * [new tag]         rust-v0.20.0                             -> rust-v0.20.0
+2026-12-05T01:07:28.5574990Z  * [new tag]         rust-v0.21.0                             -> rust-v0.21.0
+2026-12-05T01:07:28.5575487Z  * [new tag]         rust-v0.21.1                             -> rust-v0.21.1
+2026-12-05T01:07:28.5575953Z  * [new tag]         rust-v0.22.0                             -> rust-v0.22.0
+2026-12-05T01:07:28.5576456Z  * [new tag]         rust-v0.22.1                             -> rust-v0.22.1
+2026-12-05T01:07:28.5577711Z  * [new tag]         v0.1.1                                   -> v0.1.1
+2026-12-05T01:07:28.5578237Z  * [new tag]         v0.10.0                                  -> v0.10.0
+2026-12-05T01:07:28.5578692Z  * [new tag]         v0.10.1                                  -> v0.10.1
+2026-12-05T01:07:28.5579152Z  * [new tag]         v0.10.10                                 -> v0.10.10
+2026-12-05T01:07:28.5579618Z  * [new tag]         v0.10.11                                 -> v0.10.11
+2026-12-05T01:07:28.5580040Z  * [new tag]         v0.10.2                                  -> v0.10.2
+2026-12-05T01:07:28.5580538Z  * [new tag]         v0.10.3                                  -> v0.10.3
+2026-12-05T01:07:28.5580972Z  * [new tag]         v0.10.4                                  -> v0.10.4
+2026-12-05T01:07:28.5581402Z  * [new tag]         v0.10.5                                  -> v0.10.5
+2026-12-05T01:07:28.5581835Z  * [new tag]         v0.10.6                                  -> v0.10.6
+2026-12-05T01:07:28.5582250Z  * [new tag]         v0.10.7                                  -> v0.10.7
+2026-12-05T01:07:28.5582712Z  * [new tag]         v0.10.8                                  -> v0.10.8
+2026-12-05T01:07:28.5583141Z  * [new tag]         v0.10.9                                  -> v0.10.9
+2026-12-05T01:07:28.5583624Z  * [new tag]         v0.11.0                                  -> v0.11.0
+2026-12-05T01:07:28.5584060Z  * [new tag]         v0.12.0                                  -> v0.12.0
+2026-12-05T01:07:28.5584475Z  * [new tag]         v0.13.0                                  -> v0.13.0
+2026-12-05T01:07:28.5584927Z  * [new tag]         v0.14.0                                  -> v0.14.0
+2026-12-05T01:07:28.5585429Z  * [new tag]         v0.15.0                                  -> v0.15.0
+2026-12-05T01:07:28.5586025Z  * [new tag]         v0.16.0                                  -> v0.16.0
+2026-12-05T01:07:28.5586477Z  * [new tag]         v0.16.1                                  -> v0.16.1
+2026-12-05T01:07:28.5586941Z  * [new tag]         v0.17.0                                  -> v0.17.0
+2026-12-05T01:07:28.5587422Z  * [new tag]         v0.17.1                                  -> v0.17.1
+2026-12-05T01:07:28.5587857Z  * [new tag]         v0.17.2                                  -> v0.17.2
+2026-12-05T01:07:28.5588543Z  * [new tag]         v0.18.0                                  -> v0.18.0
+2026-12-05T01:07:28.5589704Z  * [new tag]         v0.19.0                                  -> v0.19.0
+2026-12-05T01:07:28.5590164Z  * [new tag]         v0.2.0                                   -> v0.2.0
+2026-12-05T01:07:28.5590609Z  * [new tag]         v0.2.1                                   -> v0.2.1
+2026-12-05T01:07:28.5591051Z  * [new tag]         v0.20.0                                  -> v0.20.0
+2026-12-05T01:07:28.5591506Z  * [new tag]         v0.21.0                                  -> v0.21.0
+2026-12-05T01:07:28.5591943Z  * [new tag]         v0.21.1                                  -> v0.21.1
+2026-12-05T01:07:28.5592383Z  * [new tag]         v0.21.2                                  -> v0.21.2
+2026-12-05T01:07:28.5592816Z  * [new tag]         v0.22.0                                  -> v0.22.0
+2026-12-05T01:07:28.5593238Z  * [new tag]         v0.23.0                                  -> v0.23.0
+2026-12-05T01:07:28.5593796Z  * [new tag]         v0.24.0                                  -> v0.24.0
+2026-12-05T01:07:28.5594473Z  * [new tag]         v0.25.0                                  -> v0.25.0
+2026-12-05T01:07:28.5595136Z  * [new tag]         v0.26.0                                  -> v0.26.0
+2026-12-05T01:07:28.5595775Z  * [new tag]         v0.26.1                                  -> v0.26.1
+2026-12-05T01:07:28.5596411Z  * [new tag]         v0.26.2                                  -> v0.26.2
+2026-12-05T01:07:28.5597047Z  * [new tag]         v0.26.3                                  -> v0.26.3
+2026-12-05T01:07:28.5597689Z  * [new tag]         v0.27.0                                  -> v0.27.0
+2026-12-05T01:07:28.5598516Z  * [new tag]         v0.28.0                                  -> v0.28.0
+2026-12-05T01:07:28.5599125Z  * [new tag]         v0.29.0                                  -> v0.29.0
+2026-12-05T01:07:28.5599796Z  * [new tag]         v0.3.0                                   -> v0.3.0
+2026-12-05T01:07:28.5600447Z  * [new tag]         v0.30.0                                  -> v0.30.0
+2026-12-05T01:07:28.5601508Z  * [new tag]         v0.30.1                                  -> v0.30.1
+2026-12-05T01:07:28.5602125Z  * [new tag]         v0.31.0                                  -> v0.31.0
+2026-12-05T01:07:28.5602740Z  * [new tag]         v0.31.1                                  -> v0.31.1
+2026-12-05T01:07:28.5603394Z  * [new tag]         v0.31.2                                  -> v0.31.2
+2026-12-05T01:07:28.5604046Z  * [new tag]         v0.32.0                                  -> v0.32.0
+2026-12-05T01:07:28.5604707Z  * [new tag]         v0.32.1                                  -> v0.32.1
+2026-12-05T01:07:28.5605407Z  * [new tag]         v0.33.0                                  -> v0.33.0
+2026-12-05T01:07:28.5607515Z  * [new tag]         v0.33.1                                  -> v0.33.1
+2026-12-05T01:07:28.5608059Z  * [new tag]         v0.33.2                                  -> v0.33.2
+2026-12-05T01:07:28.5608533Z  * [new tag]         v0.34.0                                  -> v0.34.0
+2026-12-05T01:07:28.5609013Z  * [new tag]         v0.34.1                                  -> v0.34.1
+2026-12-05T01:07:28.5609459Z  * [new tag]         v0.35.0                                  -> v0.35.0
+2026-12-05T01:07:28.5609874Z  * [new tag]         v0.35.1                                  -> v0.35.1
+2026-12-05T01:07:28.5610373Z  * [new tag]         v0.35.2                                  -> v0.35.2
+2026-12-05T01:07:28.5610818Z  * [new tag]         v0.4.0                                   -> v0.4.0
+2026-12-05T01:07:28.5611269Z  * [new tag]         v0.5.0                                   -> v0.5.0
+2026-12-05T01:07:28.5611720Z  * [new tag]         v0.5.1                                   -> v0.5.1
+2026-12-05T01:07:28.5612137Z  * [new tag]         v0.5.2                                   -> v0.5.2
+2026-12-05T01:07:28.5612587Z  * [new tag]         v0.5.3                                   -> v0.5.3
+2026-12-05T01:07:28.5613008Z  * [new tag]         v0.5.4                                   -> v0.5.4
+2026-12-05T01:07:28.5613764Z  * [new tag]         v0.6.0                                   -> v0.6.0
+2026-12-05T01:07:28.5614205Z  * [new tag]         v0.7.0                                   -> v0.7.0
+2026-12-05T01:07:28.5614622Z  * [new tag]         v0.8.0                                   -> v0.8.0
+2026-12-05T01:07:28.5615078Z  * [new tag]         v0.8.1                                   -> v0.8.1
+2026-12-05T01:07:28.5615518Z  * [new tag]         v0.9.0                                   -> v0.9.0
+2026-12-05T01:07:28.5615930Z  * [new tag]         v0.9.1                                   -> v0.9.1
+2026-12-05T01:07:28.5616447Z  * [new ref]         63233a20908900b6214611e6cabca983b6a81ef4 -> pull/199/merge
+2026-12-05T01:07:28.5617871Z ##[endgroup]
+2026-12-05T01:07:28.5618390Z ##[group]Determining the checkout info
+2026-12-05T01:07:28.5618943Z ##[endgroup]
+2026-12-05T01:07:28.5619357Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-05T01:07:28.6111213Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:07:28.6502697Z ##[group]Checking out the ref
+2026-12-05T01:07:28.6510428Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/199/merge
+2026-12-05T01:07:29.9582587Z Updating files:  62% (1620/2593)
+2026-12-05T01:07:30.0041039Z Updating files:  63% (1634/2593)
+2026-12-05T01:07:30.0098448Z Updating files:  64% (1660/2593)
+2026-12-05T01:07:30.0157350Z Updating files:  65% (1686/2593)
+2026-12-05T01:07:30.0221661Z Updating files:  66% (1712/2593)
+2026-12-05T01:07:30.0270549Z Updating files:  67% (1738/2593)
+2026-12-05T01:07:30.0323294Z Updating files:  68% (1764/2593)
+2026-12-05T01:07:30.0379978Z Updating files:  69% (1790/2593)
+2026-12-05T01:07:30.0439076Z Updating files:  70% (1816/2593)
+2026-12-05T01:07:30.0486902Z Updating files:  71% (1842/2593)
+2026-12-05T01:07:30.0540449Z Updating files:  72% (1867/2593)
+2026-12-05T01:07:30.0596027Z Updating files:  73% (1893/2593)
+2026-12-05T01:07:30.0654389Z Updating files:  74% (1919/2593)
+2026-12-05T01:07:30.0699504Z Updating files:  75% (1945/2593)
+2026-12-05T01:07:30.0740134Z Updating files:  76% (1971/2593)
+2026-12-05T01:07:30.0803448Z Updating files:  77% (1997/2593)
+2026-12-05T01:07:30.0856087Z Updating files:  78% (2023/2593)
+2026-12-05T01:07:30.0902017Z Updating files:  79% (2049/2593)
+2026-12-05T01:07:30.0950916Z Updating files:  80% (2075/2593)
+2026-12-05T01:07:30.0999016Z Updating files:  81% (2101/2593)
+2026-12-05T01:07:30.1049137Z Updating files:  82% (2127/2593)
+2026-12-05T01:07:30.1114941Z Updating files:  83% (2153/2593)
+2026-12-05T01:07:30.1185298Z Updating files:  84% (2179/2593)
+2026-12-05T01:07:30.1243466Z Updating files:  85% (2205/2593)
+2026-12-05T01:07:30.1306356Z Updating files:  86% (2230/2593)
+2026-12-05T01:07:30.1367439Z Updating files:  87% (2256/2593)
+2026-12-05T01:07:30.1421656Z Updating files:  88% (2282/2593)
+2026-12-05T01:07:30.1483883Z Updating files:  89% (2308/2593)
+2026-12-05T01:07:30.1547685Z Updating files:  90% (2334/2593)
+2026-12-05T01:07:30.1613292Z Updating files:  91% (2360/2593)
+2026-12-05T01:07:30.1666317Z Updating files:  92% (2386/2593)
+2026-12-05T01:07:30.1710036Z Updating files:  93% (2412/2593)
+2026-12-05T01:07:30.1748110Z Updating files:  94% (2438/2593)
+2026-12-05T01:07:30.1791565Z Updating files:  95% (2464/2593)
+2026-12-05T01:07:30.1866764Z Updating files:  96% (2490/2593)
+2026-12-05T01:07:30.1926069Z Updating files:  97% (2516/2593)
+2026-12-05T01:07:30.1981084Z Updating files:  98% (2542/2593)
+2026-12-05T01:07:30.2023746Z Updating files:  99% (2568/2593)
+2026-12-05T01:07:30.2024260Z Updating files: 100% (2593/2593)
+2026-12-05T01:07:30.2024675Z Updating files: 100% (2593/2593), done.
+2026-12-05T01:07:30.2152937Z Note: switching to 'refs/remotes/pull/199/merge'.
+2026-12-05T01:07:30.2154055Z 
+2026-12-05T01:07:30.2154521Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T01:07:30.2155315Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T01:07:30.2156932Z state without impacting any branches by switching back to a branch.
+2026-12-05T01:07:30.2157471Z 
+2026-12-05T01:07:30.2157677Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T01:07:30.2158232Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T01:07:30.2158546Z 
+2026-12-05T01:07:30.2158742Z   git switch -c <new-branch-name>
+2026-12-05T01:07:30.2158972Z 
+2026-12-05T01:07:30.2159168Z Or undo this operation with:
+2026-12-05T01:07:30.2159335Z 
+2026-12-05T01:07:30.2159487Z   git switch -
+2026-12-05T01:07:30.2159645Z 
+2026-12-05T01:07:30.2159894Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T01:07:30.2160245Z 
+2026-12-05T01:07:30.2160591Z HEAD is now at 63233a2 Merge d3bf5b3541a26a04d0799ee99143415addda0b54 into 81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T01:07:30.2283737Z ##[endgroup]
+2026-12-05T01:07:30.2773696Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T01:07:30.3137927Z 63233a20908900b6214611e6cabca983b6a81ef4
+2026-12-05T01:07:30.3187910Z ##[group]Removing auth
+2026-12-05T01:07:30.3188300Z Removing SSH command configuration
+2026-12-05T01:07:30.3197911Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:07:30.3603339Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T01:07:30.9598628Z Removing HTTP extra header
+2026-12-05T01:07:30.9608722Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:07:31.0005343Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T01:07:31.5755810Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:07:31.5766000Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:07:31.6112178Z includeif.gitdir:D:/a/browser-commander/browser-commander/.git.path
+2026-12-05T01:07:31.6113084Z includeif.gitdir:D:/a/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:07:31.6113903Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:07:31.6114372Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:07:31.6163727Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/browser-commander/browser-commander/.git.path
+2026-12-05T01:07:31.6505596Z D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:31.6568281Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/browser-commander/browser-commander/.git.path D\:\\a\\_temp\\git\-credentials\-b6b8b06f\-d5b6\-4258\-ab02\-b624ea15bb49\.config
+2026-12-05T01:07:31.6978995Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:07:31.7322318Z D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:31.7369390Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/browser-commander/browser-commander/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-b6b8b06f\-d5b6\-4258\-ab02\-b624ea15bb49\.config
+2026-12-05T01:07:31.7767094Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:07:31.8113386Z /github/runner_temp/git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:31.8159693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b6b8b06f\-d5b6\-4258\-ab02\-b624ea15bb49\.config
+2026-12-05T01:07:31.8552507Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:07:31.8899248Z /github/runner_temp/git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config
+2026-12-05T01:07:31.8944519Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b6b8b06f\-d5b6\-4258\-ab02\-b624ea15bb49\.config
+2026-12-05T01:07:31.9335022Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T01:07:32.4938468Z Removing credentials config 'D:\a\_temp\git-credentials-b6b8b06f-d5b6-4258-ab02-b624ea15bb49.config'
+2026-12-05T01:07:32.4950848Z ##[endgroup]
+2026-12-05T01:07:32.5350126Z ##[group]Run bash scripts/simulate-fresh-merge.sh
+2026-12-05T01:07:32.5350796Z [36;1mbash scripts/simulate-fresh-merge.sh[0m
+2026-12-05T01:07:32.5368778Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-05T01:07:32.5369275Z env:
+2026-12-05T01:07:32.5369588Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:07:32.5369947Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:07:32.5370316Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:07:32.5370697Z   CODECOV_TOKEN: 
+2026-12-05T01:07:32.5370997Z   BASE_REF: main
+2026-12-05T01:07:32.5372052Z ##[endgroup]
+2026-12-05T01:07:32.7367574Z === Synchronizing pull request with the latest main ===
+2026-12-05T01:07:32.7368201Z 
+2026-12-05T01:07:32.8156932Z Fetching latest main...
+2026-12-05T01:07:33.0718255Z From https://github.com/link-foundation/browser-commander
+2026-12-05T01:07:33.0719554Z  * branch            main       -> FETCH_HEAD
+2026-12-05T01:07:33.1731569Z Current checkout (merge preview): 63233a20908900b6214611e6cabca983b6a81ef4
+2026-12-05T01:07:33.1732957Z Latest base branch (main):   81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T01:07:33.1733411Z 
+2026-12-05T01:07:33.2207207Z Merge preview is up to date with main. No simulation needed.
+2026-12-05T01:07:33.2492201Z ##[group]Run actions/setup-python@v7
+2026-12-05T01:07:33.2492639Z with:
+2026-12-05T01:07:33.2492986Z   python-version: 3.13
+2026-12-05T01:07:33.2493312Z   check-latest: false
+2026-12-05T01:07:33.2495849Z   token: ***
+2026-12-05T01:07:33.2496285Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-05T01:07:33.2496833Z   update-environment: true
+2026-12-05T01:07:33.2497192Z   allow-prereleases: false
+2026-12-05T01:07:33.2497524Z   freethreaded: false
+2026-12-05T01:07:33.2497806Z env:
+2026-12-05T01:07:33.2498109Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:07:33.2498434Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:07:33.2498795Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:07:33.2499109Z   CODECOV_TOKEN: 
+2026-12-05T01:07:33.2499400Z ##[endgroup]
+2026-12-05T01:07:33.4101181Z ##[group]Installed versions
+2026-12-05T01:07:33.4278506Z Successfully set up CPython (3.13.17)
+2026-12-05T01:07:33.4279397Z ##[endgroup]
+2026-12-05T01:07:33.4575189Z ##[group]Run python -m pip install --upgrade pip
+2026-12-05T01:07:33.4575754Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-05T01:07:33.4576128Z [36;1mpip install -e ".[dev]"[0m
+2026-12-05T01:07:33.5221885Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T01:07:33.5222440Z env:
+2026-12-05T01:07:33.5222844Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:07:33.5223161Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:07:33.5223544Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:07:33.5223867Z   CODECOV_TOKEN: 
+2026-12-05T01:07:33.5224249Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:07:33.5224863Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-05T01:07:33.5225400Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:07:33.5225895Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:07:33.5226544Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:07:33.5226933Z ##[endgroup]
+2026-12-05T01:07:38.0850666Z Requirement already satisfied: pip in C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages (26.3)
+2026-12-05T01:07:39.4964797Z Obtaining file:///D:/a/browser-commander/browser-commander/python
+2026-12-05T01:07:39.5000824Z   Installing build dependencies: started
+2026-12-05T01:07:41.5218892Z   Installing build dependencies: finished with status 'done'
+2026-12-05T01:07:41.5239249Z   Checking if build backend supports build_editable: started
+2026-12-05T01:07:41.5943055Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-05T01:07:41.5969617Z   Getting requirements to build editable: started
+2026-12-05T01:07:41.8841897Z   Getting requirements to build editable: finished with status 'done'
+2026-12-05T01:07:41.8868537Z   Installing backend dependencies: started
+2026-12-05T01:07:43.1711777Z   Installing backend dependencies: finished with status 'done'
+2026-12-05T01:07:43.1736069Z   Preparing editable metadata (pyproject.toml): started
+2026-12-05T01:07:43.4959825Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-05T01:07:43.7886101Z Collecting cryptography>=50.0.2 (from browser-commander==0.5.4)
+2026-12-05T01:07:43.8178518Z   Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+2026-12-05T01:07:44.0031844Z Collecting pillow>=10.4 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.0087746Z   Downloading pillow-13.0.0-cp313-cp313-win_amd64.whl.metadata (9.3 kB)
+2026-12-05T01:07:44.1427392Z Collecting mypy>=2.4.0 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.1489312Z   Downloading mypy-2.4.1-cp313-cp313-win_amd64.whl.metadata (2.4 kB)
+2026-12-05T01:07:44.2201548Z Collecting playwright>=1.63.0 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.2247960Z   Downloading playwright-1.65.3-py3-none-win_amd64.whl.metadata (3.3 kB)
+2026-12-05T01:07:44.2945042Z Collecting pre-commit>=4.6.2 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.2991541Z   Downloading pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-12-05T01:07:44.3511984Z Collecting pytest-asyncio>=1.4.0 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.3585037Z   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+2026-12-05T01:07:44.4096869Z Collecting pytest-cov>=7.1.0 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.4148016Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+2026-12-05T01:07:44.4741744Z Collecting pytest>=9.1.1 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.4828382Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-05T01:07:44.8198320Z Collecting ruff>=0.16.10 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.8254010Z   Downloading ruff-0.17.6-py3-none-win_amd64.whl.metadata (21 kB)
+2026-12-05T01:07:44.8780979Z Collecting scriv>=1.8.0 (from scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:44.8833291Z   Downloading scriv-1.8.2-py3-none-any.whl.metadata (26 kB)
+2026-12-05T01:07:44.9464092Z Collecting selenium>=4.50.0 (from browser-commander==0.5.4)
+2026-12-05T01:07:44.9509318Z   Downloading selenium-4.54.0-py3-none-any.whl.metadata (7.5 kB)
+2026-12-05T01:07:45.1038447Z Collecting websockets>=17.2 (from browser-commander==0.5.4)
+2026-12-05T01:07:45.1190120Z   Downloading websockets-17.4-cp313-cp313-win_amd64.whl.metadata (6.5 kB)
+2026-12-05T01:07:45.2479057Z Collecting cffi>=2.0.0 (from cryptography>=50.0.2->browser-commander==0.5.4)
+2026-12-05T01:07:45.2535873Z   Downloading cffi-2.1.1-cp313-cp313-win_amd64.whl.metadata (2.6 kB)
+2026-12-05T01:07:45.3032231Z Collecting pycparser (from cffi>=2.0.0->cryptography>=50.0.2->browser-commander==0.5.4)
+2026-12-05T01:07:45.3082487Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-05T01:07:45.3607544Z Collecting typing_extensions>=4.6.0 (from mypy>=2.4.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.3694086Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-05T01:07:45.4157736Z Collecting mypy_extensions>=1.0.0 (from mypy>=2.4.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.4244572Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-05T01:07:45.4564461Z Collecting pathspec>=1.0.0 (from mypy>=2.4.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.4583739Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-12-05T01:07:45.6016219Z Collecting librt>=0.16.0 (from mypy>=2.4.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.6068203Z   Downloading librt-0.17.0-cp313-cp313-win_amd64.whl.metadata (1.4 kB)
+2026-12-05T01:07:45.6901617Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy>=2.4.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.6955534Z   Downloading ast_serialize-0.13.1-cp39-abi3-win_amd64.whl.metadata (1.4 kB)
+2026-12-05T01:07:45.9095583Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright>=1.63.0->browser-commander==0.5.4)
+2026-12-05T01:07:45.9156596Z   Downloading greenlet-3.5.6-cp313-cp313-win_amd64.whl.metadata (3.9 kB)
+2026-12-05T01:07:45.9684683Z Collecting cfgv>=2.0.0 (from pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:45.9728911Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+2026-12-05T01:07:46.0450583Z Collecting identify>=1.0.0 (from pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:46.0501389Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-12-05T01:07:46.1164519Z Collecting nodeenv>=0.11.1 (from pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:46.1209736Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+2026-12-05T01:07:46.1991805Z Collecting pyyaml>=5.1 (from pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:46.2042470Z   Downloading pyyaml-6.0.4-cp313-cp313-win_amd64.whl.metadata (2.4 kB)
+2026-12-05T01:07:46.2733156Z Collecting virtualenv>=20.10.0 (from pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:46.2820219Z   Downloading virtualenv-21.15.14-py3-none-any.whl.metadata (4.1 kB)
+2026-12-05T01:07:46.3316452Z Collecting colorama>=0.4 (from pytest>=9.1.1->browser-commander==0.5.4)
+2026-12-05T01:07:46.3367091Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-05T01:07:46.3865333Z Collecting iniconfig>=2 (from pytest>=9.1.1->browser-commander==0.5.4)
+2026-12-05T01:07:46.3912460Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-05T01:07:46.4185799Z Collecting packaging>=24 (from pytest>=9.1.1->browser-commander==0.5.4)
+2026-12-05T01:07:46.4205824Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-05T01:07:46.4281583Z Collecting pluggy<2,>=1.6 (from pytest>=9.1.1->browser-commander==0.5.4)
+2026-12-05T01:07:46.4302127Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-05T01:07:46.4684937Z Collecting pygments>=2.15 (from pytest>=9.1.1->browser-commander==0.5.4)
+2026-12-05T01:07:46.4734475Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-05T01:07:46.9239539Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov>=7.1.0->browser-commander==0.5.4)
+2026-12-05T01:07:46.9300842Z   Downloading coverage-7.18.0-cp313-cp313-win_amd64.whl.metadata (8.5 kB)
+2026-12-05T01:07:46.9874496Z Collecting attrs>=26.1.0 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:46.9949715Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-05T01:07:47.0472256Z Collecting click>=8.5.0 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.0524294Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-05T01:07:47.1103409Z Collecting click-log>=0.4.0 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.1152119Z   Downloading click_log-0.4.0-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-12-05T01:07:47.1699051Z Collecting jinja2>=3.1.6 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.1749159Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-05T01:07:47.2267861Z Collecting markdown-it-py>=4.2.0 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.2313080Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-05T01:07:47.2905374Z Collecting requests>=2.34.2 (from scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.2976268Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-05T01:07:47.3831762Z Collecting MarkupSafe>=2.0 (from jinja2>=3.1.6->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.4412544Z   Downloading markupsafe-3.0.4-cp313-cp313-win_amd64.whl.metadata (2.8 kB)
+2026-12-05T01:07:47.5003128Z Collecting mdurl~=0.1 (from markdown-it-py>=4.2.0->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.5052656Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-05T01:07:47.6685189Z Collecting charset_normalizer<4,>=2 (from requests>=2.34.2->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.6742656Z   Downloading charset_normalizer-3.5.3-cp313-cp313-win_amd64.whl.metadata (44 kB)
+2026-12-05T01:07:47.7297508Z Collecting idna<4,>=2.5 (from requests>=2.34.2->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.7345544Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-05T01:07:47.7910969Z Collecting urllib3<3,>=1.26 (from requests>=2.34.2->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.7961629Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-05T01:07:47.8485484Z Collecting certifi>=2023.5.7 (from requests>=2.34.2->scriv>=1.8.0->scriv[toml]>=1.8.0; python_version >= "3.10" and extra == "dev"->browser-commander==0.5.4)
+2026-12-05T01:07:47.8531173Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-05T01:07:47.9086730Z Collecting trio<1.0,>=0.31.0 (from selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:47.9134568Z   Downloading trio-0.35.0-py3-none-any.whl.metadata (8.5 kB)
+2026-12-05T01:07:47.9660303Z Collecting trio-websocket<1.0,>=0.12.2 (from selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:47.9708154Z   Downloading trio_websocket-0.12.2-py3-none-any.whl.metadata (5.1 kB)
+2026-12-05T01:07:48.0225221Z Collecting websocket-client<2.0,>=1.8.0 (from selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.0272828Z   Downloading websocket_client-1.9.2-py3-none-any.whl.metadata (8.3 kB)
+2026-12-05T01:07:48.0784644Z Collecting sortedcontainers (from trio<1.0,>=0.31.0->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.0866553Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-05T01:07:48.1408233Z Collecting outcome (from trio<1.0,>=0.31.0->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.1459886Z   Downloading outcome-1.3.0.post0-py2.py3-none-any.whl.metadata (2.6 kB)
+2026-12-05T01:07:48.1962355Z Collecting sniffio>=1.3.0 (from trio<1.0,>=0.31.0->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.2009076Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-05T01:07:48.2551101Z Collecting wsproto>=0.14 (from trio-websocket<1.0,>=0.12.2->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.2604010Z   Downloading wsproto-1.3.2-py3-none-any.whl.metadata (5.2 kB)
+2026-12-05T01:07:48.3086327Z Collecting pysocks!=1.5.7,<2.0,>=1.5.6 (from urllib3[socks]<3.0,>=2.6.3->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.3129811Z   Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-12-05T01:07:48.3702772Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:48.3755870Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-12-05T01:07:48.4332446Z Collecting filelock<5,>=3.24.2 (from virtualenv>=20.10.0->pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:48.4382018Z   Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+2026-12-05T01:07:48.4977109Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:48.5021460Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+2026-12-05T01:07:48.5498365Z Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit>=4.6.2->browser-commander==0.5.4)
+2026-12-05T01:07:48.5545356Z   Downloading python_discovery-1.9.10-py3-none-any.whl.metadata (4.2 kB)
+2026-12-05T01:07:48.6131628Z Collecting h11<1,>=0.16.0 (from wsproto>=0.14->trio-websocket<1.0,>=0.12.2->selenium>=4.50.0->browser-commander==0.5.4)
+2026-12-05T01:07:48.6176625Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-05T01:07:48.6508240Z Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+2026-12-05T01:07:48.7229533Z    ---------------------------------------- 4.0/4.0 MB 56.1 MB/s  0:00:00
+2026-12-05T01:07:48.7300136Z Downloading cffi-2.1.1-cp313-cp313-win_amd64.whl (185 kB)
+2026-12-05T01:07:48.7577033Z Downloading mypy-2.4.1-cp313-cp313-win_amd64.whl (11.4 MB)
+2026-12-05T01:07:49.0672248Z    ---------------------------------------- 11.4/11.4 MB 36.3 MB/s  0:00:00
+2026-12-05T01:07:49.0787639Z Downloading ast_serialize-0.13.1-cp39-abi3-win_amd64.whl (1.2 MB)
+2026-12-05T01:07:49.1168458Z    ---------------------------------------- 1.2/1.2 MB 26.0 MB/s  0:00:00
+2026-12-05T01:07:49.1225157Z Downloading librt-0.17.0-cp313-cp313-win_amd64.whl (139 kB)
+2026-12-05T01:07:49.1483062Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-05T01:07:49.1690223Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-12-05T01:07:49.1760361Z Downloading pillow-13.0.0-cp313-cp313-win_amd64.whl (7.3 MB)
+2026-12-05T01:07:49.2991693Z    ---------------------------------------- 7.3/7.3 MB 58.5 MB/s  0:00:00
+2026-12-05T01:07:49.3045302Z Downloading playwright-1.65.3-py3-none-win_amd64.whl (42.6 MB)
+2026-12-05T01:07:50.0111050Z    ---------------------------------------- 42.6/42.6 MB 60.2 MB/s  0:00:00
+2026-12-05T01:07:50.0164105Z Downloading greenlet-3.5.6-cp313-cp313-win_amd64.whl (324 kB)
+2026-12-05T01:07:50.0500283Z Downloading pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+2026-12-05T01:07:50.0748568Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+2026-12-05T01:07:50.0992945Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+2026-12-05T01:07:50.1237694Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+2026-12-05T01:07:50.1485257Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-05T01:07:50.1758125Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-05T01:07:50.1800436Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-05T01:07:50.7003619Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-05T01:07:50.7193406Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-05T01:07:50.7241538Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-05T01:07:50.7641785Z    ---------------------------------------- 1.3/1.3 MB 26.6 MB/s  0:00:00
+2026-12-05T01:07:50.7687189Z Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+2026-12-05T01:07:50.7931836Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+2026-12-05T01:07:50.8158468Z Downloading coverage-7.18.0-cp313-cp313-win_amd64.whl (233 kB)
+2026-12-05T01:07:50.8423756Z Downloading pyyaml-6.0.4-cp313-cp313-win_amd64.whl (154 kB)
+2026-12-05T01:07:50.8660610Z Downloading ruff-0.17.6-py3-none-win_amd64.whl (10.4 MB)
+2026-12-05T01:07:51.0117167Z    ---------------------------------------- 10.4/10.4 MB 72.4 MB/s  0:00:00
+2026-12-05T01:07:51.0207099Z Downloading scriv-1.8.2-py3-none-any.whl (39 kB)
+2026-12-05T01:07:51.0489305Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-05T01:07:51.0740424Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-05T01:07:51.1005666Z Downloading click_log-0.4.0-py2.py3-none-any.whl (4.3 kB)
+2026-12-05T01:07:51.1259397Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-05T01:07:51.1540500Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-12-05T01:07:51.1817369Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-05T01:07:51.2064816Z Downloading markupsafe-3.0.4-cp313-cp313-win_amd64.whl (14 kB)
+2026-12-05T01:07:51.2299906Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-05T01:07:51.2555949Z Downloading charset_normalizer-3.5.3-cp313-cp313-win_amd64.whl (213 kB)
+2026-12-05T01:07:51.2796890Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-05T01:07:51.3050970Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-05T01:07:51.3307609Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-05T01:07:51.3586038Z Downloading selenium-4.54.0-py3-none-any.whl (12.2 MB)
+2026-12-05T01:07:51.5231758Z    ---------------------------------------- 12.2/12.2 MB 74.3 MB/s  0:00:00
+2026-12-05T01:07:51.5275399Z Downloading trio-0.35.0-py3-none-any.whl (513 kB)
+2026-12-05T01:07:51.7883259Z Downloading trio_websocket-0.12.2-py3-none-any.whl (21 kB)
+2026-12-05T01:07:51.8202482Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-05T01:07:51.8448384Z Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-12-05T01:07:51.8739020Z Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+2026-12-05T01:07:51.9046868Z Downloading outcome-1.3.0.post0-py2.py3-none-any.whl (10 kB)
+2026-12-05T01:07:51.9276382Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-05T01:07:51.9502327Z Downloading virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+2026-12-05T01:07:52.0427645Z    ---------------------------------------- 5.8/5.8 MB 61.5 MB/s  0:00:00
+2026-12-05T01:07:52.0473201Z Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-12-05T01:07:52.0778863Z Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+2026-12-05T01:07:52.1090967Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+2026-12-05T01:07:52.1352242Z Downloading python_discovery-1.9.10-py3-none-any.whl (100 kB)
+2026-12-05T01:07:52.1605382Z Downloading websockets-17.4-cp313-cp313-win_amd64.whl (219 kB)
+2026-12-05T01:07:52.1875198Z Downloading wsproto-1.3.2-py3-none-any.whl (24 kB)
+2026-12-05T01:07:52.2128819Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-05T01:07:52.2359773Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-05T01:07:52.2657283Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-05T01:07:52.6348720Z Building wheels for collected packages: browser-commander
+2026-12-05T01:07:52.6384973Z   Building editable for browser-commander (pyproject.toml): started
+2026-12-05T01:07:52.6992847Z   Building editable for browser-commander (pyproject.toml): finished with status 'done'
+2026-12-05T01:07:52.7038225Z   Created wheel for browser-commander: filename=browser_commander-0.5.4-py3-none-any.whl size=13090 sha256=fdfdc11807c03867723fc3445167e8a0a15098c4a1ec94c8b4da7ed5cea0a648
+2026-12-05T01:07:52.7039705Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-smvesn58\wheels\a8\ab\c7\4578d82c1e447ecf52f8e89273cd5fd2e8a9a34923b576586f
+2026-12-05T01:07:52.7087919Z Successfully built browser-commander
+2026-12-05T01:07:52.8289839Z Installing collected packages: sortedcontainers, distlib, websockets, websocket-client, urllib3, typing_extensions, sniffio, ruff, pyyaml, pysocks, pygments, pycparser, pluggy, platformdirs, pillow, pathspec, packaging, nodeenv, mypy_extensions, mdurl, MarkupSafe, iniconfig, idna, identify, h11, greenlet, filelock, coverage, colorama, click, charset_normalizer, cfgv, certifi, attrs, ast-serialize, wsproto, requests, python-discovery, pytest, playwright, outcome, markdown-it-py, librt, jinja2, click-log, cffi, virtualenv, trio, scriv, pytest-cov, pytest-asyncio, mypy, cryptography, trio-websocket, pre-commit, browser-commander, selenium
+2026-12-05T01:08:15.5490051Z 
+2026-12-05T01:08:15.5548569Z Successfully installed MarkupSafe-3.0.4 ast-serialize-0.13.1 attrs-26.1.0 browser-commander-0.5.4 certifi-2026.11.20 cffi-2.1.1 cfgv-3.5.0 charset_normalizer-3.5.3 click-8.5.1 click-log-0.4.0 colorama-0.4.6 coverage-7.18.0 cryptography-51.0.1 distlib-0.4.4 filelock-4.3.3 greenlet-3.5.6 h11-0.16.0 identify-2.6.20 idna-3.21 iniconfig-2.3.1 jinja2-3.1.6 librt-0.17.0 markdown-it-py-4.3.0 mdurl-0.1.2 mypy-2.4.1 mypy_extensions-1.2.0 nodeenv-1.12.0 outcome-1.3.0.post0 packaging-26.4 pathspec-1.1.1 pillow-13.0.0 platformdirs-4.14.9 playwright-1.65.3 pluggy-1.7.0 pre-commit-4.7.0 pycparser-3.12 pygments-2.21.0 pysocks-1.7.1 pytest-9.2.0 pytest-asyncio-1.5.0 pytest-cov-7.1.0 python-discovery-1.9.10 pyyaml-6.0.4 requests-2.34.2 ruff-0.17.6 scriv-1.8.2 selenium-4.54.0 sniffio-1.3.1 sortedcontainers-2.4.0 trio-0.35.0 trio-websocket-0.12.2 typing_extensions-4.16.0 urllib3-2.8.0 virtualenv-21.15.14 websocket-client-1.9.2 websockets-17.4 wsproto-1.3.2
+2026-12-05T01:08:15.9832734Z ##[group]Run bash ../scripts/run-with-budget-warning.sh 300 "pytest suite" pytest tests/ -v --cov=src --cov-report=xml --cov-report=term
+2026-12-05T01:08:15.9833808Z [36;1mbash ../scripts/run-with-budget-warning.sh 300 "pytest suite" pytest tests/ -v --cov=src --cov-report=xml --cov-report=term[0m
+2026-12-05T01:08:15.9846689Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-05T01:08:15.9847186Z env:
+2026-12-05T01:08:15.9848023Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:08:15.9848378Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:08:15.9848753Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:08:15.9849051Z   CODECOV_TOKEN: 
+2026-12-05T01:08:15.9849499Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:08:15.9850035Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-05T01:08:15.9850557Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:08:15.9851179Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:08:15.9851662Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-05T01:08:15.9852073Z ##[endgroup]
+2026-12-05T01:08:16.1391600Z Running pytest suite with a 300s budget (warning at 210s).
+2026-12-05T01:08:22.9258491Z ============================= test session starts =============================
+2026-12-05T01:08:22.9259456Z platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0
+2026-12-05T01:08:22.9264047Z rootdir: D:\a\browser-commander\browser-commander\python
+2026-12-05T01:08:22.9264740Z configfile: pyproject.toml
+2026-12-05T01:08:22.9265370Z plugins: platformdirs-4.14.9, asyncio-1.5.0, cov-7.1.0
+2026-12-05T01:08:22.9267278Z asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+2026-12-05T01:08:22.9268215Z collected 1449 items
+2026-12-05T01:08:22.9268500Z 
+2026-12-05T01:08:22.9268790Z tests\e2e\test_engine_matrix.py ssss                                     [  0%]
+2026-12-05T01:08:22.9269545Z tests\e2e\test_persistent_profile.py ssssssssssssss                      [  1%]
+2026-12-05T01:08:22.9270232Z tests\e2e\test_portable_storage_state.py ss                              [  1%]
+2026-12-05T01:08:22.9270956Z tests\e2e\test_puppeteer_bridge.py s                                     [  1%]
+2026-12-05T01:08:22.9271649Z tests\e2e\test_real_browser_webdriver.py ss                              [  1%]
+2026-12-05T01:08:22.9272420Z tests\e2e\test_reusable_session.py ss                                    [  1%]
+2026-12-05T01:08:22.9273183Z tests\e2e\test_safari.py s                                               [  1%]
+2026-12-05T01:08:22.9273834Z tests\e2e\test_selector_identity.py sss                                  [  2%]
+2026-12-05T01:08:22.9274346Z tests\e2e\test_snapshot.py ss                                            [  2%]
+2026-12-05T01:08:22.9274897Z tests\e2e\test_trace_recording.py s                                      [  2%]
+2026-12-05T01:08:22.9275533Z tests\test_capture_146.py ................                               [  3%]
+2026-12-05T01:08:22.9276073Z tests\test_wait_navigation_146.py ..                                     [  3%]
+2026-12-05T01:08:22.9276607Z tests\unit\browser\migration\test_bookmarks.py ....                      [  3%]
+2026-12-05T01:08:22.9277140Z tests\unit\browser\migration\test_chromium_crypto.py ...........         [  4%]
+2026-12-05T01:08:22.9277693Z tests\unit\browser\migration\test_cookies.py ......                      [  4%]
+2026-12-05T01:08:22.9278227Z tests\unit\browser\migration\test_data_classes.py .....                  [  5%]
+2026-12-05T01:08:30.8056433Z tests\unit\browser\migration\test_domain_isolation.py ....               [  5%]
+2026-12-05T01:08:30.8057406Z tests\unit\browser\migration\test_extensions.py ......                   [  5%]
+2026-12-05T01:08:35.3590798Z tests\unit\browser\migration\test_firefox.py .............               [  6%]
+2026-12-05T01:08:38.7772107Z tests\unit\browser\migration\test_firefox_history.py ...........         [  7%]
+2026-12-05T01:08:38.7773932Z tests\unit\browser\migration\test_firefox_nss.py ..........              [  8%]
+2026-12-05T01:08:39.9176894Z tests\unit\browser\migration\test_history.py ....                        [  8%]
+2026-12-05T01:08:41.0646442Z tests\unit\browser\migration\test_history_metadata.py ..                 [  8%]
+2026-12-05T01:08:41.0655297Z tests\unit\browser\migration\test_opera_keys.py .                        [  8%]
+2026-12-05T01:08:41.0656570Z tests\unit\browser\migration\test_os_crypt_keys.py ..............        [  9%]
+2026-12-05T01:08:59.2655448Z tests\unit\browser\migration\test_password_refresh.py s.............     [ 10%]
+2026-12-05T01:08:59.2657575Z tests\unit\browser\migration\test_profile.py ....                        [ 10%]
+2026-12-05T01:09:00.4075293Z tests\unit\browser\migration\test_safari_data.py .........               [ 11%]
+2026-12-05T01:09:01.5405396Z tests\unit\browser\migration\test_sqlite_snapshot.py ..                  [ 11%]
+2026-12-05T01:09:01.5406544Z tests\unit\browser\migration\test_validation.py .....                    [ 12%]
+2026-12-05T01:09:02.6914572Z tests\unit\browser\migration\test_yandex.py ..                           [ 12%]
+2026-12-05T01:09:03.8318514Z tests\unit\browser\test_browser_cookies.py .............                 [ 13%]
+2026-12-05T01:09:03.8319442Z tests\unit\browser\test_browser_cookies_profiledir.py .                  [ 13%]
+2026-12-05T01:09:04.9776487Z tests\unit\browser\test_browser_profiles_sources.py ......               [ 13%]
+2026-12-05T01:09:04.9777449Z tests\unit\browser\test_browser_sources.py ...........                   [ 14%]
+2026-12-05T01:09:04.9778333Z tests\unit\browser\test_catalogue_launch.py ...........s...              [ 15%]
+2026-12-05T01:09:04.9779212Z tests\unit\browser\test_chrome_for_testing_cache.py ......               [ 15%]
+2026-12-05T01:09:04.9780101Z tests\unit\browser\test_connector.py .............                       [ 16%]
+2026-12-05T01:09:06.1228732Z tests\unit\browser\test_cookie_sources.py .........                      [ 17%]
+2026-12-05T01:09:06.1229922Z tests\unit\browser\test_credential_catalogue.py ...                      [ 17%]
+2026-12-05T01:09:06.1230711Z tests\unit\browser\test_default_browser.py ......                        [ 17%]
+2026-12-05T01:09:08.3766322Z tests\unit\browser\test_extension_relay.py .......                       [ 18%]
+2026-12-05T01:09:08.3768807Z tests\unit\browser\test_firefox_cookie_expiry.py ........                [ 18%]
+2026-12-05T01:09:08.3771179Z tests\unit\browser\test_issue_160_persistent_selection.py .              [ 19%]
+2026-12-05T01:09:09.5351752Z tests\unit\browser\test_issue_179_chromedriver.py .............          [ 19%]
+2026-12-05T01:09:30.7912242Z tests\unit\browser\test_launch_browser.py .............                  [ 20%]
+2026-12-05T01:09:30.7913210Z tests\unit\browser\test_launch_building_blocks.py .................      [ 22%]
+2026-12-05T01:09:31.9671621Z tests\unit\browser\test_launch_diagnostics.py .F..                       [ 22%]
+2026-12-05T01:09:33.1816786Z tests\unit\browser\test_launch_executable.py ........................... [ 24%]
+2026-12-05T01:09:33.1817794Z .....                                                                    [ 24%]
+2026-12-05T01:09:33.1818520Z tests\unit\browser\test_launcher.py ...................................  [ 26%]
+2026-12-05T01:09:33.1819442Z tests\unit\browser\test_media.py .............                           [ 27%]
+2026-12-05T01:09:35.5148751Z tests\unit\browser\test_navigation.py ............                       [ 28%]
+2026-12-05T01:09:35.5149938Z tests\unit\browser\test_open_in_user_browser.py ...............          [ 29%]
+2026-12-05T01:09:35.5151573Z tests\unit\browser\test_parity.py ................                       [ 30%]
+2026-12-05T01:09:35.5152547Z tests\unit\browser\test_pdf.py ......                                    [ 31%]
+2026-12-05T01:09:42.2790460Z tests\unit\browser\test_persistent_profile.py ........................   [ 32%]
+2026-12-05T01:09:42.2793235Z tests\unit\browser\test_quiet_ui.py ..                                   [ 32%]
+2026-12-05T01:09:42.2800244Z tests\unit\browser\test_real_browser.py ................................ [ 35%]
+2026-12-05T01:09:42.2802392Z ...............                                                          [ 36%]
+2026-12-05T01:09:43.4170060Z tests\unit\browser\test_safari_cookies.py .........                      [ 36%]
+2026-12-05T01:09:43.4170989Z tests\unit\browser\test_safari_profiles.py ..                            [ 36%]
+2026-12-05T01:09:45.7021439Z tests\unit\browser\test_safari_webdriver.py ..................           [ 38%]
+2026-12-05T01:09:45.7022324Z tests\unit\browser\test_session_workflows.py ..........                  [ 38%]
+2026-12-05T01:09:51.3020297Z tests\unit\browser\test_snapshot.py ..............                       [ 39%]
+2026-12-05T01:09:51.3021378Z tests\unit\browser\test_storage_state.py ...                             [ 40%]
+2026-12-05T01:09:51.3022657Z tests\unit\core\test_constants.py ............                           [ 40%]
+2026-12-05T01:09:52.4384610Z tests\unit\core\test_dialog_manager.py ........................          [ 42%]
+2026-12-05T01:09:52.4386237Z tests\unit\core\test_engine_adapter.py .....                             [ 42%]
+2026-12-05T01:09:52.4387046Z tests\unit\core\test_engine_detection.py ....                            [ 43%]
+2026-12-05T01:09:52.4387858Z tests\unit\core\test_issue_160_features.py ......                        [ 43%]
+2026-12-05T01:09:52.4388655Z tests\unit\core\test_logger.py ..........                                [ 44%]
+2026-12-05T01:09:52.4389405Z tests\unit\core\test_navigation_budget.py ..                             [ 44%]
+2026-12-05T01:09:53.5739848Z tests\unit\core\test_navigation_manager.py ........                      [ 44%]
+2026-12-05T01:09:53.5740971Z tests\unit\core\test_navigation_safety.py ..........                     [ 45%]
+2026-12-05T01:09:53.5741821Z tests\unit\core\test_page_trigger_manager.py .............               [ 46%]
+2026-12-05T01:09:54.7137576Z tests\unit\core\test_readiness.py ...................................... [ 49%]
+2026-12-05T01:09:54.7138505Z ....                                                                     [ 49%]
+2026-12-05T01:09:54.7139247Z tests\unit\core\test_selenium_parity.py ......                           [ 49%]
+2026-12-05T01:09:54.7140075Z tests\unit\downloads\test_attach.py .............                        [ 50%]
+2026-12-05T01:09:54.7140907Z tests\unit\downloads\test_destination.py ..s........s                    [ 51%]
+2026-12-05T01:09:55.8611027Z tests\unit\downloads\test_manager.py ............................        [ 53%]
+2026-12-05T01:09:55.8612081Z tests\unit\downloads\test_naming.py .................................... [ 56%]
+2026-12-05T01:09:55.8613195Z ......                                                                   [ 56%]
+2026-12-05T01:09:55.8615920Z tests\unit\downloads\test_staging.py .......                             [ 56%]
+2026-12-05T01:09:55.8620810Z tests\unit\downloads\test_store.py ..s................                   [ 58%]
+2026-12-05T01:09:55.8621976Z tests\unit\downloads\test_watcher.py ...........                         [ 59%]
+2026-12-05T01:09:56.9967976Z tests\unit\elements\test_content.py ................                     [ 60%]
+2026-12-05T01:09:56.9968948Z tests\unit\elements\test_playwright_locator_api.py ....                  [ 60%]
+2026-12-05T01:09:56.9969793Z tests\unit\elements\test_selector_identity.py ...                        [ 60%]
+2026-12-05T01:09:56.9970623Z tests\unit\elements\test_selectors.py .......................            [ 62%]
+2026-12-05T01:09:56.9971417Z tests\unit\elements\test_visibility.py ...........                       [ 62%]
+2026-12-05T01:09:56.9972274Z tests\unit\fingerprint\test_apply.py .............                       [ 63%]
+2026-12-05T01:09:56.9973574Z tests\unit\fingerprint\test_automation_parity.py ....................... [ 65%]
+2026-12-05T01:09:56.9974371Z ...........                                                              [ 66%]
+2026-12-05T01:09:56.9975067Z tests\unit\fingerprint\test_cdp_overrides.py ..............              [ 67%]
+2026-12-05T01:09:56.9975854Z tests\unit\fingerprint\test_derive.py ........                           [ 67%]
+2026-12-05T01:09:59.2405389Z tests\unit\fingerprint\test_init_script.py ............                  [ 68%]
+2026-12-05T01:09:59.2406446Z tests\unit\fingerprint\test_limitations.py .................             [ 69%]
+2026-12-05T01:09:59.2407258Z tests\unit\fingerprint\test_presets.py ..........                        [ 70%]
+2026-12-05T01:09:59.2408047Z tests\unit\fingerprint\test_profile.py ........................          [ 72%]
+2026-12-05T01:09:59.2408876Z tests\unit\high_level\test_universal_logic.py .............              [ 72%]
+2026-12-05T01:10:00.3859446Z tests\unit\interactions\test_click.py ..........................         [ 74%]
+2026-12-05T01:10:00.3860422Z tests\unit\interactions\test_click_activation.py ..................      [ 75%]
+2026-12-05T01:10:00.3861338Z tests\unit\interactions\test_fill.py .................                   [ 77%]
+2026-12-05T01:10:00.3862166Z tests\unit\interactions\test_keyboard.py ..................              [ 78%]
+2026-12-05T01:10:00.3862973Z tests\unit\interactions\test_navigation_timeout.py ...                   [ 78%]
+2026-12-05T01:10:00.3863779Z tests\unit\interactions\test_scroll.py .................                 [ 79%]
+2026-12-05T01:10:01.5304438Z tests\unit\parity\test_harness.py .....                                  [ 80%]
+2026-12-05T01:10:01.5307186Z tests\unit\puppeteer\test_bridge.py ........                             [ 80%]
+2026-12-05T01:10:01.5309273Z tests\unit\scripts\test_audit_dependencies.py ......                     [ 81%]
+2026-12-05T01:10:01.5313904Z tests\unit\scripts\test_collect_changelog.py ......                      [ 81%]
+2026-12-05T01:10:01.5316324Z tests\unit\scripts\test_detect_code_changes.py .                         [ 81%]
+2026-12-05T01:10:01.5317605Z tests\unit\scripts\test_explain_pypi_failure.py .......                  [ 82%]
+2026-12-05T01:10:01.5318552Z tests\unit\scripts\test_extract_artifacts.py ...........                 [ 82%]
+2026-12-05T01:10:01.5319377Z tests\unit\scripts\test_git_push.py ...................                  [ 84%]
+2026-12-05T01:10:02.6815776Z tests\unit\scripts\test_read_manifest.py ..............                  [ 85%]
+2026-12-05T01:10:02.6816954Z tests\unit\test_cli.py .....                                             [ 85%]
+2026-12-05T01:10:02.6819954Z tests\unit\test_factory.py .......                                       [ 85%]
+2026-12-05T01:10:02.6821451Z tests\unit\traces\test_bundle.py ......s..............                   [ 87%]
+2026-12-05T01:10:02.6822522Z tests\unit\traces\test_conformance.py .....                              [ 87%]
+2026-12-05T01:10:02.6823952Z tests\unit\traces\test_continuous_controls.py ..                         [ 87%]
+2026-12-05T01:10:02.6824891Z tests\unit\traces\test_issue_160.py .......                              [ 88%]
+2026-12-05T01:10:02.6825760Z tests\unit\traces\test_issue_180_screenshots.py ..................       [ 89%]
+2026-12-05T01:10:03.8285922Z tests\unit\traces\test_links.py ......................                   [ 91%]
+2026-12-05T01:10:03.8291538Z tests\unit\traces\test_reader.py ..................                      [ 92%]
+2026-12-05T01:10:04.9811997Z tests\unit\traces\test_recorder.py ..................................... [ 94%]
+2026-12-05T01:10:04.9814213Z ..........                                                               [ 95%]
+2026-12-05T01:10:04.9815353Z tests\unit\traces\test_redaction.py ................                     [ 96%]
+2026-12-05T01:10:04.9816588Z tests\unit\traces\test_retention.py ........                             [ 97%]
+2026-12-05T01:10:04.9818088Z tests\unit\traces\test_schema.py .............                           [ 98%]
+2026-12-05T01:10:04.9819011Z tests\unit\traces\test_viewer.py .............                           [ 99%]
+2026-12-05T01:10:06.1430296Z tests\unit\utilities\test_subprocess.py ........s                        [ 99%]
+2026-12-05T01:10:06.1431286Z tests\unit\utilities\test_url.py ..                                      [ 99%]
+2026-12-05T01:10:10.6749111Z tests\unit\utilities\test_wait.py ...                                    [100%]
+2026-12-05T01:10:10.6750382Z 
+2026-12-05T01:10:10.6750694Z ================================== FAILURES ===================================
+2026-12-05T01:10:10.6751898Z ______________ test_bad_executable_preserves_stderr_and_cleanup _______________
+2026-12-05T01:10:10.6753141Z 
+2026-12-05T01:10:10.6753598Z     async def test_bad_executable_preserves_stderr_and_cleanup():
+2026-12-05T01:10:10.6754349Z         with pytest.raises(BrowserLaunchError) as failure:
+2026-12-05T01:10:10.6755010Z             await launch_real_browser(
+2026-12-05T01:10:10.6755557Z                 RealBrowserOptions(
+2026-12-05T01:10:10.6756272Z                     executable_path=sys.executable, headless=True, startup_timeout=1000
+2026-12-05T01:10:10.6757349Z                 )
+2026-12-05T01:10:10.6757912Z             )
+2026-12-05T01:10:10.6758864Z         error = failure.value
+2026-12-05T01:10:10.6759334Z         assert error.phase == "endpoint"
+2026-12-05T01:10:10.6759889Z >       assert error.category == "early_exit"
+2026-12-05T01:10:10.6760497Z E       AssertionError: assert 'startup_timeout' == 'early_exit'
+2026-12-05T01:10:10.6761067Z E         
+2026-12-05T01:10:10.6761500Z E         - early_exit
+2026-12-05T01:10:10.6761927Z E         + startup_timeout
+2026-12-05T01:10:10.6762187Z 
+2026-12-05T01:10:10.6762441Z tests\unit\browser\test_launch_diagnostics.py:45: AssertionError
+2026-12-05T01:10:10.6763162Z =============================== tests coverage ================================
+2026-12-05T01:10:10.6763987Z ______________ coverage: platform win32, python 3.13.17-final-0 _______________
+2026-12-05T01:10:10.6764427Z 
+2026-12-05T01:10:10.6764811Z Name                                                             Stmts   Miss Branch BrPart  Cover   Missing
+2026-12-05T01:10:10.6765626Z ------------------------------------------------------------------------------------------------------------
+2026-12-05T01:10:10.6766543Z src\browser_commander\__init__.py                                    7      0      0      0   100%
+2026-12-05T01:10:10.6767404Z src\browser_commander\browser\__init__.py                           21      0      0      0   100%
+2026-12-05T01:10:10.6768822Z src\browser_commander\browser\browser_cookie_cache.py              149     19     36      8    83%   52, 85, 103, 156, 179-183, 200-210, 241, 259, 299
+2026-12-05T01:10:10.6770732Z src\browser_commander\browser\browser_cookie_credentials.py         76     26     20      4    62%   27-28, 39-40, 57-59, 75-76, 78, 96, 105-127, 140-141, 144
+2026-12-05T01:10:10.6772113Z src\browser_commander\browser\browser_cookie_crypto.py              56      5     22      5    87%   19, 32, 50, 82, 100
+2026-12-05T01:10:10.6773062Z src\browser_commander\browser\browser_cookie_session.py             74     23     18      4    68%   29-66, 79, 81-83, 145-172, 209-212
+2026-12-05T01:10:10.6774020Z src\browser_commander\browser\browser_cookies.py                   244     44     74     12    79%   88-89, 102-103, 167-171, 203-229, 239-240, 243, 251, 254, 257-266, 346, 371, 389, 417-441, 521, 577, 633, 638-639
+2026-12-05T01:10:10.6774896Z src\browser_commander\browser\browser_profile_files.py               6      0      0      0   100%
+2026-12-05T01:10:10.6775737Z src\browser_commander\browser\browser_profiles.py                  147     17     56     10    87%   139, 158, 180-181, 188, 217, 221, 223->225, 226, 240-245, 359-360, 364
+2026-12-05T01:10:10.6776560Z src\browser_commander\browser\browser_sources.py                    99      0     32      1    99%   165->163
+2026-12-05T01:10:10.6778383Z src\browser_commander\browser\chrome_for_testing_cache.py           90      4     28      2    95%   79, 116-117, 185
+2026-12-05T01:10:10.6779387Z src\browser_commander\browser\connector.py                         219     35     84     14    80%   62-63, 69-71, 165->169, 175-177, 193, 196, 209, 214-215, 225->228, 236->exit, 239->exit, 255-260, 315, 322-325, 330-333, 340, 353, 369, 380-386
+2026-12-05T01:10:10.6780565Z src\browser_commander\browser\debugging_port.py                     73      2     20      3    95%   59->61, 142, 144
+2026-12-05T01:10:10.6781531Z src\browser_commander\browser\default_browser.py                    78      6     28      3    92%   39, 52, 71->67, 86, 112, 152-153
+2026-12-05T01:10:10.6782985Z src\browser_commander\browser\extension_relay.py                   260     23     78     21    87%   52, 60, 111, 115->exit, 121, 125, 130, 207, 222-223, 253->exit, 280->279, 291, 294, 296, 302, 306, 319, 336, 345-347, 352, 356->exit, 361, 364, 375->377, 381
+2026-12-05T01:10:10.6784425Z src\browser_commander\browser\launch_diagnostics.py                 47      5     14      3    87%   19-22, 60, 74->77
+2026-12-05T01:10:10.6785515Z src\browser_commander\browser\launch_executable.py                  89     10     22      0    91%   137-138, 149-150, 178-179, 186-187, 226-227
+2026-12-05T01:10:10.6787191Z src\browser_commander\browser\launcher.py                          313     34     86     19    85%   325->332, 352-354, 380, 385-389, 393->397, 398->400, 484->486, 498-501, 530, 539, 557-561, 573->575, 606->609, 609->exit, 612->exit, 626, 629, 657-659, 690, 698-701, 710, 726-729, 737-738, 753->755, 762-765
+2026-12-05T01:10:10.6788767Z src\browser_commander\browser\media.py                              25      0     14      0   100%
+2026-12-05T01:10:10.6789741Z src\browser_commander\browser\migration\__init__.py                 15      0      0      0   100%
+2026-12-05T01:10:10.6791132Z src\browser_commander\browser\migration\bookmarks.py                34      3     10      1    91%   31, 68-70
+2026-12-05T01:10:10.6792229Z src\browser_commander\browser\migration\chromium_crypto.py          34      0      8      0   100%
+2026-12-05T01:10:10.6793313Z src\browser_commander\browser\migration\chromium_writers.py         36      0      6      0   100%
+2026-12-05T01:10:10.6794399Z src\browser_commander\browser\migration\cookies.py                  44      0     12      1    98%   88->90
+2026-12-05T01:10:10.6795406Z src\browser_commander\browser\migration\data_classes.py             13      0      6      0   100%
+2026-12-05T01:10:10.6796071Z src\browser_commander\browser\migration\domains.py                  13      2      4      0    88%   11-12
+2026-12-05T01:10:10.6796871Z src\browser_commander\browser\migration\extensions.py               85     10     34      5    86%   50, 53-58, 94, 156-159, 164->187
+2026-12-05T01:10:10.6797999Z src\browser_commander\browser\migration\firefox.py                 109      9     26      6    89%   126, 129, 132, 134-135, 214, 302, 315-316, 335->348
+2026-12-05T01:10:10.6799168Z src\browser_commander\browser\migration\firefox_bookmarks.py        54      4     18      2    92%   50-52, 79
+2026-12-05T01:10:10.6799978Z src\browser_commander\browser\migration\firefox_der.py              58      5     18      3    89%   57-58, 68-69, 106
+2026-12-05T01:10:10.6800693Z src\browser_commander\browser\migration\firefox_history.py          42      1     18      2    95%   29->31, 35
+2026-12-05T01:10:10.6801503Z src\browser_commander\browser\migration\firefox_nss.py             110     22     20      7    76%   70, 79, 106-107, 118, 122, 162-171, 185-190, 217, 220-221
+2026-12-05T01:10:10.6802269Z src\browser_commander\browser\migration\fs_utils.py                 22      3      2      0    88%   24, 35-36
+2026-12-05T01:10:10.6803100Z src\browser_commander\browser\migration\history.py                  98      3     56      8    90%   41->68, 54->64, 70-72, 93->101, 95->99, 109->105, 132->139, 145->141
+2026-12-05T01:10:10.6804259Z src\browser_commander\browser\migration\os_crypt_keys.py            44      0     12      0   100%
+2026-12-05T01:10:10.6804958Z src\browser_commander\browser\migration\password_metadata.py        37      0     28      1    98%   75->exit
+2026-12-05T01:10:10.6805905Z src\browser_commander\browser\migration\password_store.py          197     32    104     14    82%   119-120, 128-148, 177, 182, 183->189, 211, 215, 224, 226, 265->273, 268, 285, 305, 313, 325, 331-332, 353, 357
+2026-12-05T01:10:10.6806896Z src\browser_commander\browser\migration\passwords.py                92     17     30     11    77%   44, 46, 54, 58, 60-61, 71, 101, 109-110, 112-113, 125, 130, 139-140, 165
+2026-12-05T01:10:10.6807763Z src\browser_commander\browser\migration\preferences.py              51     38     18      0    19%   43-48, 52-58, 72-78, 86-113
+2026-12-05T01:10:10.6809045Z src\browser_commander\browser\migration\profile.py                 132     16     62     10    86%   107, 138-156, 182-183, 185-186, 221->223, 336->347, 357-364, 373-374, 434, 443
+2026-12-05T01:10:10.6810463Z src\browser_commander\browser\migration\safari.py                   48      2     12      2    93%   59, 116
+2026-12-05T01:10:10.6811503Z src\browser_commander\browser\migration\safari_import.py            39      1     14      1    96%   74
+2026-12-05T01:10:10.6812537Z src\browser_commander\browser\migration\sqlite_snapshot.py          51      2      6      1    95%   79-80
+2026-12-05T01:10:10.6813639Z src\browser_commander\browser\migration\validation.py               20      0      8      0   100%
+2026-12-05T01:10:10.6814998Z src\browser_commander\browser\navigation.py                        241    104    114     26    52%   85-88, 112, 139-147, 175, 178->181, 196->203, 211-213, 224->232, 270, 279-282, 290-291, 298-301, 311-313, 368->372, 374, 382-385, 418-419, 428, 448-449, 485, 493-505, 516-521, 543-560, 591-638, 672, 675, 680-683, 693, 698-701, 706-709, 712-726, 730-735
+2026-12-05T01:10:10.6816550Z src\browser_commander\browser\open_in_user_browser.py               63      3     18      1    95%   84-85, 87
+2026-12-05T01:10:10.6817809Z src\browser_commander\browser\parity.py                            207     30     66      6    85%   167->169, 260, 326-335, 352-364, 375-376, 394-395, 397->exit, 399->397, 423-425, 429-431
+2026-12-05T01:10:10.6819016Z src\browser_commander\browser\pdf.py                                 7      0      0      0   100%
+2026-12-05T01:10:10.6819874Z src\browser_commander\browser\persistent_profile.py                 49      0     14      0   100%
+2026-12-05T01:10:10.6820848Z src\browser_commander\browser\persistent_session.py                104     31     20      7    65%   23-31, 64, 68-74, 77-84, 91, 96, 101, 107-112, 118, 138, 163, 175-184
+2026-12-05T01:10:10.6821732Z src\browser_commander\browser\profile_directory.py                  96     11     38      8    84%   60, 103, 105, 107, 130, 151, 186, 242->exit, 248-251
+2026-12-05T01:10:10.6822878Z src\browser_commander\browser\real_browser.py                      378     45     94     17    86%   289-298, 350-351, 384-386, 387->395, 421, 432, 433->442, 438, 443, 448, 454-455, 470-474, 480->exit, 553-554, 562-563, 620-621, 643, 645, 714->716, 722-724, 747, 820-823, 837->839, 859-861, 905, 929-931
+2026-12-05T01:10:10.6824221Z src\browser_commander\browser\restrictions.py                       82      0     32      0   100%
+2026-12-05T01:10:10.6825184Z src\browser_commander\browser\safari_cookies.py                     98      7     36      6    90%   40, 43-44, 58, 66, 69, 112->109, 144->138, 148
+2026-12-05T01:10:10.6826186Z src\browser_commander\browser\safari_profiles.py                    43      2     12      2    93%   20->18, 23, 72
+2026-12-05T01:10:10.6827184Z src\browser_commander\browser\safari_webdriver.py                  153     12     34      5    90%   56, 61-69, 146, 166-167, 205, 235, 254
+2026-12-05T01:10:10.6827934Z src\browser_commander\browser\session_cookies.py                    43     14     18      3    69%   30-36, 43-46, 57-60
+2026-12-05T01:10:10.6829047Z src\browser_commander\browser\session_persistence.py                34      2     12      2    91%   35, 68
+2026-12-05T01:10:10.6829826Z src\browser_commander\browser\snapshot.py                          146     20     62     12    81%   57, 105, 108, 112, 114, 117, 163, 168, 177-186, 201-204, 228, 232, 239
+2026-12-05T01:10:10.6831136Z src\browser_commander\browser\storage_state.py                     101      9     46     13    85%   25, 38, 70->76, 76->83, 82, 102->108, 109, 115, 136->140, 138-139, 146->153, 155, 157, 173->exit
+2026-12-05T01:10:10.6831987Z src\browser_commander\browser\system_browser.py                     62     12     14      3    80%   42-46, 95-96, 129-131, 151, 160
+2026-12-05T01:10:10.6832731Z src\browser_commander\browser\webdriver_pdf.py                      43      7     26      7    80%   30, 60, 64, 67, 70, 72, 76
+2026-12-05T01:10:10.6833811Z src\browser_commander\capture.py                                   271    116    136     35    52%   52-55, 68, 72, 77, 79, 91, 100, 105, 128, 130-132, 136, 147, 159, 161, 168, 183, 185, 188-213, 215-220, 244-295, 312, 314, 316, 318, 320, 333, 350, 379->exit, 383-399, 403->405, 409-420, 425-445, 475, 478, 480-487, 493
+2026-12-05T01:10:10.6834900Z src\browser_commander\capture_viewport.py                           49     11     26      6    75%   41, 51, 56, 62, 72, 74-97
+2026-12-05T01:10:10.6835587Z src\browser_commander\cli.py                                        37     10      8      0    69%   25-37, 74-78, 83
+2026-12-05T01:10:10.6836302Z src\browser_commander\core\__init__.py                              10      0      0      0   100%
+2026-12-05T01:10:10.6837060Z src\browser_commander\core\commander_features.py                   102     32     38      4    63%   29-36, 48, 83-96, 101-111, 123, 136-142, 146-151
+2026-12-05T01:10:10.6837757Z src\browser_commander\core\constants.py                              4      0      0      0   100%
+2026-12-05T01:10:10.6838569Z src\browser_commander\core\dialog_manager.py                        97     12     32      4    84%   91-92, 106-114, 137-139, 205->208, 216->223, 220-221
+2026-12-05T01:10:10.6840058Z src\browser_commander\core\engine_adapter.py                       240    114     20      1    50%   25, 54, 70, 82, 94, 110, 127, 139, 162, 174, 186, 203, 221, 231, 241, 250, 263, 272, 281, 290, 307, 316, 330, 359, 367-369, 373-375, 384-386, 394-396, 400, 409-411, 415, 427, 435, 443, 447, 471-476, 488, 511, 516, 520-526, 530-532, 541-551, 559-564, 568-569, 580-584, 592, 600, 608-612, 616, 620-621, 625, 633-670, 674-676, 680-690, 694-704, 708-712, 724-725, 751-752
+2026-12-05T01:10:10.6841422Z src\browser_commander\core\engine_detection.py                      24      4     12      4    78%   43, 53, 59, 63
+2026-12-05T01:10:10.6842206Z src\browser_commander\core\logger.py                                28      3      4      0    91%   53, 61, 69
+2026-12-05T01:10:10.6843152Z src\browser_commander\core\navigation_manager.py                   170     50     64     16    63%   94-96, 101, 107->111, 116, 120->122, 123, 126->129, 135, 140-145, 149-167, 175, 179, 210, 218-227, 239-242, 262, 279-289, 358, 399, 401-411, 413, 428->exit
+2026-12-05T01:10:10.6844258Z src\browser_commander\core\navigation_operation.py                  29      3     12      3    85%   19, 22, 31
+2026-12-05T01:10:10.6844980Z src\browser_commander\core\navigation_readiness.py                  41      5      8      2    82%   90-94, 143->145, 147->149, 169
+2026-12-05T01:10:10.6845704Z src\browser_commander\core\navigation_safety.py                     53     26     16      1    46%   22->26, 24-25, 106-133
+2026-12-05T01:10:10.6846665Z src\browser_commander\core\network_tracker.py                      130     77     50      4    32%   58-65, 69-93, 97-119, 123-128, 133, 142->148, 153, 157->164, 183-224, 228, 232-238, 242, 246-247, 254-257, 279
+2026-12-05T01:10:10.6847919Z src\browser_commander\core\page_trigger_manager.py                 194     40     58     13    77%   77-80, 145, 149-150, 161-170, 189-194, 202, 207-212, 254->exit, 258, 265, 271, 303, 307, 357-360, 363->365, 384, 386, 389-390, 394, 412-413
+2026-12-05T01:10:10.6849008Z src\browser_commander\core\readiness.py                            221      9     60      9    94%   247, 253, 255, 257, 267, 317, 382, 386, 514
+2026-12-05T01:10:10.6849700Z src\browser_commander\core\subscriptions.py                         13      0      6      2    89%   11->13, 20->exit
+2026-12-05T01:10:10.6850318Z src\browser_commander\downloads\__init__.py                         10      0      0      0   100%
+2026-12-05T01:10:10.6851237Z src\browser_commander\downloads\attach.py                           18      0      8      0   100%
+2026-12-05T01:10:10.6851878Z src\browser_commander\downloads\destination.py                      51     15     12      0    73%   45-55, 114-116, 121-123
+2026-12-05T01:10:10.6852818Z src\browser_commander\downloads\manager.py                         244     29     66     15    84%   195-199, 208-209, 225, 277, 303, 337, 358-359, 373, 387->386, 402->401, 404->406, 462, 531-543, 559, 599-608, 618, 634, 638->643, 641->643
+2026-12-05T01:10:10.6853667Z src\browser_commander\downloads\naming.py                           74      0     22      0   100%
+2026-12-05T01:10:10.6854387Z src\browser_commander\downloads\sources.py                         116      7     32      7    91%   114-115, 124->exit, 243->exit, 286, 297->303, 300->303, 304, 313-316, 343
+2026-12-05T01:10:10.6855198Z src\browser_commander\downloads\staging.py                          47      2     10      0    96%   76-77
+2026-12-05T01:10:10.6855818Z src\browser_commander\downloads\store.py                           112      2     28      2    97%   144->146, 198-201
+2026-12-05T01:10:10.6856479Z src\browser_commander\downloads\watcher.py                          63      2     10      0    97%   99-100
+2026-12-05T01:10:10.6857083Z src\browser_commander\elements\__init__.py                           6      0      0      0   100%
+2026-12-05T01:10:10.6857745Z src\browser_commander\elements\content.py                           79     12     36     12    79%   40, 44, 51, 76, 80, 87, 114, 118, 125, 157, 181, 194
+2026-12-05T01:10:10.6858768Z src\browser_commander\elements\locators.py                         155    103     46      8    32%   33, 57, 62, 64, 71-81, 114, 127-147, 157, 174-185, 198-199, 204, 208-211, 215-218, 222-226, 230-233, 237-244, 248-255, 259-266, 270-277, 285-302, 308, 314, 318, 322-327, 341-347
+2026-12-05T01:10:10.6859766Z src\browser_commander\elements\reusable.py                          33     24     14      0    19%   16-21, 28-29, 43-46, 55-73
+2026-12-05T01:10:10.6860553Z src\browser_commander\elements\selectors.py                        133     39     56     11    68%   55-61, 66, 96-98, 103, 149, 217-257, 281-284, 292-295, 338-348, 355, 357
+2026-12-05T01:10:10.6861372Z src\browser_commander\elements\visibility.py                        76     30     36      9    54%   45-53, 74->77, 88, 105-120, 122->124, 151-165, 169, 174-179, 184
+2026-12-05T01:10:10.6862049Z src\browser_commander\exports.py                                    59      0      0      0   100%
+2026-12-05T01:10:10.6863559Z src\browser_commander\factory.py                                   238    111     30      0    55%   124, 129, 134, 139, 147, 182-184, 188-192, 197-199, 203-205, 217-219, 271-273, 278-282, 285-287, 322-331, 343-345, 372-383, 392-394, 398-400, 429-448, 466-468, 489-491, 512-514, 525-527, 545-547, 571-573, 577, 585, 593, 601, 615-617, 627-629, 632-634, 638-640, 644-646, 650-652, 656-658, 662-664, 668-672, 684-686, 703-705, 718-720, 732-734, 745-747, 759-761, 785-802, 834-849, 886-888, 897-899, 907-909, 917-919, 927-929, 949-963
+2026-12-05T01:10:10.6865010Z src\browser_commander\fingerprint\__init__.py                        9      0      0      0   100%
+2026-12-05T01:10:10.6865718Z src\browser_commander\fingerprint\apply.py                          55      0     10      0   100%
+2026-12-05T01:10:10.6866417Z src\browser_commander\fingerprint\automation_parity.py              72      0     26      0   100%
+2026-12-05T01:10:10.6867885Z src\browser_commander\fingerprint\cdp_overrides.py                  84      0     52      1    99%   41->43
+2026-12-05T01:10:10.6868576Z src\browser_commander\fingerprint\derive.py                         46      1     22      1    97%   48
+2026-12-05T01:10:10.6869219Z src\browser_commander\fingerprint\init_script.py                    37      0     20      0   100%
+2026-12-05T01:10:10.6869894Z src\browser_commander\fingerprint\limitations.py                    25      0      6      0   100%
+2026-12-05T01:10:10.6870948Z src\browser_commander\fingerprint\presets.py                        37      0      6      0   100%
+2026-12-05T01:10:10.6872233Z src\browser_commander\fingerprint\profile.py                       164     11     92     11    91%   65, 73, 102, 104, 112, 115, 125, 129, 154, 210, 212
+2026-12-05T01:10:10.6873277Z src\browser_commander\high_level\__init__.py                         3      0      0      0   100%
+2026-12-05T01:10:10.6874446Z src\browser_commander\high_level\universal_logic.py                 72     14     36      6    80%   44, 64, 68, 122, 155, 179, 202-210, 215
+2026-12-05T01:10:10.6875649Z src\browser_commander\interactions\__init__.py                       5      0      0      0   100%
+2026-12-05T01:10:10.6876920Z src\browser_commander\interactions\click.py                        175     43     72     15    70%   98, 164, 318, 332, 339-341, 386, 433-460, 537->540, 567, 575-588, 605->608, 624, 629-693, 696, 701, 704->706
+2026-12-05T01:10:10.6878245Z src\browser_commander\interactions\click_activation.py             101      1     30      1    98%   308
+2026-12-05T01:10:10.6879247Z src\browser_commander\interactions\click_result.py                  54      0      2      0   100%
+2026-12-05T01:10:10.6880275Z src\browser_commander\interactions\click_verification.py            66      3     26      5    91%   162, 217, 249, 300->302, 309->317
+2026-12-05T01:10:10.6881695Z src\browser_commander\interactions\fill.py                         131     39     62     12    64%   72-79, 108, 142-144, 153->161, 190, 198, 230->233, 240, 260, 279, 317->319, 319->322, 325-421
+2026-12-05T01:10:10.6882906Z src\browser_commander\interactions\keyboard.py                      28      0      8      0   100%
+2026-12-05T01:10:10.6884258Z src\browser_commander\interactions\scroll.py                       114     16     54     18    79%   97, 110, 137, 140->143, 153->159, 166-168, 177->185, 224-226, 245, 253-262, 273, 301, 310, 346->350, 350->353, 388, 391->394, 397
+2026-12-05T01:10:10.6885559Z src\browser_commander\parity\__init__.py                             3      0      0      0   100%
+2026-12-05T01:10:10.6886693Z src\browser_commander\parity\harness.py                            221     21     60     10    88%   135->138, 148-149, 150->154, 155->154, 162, 170-171, 182-183, 233-241, 279->281, 296, 374-376, 430
+2026-12-05T01:10:10.6888232Z src\browser_commander\parity\version_page.py                       155    125     42      0    15%   59-61, 67-93, 96-109, 112-122, 125-138, 147-158, 163-167, 171-176, 180-188, 192-203, 226-255
+2026-12-05T01:10:10.6889411Z src\browser_commander\puppeteer\__init__.py                          6      0      0      0   100%
+2026-12-05T01:10:10.6890340Z src\browser_commander\puppeteer\api\__init__.py                     49      0      0      0   100%
+2026-12-05T01:10:10.6891770Z src\browser_commander\puppeteer\api\accessibility.py                 7      1      0      0    86%   25
+2026-12-05T01:10:10.6892825Z src\browser_commander\puppeteer\api\bluetooth_emulation.py          11      3      0      0    73%   25, 34, 43
+2026-12-05T01:10:10.6894288Z src\browser_commander\puppeteer\api\browser.py                      74     33      0      0    55%   31, 40, 49, 58, 67, 85, 94, 103, 112, 121, 130, 139, 148, 157, 166, 175, 184, 193, 202, 211, 220, 229, 238, 247, 256, 265, 274, 283, 292, 301, 310, 319, 328
+2026-12-05T01:10:10.6896938Z src\browser_commander\puppeteer\api\browser_context.py              36     15      0      0    58%   31, 40, 49, 58, 67, 76, 85, 94, 103, 112, 121, 130, 139, 148, 157
+2026-12-05T01:10:10.6898339Z src\browser_commander\puppeteer\api\browser_launcher.py             13      4      0      0    69%   28, 37, 46, 55
+2026-12-05T01:10:10.6899380Z src\browser_commander\puppeteer\api\cdp_session.py                  16      5      0      0    69%   29, 38, 47, 56, 65
+2026-12-05T01:10:10.6900391Z src\browser_commander\puppeteer\api\common_event_emitter.py         17      6      0      0    65%   25, 34, 43, 52, 61, 70
+2026-12-05T01:10:10.6901448Z src\browser_commander\puppeteer\api\connection.py                   18      6      0      0    67%   29, 38, 47, 56, 65, 74
+2026-12-05T01:10:10.6902451Z src\browser_commander\puppeteer\api\connection_closed_error.py       4      0      0      0   100%
+2026-12-05T01:10:10.6903456Z src\browser_commander\puppeteer\api\connection_transport.py          8      2      0      0    75%   23, 32
+2026-12-05T01:10:10.6904571Z src\browser_commander\puppeteer\api\console_message.py              21      8      0      0    62%   31, 40, 49, 58, 67, 76, 85, 94
+2026-12-05T01:10:10.6905663Z src\browser_commander\puppeteer\api\coverage.py                     13      4      0      0    69%   25, 34, 43, 52
+2026-12-05T01:10:10.6906655Z src\browser_commander\puppeteer\api\css_coverage.py                  9      2      0      0    78%   25, 34
+2026-12-05T01:10:10.6907974Z src\browser_commander\puppeteer\api\device_request_prompt.py        11      3      0      0    73%   25, 34, 43
+2026-12-05T01:10:10.6910171Z src\browser_commander\puppeteer\api\dialog.py                       17      6      0      0    65%   25, 34, 43, 52, 61, 70
+2026-12-05T01:10:10.6911763Z src\browser_commander\puppeteer\api\element_handle.py               76     35      0      0    54%   31, 40, 49, 58, 67, 76, 85, 94, 103, 113, 122, 131, 140, 149, 158, 167, 177, 186, 195, 204, 213, 222, 231, 240, 249, 258, 267, 276, 285, 295, 304, 313, 322, 331, 340
+2026-12-05T01:10:10.6914216Z src\browser_commander\puppeteer\api\event_emitter.py                17      6      0      0    65%   25, 34, 43, 52, 61, 70
+2026-12-05T01:10:10.6915392Z src\browser_commander\puppeteer\api\extension.py                    21      8      0      0    62%   29, 38, 47, 56, 65, 74, 83, 92
+2026-12-05T01:10:10.6916482Z src\browser_commander\puppeteer\api\extension_transport.py           8      2      0      0    75%   23, 32
+2026-12-05T01:10:10.6917569Z src\browser_commander\puppeteer\api\file_chooser.py                 10      3      0      0    70%   23, 32, 41
+2026-12-05T01:10:10.6919003Z src\browser_commander\puppeteer\api\frame.py                        68     31      0      0    54%   34, 43, 52, 61, 70, 79, 89, 98, 107, 116, 125, 134, 143, 152, 161, 170, 179, 188, 197, 206, 215, 224, 234, 243, 252, 261, 270, 279, 288, 297, 306
+2026-12-05T01:10:10.6920518Z src\browser_commander\puppeteer\api\http_request.py                 57     26      0      0    54%   30, 39, 48, 57, 66, 75, 84, 93, 102, 111, 120, 129, 138, 147, 156, 165, 174, 183, 192, 201, 210, 219, 228, 237, 246, 255
+2026-12-05T01:10:10.6921883Z src\browser_commander\puppeteer\api\http_response.py                39     17      0      0    56%   30, 39, 48, 57, 66, 75, 84, 93, 102, 111, 120, 129, 138, 147, 156, 165, 174
+2026-12-05T01:10:10.6922990Z src\browser_commander\puppeteer\api\js_coverage.py                   9      2      0      0    78%   25, 34
+2026-12-05T01:10:10.6924076Z src\browser_commander\puppeteer\api\js_handle.py                    23      9      0      0    61%   28, 37, 47, 56, 65, 74, 83, 92, 101
+2026-12-05T01:10:10.6925084Z src\browser_commander\puppeteer\api\keyboard.py                     15      5      0      0    67%   25, 34, 43, 52, 61
+2026-12-05T01:10:10.6926180Z src\browser_commander\puppeteer\api\locator.py                      36     15      0      0    58%   29, 38, 47, 56, 65, 74, 83, 92, 101, 110, 119, 128, 137, 146, 155
+2026-12-05T01:10:10.6928734Z src\browser_commander\puppeteer\api\mouse.py                        27     11      0      0    59%   25, 34, 43, 52, 61, 70, 79, 88, 97, 106, 115
+2026-12-05T01:10:10.6929983Z src\browser_commander\puppeteer\api\moveable.py                      6      1      0      0    83%   23
+2026-12-05T01:10:10.6932162Z src\browser_commander\puppeteer\api\page.py                        210     98      0      0    53%   53, 62, 71, 80, 89, 98, 107, 116, 125, 134, 143, 152, 161, 170, 179, 188, 197, 206, 215, 224, 233, 242, 251, 260, 269, 278, 287, 297, 315, 324, 333, 342, 351, 360, 369, 378, 387, 397, 406, 415, 424, 433, 443, 452, 461, 470, 479, 497, 506, 515, 524, 533, 542, 551, 560, 569, 578, 587, 596, 605, 614, 623, 632, 641, 650, 659, 668, 677, 686, 704, 713, 722, 731, 740, 759, 768, 777, 786, 795, 804, 813, 822, 831, 840, 849, 858, 867, 876, 885, 894, 903, 912, 921, 930, 939, 948, 957, 966
+2026-12-05T01:10:10.6934213Z src\browser_commander\puppeteer\api\protocol_error.py                8      2      0      0    75%   23, 32
+2026-12-05T01:10:10.6935097Z src\browser_commander\puppeteer\api\puppeteer.py                     7      1      0      0    86%   28
+2026-12-05T01:10:10.6936136Z src\browser_commander\puppeteer\api\puppeteer_error.py               4      0      0      0   100%
+2026-12-05T01:10:10.6937116Z src\browser_commander\puppeteer\api\puppeteer_node.py               22      7      0      0    68%   29, 49, 58, 67, 76, 85, 94
+2026-12-05T01:10:10.6938226Z src\browser_commander\puppeteer\api\realm.py                        15      5      0      0    67%   29, 38, 47, 56, 65
+2026-12-05T01:10:10.6939119Z src\browser_commander\puppeteer\api\screen_recorder.py               6      1      0      0    83%   23
+2026-12-05T01:10:10.6940019Z src\browser_commander\puppeteer\api\screen_recording.py              9      2      0      0    78%   26, 35
+2026-12-05T01:10:10.6941084Z src\browser_commander\puppeteer\api\security_details.py             16      6      0      0    62%   23, 32, 41, 50, 59, 68
+2026-12-05T01:10:10.6942123Z src\browser_commander\puppeteer\api\serialized_ax_node.py            7      1      0      0    86%   28
+2026-12-05T01:10:10.6943228Z src\browser_commander\puppeteer\api\target.py                       23      9      0      0    61%   32, 41, 50, 59, 68, 77, 86, 95, 104
+2026-12-05T01:10:10.6944245Z src\browser_commander\puppeteer\api\touch_handle.py                  8      2      0      0    75%   23, 32
+2026-12-05T01:10:10.6945217Z src\browser_commander\puppeteer\api\touchscreen.py                  13      4      0      0    69%   28, 37, 46, 55
+2026-12-05T01:10:10.6946218Z src\browser_commander\puppeteer\api\tracing.py                       9      2      0      0    78%   25, 34
+2026-12-05T01:10:10.6947153Z src\browser_commander\puppeteer\api\web_mcp.py                       7      1      0      0    86%   28
+2026-12-05T01:10:10.6948494Z src\browser_commander\puppeteer\api\web_mcp_tool.py                 10      2      0      0    80%   29, 38
+2026-12-05T01:10:10.6949535Z src\browser_commander\puppeteer\api\web_worker.py                   18      6      0      0    67%   30, 39, 48, 57, 66, 75
+2026-12-05T01:10:10.6950515Z src\browser_commander\puppeteer\api\writable_destination.py         11      3      0      0    73%   25, 34, 43
+2026-12-05T01:10:10.6952323Z src\browser_commander\puppeteer\bridge.py                          331     72    106     20    77%   84->86, 120, 123, 138, 165, 189, 204, 210, 218, 228, 252, 255-258, 262->264, 294, 297-298, 299->292, 309, 333, 336->exit, 344->346, 349->348, 353, 357-360, 385-389, 414, 437, 439, 445, 447, 450, 461->exit, 480, 489, 496-497, 507, 528-531, 550-574, 578-580, 584, 591-597, 600, 603
+2026-12-05T01:10:10.6954040Z src\browser_commander\traces\__init__.py                            10      0      0      0   100%
+2026-12-05T01:10:10.6955144Z src\browser_commander\traces\bundle.py                             219      8     64      9    93%   88, 257, 259-268, 351->353, 357->359, 363->365, 420->425, 429, 432->434, 460
+2026-12-05T01:10:10.6957406Z src\browser_commander\traces\engine.py                             121     38     42     14    62%   48, 50, 53, 67-74, 81, 99, 111, 146-147, 153, 156-158, 163, 203-223, 241, 245->exit, 247->245, 257-258, 265
+2026-12-05T01:10:10.6958817Z src\browser_commander\traces\identity.py                            61      6     12      5    85%   34, 41, 61, 65-68, 69->62, 71
+2026-12-05T01:10:10.6960112Z src\browser_commander\traces\jsonfmt.py                            180     28     92     19    81%   34->36, 42, 129, 133, 135, 137, 141-142, 159-162, 176, 178, 183-187, 204, 238, 249, 264, 275, 282, 287, 307->305, 312-314
+2026-12-05T01:10:10.6961921Z src\browser_commander\traces\links.py                              351     56    156     23    80%   109, 116, 121, 123, 126, 146, 158-159, 213->217, 234, 439, 461, 467, 535-536, 538, 648, 718->exit, 732, 735-738, 743, 755-762, 767, 797, 799->804, 802-803, 804->807, 815-816, 860, 877-923
+2026-12-05T01:10:10.6963684Z src\browser_commander\traces\mutation_stream.py                     84     13     22      1    87%   77-78, 98-99, 109-111, 134, 167-169, 179-180
+2026-12-05T01:10:10.6964935Z src\browser_commander\traces\network.py                            102     69     30      4    28%   19, 39, 41, 50-51, 54, 63-94, 97, 111-129, 132-180, 184-185, 190-284
+2026-12-05T01:10:10.6966255Z src\browser_commander\traces\observers.py                          205     46     74     13    75%   94, 96, 99->97, 101, 115-116, 122, 129-136, 140-141, 148, 185-186, 195-196, 217, 232-259, 275, 278, 291, 293, 365->exit, 392-393
+2026-12-05T01:10:10.6967513Z src\browser_commander\traces\reader.py                             107      0     16      0   100%
+2026-12-05T01:10:10.6969289Z src\browser_commander\traces\recorder.py                           306     69    100     14    76%   118, 122, 141, 143, 146, 155, 165-172, 278-280, 314-316, 363-364, 403, 444-452, 587-589, 592-611, 621-623, 626, 629-630, 651-656, 698-699, 794-809
+2026-12-05T01:10:10.6970885Z src\browser_commander\traces\redaction.py                          136      3     64      5    96%   174, 180, 183->192, 250->253, 348
+2026-12-05T01:10:10.6971960Z src\browser_commander\traces\retention.py                           78      5     28      1    94%   109, 198-199, 206-207
+2026-12-05T01:10:10.6973679Z src\browser_commander\traces\rolling.py                             41      6     12      2    85%   11, 30, 53, 58, 72, 79
+2026-12-05T01:10:10.6974762Z src\browser_commander\traces\rolling_bundle.py                     121     10     28      2    91%   34, 126, 177->179, 182-183, 186-190, 196
+2026-12-05T01:10:10.6976065Z src\browser_commander\traces\schema.py                              71      0      4      0   100%
+2026-12-05T01:10:10.6977006Z src\browser_commander\traces\storage.py                             11      0      4      0   100%
+2026-12-05T01:10:10.6977671Z src\browser_commander\traces\viewer.py                              73      3     18      1    96%   80-81, 86
+2026-12-05T01:10:10.6978963Z src\browser_commander\traces\whatwg_url.py                         465    140    220     39    65%   73, 81->exit, 86->exit, 98-99, 112, 131, 179, 218-219, 224, 230, 232, 234, 238, 244-246, 249, 254, 258-275, 279-303, 308-314, 316-318, 323-326, 328, 330, 335, 343, 354, 355->exit, 410, 414-415, 427-430, 436, 451, 462, 468, 472, 474, 484->490, 487, 492, 495-500, 503-506, 509-522, 530-540, 551, 553, 556, 572-573, 575-576, 578-580
+2026-12-05T01:10:10.6980262Z src\browser_commander\utilities\__init__.py                          5      0      0      0   100%
+2026-12-05T01:10:10.6981179Z src\browser_commander\utilities\subprocess.py                      200     41     54     11    76%   91, 93, 144-156, 223->228, 231->233, 284, 290-291, 297-298, 301-303, 325, 344, 352-356, 360-363, 367->372, 390-392, 393->398, 402, 405-408, 439
+2026-12-05T01:10:10.6982233Z src\browser_commander\utilities\url.py                              18      9     10      2    46%   24, 30, 43-53
+2026-12-05T01:10:10.6982921Z src\browser_commander\utilities\wait.py                             58     27     24      4    45%   55, 57->61, 69-82, 87->90, 112-121, 147-164
+2026-12-05T01:10:10.6983988Z ------------------------------------------------------------------------------------------------------------
+2026-12-05T01:10:10.6984733Z TOTAL                                                            14884   2964   4582    739    78%
+2026-12-05T01:10:10.6985337Z Coverage XML written to file coverage.xml
+2026-12-05T01:10:10.6985775Z Required test coverage of 20.0% reached. Total coverage: 77.60%
+2026-12-05T01:10:10.6986317Z =========================== short test summary info ===========================
+2026-12-05T01:10:10.6986819Z SKIPPED [4] tests\e2e\test_engine_matrix.py:28: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6987425Z SKIPPED [4] tests\e2e\test_persistent_profile.py:133: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6988028Z SKIPPED [4] tests\e2e\test_persistent_profile.py:146: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6988607Z SKIPPED [4] tests\e2e\test_persistent_profile.py:161: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6989210Z SKIPPED [1] tests\e2e\test_persistent_profile.py:178: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6990174Z SKIPPED [1] tests\e2e\test_persistent_profile.py:190: set RUN_E2E=true to run browsers
+2026-12-05T01:10:10.6990963Z SKIPPED [2] tests\e2e\test_portable_storage_state.py:55: set RUN_E2E=true to run real-browser end-to-end tests
+2026-12-05T01:10:10.6991941Z SKIPPED [1] tests\e2e\test_puppeteer_bridge.py:42: set RUN_E2E=true to drive a real Chrome through the bridge
+2026-12-05T01:10:10.6992842Z SKIPPED [2] tests\e2e\test_real_browser_webdriver.py:49: set RUN_E2E=true to run the real-browser end-to-end tests
+2026-12-05T01:10:10.6993694Z SKIPPED [1] tests\e2e\test_reusable_session.py:21: set RUN_E2E=true
+2026-12-05T01:10:10.6994199Z SKIPPED [1] tests\e2e\test_reusable_session.py:91: set RUN_E2E=true
+2026-12-05T01:10:10.6994716Z SKIPPED [1] tests\e2e\test_safari.py:19: requires opted-in macOS Safari
+2026-12-05T01:10:10.6995278Z SKIPPED [2] tests\e2e\test_selector_identity.py:27: set RUN_E2E=true
+2026-12-05T01:10:10.6995814Z SKIPPED [1] tests\e2e\test_selector_identity.py:76: set RUN_E2E=true
+2026-12-05T01:10:10.6996411Z SKIPPED [2] tests\e2e\test_snapshot.py:27: set RUN_E2E=true to run native snapshot launches
+2026-12-05T01:10:10.6997070Z SKIPPED [1] tests\e2e\test_trace_recording.py:95: set RUN_E2E=true to record traces from a real browser
+2026-12-05T01:10:10.6997757Z SKIPPED [1] tests\unit\browser\migration\test_password_refresh.py:23: Unix symlink path aliases
+2026-12-05T01:10:10.6998424Z SKIPPED [1] tests\unit\browser\test_catalogue_launch.py:67: symlinks require Windows privileges
+2026-12-05T01:10:10.6999139Z SKIPPED [1] tests\unit\downloads\test_destination.py:35: XDG user directories are a Linux convention
+2026-12-05T01:10:10.6999886Z SKIPPED [1] tests\unit\downloads\test_destination.py:92: a read-only directory does not stop root
+2026-12-05T01:10:10.7000472Z SKIPPED [1] tests\unit\downloads\test_store.py:79: POSIX file modes
+2026-12-05T01:10:10.7000975Z SKIPPED [1] tests\unit\traces\test_bundle.py:115: POSIX permissions
+2026-12-05T01:10:10.7001460Z SKIPPED [1] tests\unit\utilities\test_subprocess.py:126: uses /proc
+2026-12-05T01:10:10.7002315Z FAILED tests/unit/browser/test_launch_diagnostics.py::test_bad_executable_preserves_stderr_and_cleanup - AssertionError: assert 'startup_timeout' == 'early_exit'
+2026-12-05T01:10:10.7003079Z   
+2026-12-05T01:10:10.7003349Z   - early_exit
+2026-12-05T01:10:10.7003795Z   + startup_timeout
+2026-12-05T01:10:10.7004327Z =========== 1 failed, 1409 passed, 39 skipped in 112.75s (0:01:52) ============
+2026-12-05T01:10:11.8650399Z pytest suite finished in 115s of its 300s budget (exit 1).
+2026-12-05T01:10:11.8995628Z ##[error]Process completed with exit code 1.
+2026-12-05T01:10:11.9269437Z Post job cleanup.
+2026-12-05T01:10:12.1197346Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T01:10:12.1612527Z git version 2.56.1.windows.1
+2026-12-05T01:10:12.2070032Z Temporarily overriding HOME='D:\a\_temp\7909068e-09d6-4bb7-a50f-5ec6e2780b93' before making global git config changes
+2026-12-05T01:10:12.2071232Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:10:12.2072205Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\browser-commander\browser-commander
+2026-12-05T01:10:12.2121140Z Removing SSH command configuration
+2026-12-05T01:10:12.2132418Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:10:12.2566761Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T01:10:12.8746888Z Removing HTTP extra header
+2026-12-05T01:10:12.8758056Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:10:12.9185479Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T01:10:13.5196682Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:10:13.5208375Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:10:13.5616639Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T01:10:14.1693017Z Cleaning up orphan processes

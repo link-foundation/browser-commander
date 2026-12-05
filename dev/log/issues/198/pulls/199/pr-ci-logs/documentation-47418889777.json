@@ -1,0 +1,266 @@
+[
+  {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 145341858488,
+        "run_id": 47418889777,
+        "workflow_name": "Documentation",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889777",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzCuA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858488",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889777/job/145341858488",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:40:20Z",
+        "completed_at": "2026-12-04T20:42:30Z",
+        "name": "Build Combined Docs",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:40:21Z",
+            "completed_at": "2026-12-04T20:40:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:40:24Z",
+            "completed_at": "2026-12-04T20:40:30Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:40:30Z",
+            "completed_at": "2026-12-04T20:40:34Z"
+          },
+          {
+            "name": "Setup Rust",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:40:34Z",
+            "completed_at": "2026-12-04T20:40:39Z"
+          },
+          {
+            "name": "Install JavaScript dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:40:39Z",
+            "completed_at": "2026-12-04T20:40:44Z"
+          },
+          {
+            "name": "Generate JavaScript API docs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:40:44Z",
+            "completed_at": "2026-12-04T20:40:46Z"
+          },
+          {
+            "name": "Generate Rust API docs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:40:46Z",
+            "completed_at": "2026-12-04T20:42:25Z"
+          },
+          {
+            "name": "Assemble Pages artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:42:25Z",
+            "completed_at": "2026-12-04T20:42:25Z"
+          },
+          {
+            "name": "Upload docs artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:42:25Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Configure GitHub Pages",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Upload Pages artifact",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Skip Pages deployment",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T20:42:29Z",
+            "completed_at": "2026-12-04T20:42:29Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858488",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338380,
+        "runner_name": "GitHub Actions 1000338380",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145350287968,
+        "run_id": 47418889777,
+        "workflow_name": "Documentation",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889777",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh141iYA",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145350287968",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889777/job/145350287968",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:42:31Z",
+        "started_at": "2026-12-04T20:54:55Z",
+        "completed_at": "2026-12-04T20:55:05Z",
+        "name": "Pipeline Status",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:54:56Z",
+            "completed_at": "2026-12-04T20:54:57Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:54:57Z",
+            "completed_at": "2026-12-04T20:55:00Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:55:00Z",
+            "completed_at": "2026-12-04T20:55:02Z"
+          },
+          {
+            "name": "Fail the run when a required job was cancelled or failed",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:55:02Z",
+            "completed_at": "2026-12-04T20:55:02Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:55:02Z",
+            "completed_at": "2026-12-04T20:55:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:55:03Z",
+            "completed_at": "2026-12-04T20:55:03Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:55:03Z",
+            "completed_at": "2026-12-04T20:55:03Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145350287968",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338546,
+        "runner_name": "GitHub Actions 1000338546",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145350288825,
+        "run_id": 47418889777,
+        "workflow_name": "Documentation",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889777",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh141luQ",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145350288825",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889777/job/145350288825",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:42:31Z",
+        "started_at": "2026-12-04T20:42:31Z",
+        "completed_at": "2026-12-04T20:42:31Z",
+        "name": "Deploy GitHub Pages",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145350288825",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+]

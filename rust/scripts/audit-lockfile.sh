@@ -2,7 +2,8 @@
 set -euo pipefail
 
 report=$(mktemp)
-trap 'rm -f "$report"' EXIT
+metadata=$(mktemp)
+trap 'rm -f "$report" "$metadata"' EXIT
 
 if RUST_LOG=warn cargo audit --file Cargo.lock --deny warnings --json > "$report"; then
   echo 'Cargo.lock passed the strict RustSec audit.'
@@ -16,8 +17,9 @@ if [[ "$audit_status" != 1 ]]; then
   exit "$audit_status"
 fi
 
-# Cargo.lock includes optional WebDriver dependencies. Keep the full strict
-# scan and allow only the existing WebDriver cookie finding on pull requests.
+# Scan the complete lock, including optional WebDriver dependencies, on every
+# event. A version finding is inapplicable only with proof that its affected
+# code is disabled even with every Browser Commander feature enabled.
 if ! findings=$(jq -e -c -s '
   def finding: [.advisory.id, .package.name, .package.version];
   select(length == 1) | .[0] |
@@ -30,14 +32,17 @@ if ! findings=$(jq -e -c -s '
 fi
 
 cookie='["vulnerability", ["RUSTSEC-2026-0594", "cookie", "0.16.2"]]'
-if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]] &&
-  jq -e --argjson cookie "$cookie" '. == [$cookie]' <<< "$findings" > /dev/null; then
-  echo '::warning title=Temporary Cargo audit exception::The WebDriver cookie finding is allowed on pull requests while patched upstream crates await publication. Main and release audits remain strict.'
+if jq -e --argjson cookie "$cookie" '. == [$cookie]' <<< "$findings" > /dev/null; then
+  # No compilation. Resolve every feature and target, rather than assuming a
+  # dependency's defaults or trusting a cached feature list. Metadata failures
+  # and unknown/new features fail closed. Set CI_SCRIPTS_DEBUG=1 for the proof.
+  cargo metadata --locked --all-features --format-version 1 > "$metadata"
+  if [[ "${CI_SCRIPTS_DEBUG:-0}" == 1 ]]; then
+    jq '.resolve.nodes[] | select(.id | endswith("#cookie@0.16.2"))' "$metadata"
+  fi
+  node scripts/check-cookie-features.mjs "$metadata"
+  RUST_LOG=warn cargo audit --file Cargo.lock --deny warnings --ignore RUSTSEC-2026-0594
   exit 0
-fi
-
-if jq -e --argjson cookie "$cookie" 'any(.[]; . == $cookie)' <<< "$findings" > /dev/null; then
-  echo "::error title=Upgrade Fantoccini to remove cookie 0.16::Upgrade webdriver to cookie 0.18.3 or later and publish a Fantoccini release that uses the updated webdriver crate. Raise the Fantoccini minimum version in rust/Cargo.toml, update Cargo.lock, remove the cookie exception and rerun CI."
 fi
 
 exit "$audit_status"

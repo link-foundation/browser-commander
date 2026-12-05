@@ -157,12 +157,13 @@ def test_profile_settings_merge_and_named_override(tmp_path: Path) -> None:
     (tmp_path / "Default" / "Preferences").write_text(
         '{"browser":{"check_default_browser":true,"show_home_button":false},"intl":{"accept_languages":"en"}}'
     )
-    prepare_user_data_dir(
-        tmp_path,
-        default_browser_check=False,
-        preferences={"browser": {"show_home_button": True}},
-        local_state={"browser": {"extra": 1}},
-    )
+    with pytest.warns(UserWarning, match=r"Chrome protects browser\.show_home_button"):
+        prepare_user_data_dir(
+            tmp_path,
+            default_browser_check=False,
+            preferences={"browser": {"show_home_button": True}},
+            local_state={"browser": {"extra": 1}},
+        )
     assert json.loads((tmp_path / "Default" / "Preferences").read_text()) == {
         "browser": {
             "check_default_browser": False,

@@ -5,3 +5,4 @@ name: Browser Commander CodeQL configuration
 # scripts produces "no manifest" warnings and dilutes results for live code.
 paths-ignore:
   - docs/case-studies/**/template-snapshots/**
+  - dev/log/**

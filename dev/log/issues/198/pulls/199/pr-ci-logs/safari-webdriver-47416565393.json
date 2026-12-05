@@ -1,0 +1,330 @@
+[
+  {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 145333745940,
+        "run_id": 47416565393,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416565393",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1pD5FA",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333745940",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416565393/job/145333745940",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:14:35Z",
+        "started_at": "2026-12-04T20:32:41Z",
+        "completed_at": "2026-12-04T20:34:10Z",
+        "name": "Safari (python)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:32:41Z",
+            "completed_at": "2026-12-04T20:32:44Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:32:44Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Enable Safari automation on the disposable runner",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Install JavaScript dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Exercise JavaScript Safari commands",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Run actions/setup-python@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:32:49Z"
+          },
+          {
+            "name": "Install Python dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:32:49Z",
+            "completed_at": "2026-12-04T20:33:08Z"
+          },
+          {
+            "name": "Exercise Python Safari commands",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:33:08Z",
+            "completed_at": "2026-12-04T20:34:04Z"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-04T20:34:04Z",
+            "completed_at": "2026-12-04T20:34:04Z"
+          },
+          {
+            "name": "Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-04T20:34:04Z",
+            "completed_at": "2026-12-04T20:34:04Z"
+          },
+          {
+            "name": "Exercise Rust Safari commands",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12,
+            "started_at": "2026-12-04T20:34:04Z",
+            "completed_at": "2026-12-04T20:34:04Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-04T20:34:04Z",
+            "completed_at": "2026-12-04T20:34:05Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-04T20:34:05Z",
+            "completed_at": "2026-12-04T20:34:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T20:34:06Z",
+            "completed_at": "2026-12-04T20:34:09Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333745940",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 1000338272,
+        "runner_name": "GitHub Actions 1000338272",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145333746628,
+        "run_id": 47416565393,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416565393",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1pD7xA",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333746628",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416565393/job/145333746628",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:14:35Z",
+        "started_at": "2026-12-04T20:33:27Z",
+        "completed_at": "2026-12-04T20:35:15Z",
+        "name": "Safari (rust)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:33:27Z",
+            "completed_at": "2026-12-04T20:33:30Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:33:30Z",
+            "completed_at": "2026-12-04T20:33:33Z"
+          },
+          {
+            "name": "Enable Safari automation on the disposable runner",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:33:33Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Install JavaScript dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Exercise JavaScript Safari commands",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Run actions/setup-python@v7",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Install Python dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Exercise Python Safari commands",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:34Z"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:33:34Z",
+            "completed_at": "2026-12-04T20:33:36Z"
+          },
+          {
+            "name": "Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:33:36Z",
+            "completed_at": "2026-12-04T20:33:50Z"
+          },
+          {
+            "name": "Exercise Rust Safari commands",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:33:50Z",
+            "completed_at": "2026-12-04T20:35:08Z"
+          },
+          {
+            "name": "Post Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-04T20:35:08Z",
+            "completed_at": "2026-12-04T20:35:09Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-04T20:35:09Z",
+            "completed_at": "2026-12-04T20:35:10Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T20:35:10Z",
+            "completed_at": "2026-12-04T20:35:13Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333746628",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 1000338284,
+        "runner_name": "GitHub Actions 1000338284",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145333746805,
+        "run_id": 47416565393,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416565393",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1pD8dQ",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333746805",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416565393/job/145333746805",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:14:35Z",
+        "started_at": "2026-12-04T20:14:35Z",
+        "completed_at": null,
+        "name": "Safari (javascript)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333746805",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

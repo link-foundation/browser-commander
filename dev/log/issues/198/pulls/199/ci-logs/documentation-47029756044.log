@@ -1,0 +1,1431 @@
+Build Combined Docs	UNKNOWN STEP	﻿2026-12-03T03:46:26.6728293Z Current runner version: '2.338.2'
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6747686Z ##[group]Runner Image Provisioner
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6748340Z Hosted Compute Agent
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6748750Z Version: 20261111.635
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6749301Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6749853Z Build Date: 2026-11-11T01:49:01Z
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6750370Z Worker ID: {b722dc87-6607-417c-a754-65efc85d769d}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6750902Z Region: us-west-2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6751298Z Cloud: AWS
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6751683Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6752599Z ##[group]Operating System
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6753038Z Ubuntu
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6753413Z 24.04.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6753770Z LTS
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6754157Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6754599Z ##[group]Runner Image
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6755274Z Image: ubuntu-24.04
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6755740Z Version: 20261129.29.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6756716Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6757985Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6758713Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6759571Z ##[group]GITHUB_TOKEN Permissions
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6761172Z Contents: read
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6761690Z Metadata: read
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6762081Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6763592Z Secret source: Actions
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6764230Z Cache mode: write
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.6764748Z Prepare workflow directory
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.7030173Z Prepare all required actions
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:26.7096997Z Getting action download info
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:27.2203047Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:28.7391287Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:28.8953880Z Download action repository 'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8' (SHA:683b588c487a69d01f6c6ddf40f036ff682cc2c8)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:29.0979146Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:29.2802529Z Download action repository 'actions/configure-pages@v6' (SHA:45bfe0192ca1faeb007ade9deae92b16b8254a0d)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:29.5742029Z Download action repository 'actions/upload-pages-artifact@v5' (SHA:fc324d3547104276b827a68afc52ff2a11cc49c9)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:29.8863602Z Getting action download info
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.1831896Z Download action repository 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f' (SHA:bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.3866034Z Complete job name: Build Combined Docs
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4427034Z ##[group]Run actions/checkout@v6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4427532Z with:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4427789Z   persist-credentials: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4428091Z   repository: link-foundation/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4430122Z   token: ***
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4430368Z   ssh-strict: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4430626Z   ssh-user: git
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4430886Z   clean: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4431124Z   sparse-checkout-cone-mode: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4431379Z   fetch-depth: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4431630Z   fetch-tags: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4431876Z   show-progress: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4432111Z   lfs: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4432317Z   submodules: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4432546Z   set-safe-directory: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4432797Z   allow-unsafe-pr-checkout: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4433140Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4433384Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4433618Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4433957Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:30.4434193Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.1503625Z Syncing repository: link-foundation/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.1504852Z ##[group]Getting Git version info
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.1505579Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.1506479Z [command]/usr/bin/git version
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.3795717Z git version 2.56.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.3811484Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.3824093Z Temporarily overriding HOME='/home/runner/work/_temp/3a429162-01d2-4aeb-8c41-7735703d1364' before making global git config changes
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.3825333Z Adding repository directory to the temporary git global config as a safe directory
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.3829144Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4227664Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4231994Z ##[group]Determining repository object format
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4233621Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4234068Z ##[group]Initializing the repository
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4237318Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4959845Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.4967553Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5012697Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5013140Z ##[group]Disabling automatic garbage collection
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5015718Z [command]/usr/bin/git config --local gc.auto 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5038059Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5038481Z ##[group]Setting up auth
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5039046Z Removing SSH command configuration
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5043169Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.5070455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8674496Z Removing HTTP extra header
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8680570Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8705988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8850022Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8854774Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.8878191Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9029728Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9055855Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9083246Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9106996Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9129838Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9148578Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9149061Z ##[group]Fetching the repository
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:33.9155607Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2870819Z From https://github.com/link-foundation/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2871399Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2879360Z [command]/usr/bin/git branch --list --remote origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2920354Z   origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2927669Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2947290Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2955278Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2955756Z ##[group]Determining the checkout info
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2956232Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.2956609Z [command]/usr/bin/git sparse-checkout disable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.3014224Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.3035420Z ##[group]Checking out the ref
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.3038181Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4866542Z Reset branch 'main'
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4872012Z branch 'main' set up to track 'origin/main'.
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4884004Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4924291Z [command]/usr/bin/git log -1 --format=%H
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4949075Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4953552Z ##[group]Removing auth
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4954172Z Removing SSH command configuration
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4956740Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.4991401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5131780Z Removing HTTP extra header
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5134689Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5158520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5305465Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5308624Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5330628Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5331377Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5332128Z includeif.gitdir:/github/workspace/.git.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5332718Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5337763Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5355348Z /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5362076Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5387263Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5404076Z /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5416997Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5440306Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5457476Z /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5461623Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5483070Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5499726Z /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5504670Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5527490Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5673571Z Removing credentials config '/home/runner/work/_temp/git-credentials-6fe22d45-5f80-40e0-9f56-e73368d502b7.config'
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5682538Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5871063Z ##[group]Run actions/setup-node@v6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5871352Z with:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5871562Z   node-version: 24.x
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5871783Z   check-latest: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5873744Z   token: ***
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5874000Z   package-manager-cache: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5874261Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5874469Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5874704Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5875316Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.5875645Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.8713502Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:35.8716496Z ##[group]Environment details
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9505241Z node: v24.22.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9505699Z npm: 11.19.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9505947Z yarn: 1.22.22
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9506525Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9687028Z ##[group]Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9687424Z with:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9687642Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9687865Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9688109Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9688382Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9688667Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9688897Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9746774Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9790946Z ##[group]Run if [[ -z $toolchain ]]; then
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9791401Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9791858Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9792301Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9792615Z ^[[36;1m  exit 1^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9793054Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9793436Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9793873Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9794343Z ^[[36;1m  else^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9794696Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9795399Z ^[[36;1m  fi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9795700Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9796143Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9796596Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9797036Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9797448Z ^[[36;1melse^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9797667Z ^[[36;1m  delimiter=EOF^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9797960Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9798560Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:39.9798914Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6555458Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6555984Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6556235Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6556475Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6556765Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6556997Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6557225Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6660974Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=691]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6665226Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6684098Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6684520Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6712738Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6713406Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6713626Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6713860Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6714187Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6714424Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6768438Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=10]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6770630Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6790446Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6790814Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6791521Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6792116Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6792391Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6815525Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6815931Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6816158Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6816407Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6816703Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6816943Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6817203Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6862693Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=9]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6864779Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6870219Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6879945Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6894940Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6895884Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6896296Z ^[[36;1mflags=()^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6896564Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6896908Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6897349Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6897709Z ^[[36;1mlog=$(mktemp)^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6898003Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6898258Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6898724Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6899200Z ^[[36;1m    break^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6899479Z ^[[36;1m  else^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6899807Z ^[[36;1m    status=$?^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6900033Z ^[[36;1m  fi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6900314Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6900796Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6901178Z ^[[36;1m    exit "$status"^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6901427Z ^[[36;1m  fi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6901800Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6902162Z ^[[36;1m  sleep 30^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6902382Z ^[[36;1mdone^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6922927Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6923302Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6923526Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6923783Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6924037Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6924281Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6924552Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6924764Z   targets: 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6924980Z   components: 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6925590Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:40.6925835Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.7266748Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.8989819Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9055544Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9055895Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9087113Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=4220]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9091959Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9107890Z ##[group]Run rustup default "$toolchain" --force-non-host
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9108319Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9137336Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9137648Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9137925Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9138168Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9138489Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9138729Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9138958Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9139189Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9217867Z info: using existing install for stable-x86_64-unknown-linux-gnu
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9225286Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9225605Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9283193Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9283660Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9294179Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=20]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9297327Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9311646Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9312354Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9312889Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9313337Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9335186Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9335502Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9335715Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9336019Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9336294Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9336534Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9336776Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9337005Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9888157Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=59]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9890495Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9904954Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9905819Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9906167Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9906420Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9930408Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9930771Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9931006Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9931231Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9931523Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9931808Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9932061Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9975563Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=8]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9977705Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9992397Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9992731Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9993035Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:44.9993334Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0013958Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0014274Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0014493Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0014771Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0015201Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0015501Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0015870Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0016112Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0058139Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=7]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0060989Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0076003Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0076459Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0077039Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0077620Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0078096Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0078566Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0078983Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0079475Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0079914Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0080218Z ^[[36;1m  fi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0080452Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0100096Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0100414Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0100630Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0100909Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0101172Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0101442Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0101693Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0101979Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0102228Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0102442Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0333015Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=27]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0336366Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0350809Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0351400Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0351904Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0352311Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0352622Z ^[[36;1mfi^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0373457Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0373808Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0374028Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0374291Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0374563Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0374821Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0375240Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0375473Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0375736Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0375952Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0503734Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=16]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0507261Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0520693Z ##[group]Run rustc +"$toolchain" --version --verbose
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0521008Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0540823Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0541122Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0541381Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0541639Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0542022Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0542275Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0542537Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0542767Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0543001Z   toolchain: stable
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0543200Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0653442Z rustc 1.100.1 (20ddd0171 2026-11-25)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0654108Z binary: rustc
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0655282Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0655894Z commit-date: 2026-11-25
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0656297Z host: x86_64-unknown-linux-gnu
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0656562Z release: 1.100.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0656808Z LLVM version: 23.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0666829Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=15]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0708933Z ##[group]Run npm ci --ignore-scripts
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0709225Z ^[[36;1mnpm ci --ignore-scripts^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0729568Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0729824Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0730084Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0730321Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0730573Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0730872Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0731139Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0731371Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0731616Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0731869Z   PUPPETEER_SKIP_DOWNLOAD: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:45.0732145Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4114941Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4116656Z added 245 packages, and audited 246 packages in 4s
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4117034Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4117256Z 59 packages are looking for funding
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4117531Z   run `npm fund` for details
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4149787Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4150078Z 3 moderate severity vulnerabilities
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4150279Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4150565Z To address all issues, run:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4150881Z   npm audit fix
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4151008Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4151157Z Run `npm audit` for details.
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4441222Z ##[group]Run npm run docs:api
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4441610Z ^[[36;1mnpm run docs:api^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4472565Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4472964Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4473192Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4473436Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4473780Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4474023Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4474285Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4474515Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.4474728Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.5160517Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.5161397Z > browser-commander@0.35.0 docs:api
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.5161863Z > jsdoc -c jsdoc.json
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:49.5162026Z 
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7162290Z ##[group]Run bash ../scripts/run-with-budget-warning.sh 480 "Rust API docs" cargo doc --no-deps --all-features
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7162927Z ^[[36;1mbash ../scripts/run-with-budget-warning.sh 480 "Rust API docs" cargo doc --no-deps --all-features^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7192465Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7192829Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7193053Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7193327Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7193586Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7193869Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7194116Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7194344Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7194590Z   RUSTDOCFLAGS: -D warnings
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7194823Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:51.7346418Z Running Rust API docs with a 480s budget (warning at 336s).
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8138635Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8139442Z ^[[1m^[[92m Downloading^[[0m crates ...
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8140014Z ^[[1m^[[92m  Downloaded^[[0m include_dir_macros v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8140408Z ^[[1m^[[92m  Downloaded^[[0m idna_adapter v1.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8140755Z ^[[1m^[[92m  Downloaded^[[0m zeroize v1.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8141138Z ^[[1m^[[92m  Downloaded^[[0m zmij v1.0.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8141481Z ^[[1m^[[92m  Downloaded^[[0m icu_provider v2.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8141851Z ^[[1m^[[92m  Downloaded^[[0m cpufeatures v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8142199Z ^[[1m^[[92m  Downloaded^[[0m equivalent v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8142653Z ^[[1m^[[92m  Downloaded^[[0m icu_normalizer_data v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:54.8143042Z ^[[1m^[[92m  Downloaded^[[0m mio v1.2.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8249351Z ^[[1m^[[92m  Downloaded^[[0m icu_properties v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8249956Z ^[[1m^[[92m  Downloaded^[[0m icu_properties_data v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8250433Z ^[[1m^[[92m  Downloaded^[[0m idna v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8250776Z ^[[1m^[[92m  Downloaded^[[0m image v0.25.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8251133Z ^[[1m^[[92m  Downloaded^[[0m mime v0.3.17
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8251520Z ^[[1m^[[92m  Downloaded^[[0m nix v0.32.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8251846Z ^[[1m^[[92m  Downloaded^[[0m memchr v2.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8252215Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-yaml v0.7.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8252638Z ^[[1m^[[92m  Downloaded^[[0m is_terminal_polyfill v1.70.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8253007Z ^[[1m^[[92m  Downloaded^[[0m include_dir v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8253398Z ^[[1m^[[92m  Downloaded^[[0m zerovec-derive v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8253733Z ^[[1m^[[92m  Downloaded^[[0m cbc v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8254202Z ^[[1m^[[92m  Downloaded^[[0m reqwest v0.13.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8254623Z ^[[1m^[[92m  Downloaded^[[0m cookie v0.18.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8255254Z ^[[1m^[[92m  Downloaded^[[0m rand v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8255771Z ^[[1m^[[92m  Downloaded^[[0m parking_lot v0.12.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8256172Z ^[[1m^[[92m  Downloaded^[[0m itoa v1.0.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8256610Z ^[[1m^[[92m  Downloaded^[[0m des v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8256994Z ^[[1m^[[92m  Downloaded^[[0m zerofrom v0.1.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8257413Z ^[[1m^[[92m  Downloaded^[[0m zerofrom-derive v0.1.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8257868Z ^[[1m^[[92m  Downloaded^[[0m icu_provider_macros v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8258329Z ^[[1m^[[92m  Downloaded^[[0m rustls-webpki v0.103.16
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8258763Z ^[[1m^[[92m  Downloaded^[[0m zerotrie v0.2.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8259160Z ^[[1m^[[92m  Downloaded^[[0m zerovec-derive v0.11.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8259859Z ^[[1m^[[92m  Downloaded^[[0m foreign-types v0.3.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8260222Z ^[[1m^[[92m  Downloaded^[[0m lazy_static v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8260578Z ^[[1m^[[92m  Downloaded^[[0m miniz_oxide v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8260940Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8261294Z ^[[1m^[[92m  Downloaded^[[0m zerovec v0.11.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8261618Z ^[[1m^[[92m  Downloaded^[[0m zerovec v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8261956Z ^[[1m^[[92m  Downloaded^[[0m aho-corasick v1.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8262285Z ^[[1m^[[92m  Downloaded^[[0m zlib-rs v0.6.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8262754Z ^[[1m^[[92m  Downloaded^[[0m zerocopy v0.8.59
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8263151Z ^[[1m^[[92m  Downloaded^[[0m maplit v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8263906Z ^[[1m^[[92m  Downloaded^[[0m jobserver v0.1.35
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8395899Z ^[[1m^[[92m  Downloaded^[[0m cpubits v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8396302Z ^[[1m^[[92m  Downloaded^[[0m dirs v7.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8396675Z ^[[1m^[[92m  Downloaded^[[0m parking_lot_core v0.9.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8397087Z ^[[1m^[[92m  Downloaded^[[0m downcast-rs v1.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8397502Z ^[[1m^[[92m  Downloaded^[[0m fallible-iterator v0.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8397881Z ^[[1m^[[92m  Downloaded^[[0m zune-core v0.5.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8398226Z ^[[1m^[[92m  Downloaded^[[0m bitflags v2.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8398558Z ^[[1m^[[92m  Downloaded^[[0m counter v0.7.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8398999Z ^[[1m^[[92m  Downloaded^[[0m fallible-streaming-iterator v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8399415Z ^[[1m^[[92m  Downloaded^[[0m syn v2.0.119
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8399759Z ^[[1m^[[92m  Downloaded^[[0m fdeflate v0.3.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8400152Z ^[[1m^[[92m  Downloaded^[[0m digest v0.11.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8400557Z ^[[1m^[[92m  Downloaded^[[0m atomic-waker v1.1.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8400972Z ^[[1m^[[92m  Downloaded^[[0m ctutils v0.4.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8401334Z ^[[1m^[[92m  Downloaded^[[0m anstyle v1.0.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8401704Z ^[[1m^[[92m  Downloaded^[[0m dunce v1.0.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8402147Z ^[[1m^[[92m  Downloaded^[[0m cfg_aliases v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8402545Z ^[[1m^[[92m  Downloaded^[[0m clap_builder v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8402892Z ^[[1m^[[92m  Downloaded^[[0m core_maths v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8403264Z ^[[1m^[[92m  Downloaded^[[0m crc32fast v1.5.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8403670Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_types v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8404046Z ^[[1m^[[92m  Downloaded^[[0m filedescriptor v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8404404Z ^[[1m^[[92m  Downloaded^[[0m block-buffer v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8404800Z ^[[1m^[[92m  Downloaded^[[0m byteorder-lite v0.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8405529Z ^[[1m^[[92m  Downloaded^[[0m cfg_aliases v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8405911Z ^[[1m^[[92m  Downloaded^[[0m const-oid v0.10.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8406295Z ^[[1m^[[92m  Downloaded^[[0m csv-core v0.1.13
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8406811Z ^[[1m^[[92m  Downloaded^[[0m displaydoc v0.2.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8407210Z ^[[1m^[[92m  Downloaded^[[0m block-buffer v0.12.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8407606Z ^[[1m^[[92m  Downloaded^[[0m fastrand v2.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8408009Z ^[[1m^[[92m  Downloaded^[[0m arrayvec v0.7.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8408399Z ^[[1m^[[92m  Downloaded^[[0m cc v1.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8408795Z ^[[1m^[[92m  Downloaded^[[0m anstyle-query v1.1.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8409196Z ^[[1m^[[92m  Downloaded^[[0m zune-jpeg v0.5.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8409640Z ^[[1m^[[92m  Downloaded^[[0m clap v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8409996Z ^[[1m^[[92m  Downloaded^[[0m base64 v0.22.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8410361Z ^[[1m^[[92m  Downloaded^[[0m ctr v0.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8410771Z ^[[1m^[[92m  Downloaded^[[0m crypto-common v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8411153Z ^[[1m^[[92m  Downloaded^[[0m aead v0.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8411558Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-utils v0.8.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8411956Z ^[[1m^[[92m  Downloaded^[[0m aws-lc-rs v1.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8412344Z ^[[1m^[[92m  Downloaded^[[0m bytemuck v1.25.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8412723Z ^[[1m^[[92m  Downloaded^[[0m dashmap v6.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8413087Z ^[[1m^[[92m  Downloaded^[[0m cipher v0.5.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8413526Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-language v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8414184Z ^[[1m^[[92m  Downloaded^[[0m autocfg v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8414533Z ^[[1m^[[92m  Downloaded^[[0m allocator-api2 v0.2.22
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8414855Z ^[[1m^[[92m  Downloaded^[[0m cmov v0.5.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8415555Z ^[[1m^[[92m  Downloaded^[[0m cpufeatures v0.2.17
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8415929Z ^[[1m^[[92m  Downloaded^[[0m data-encoding v2.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8416233Z ^[[1m^[[92m  Downloaded^[[0m anyhow v1.0.104
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8416497Z ^[[1m^[[92m  Downloaded^[[0m either v1.18.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8416766Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.15.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8417140Z ^[[1m^[[92m  Downloaded^[[0m color_quant v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8417430Z ^[[1m^[[92m  Downloaded^[[0m async-trait v0.1.92
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8417724Z ^[[1m^[[92m  Downloaded^[[0m crypto-common v0.1.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8418015Z ^[[1m^[[92m  Downloaded^[[0m clap_derive v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8418277Z ^[[1m^[[92m  Downloaded^[[0m cookie v0.16.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8418534Z ^[[1m^[[92m  Downloaded^[[0m cfg-if v1.0.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8418824Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_cdp v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8419103Z ^[[1m^[[92m  Downloaded^[[0m errno v0.3.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8419368Z ^[[1m^[[92m  Downloaded^[[0m colorchoice v1.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8419640Z ^[[1m^[[92m  Downloaded^[[0m dirs-sys v0.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8419904Z ^[[1m^[[92m  Downloaded^[[0m chacha20 v0.10.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8420187Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-deque v0.8.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8420463Z ^[[1m^[[92m  Downloaded^[[0m deranged v0.5.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8420743Z ^[[1m^[[92m  Downloaded^[[0m openssl-probe v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8421040Z ^[[1m^[[92m  Downloaded^[[0m openssl-macros v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8421349Z ^[[1m^[[92m  Downloaded^[[0m percent-encoding v2.3.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8421644Z ^[[1m^[[92m  Downloaded^[[0m tokio-macros v2.7.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8421931Z ^[[1m^[[92m  Downloaded^[[0m potential_utf v0.1.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8422213Z ^[[1m^[[92m  Downloaded^[[0m quick-error v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8422480Z ^[[1m^[[92m  Downloaded^[[0m strsim v0.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8422745Z ^[[1m^[[92m  Downloaded^[[0m option-ext v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8423017Z ^[[1m^[[92m  Downloaded^[[0m powerfmt v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8423307Z ^[[1m^[[92m  Downloaded^[[0m async-tungstenite v0.32.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8423610Z ^[[1m^[[92m  Downloaded^[[0m block-padding v0.4.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8423879Z ^[[1m^[[92m  Downloaded^[[0m sha1 v0.10.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8424141Z ^[[1m^[[92m  Downloaded^[[0m image-webp v0.2.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8424413Z ^[[1m^[[92m  Downloaded^[[0m thiserror v2.0.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8424692Z ^[[1m^[[92m  Downloaded^[[0m tracing-log v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8424975Z ^[[1m^[[92m  Downloaded^[[0m thread_local v1.1.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8425446Z ^[[1m^[[92m  Downloaded^[[0m anstream v1.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8425711Z ^[[1m^[[92m  Downloaded^[[0m cmake v0.1.58
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8425995Z ^[[1m^[[92m  Downloaded^[[0m find-msvc-tools v0.1.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8426298Z ^[[1m^[[92m  Downloaded^[[0m simd-adler32 v0.3.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8426580Z ^[[1m^[[92m  Downloaded^[[0m writeable v0.6.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8426874Z ^[[1m^[[92m  Downloaded^[[0m async-tungstenite v0.35.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8427161Z ^[[1m^[[92m  Downloaded^[[0m polyval v0.7.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8427427Z ^[[1m^[[92m  Downloaded^[[0m rand_core v0.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8427691Z ^[[1m^[[92m  Downloaded^[[0m http-body v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8427967Z ^[[1m^[[92m  Downloaded^[[0m once_cell v1.21.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8428267Z ^[[1m^[[92m  Downloaded^[[0m signal-hook-registry v1.4.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8428552Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.2.17
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8428826Z ^[[1m^[[92m  Downloaded^[[0m typenum v1.20.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8429090Z ^[[1m^[[92m  Downloaded^[[0m aes v0.9.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8429355Z ^[[1m^[[92m  Downloaded^[[0m anstyle-parse v1.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8429615Z ^[[1m^[[92m  Downloaded^[[0m adler2 v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8429875Z ^[[1m^[[92m  Downloaded^[[0m futures-core v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8430131Z ^[[1m^[[92m  Downloaded^[[0m litemap v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8430469Z ^[[1m^[[92m  Downloaded^[[0m pbkdf2 v0.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8430745Z ^[[1m^[[92m  Downloaded^[[0m proc-macro2 v1.0.107
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8431023Z ^[[1m^[[92m  Downloaded^[[0m tower-service v0.3.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8431284Z ^[[1m^[[92m  Downloaded^[[0m fantoccini v0.22.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8431544Z ^[[1m^[[92m  Downloaded^[[0m untrusted v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8431813Z ^[[1m^[[92m  Downloaded^[[0m inout v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8432055Z ^[[1m^[[92m  Downloaded^[[0m aes-gcm v0.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8432321Z ^[[1m^[[92m  Downloaded^[[0m synstructure v0.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8432642Z ^[[1m^[[92m  Downloaded^[[0m generic-array v0.14.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8432911Z ^[[1m^[[92m  Downloaded^[[0m matchers v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8433158Z ^[[1m^[[92m  Downloaded^[[0m num-conv v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8433417Z ^[[1m^[[92m  Downloaded^[[0m futures-macro v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8433684Z ^[[1m^[[92m  Downloaded^[[0m hyper-tls v0.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8433952Z ^[[1m^[[92m  Downloaded^[[0m version_check v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8434213Z ^[[1m^[[92m  Downloaded^[[0m utf-8 v0.7.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8434472Z ^[[1m^[[92m  Downloaded^[[0m tungstenite v0.30.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8434740Z ^[[1m^[[92m  Downloaded^[[0m time-core v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8435184Z ^[[1m^[[92m  Downloaded^[[0m rand_core v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8435490Z ^[[1m^[[92m  Downloaded^[[0m sync_wrapper v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8435758Z ^[[1m^[[92m  Downloaded^[[0m lock_api v0.4.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8436018Z ^[[1m^[[92m  Downloaded^[[0m native-tls v0.2.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8436292Z ^[[1m^[[92m  Downloaded^[[0m nu-ansi-term v0.50.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8436571Z ^[[1m^[[92m  Downloaded^[[0m portable-pty v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8436829Z ^[[1m^[[92m  Downloaded^[[0m ipnet v2.12.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8437093Z ^[[1m^[[92m  Downloaded^[[0m links-notation v0.22.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8437362Z ^[[1m^[[92m  Downloaded^[[0m quote v1.0.47
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8437624Z ^[[1m^[[92m  Downloaded^[[0m pkg-config v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8437921Z ^[[1m^[[92m  Downloaded^[[0m rustls-native-certs v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8438223Z ^[[1m^[[92m  Downloaded^[[0m http-body-util v0.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8438491Z ^[[1m^[[92m  Downloaded^[[0m utf8_iter v1.0.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8438740Z ^[[1m^[[92m  Downloaded^[[0m yoke v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8438996Z ^[[1m^[[92m  Downloaded^[[0m bytes v1.12.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8439255Z ^[[1m^[[92m  Downloaded^[[0m ppv-lite86 v0.2.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8439520Z ^[[1m^[[92m  Downloaded^[[0m rand_chacha v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8439803Z ^[[1m^[[92m  Downloaded^[[0m stable_deref_trait v1.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8440070Z ^[[1m^[[92m  Downloaded^[[0m litemap v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8440335Z ^[[1m^[[92m  Downloaded^[[0m icu_provider v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8440632Z ^[[1m^[[92m  Downloaded^[[0m pin-project-lite v0.2.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8440916Z ^[[1m^[[92m  Downloaded^[[0m rayon-core v1.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8441191Z ^[[1m^[[92m  Downloaded^[[0m strum_macros v0.27.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8441449Z ^[[1m^[[92m  Downloaded^[[0m tinystr v0.7.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8441714Z ^[[1m^[[92m  Downloaded^[[0m time-macros v0.2.32
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8441989Z ^[[1m^[[92m  Downloaded^[[0m yoke-derive v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8442255Z ^[[1m^[[92m  Downloaded^[[0m font8x8 v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8442517Z ^[[1m^[[92m  Downloaded^[[0m num-traits v0.2.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8442778Z ^[[1m^[[92m  Downloaded^[[0m png v0.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8443059Z ^[[1m^[[92m  Downloaded^[[0m rustls-pki-types v1.15.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8443335Z ^[[1m^[[92m  Downloaded^[[0m vt100 v0.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8443581Z ^[[1m^[[92m  Downloaded^[[0m ryu v1.0.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8443841Z ^[[1m^[[92m  Downloaded^[[0m webdriver v0.53.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8444130Z ^[[1m^[[92m  Downloaded^[[0m foreign-types-shared v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8444412Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.4.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8444657Z ^[[1m^[[92m  Downloaded^[[0m log v0.4.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8444900Z ^[[1m^[[92m  Downloaded^[[0m clap_lex v1.1.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8445426Z ^[[1m^[[92m  Downloaded^[[0m tracing-core v0.1.36
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8445725Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.14.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8446122Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-md-025 v0.5.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8446510Z ^[[1m^[[92m  Downloaded^[[0m tungstenite v0.28.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8446802Z ^[[1m^[[92m  Downloaded^[[0m base64 v0.23.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8447110Z ^[[1m^[[92m  Downloaded^[[0m unicode-normalization v0.1.26
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8447420Z ^[[1m^[[92m  Downloaded^[[0m ghash v0.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8447682Z ^[[1m^[[92m  Downloaded^[[0m digest v0.10.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8447972Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-epoch v0.9.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8448263Z ^[[1m^[[92m  Downloaded^[[0m icu_locid v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8448621Z ^[[1m^[[92m  Downloaded^[[0m universal-hash v0.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8448902Z ^[[1m^[[92m  Downloaded^[[0m miniz_oxide v0.8.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8449162Z ^[[1m^[[92m  Downloaded^[[0m fnv v1.0.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8449427Z ^[[1m^[[92m  Downloaded^[[0m plist v1.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8449683Z ^[[1m^[[92m  Downloaded^[[0m foldhash v0.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8449945Z ^[[1m^[[92m  Downloaded^[[0m indexmap v2.14.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8450241Z ^[[1m^[[92m  Downloaded^[[0m tokio-rustls v0.26.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8450549Z ^[[1m^[[92m  Downloaded^[[0m form_urlencoded v1.2.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8450837Z ^[[1m^[[92m  Downloaded^[[0m sha1 v0.11.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8451104Z ^[[1m^[[92m  Downloaded^[[0m shell-words v1.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8451381Z ^[[1m^[[92m  Downloaded^[[0m openssl-sys v0.9.117
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8451641Z ^[[1m^[[92m  Downloaded^[[0m url v2.5.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8451911Z ^[[1m^[[92m  Downloaded^[[0m serde_derive v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8452179Z ^[[1m^[[92m  Downloaded^[[0m tower-layer v0.3.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8452452Z ^[[1m^[[92m  Downloaded^[[0m flate2 v1.1.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8452726Z ^[[1m^[[92m  Downloaded^[[0m rand v0.10.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8453059Z ^[[1m^[[92m  Downloaded^[[0m lingua-chinese-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8453397Z ^[[1m^[[92m  Downloaded^[[0m streaming-iterator v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8453684Z ^[[1m^[[92m  Downloaded^[[0m synstructure v0.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8453973Z ^[[1m^[[92m  Downloaded^[[0m tokio-native-tls v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8454262Z ^[[1m^[[92m  Downloaded^[[0m thiserror v1.0.69
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8454542Z ^[[1m^[[92m  Downloaded^[[0m hyper-rustls v0.27.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8454818Z ^[[1m^[[92m  Downloaded^[[0m regex v1.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8455255Z ^[[1m^[[92m  Downloaded^[[0m serial2 v0.2.38
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8455533Z ^[[1m^[[92m  Downloaded^[[0m http v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8455789Z ^[[1m^[[92m  Downloaded^[[0m jiff-core v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8456144Z ^[[1m^[[92m  Downloaded^[[0m unicode-segmentation v1.13.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8456443Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-elm v5.9.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8456707Z ^[[1m^[[92m  Downloaded^[[0m yoke v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8456969Z ^[[1m^[[92m  Downloaded^[[0m libsqlite3-sys v0.39.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8457227Z ^[[1m^[[92m  Downloaded^[[0m nom v8.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8457489Z ^[[1m^[[92m  Downloaded^[[0m sharded-slab v0.1.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8457750Z ^[[1m^[[92m  Downloaded^[[0m vte v0.15.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8458001Z ^[[1m^[[92m  Downloaded^[[0m whatlang v0.18.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8458267Z ^[[1m^[[92m  Downloaded^[[0m itertools v0.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8458528Z ^[[1m^[[92m  Downloaded^[[0m serde v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8458802Z ^[[1m^[[92m  Downloaded^[[0m thiserror-impl v1.0.69
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8459096Z ^[[1m^[[92m  Downloaded^[[0m chromiumoxide_pdl v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8459397Z ^[[1m^[[92m  Downloaded^[[0m command-stream v1.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8459673Z ^[[1m^[[92m  Downloaded^[[0m futures-sink v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8459947Z ^[[1m^[[92m  Downloaded^[[0m hyper-util v0.1.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8460207Z ^[[1m^[[92m  Downloaded^[[0m libm v0.2.16
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8460462Z ^[[1m^[[92m  Downloaded^[[0m rusqlite v0.41.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8460711Z ^[[1m^[[92m  Downloaded^[[0m http v0.2.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8460970Z ^[[1m^[[92m  Downloaded^[[0m smallvec v1.16.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8461225Z ^[[1m^[[92m  Downloaded^[[0m rayon v1.12.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8461472Z ^[[1m^[[92m  Downloaded^[[0m moxcms v0.8.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8461720Z ^[[1m^[[92m  Downloaded^[[0m shlex v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8462062Z ^[[1m^[[92m  Downloaded^[[0m quick-xml v0.42.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8462320Z ^[[1m^[[92m  Downloaded^[[0m heck v0.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8462577Z ^[[1m^[[92m  Downloaded^[[0m hashlink v0.12.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8462832Z ^[[1m^[[92m  Downloaded^[[0m writeable v0.5.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8463102Z ^[[1m^[[92m  Downloaded^[[0m futures-timer v3.0.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8463374Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter v0.27.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8463628Z ^[[1m^[[92m  Downloaded^[[0m hyper v1.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8463872Z ^[[1m^[[92m  Downloaded^[[0m subtle v2.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8464193Z ^[[1m^[[92m  Downloaded^[[0m futures-executor v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8464491Z ^[[1m^[[92m  Downloaded^[[0m thiserror-impl v2.0.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8464779Z ^[[1m^[[92m  Downloaded^[[0m hybrid-array v0.4.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8465220Z ^[[1m^[[92m  Downloaded^[[0m icu_collections v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8465503Z ^[[1m^[[92m  Downloaded^[[0m openssl v0.10.81
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8465776Z ^[[1m^[[92m  Downloaded^[[0m futures-channel v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8466050Z ^[[1m^[[92m  Downloaded^[[0m utf8parse v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8466295Z ^[[1m^[[92m  Downloaded^[[0m nix v0.28.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8466537Z ^[[1m^[[92m  Downloaded^[[0m slab v0.4.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8466790Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.3.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8467040Z ^[[1m^[[92m  Downloaded^[[0m socket2 v0.6.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8467286Z ^[[1m^[[92m  Downloaded^[[0m sha2 v0.11.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8467534Z ^[[1m^[[92m  Downloaded^[[0m tinyvec v1.13.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8467772Z ^[[1m^[[92m  Downloaded^[[0m want v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8468008Z ^[[1m^[[92m  Downloaded^[[0m gif v0.14.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8468251Z ^[[1m^[[92m  Downloaded^[[0m foldhash v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8468490Z ^[[1m^[[92m  Downloaded^[[0m hmac v0.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8468731Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.17.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8469016Z ^[[1m^[[92m  Downloaded^[[0m tracing-attributes v0.1.31
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8469309Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-php v0.24.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8469574Z ^[[1m^[[92m  Downloaded^[[0m tower v0.5.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8469829Z ^[[1m^[[92m  Downloaded^[[0m regex-syntax v0.8.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8470102Z ^[[1m^[[92m  Downloaded^[[0m unicode-width v0.2.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8470394Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-matlab v1.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8470729Z ^[[1m^[[92m  Downloaded^[[0m lingua-hindi-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8471085Z ^[[1m^[[92m  Downloaded^[[0m lingua-bengali-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8471392Z ^[[1m^[[92m  Downloaded^[[0m futures-util v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8471646Z ^[[1m^[[92m  Downloaded^[[0m csv v1.4.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8471894Z ^[[1m^[[92m  Downloaded^[[0m rustls v0.23.46
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8472147Z ^[[1m^[[92m  Downloaded^[[0m fs_extra v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8472403Z ^[[1m^[[92m  Downloaded^[[0m futures v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8472649Z ^[[1m^[[92m  Downloaded^[[0m weezl v0.1.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8472925Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-elixir v0.3.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8473203Z ^[[1m^[[92m  Downloaded^[[0m tinystr v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8473452Z ^[[1m^[[92m  Downloaded^[[0m which v8.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8473731Z ^[[1m^[[92m  Downloaded^[[0m icu_collections v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8473994Z ^[[1m^[[92m  Downloaded^[[0m syn v3.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8474256Z ^[[1m^[[92m  Downloaded^[[0m serde_core v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8474528Z ^[[1m^[[92m  Downloaded^[[0m scopeguard v1.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8474805Z ^[[1m^[[92m  Downloaded^[[0m icu_segmenter v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8475253Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-c-sharp v0.23.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8475563Z ^[[1m^[[92m  Downloaded^[[0m try-lock v0.2.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8475831Z ^[[1m^[[92m  Downloaded^[[0m futures-io v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8476114Z ^[[1m^[[92m  Downloaded^[[0m regex-automata v0.4.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8476396Z ^[[1m^[[92m  Downloaded^[[0m icu_locale_core v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8476726Z ^[[1m^[[92m  Downloaded^[[0m futures-task v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8477012Z ^[[1m^[[92m  Downloaded^[[0m glob v0.3.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8477314Z ^[[1m^[[92m  Downloaded^[[0m unicode-ident v1.0.26
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8477714Z ^[[1m^[[92m  Downloaded^[[0m serde_json v1.0.154
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8478001Z ^[[1m^[[92m  Downloaded^[[0m vcpkg v0.2.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8478320Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-javascript v0.25.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8478661Z ^[[1m^[[92m  Downloaded^[[0m tracing-subscriber v0.3.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8478964Z ^[[1m^[[92m  Downloaded^[[0m tower-http v0.6.11
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8479289Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-bash v0.25.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8479579Z ^[[1m^[[92m  Downloaded^[[0m jiff v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8479943Z ^[[1m^[[92m  Downloaded^[[0m icu_normalizer v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8480262Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-ruby v0.23.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8480584Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-scala v0.26.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8480892Z ^[[1m^[[92m  Downloaded^[[0m yoke-derive v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8481191Z ^[[1m^[[92m  Downloaded^[[0m tracing v0.1.44
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8481464Z ^[[1m^[[92m  Downloaded^[[0m time v0.3.55
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8481741Z ^[[1m^[[92m  Downloaded^[[0m libc v0.2.191
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8482014Z ^[[1m^[[92m  Downloaded^[[0m pxfm v0.1.30
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8482298Z ^[[1m^[[92m  Downloaded^[[0m ts-parser-perl v2.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8482581Z ^[[1m^[[92m  Downloaded^[[0m httparse v1.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8482860Z ^[[1m^[[92m  Downloaded^[[0m aws-lc-sys v0.45.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8483139Z ^[[1m^[[92m  Downloaded^[[0m unicode-bidi v0.3.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8483420Z ^[[1m^[[92m  Downloaded^[[0m fst v0.4.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8483731Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-kotlin-ng v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8484060Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-swift v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8484350Z ^[[1m^[[92m  Downloaded^[[0m ring v0.17.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8484635Z ^[[1m^[[92m  Downloaded^[[0m strum v0.27.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8484913Z ^[[1m^[[92m  Downloaded^[[0m tokio-util v0.7.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8485384Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-haskell v0.24.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8485687Z ^[[1m^[[92m  Downloaded^[[0m tokio v1.54.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8486046Z ^[[1m^[[92m  Downloaded^[[0m lingua-portuguese-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8486539Z ^[[1m^[[92m  Downloaded^[[0m lingua-french-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8486989Z ^[[1m^[[92m  Downloaded^[[0m lingua-spanish-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8487377Z ^[[1m^[[92m  Downloaded^[[0m lingua-english-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:55.8487715Z ^[[1m^[[92m  Downloaded^[[0m tree-sitter-ocaml v0.26.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8396587Z ^[[1m^[[92m  Downloaded^[[0m lingua-russian-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8397008Z ^[[1m^[[92m  Downloaded^[[0m icu_segmenter_data v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8397339Z ^[[1m^[[92m  Downloaded^[[0m lingua v1.8.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8397661Z ^[[1m^[[92m  Downloaded^[[0m lingua-urdu-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8398023Z ^[[1m^[[92m  Downloaded^[[0m lingua-arabic-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8398343Z ^[[1m^[[92m  Downloaded^[[0m meta-language v1.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8398658Z ^[[1m^[[92m   Compiling^[[0m proc-macro2 v1.0.107
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8398948Z ^[[1m^[[92m   Compiling^[[0m quote v1.0.47
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8399225Z ^[[1m^[[92m   Compiling^[[0m unicode-ident v1.0.26
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:46:56.8399494Z ^[[1m^[[92m   Compiling^[[0m libc v0.2.191
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:00.8868216Z ^[[1m^[[92m   Compiling^[[0m shlex v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:00.8868676Z ^[[1m^[[92m   Compiling^[[0m find-msvc-tools v0.1.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:02.9175856Z ^[[1m^[[92m    Checking^[[0m cfg-if v1.0.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:02.9176610Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-language v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:03.9586958Z ^[[1m^[[92m    Checking^[[0m memchr v2.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:03.9587914Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0048515Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0076757Z ^[[1m^[[92m   Compiling^[[0m jobserver v0.1.35
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0106393Z ^[[1m^[[92m    Checking^[[0m typenum v1.20.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0107032Z ^[[1m^[[92m   Compiling^[[0m cc v1.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0134270Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0135531Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.119
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:05.0136041Z ^[[1m^[[92m    Checking^[[0m smallvec v1.16.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0456807Z ^[[1m^[[92m    Checking^[[0m itoa v1.0.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0488900Z ^[[1m^[[92m   Compiling^[[0m pkg-config v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0516297Z ^[[1m^[[92m    Checking^[[0m hybrid-array v0.4.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0545952Z ^[[1m^[[92m    Checking^[[0m rand_core v0.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0576070Z ^[[1m^[[92m   Compiling^[[0m getrandom v0.4.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0605959Z ^[[1m^[[92m    Checking^[[0m stable_deref_trait v1.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0636205Z ^[[1m^[[92m    Checking^[[0m pin-project-lite v0.2.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0665979Z ^[[1m^[[92m   Compiling^[[0m parking_lot_core v0.9.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0695872Z ^[[1m^[[92m    Checking^[[0m scopeguard v1.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:06.0725903Z ^[[1m^[[92m    Checking^[[0m lock_api v0.4.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0813168Z ^[[1m^[[92m    Checking^[[0m crypto-common v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0823405Z ^[[1m^[[92m   Compiling^[[0m version_check v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0824102Z ^[[1m^[[92m    Checking^[[0m futures-core v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0824711Z ^[[1m^[[92m    Checking^[[0m once_cell v1.21.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0826313Z ^[[1m^[[92m    Checking^[[0m log v0.4.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0826751Z ^[[1m^[[92m    Checking^[[0m errno v0.3.14
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0827107Z ^[[1m^[[92m   Compiling^[[0m zmij v1.0.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0827532Z ^[[1m^[[92m    Checking^[[0m signal-hook-registry v1.4.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0827937Z ^[[1m^[[92m   Compiling^[[0m synstructure v0.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0828341Z ^[[1m^[[92m    Checking^[[0m parking_lot v0.12.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0828728Z ^[[1m^[[92m    Checking^[[0m mio v1.2.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0829081Z ^[[1m^[[92m    Checking^[[0m socket2 v0.6.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0829479Z ^[[1m^[[92m    Checking^[[0m futures-sink v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0829901Z ^[[1m^[[92m    Checking^[[0m block-buffer v0.12.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0830288Z ^[[1m^[[92m    Checking^[[0m bitflags v2.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:07.0830695Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.154
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1239114Z ^[[1m^[[92m    Checking^[[0m futures-channel v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1256248Z ^[[1m^[[92m   Compiling^[[0m include_dir_macros v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1256970Z ^[[1m^[[92m    Checking^[[0m foldhash v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1257576Z ^[[1m^[[92m    Checking^[[0m cmov v0.5.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1258069Z ^[[1m^[[92m   Compiling^[[0m vcpkg v0.2.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1258615Z ^[[1m^[[92m    Checking^[[0m include_dir v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1259108Z ^[[1m^[[92m    Checking^[[0m ctutils v0.4.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1259618Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.229
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1260200Z ^[[1m^[[92m   Compiling^[[0m zerofrom-derive v0.1.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:08.1260731Z ^[[1m^[[92m   Compiling^[[0m displaydoc v0.2.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1484390Z ^[[1m^[[92m   Compiling^[[0m yoke-derive v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1488242Z ^[[1m^[[92m   Compiling^[[0m tokio-macros v2.7.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1488858Z ^[[1m^[[92m    Checking^[[0m zerofrom v0.1.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1489665Z ^[[1m^[[92m   Compiling^[[0m zerovec-derive v0.11.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1490263Z ^[[1m^[[92m   Compiling^[[0m futures-macro v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1490732Z ^[[1m^[[92m    Checking^[[0m yoke v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:09.1491186Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.17.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1816873Z ^[[1m^[[92m    Checking^[[0m zerovec v0.11.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1817396Z ^[[1m^[[92m    Checking^[[0m futures-io v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1838059Z ^[[1m^[[92m    Checking^[[0m slab v0.4.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1840863Z ^[[1m^[[92m   Compiling^[[0m httparse v1.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1841392Z ^[[1m^[[92m    Checking^[[0m futures-task v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1841941Z ^[[1m^[[92m    Checking^[[0m equivalent v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1842413Z ^[[1m^[[92m    Checking^[[0m futures-util v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1842861Z ^[[1m^[[92m    Checking^[[0m tinystr v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1843285Z ^[[1m^[[92m    Checking^[[0m writeable v0.6.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1843705Z ^[[1m^[[92m    Checking^[[0m utf8_iter v1.0.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1844123Z ^[[1m^[[92m    Checking^[[0m litemap v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1844904Z ^[[1m^[[92m    Checking^[[0m cpufeatures v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1845648Z ^[[1m^[[92m    Checking^[[0m icu_locale_core v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1846134Z ^[[1m^[[92m    Checking^[[0m potential_utf v0.1.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1846706Z ^[[1m^[[92m    Checking^[[0m zerotrie v0.2.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1847137Z ^[[1m^[[92m    Checking^[[0m bytes v1.12.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:10.1847563Z ^[[1m^[[92m   Compiling^[[0m cmake v0.1.58
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2157041Z ^[[1m^[[92m    Checking^[[0m tokio v1.54.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2186465Z ^[[1m^[[92m    Checking^[[0m http v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2208683Z ^[[1m^[[92m    Checking^[[0m aho-corasick v1.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2216149Z ^[[1m^[[92m    Checking^[[0m percent-encoding v2.3.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2246109Z ^[[1m^[[92m   Compiling^[[0m icu_normalizer_data v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2276052Z ^[[1m^[[92m   Compiling^[[0m dunce v1.0.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2292680Z ^[[1m^[[92m    Checking^[[0m regex-syntax v0.8.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2293306Z ^[[1m^[[92m   Compiling^[[0m icu_properties_data v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2293907Z ^[[1m^[[92m   Compiling^[[0m fs_extra v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:11.2294376Z ^[[1m^[[92m   Compiling^[[0m aws-lc-sys v0.45.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2357820Z ^[[1m^[[92m    Checking^[[0m icu_provider v2.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2358696Z ^[[1m^[[92m    Checking^[[0m icu_collections v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2359311Z ^[[1m^[[92m    Checking^[[0m indexmap v2.14.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2359805Z ^[[1m^[[92m    Checking^[[0m regex-automata v0.4.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2360324Z ^[[1m^[[92m   Compiling^[[0m crossbeam-utils v0.8.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2360738Z ^[[1m^[[92m    Checking^[[0m http-body v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:12.2361346Z ^[[1m^[[92m   Compiling^[[0m openssl-sys v0.9.117
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2563693Z ^[[1m^[[92m    Checking^[[0m tracing-core v0.1.36
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2564086Z ^[[1m^[[92m   Compiling^[[0m generic-array v0.14.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2564475Z ^[[1m^[[92m    Checking^[[0m const-oid v0.10.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2564857Z ^[[1m^[[92m    Checking^[[0m atomic-waker v1.1.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2565506Z ^[[1m^[[92m   Compiling^[[0m autocfg v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2565929Z ^[[1m^[[92m   Compiling^[[0m num-traits v0.2.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:13.2566292Z ^[[1m^[[92m    Checking^[[0m digest v0.11.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2719893Z ^[[1m^[[92m    Checking^[[0m icu_properties v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2731651Z ^[[1m^[[92m    Checking^[[0m icu_normalizer v2.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2732537Z ^[[1m^[[92m   Compiling^[[0m tracing-attributes v0.1.31
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2733094Z ^[[1m^[[92m   Compiling^[[0m synstructure v0.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2733605Z ^[[1m^[[92m    Checking^[[0m block-padding v0.4.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2734162Z ^[[1m^[[92m   Compiling^[[0m zerocopy v0.8.59
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2734667Z ^[[1m^[[92m   Compiling^[[0m crossbeam-epoch v0.9.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2735481Z ^[[1m^[[92m   Compiling^[[0m thiserror v2.0.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:14.2735987Z ^[[1m^[[92m   Compiling^[[0m getrandom v0.3.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3035292Z ^[[1m^[[92m    Checking^[[0m tower-service v0.3.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3043969Z ^[[1m^[[92m    Checking^[[0m try-lock v0.2.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3044839Z ^[[1m^[[92m    Checking^[[0m either v1.18.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3045718Z ^[[1m^[[92m   Compiling^[[0m aws-lc-rs v1.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3046224Z ^[[1m^[[92m    Checking^[[0m zeroize v1.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3046902Z ^[[1m^[[92m    Checking^[[0m want v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3047412Z ^[[1m^[[92m    Checking^[[0m tracing v0.1.44
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3047930Z ^[[1m^[[92m    Checking^[[0m inout v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3048435Z ^[[1m^[[92m   Compiling^[[0m yoke-derive v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3048968Z ^[[1m^[[92m    Checking^[[0m idna_adapter v1.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3049446Z ^[[1m^[[92m    Checking^[[0m regex v1.13.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:15.3049978Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v2.0.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3227093Z ^[[1m^[[92m   Compiling^[[0m num-conv v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3240404Z ^[[1m^[[92m   Compiling^[[0m crossbeam-deque v0.8.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3266462Z ^[[1m^[[92m    Checking^[[0m base64 v0.23.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3288952Z ^[[1m^[[92m   Compiling^[[0m time-core v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3326942Z ^[[1m^[[92m   Compiling^[[0m thiserror v1.0.69
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:16.3328231Z ^[[1m^[[92m   Compiling^[[0m time-macros v0.2.32
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:17.3445643Z ^[[1m^[[92m    Checking^[[0m yoke v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:17.3466779Z ^[[1m^[[92m    Checking^[[0m idna v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:17.3496154Z ^[[1m^[[92m    Checking^[[0m hyper v1.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:17.3496786Z ^[[1m^[[92m    Checking^[[0m rustls-pki-types v1.15.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:17.3497311Z ^[[1m^[[92m    Checking^[[0m form_urlencoded v1.2.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3666228Z ^[[1m^[[92m   Compiling^[[0m zerovec-derive v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3667096Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v1.0.69
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3667910Z ^[[1m^[[92m    Checking^[[0m utf8parse v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3668450Z ^[[1m^[[92m    Checking^[[0m powerfmt v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3668979Z ^[[1m^[[92m    Checking^[[0m openssl-probe v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3697145Z ^[[1m^[[92m   Compiling^[[0m heck v0.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3700511Z ^[[1m^[[92m    Checking^[[0m deranged v0.5.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3701144Z ^[[1m^[[92m   Compiling^[[0m openssl v0.10.81
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:18.3701532Z ^[[1m^[[92m   Compiling^[[0m libm v0.2.16
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.3976053Z ^[[1m^[[92m    Checking^[[0m simd-adler32 v0.3.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.3988689Z ^[[1m^[[92m    Checking^[[0m foreign-types-shared v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.3989501Z ^[[1m^[[92m    Checking^[[0m ipnet v2.12.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4006827Z ^[[1m^[[92m   Compiling^[[0m rayon-core v1.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4011370Z ^[[1m^[[92m    Checking^[[0m hyper-util v0.1.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4011957Z ^[[1m^[[92m    Checking^[[0m time v0.3.55
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4012462Z ^[[1m^[[92m    Checking^[[0m ppv-lite86 v0.2.21
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4013016Z ^[[1m^[[92m    Checking^[[0m foreign-types v0.3.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4013566Z ^[[1m^[[92m    Checking^[[0m anstyle-parse v1.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4014101Z ^[[1m^[[92m    Checking^[[0m zerovec v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:19.4014584Z ^[[1m^[[92m    Checking^[[0m url v2.5.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4156947Z ^[[1m^[[92m    Checking^[[0m rand_core v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4165882Z ^[[1m^[[92m   Compiling^[[0m tree-sitter v0.27.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4166764Z ^[[1m^[[92m    Checking^[[0m crypto-common v0.1.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4167328Z ^[[1m^[[92m    Checking^[[0m block-buffer v0.10.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4167947Z ^[[1m^[[92m    Checking^[[0m cipher v0.5.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4168436Z ^[[1m^[[92m   Compiling^[[0m openssl-macros v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4168944Z ^[[1m^[[92m    Checking^[[0m tinystr v0.7.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4169403Z ^[[1m^[[92m   Compiling^[[0m rustls v0.23.46
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4169853Z ^[[1m^[[92m   Compiling^[[0m crc32fast v1.5.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4170327Z ^[[1m^[[92m    Checking^[[0m writeable v0.5.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4170837Z ^[[1m^[[92m    Checking^[[0m data-encoding v2.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4171328Z ^[[1m^[[92m    Checking^[[0m litemap v0.7.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4171817Z ^[[1m^[[92m   Compiling^[[0m cfg_aliases v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4172295Z ^[[1m^[[92m   Compiling^[[0m native-tls v0.2.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4172782Z ^[[1m^[[92m   Compiling^[[0m icu_segmenter_data v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4173326Z ^[[1m^[[92m    Checking^[[0m is_terminal_polyfill v1.70.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4173811Z ^[[1m^[[92m    Checking^[[0m untrusted v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4174275Z ^[[1m^[[92m    Checking^[[0m anstyle v1.0.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4174729Z ^[[1m^[[92m    Checking^[[0m anstyle-query v1.1.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4176427Z ^[[1m^[[92m    Checking^[[0m adler2 v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4176916Z ^[[1m^[[92m    Checking^[[0m colorchoice v1.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4177355Z ^[[1m^[[92m   Compiling^[[0m fst v0.4.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4177793Z ^[[1m^[[92m    Checking^[[0m anstream v1.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4178227Z ^[[1m^[[92m    Checking^[[0m icu_locid v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:20.4178695Z ^[[1m^[[92m   Compiling^[[0m nix v0.28.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:21.4433967Z ^[[1m^[[92m    Checking^[[0m digest v0.10.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:21.4458698Z ^[[1m^[[92m    Checking^[[0m rand_chacha v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:21.4486280Z ^[[1m^[[92m    Checking^[[0m http-body-util v0.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4648158Z ^[[1m^[[92m   Compiling^[[0m icu_provider_macros v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4656365Z ^[[1m^[[92m    Checking^[[0m sync_wrapper v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4658390Z ^[[1m^[[92m   Compiling^[[0m cookie v0.16.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4659048Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-matlab v1.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4659624Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-md-025 v0.5.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4660116Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-ocaml v0.26.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4660663Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-php v0.24.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4661165Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-ruby v0.23.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4661690Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-scala v0.26.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4662454Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-swift v0.7.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4662984Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-yaml v0.7.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4663509Z ^[[1m^[[92m   Compiling^[[0m ts-parser-perl v2.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4664032Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-bash v0.25.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4664581Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-c-sharp v0.23.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4665497Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-elixir v0.3.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4666088Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-elm v5.9.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4666639Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-haskell v0.24.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4667223Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-kotlin-ng v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4667787Z ^[[1m^[[92m    Checking^[[0m tower-layer v0.3.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:22.4668279Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.14.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4769448Z ^[[1m^[[92m   Compiling^[[0m anyhow v1.0.104
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4770388Z ^[[1m^[[92m    Checking^[[0m cpufeatures v0.2.17
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4770999Z ^[[1m^[[92m    Checking^[[0m subtle v2.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4771487Z ^[[1m^[[92m   Compiling^[[0m cfg_aliases v0.2.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4772001Z ^[[1m^[[92m    Checking^[[0m cpubits v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4772469Z ^[[1m^[[92m    Checking^[[0m clap_lex v1.1.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4772913Z ^[[1m^[[92m    Checking^[[0m fnv v1.0.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4773353Z ^[[1m^[[92m    Checking^[[0m strsim v0.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4773886Z ^[[1m^[[92m    Checking^[[0m allocator-api2 v0.2.22
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4774400Z ^[[1m^[[92m    Checking^[[0m foldhash v0.1.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4774878Z ^[[1m^[[92m    Checking^[[0m clap_builder v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4775653Z ^[[1m^[[92m    Checking^[[0m hashbrown v0.15.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4776144Z ^[[1m^[[92m    Checking^[[0m dashmap v6.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4776619Z ^[[1m^[[92m   Compiling^[[0m nix v0.32.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:23.4777010Z ^[[1m^[[92m    Checking^[[0m sha1 v0.10.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:24.4951883Z ^[[1m^[[92m    Checking^[[0m tower v0.5.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:42.8046722Z ^[[1m^[[92m    Checking^[[0m icu_provider v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:42.8065616Z ^[[1m^[[92m    Checking^[[0m core_maths v0.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:42.8067709Z ^[[1m^[[92m    Checking^[[0m rand v0.9.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:42.8068177Z ^[[1m^[[92m    Checking^[[0m rayon v1.12.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:43.8329485Z ^[[1m^[[92m    Checking^[[0m miniz_oxide v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:43.8330002Z ^[[1m^[[92m    Checking^[[0m icu_collections v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:44.8706380Z ^[[1m^[[92m   Compiling^[[0m clap_derive v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:44.8706760Z ^[[1m^[[92m   Compiling^[[0m strum_macros v0.27.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8876617Z ^[[1m^[[92m    Checking^[[0m counter v0.7.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8887276Z ^[[1m^[[92m    Checking^[[0m itertools v0.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8888006Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_types v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8888554Z ^[[1m^[[92m    Checking^[[0m chacha20 v0.10.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8889085Z ^[[1m^[[92m   Compiling^[[0m libsqlite3-sys v0.39.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8889670Z ^[[1m^[[92m    Checking^[[0m universal-hash v0.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8890303Z ^[[1m^[[92m    Checking^[[0m lingua-urdu-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8890944Z ^[[1m^[[92m    Checking^[[0m lingua-spanish-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8891581Z ^[[1m^[[92m    Checking^[[0m lingua-russian-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8892252Z ^[[1m^[[92m    Checking^[[0m lingua-portuguese-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8892888Z ^[[1m^[[92m    Checking^[[0m lingua-hindi-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8893801Z ^[[1m^[[92m    Checking^[[0m lingua-french-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8894416Z ^[[1m^[[92m    Checking^[[0m lingua-english-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8895248Z ^[[1m^[[92m    Checking^[[0m lingua-chinese-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8895916Z ^[[1m^[[92m    Checking^[[0m lingua-bengali-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8896512Z ^[[1m^[[92m    Checking^[[0m lingua-arabic-language-model v1.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8897061Z ^[[1m^[[92m   Compiling^[[0m cookie v0.18.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8897616Z ^[[1m^[[92m   Compiling^[[0m tree-sitter-javascript v0.25.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:45.8898307Z ^[[1m^[[92m    Checking^[[0m nom v8.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9316564Z ^[[1m^[[92m    Checking^[[0m base64 v0.22.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9317186Z ^[[1m^[[92m   Compiling^[[0m meta-language v1.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9337714Z ^[[1m^[[92m    Checking^[[0m strum v0.27.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9366147Z ^[[1m^[[92m    Checking^[[0m arrayvec v0.7.8
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9382883Z ^[[1m^[[92m    Checking^[[0m utf-8 v0.7.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9386616Z ^[[1m^[[92m    Checking^[[0m maplit v1.0.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9387146Z ^[[1m^[[92m    Checking^[[0m tinyvec v1.13.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9387721Z ^[[1m^[[92m    Checking^[[0m streaming-iterator v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9388290Z ^[[1m^[[92m    Checking^[[0m fastrand v2.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:46.9388751Z ^[[1m^[[92m    Checking^[[0m lingua v1.8.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:47.9691445Z ^[[1m^[[92m    Checking^[[0m unicode-normalization v0.1.26
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:47.9691943Z ^[[1m^[[92m    Checking^[[0m tungstenite v0.28.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:47.9692348Z ^[[1m^[[92m    Checking^[[0m links-notation v0.22.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:47.9692806Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_pdl v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:47.9693203Z ^[[1m^[[92m    Checking^[[0m vte v0.15.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:49.0067020Z ^[[1m^[[92m    Checking^[[0m polyval v0.7.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:49.0067874Z ^[[1m^[[92m    Checking^[[0m rand v0.10.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:49.0068414Z ^[[1m^[[92m    Checking^[[0m clap v4.6.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:49.0068923Z ^[[1m^[[92m    Checking^[[0m icu_segmenter v1.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:49.0069457Z ^[[1m^[[92m    Checking^[[0m flate2 v1.1.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0506834Z ^[[1m^[[92m    Checking^[[0m tokio-native-tls v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0536462Z ^[[1m^[[92m    Checking^[[0m tower-http v0.6.11
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0566037Z ^[[1m^[[92m    Checking^[[0m whatlang v0.18.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0566600Z ^[[1m^[[92m    Checking^[[0m http v0.2.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0606161Z ^[[1m^[[92m    Checking^[[0m miniz_oxide v0.8.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0616511Z ^[[1m^[[92m    Checking^[[0m filedescriptor v0.8.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0626004Z ^[[1m^[[92m    Checking^[[0m fdeflate v0.3.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0626691Z ^[[1m^[[92m    Checking^[[0m rustls-native-certs v0.8.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:50.0627345Z ^[[1m^[[92m    Checking^[[0m sha1 v0.11.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.0906777Z ^[[1m^[[92m    Checking^[[0m sha2 v0.11.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.0956439Z ^[[1m^[[92m    Checking^[[0m futures-executor v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.0966469Z ^[[1m^[[92m    Checking^[[0m which v8.0.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1016246Z ^[[1m^[[92m    Checking^[[0m serial2 v0.2.38
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1025950Z ^[[1m^[[92m    Checking^[[0m color_quant v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1026441Z ^[[1m^[[92m    Checking^[[0m byteorder-lite v0.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1026812Z ^[[1m^[[92m    Checking^[[0m zune-core v0.5.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1027190Z ^[[1m^[[92m    Checking^[[0m downcast-rs v1.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1027584Z ^[[1m^[[92m    Checking^[[0m unicode-segmentation v1.13.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1028055Z ^[[1m^[[92m    Checking^[[0m lazy_static v1.5.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1028398Z ^[[1m^[[92m    Checking^[[0m shell-words v1.1.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1028772Z ^[[1m^[[92m    Checking^[[0m pxfm v0.1.30
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1029162Z ^[[1m^[[92m    Checking^[[0m unicode-bidi v0.3.18
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:51.1029516Z ^[[1m^[[92m    Checking^[[0m weezl v0.1.12
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1114404Z ^[[1m^[[92m    Checking^[[0m option-ext v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1125730Z ^[[1m^[[92m    Checking^[[0m jiff-core v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1126642Z ^[[1m^[[92m    Checking^[[0m unicode-width v0.2.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1127367Z ^[[1m^[[92m    Checking^[[0m quick-error v2.0.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1128237Z ^[[1m^[[92m    Checking^[[0m image-webp v0.2.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:52.1128737Z ^[[1m^[[92m    Checking^[[0m moxcms v0.8.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:53.1337857Z ^[[1m^[[92m    Checking^[[0m vt100 v0.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:53.1346325Z ^[[1m^[[92m    Checking^[[0m jiff v1.1.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:54.1587214Z ^[[1m^[[92m    Checking^[[0m dirs-sys v0.5.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:54.1588316Z ^[[1m^[[92m    Checking^[[0m gif v0.14.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:54.1616209Z ^[[1m^[[92m    Checking^[[0m portable-pty v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.1876790Z ^[[1m^[[92m    Checking^[[0m sharded-slab v0.1.7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.1906754Z ^[[1m^[[92m    Checking^[[0m zune-jpeg v0.5.15
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.1926227Z ^[[1m^[[92m    Checking^[[0m futures v0.3.34
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.1955941Z ^[[1m^[[92m    Checking^[[0m tungstenite v0.30.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.1995828Z ^[[1m^[[92m    Checking^[[0m png v0.18.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:55.2025890Z ^[[1m^[[92m    Checking^[[0m webdriver v0.53.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:56.2236403Z ^[[1m^[[92m    Checking^[[0m reqwest v0.13.5
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:56.2240365Z ^[[1m^[[92m    Checking^[[0m hyper-tls v0.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:56.2241048Z ^[[1m^[[92m    Checking^[[0m ghash v0.6.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:56.2241710Z ^[[1m^[[92m    Checking^[[0m chromiumoxide_cdp v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2487247Z ^[[1m^[[92m    Checking^[[0m async-tungstenite v0.32.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2488082Z ^[[1m^[[92m    Checking^[[0m aes v0.9.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2488591Z ^[[1m^[[92m    Checking^[[0m ctr v0.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2489075Z ^[[1m^[[92m    Checking^[[0m aead v0.6.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2489531Z ^[[1m^[[92m    Checking^[[0m matchers v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2490055Z ^[[1m^[[92m    Checking^[[0m hmac v0.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2490518Z ^[[1m^[[92m    Checking^[[0m tracing-log v0.2.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2490947Z ^[[1m^[[92m    Checking^[[0m hashlink v0.12.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:57.2491395Z ^[[1m^[[92m   Compiling^[[0m async-trait v0.1.92
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2667272Z ^[[1m^[[92m    Checking^[[0m quick-xml v0.42.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2686505Z ^[[1m^[[92m    Checking^[[0m csv-core v0.1.13
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2706283Z ^[[1m^[[92m    Checking^[[0m thread_local v1.1.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2736001Z ^[[1m^[[92m    Checking^[[0m futures-timer v3.0.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2766007Z ^[[1m^[[92m    Checking^[[0m nu-ansi-term v0.50.3
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:58.2766886Z ^[[1m^[[92m    Checking^[[0m mime v0.3.17
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2834144Z ^[[1m^[[92m    Checking^[[0m glob v0.3.4
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2846775Z ^[[1m^[[92m    Checking^[[0m bytemuck v1.25.2
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2876544Z ^[[1m^[[92m    Checking^[[0m font8x8 v0.3.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2886710Z ^[[1m^[[92m    Checking^[[0m fallible-iterator v0.3.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2887591Z ^[[1m^[[92m    Checking^[[0m fallible-streaming-iterator v0.1.9
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2888205Z ^[[1m^[[92m    Checking^[[0m ryu v1.0.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2888687Z ^[[1m^[[92m    Checking^[[0m csv v1.4.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:47:59.2889165Z ^[[1m^[[92m    Checking^[[0m rusqlite v0.41.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:00.3021088Z ^[[1m^[[92m    Checking^[[0m image v0.25.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:00.3032267Z ^[[1m^[[92m    Checking^[[0m tracing-subscriber v0.3.23
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3178003Z ^[[1m^[[92m    Checking^[[0m plist v1.10.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3187931Z ^[[1m^[[92m    Checking^[[0m pbkdf2 v0.13.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3188635Z ^[[1m^[[92m    Checking^[[0m aes-gcm v0.11.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3189104Z ^[[1m^[[92m    Checking^[[0m async-tungstenite v0.35.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3189562Z ^[[1m^[[92m    Checking^[[0m dirs v7.0.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3189982Z ^[[1m^[[92m    Checking^[[0m cbc v0.2.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3190352Z ^[[1m^[[92m    Checking^[[0m des v0.9.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:01.3190774Z ^[[1m^[[92m    Checking^[[0m tokio-util v0.7.19
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:06.4118454Z ^[[1m^[[92m    Checking^[[0m rustls-webpki v0.103.16
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:08.4440541Z ^[[1m^[[92m    Checking^[[0m tokio-rustls v0.26.6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:08.4451082Z ^[[1m^[[92m    Checking^[[0m hyper-rustls v0.27.10
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:08.4451750Z ^[[1m^[[92m    Checking^[[0m fantoccini v0.22.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:13.5193022Z ^[[1m^[[92m    Checking^[[0m command-stream v1.14.0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:21.6160117Z ^[[1m^[[92m    Checking^[[0m chromiumoxide v0.9.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:22.6291012Z ^[[1m^[[92m Documenting^[[0m browser-commander v0.22.1 (/home/runner/work/browser-commander/browser-commander/rust)
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:28.7024855Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1m 36s
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:28.7026024Z ^[[1m^[[92m   Generated^[[0m /home/runner/work/browser-commander/browser-commander/rust/target/doc/browser_commander/index.html
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7091913Z Rust API docs finished in 98s of its 480s budget (exit 0).
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7129583Z ##[group]Run mkdir -p public/javascript public/rust
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7129929Z ^[[36;1mmkdir -p public/javascript public/rust^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7130171Z ^[[36;1mcp -R js/docs-api/. public/javascript/^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7130403Z ^[[36;1mcp -R rust/target/doc/. public/rust/^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7130629Z ^[[36;1mcat > public/index.html <<'HTML'^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7130834Z ^[[36;1m<!doctype html>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7131003Z ^[[36;1m<html lang="en">^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7131180Z ^[[36;1m  <head>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7131341Z ^[[36;1m    <meta charset="utf-8">^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7131622Z ^[[36;1m    <meta name="viewport" content="width=device-width, initial-scale=1">^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7131943Z ^[[36;1m    <title>Browser Commander Documentation</title>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7132167Z ^[[36;1m    <style>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7132426Z ^[[36;1m      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7132769Z ^[[36;1m      main { max-width: 720px; }^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7132967Z ^[[36;1m      a { color: #075985; }^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7133145Z ^[[36;1m    </style>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7133297Z ^[[36;1m  </head>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7133448Z ^[[36;1m  <body>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7133591Z ^[[36;1m    <main>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7133771Z ^[[36;1m      <h1>Browser Commander Documentation</h1>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7134102Z ^[[36;1m      <p>Generated API documentation for the JavaScript and Rust implementations.</p>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7134411Z ^[[36;1m      <ul>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7134655Z ^[[36;1m        <li><a href="./javascript/">JavaScript API docs</a></li>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7134963Z ^[[36;1m        <li><a href="./rust/browser_commander/">Rust API docs</a></li>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7135409Z ^[[36;1m      </ul>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7135565Z ^[[36;1m    </main>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7135716Z ^[[36;1m  </body>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7135865Z ^[[36;1m</html>^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7136015Z ^[[36;1mHTML^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7162923Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7163131Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7163288Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7163467Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7163675Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7163854Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7164038Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7164199Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.7164368Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8102438Z ##[group]Run actions/upload-artifact@v7
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8102650Z with:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8102806Z   name: browser-commander-docs
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8102985Z   path: public
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103144Z   if-no-files-found: warn
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103318Z   compression-level: 6
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103480Z   overwrite: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103641Z   include-hidden-files: false
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103814Z   archive: true
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8103954Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104095Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104262Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104462Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104640Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104820Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8104979Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:29.8105352Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:30.3258632Z With the provided path, there will be 3578 files uploaded
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:30.3262466Z Artifact name is valid!
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:30.3263064Z Root directory input is valid!
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:30.7561986Z Uploading artifact: browser-commander-docs.zip
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:30.7589199Z Beginning upload of artifact content to blob storage
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:33.1135599Z Uploaded bytes 8388608
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:34.1104002Z Uploaded bytes 16777216
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:34.3006860Z Uploaded bytes 17857584
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:34.3892025Z Finished uploading artifact content to blob storage!
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:34.3892950Z SHA256 digest of uploaded artifact is 95c03b93aedf14eec6f07f9e8f2a9ee27962f7375c541b0dbc4f174735cc8233
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:34.3896186Z Finalizing artifact upload
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0393856Z Artifact browser-commander-docs successfully finalized. Artifact ID 15684030251
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0394664Z Artifact browser-commander-docs has been successfully uploaded! Final size is 17857584 bytes. Artifact ID is 15684030251
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0398912Z Artifact download URL: https://github.com/link-foundation/browser-commander/actions/runs/47029756044/artifacts/15684030251
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0672717Z ##[group]Run echo "::notice title=GitHub Pages not deployed::DEPLOY_GITHUB_PAGES is not 'true', so the built docs were not published. Set the repository variable after Pages is configured."
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0673585Z ^[[36;1mecho "::notice title=GitHub Pages not deployed::DEPLOY_GITHUB_PAGES is not 'true', so the built docs were not published. Set the repository variable after Pages is configured."^[[0m
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0701653Z shell: /usr/bin/bash -e {0}
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0701858Z env:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702012Z   GIT_CONFIG_COUNT: 1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702205Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702413Z   GIT_CONFIG_VALUE_0: main
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702598Z   CARGO_HOME: /home/runner/.cargo
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702787Z   CARGO_INCREMENTAL: 0
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0702964Z   CARGO_TERM_COLOR: always
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0703137Z ##[endgroup]
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0758814Z ##[notice]DEPLOY_GITHUB_PAGES is not 'true', so the built docs were not published. Set the repository variable after Pages is configured.
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.0896839Z Post job cleanup.
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.1901651Z Post job cleanup.
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2598450Z [command]/usr/bin/git version
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2628431Z git version 2.56.1
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2655905Z Temporarily overriding HOME='/home/runner/work/_temp/a3df79e8-6465-405a-ad76-6420b0f3e5cd' before making global git config changes
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2656846Z Adding repository directory to the temporary git global config as a safe directory
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2660047Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2684884Z Removing SSH command configuration
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2689810Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2714149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2876912Z Removing HTTP extra header
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2877860Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.2902701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.3078576Z Removing includeIf entries pointing to credentials config files
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.3092212Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.3119581Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build Combined Docs	UNKNOWN STEP	2026-12-03T03:48:35.3470664Z Cleaning up orphan processes
+Pipeline Status	UNKNOWN STEP	﻿2026-12-03T03:51:10.8469901Z Current runner version: '2.338.2'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8494159Z ##[group]Runner Image Provisioner
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8495263Z Hosted Compute Agent
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8495836Z Version: 20261111.635
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8496532Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8497676Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8498503Z Worker ID: {eb4076fc-0b24-49cf-a6ff-d39c5cf3e6e3}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8499248Z Region: southcentralus
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8499816Z Cloud: Azure
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8500389Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8501876Z ##[group]Operating System
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8502521Z Ubuntu
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8503089Z 24.04.5
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8503610Z LTS
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8504155Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8504721Z ##[group]Runner Image
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8505388Z Image: ubuntu-24.04
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8505977Z Version: 20261129.29.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8507610Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8509313Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8510448Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8511648Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8514193Z Contents: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8514812Z Metadata: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8515523Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8517848Z Secret source: Actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8518815Z Cache mode: write
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8519542Z Prepare workflow directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8904333Z Prepare all required actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:10.8973304Z Getting action download info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.3113129Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.4486016Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.6589428Z Complete job name: Pipeline Status
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7401305Z ##[group]Run actions/checkout@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7402334Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7403046Z   persist-credentials: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7403882Z   repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7409816Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7410482Z   ssh-strict: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7411431Z   ssh-user: git
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7412113Z   clean: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7412722Z   sparse-checkout-cone-mode: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7413477Z   fetch-depth: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7414108Z   fetch-tags: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7414704Z   show-progress: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7415356Z   lfs: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7415915Z   submodules: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7416526Z   set-safe-directory: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7417401Z   allow-unsafe-pr-checkout: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7418352Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7418931Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7419579Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7420473Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:11.7421137Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0485011Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0487975Z ##[group]Getting Git version info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0489486Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0491592Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0596820Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0627781Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0636599Z Temporarily overriding HOME='/home/runner/work/_temp/dedb7846-64ce-40ab-a1da-4789fa49f190' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0639507Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0642668Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0694373Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0700875Z ##[group]Determining repository object format
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0703175Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0704561Z ##[group]Initializing the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.0708470Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1033507Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1040874Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1120080Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1121613Z ##[group]Disabling automatic garbage collection
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1123353Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1161359Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1162535Z ##[group]Setting up auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1163719Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1169486Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1211538Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1596575Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1603825Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1638108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1825037Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1831495Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.1866096Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2077962Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2128968Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2164149Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2205191Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2242815Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2273421Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2274814Z ##[group]Fetching the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:12.2280692Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0669044Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0671665Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0680238Z [command]/usr/bin/git branch --list --remote origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0718372Z   origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0726657Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0752536Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0757643Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0759833Z ##[group]Determining the checkout info
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0762263Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0763868Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0825225Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0858225Z ##[group]Checking out the ref
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.0861102Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3409193Z Reset branch 'main'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3415085Z branch 'main' set up to track 'origin/main'.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3432687Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3485282Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3513752Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3525549Z ##[group]Removing auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3526158Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3531660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3570336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3783448Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3789775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.3825970Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4039201Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4049256Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4071240Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4079305Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4080426Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4081210Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4083655Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4108884Z /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4121321Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4160657Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4194454Z /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4213971Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4261826Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4293402Z /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4300415Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4336563Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4360446Z /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4368535Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4406039Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4623094Z Removing credentials config '/home/runner/work/_temp/git-credentials-223da397-327e-4501-a707-bff542d68e2a.config'
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4635383Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4899552Z ##[group]Run actions/setup-node@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4899963Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4900283Z   node-version: 24.x
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4900637Z   check-latest: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4903615Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4904034Z   package-manager-cache: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4904413Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4904738Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4905195Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4905618Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.4905935Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.6371712Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:20.6375309Z ##[group]Environment details
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.0900586Z node: v24.22.3
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.0901210Z npm: 11.19.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.0901543Z yarn: 1.22.22
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.0902173Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1057806Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1058461Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1102789Z shell: /usr/bin/bash -e {0}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1103249Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1103589Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1103940Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1104354Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1104921Z   NEEDS_JSON: {
+Pipeline Status	UNKNOWN STEP	  "build-docs": {
+Pipeline Status	UNKNOWN STEP	    "result": "success",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  },
+Pipeline Status	UNKNOWN STEP	  "deploy-docs": {
+Pipeline Status	UNKNOWN STEP	    "result": "skipped",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  }
+Pipeline Status	UNKNOWN STEP	}
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1105585Z   RUN_SHA: f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1105996Z   BRANCH_NAME: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.1106311Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.2075442Z Failed jobs:    <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.2076095Z Cancelled jobs: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.2076555Z Unexpected job results: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.2077449Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.2189634Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.3630659Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4577885Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4618630Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4657934Z Temporarily overriding HOME='/home/runner/work/_temp/7af5ca35-6dbd-493e-a98d-57430964974b' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4659745Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4663734Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4699408Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4705678Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4740465Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4977761Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.4986374Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.5356638Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.5360358Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.5361582Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.5418614Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T03:51:21.5875011Z Cleaning up orphan processes

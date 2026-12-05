@@ -1,0 +1,839 @@
+﻿2026-12-05T00:58:41.5018743Z Current runner version: '2.338.2'
+2026-12-05T00:58:41.5043817Z ##[group]Runner Image Provisioner
+2026-12-05T00:58:41.5044804Z Hosted Compute Agent
+2026-12-05T00:58:41.5045423Z Version: 20261111.635
+2026-12-05T00:58:41.5046021Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T00:58:41.5046783Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T00:58:41.5047440Z Worker ID: {1e35bc5b-0de0-43b6-9258-ec207c8deaec}
+2026-12-05T00:58:41.5048157Z Region: southcentralus
+2026-12-05T00:58:41.5048720Z Cloud: Azure
+2026-12-05T00:58:41.5049235Z ##[endgroup]
+2026-12-05T00:58:41.5050655Z ##[group]Operating System
+2026-12-05T00:58:41.5051256Z Ubuntu
+2026-12-05T00:58:41.5051772Z 24.04.5
+2026-12-05T00:58:41.5052345Z LTS
+2026-12-05T00:58:41.5052909Z ##[endgroup]
+2026-12-05T00:58:41.5053826Z ##[group]Runner Image
+2026-12-05T00:58:41.5054408Z Image: ubuntu-24.04
+2026-12-05T00:58:41.5054979Z Version: 20261129.29.1
+2026-12-05T00:58:41.5056358Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T00:58:41.5057894Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T00:58:41.5058860Z ##[endgroup]
+2026-12-05T00:58:41.5060069Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T00:58:41.5062562Z Contents: read
+2026-12-05T00:58:41.5063327Z Metadata: read
+2026-12-05T00:58:41.5064077Z ##[endgroup]
+2026-12-05T00:58:41.5066252Z Secret source: Actions
+2026-12-05T00:58:41.5067199Z Cache mode: write
+2026-12-05T00:58:41.5068192Z Prepare workflow directory
+2026-12-05T00:58:41.5452808Z Prepare all required actions
+2026-12-05T00:58:41.5523307Z Getting action download info
+2026-12-05T00:58:41.8486079Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-05T00:58:41.9893781Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-05T00:58:42.5176085Z Download action repository 'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8' (SHA:683b588c487a69d01f6c6ddf40f036ff682cc2c8)
+2026-12-05T00:58:42.7062365Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-05T00:58:43.0579728Z Complete job name: Rust persistent profile session cookies (real Chrome, Firefox)
+2026-12-05T00:58:43.1766541Z ##[group]Run actions/checkout@v7
+2026-12-05T00:58:43.1767977Z with:
+2026-12-05T00:58:43.1768980Z   persist-credentials: false
+2026-12-05T00:58:43.1770234Z   repository: link-foundation/browser-commander
+2026-12-05T00:58:43.1779502Z   token: ***
+2026-12-05T00:58:43.1780534Z   ssh-strict: true
+2026-12-05T00:58:43.1781551Z   ssh-user: git
+2026-12-05T00:58:43.1782596Z   clean: true
+2026-12-05T00:58:43.1783799Z   sparse-checkout-cone-mode: true
+2026-12-05T00:58:43.1785020Z   fetch-depth: 1
+2026-12-05T00:58:43.1786049Z   fetch-tags: false
+2026-12-05T00:58:43.1787083Z   show-progress: true
+2026-12-05T00:58:43.1788101Z   lfs: false
+2026-12-05T00:58:43.1789094Z   submodules: false
+2026-12-05T00:58:43.1790199Z   set-safe-directory: true
+2026-12-05T00:58:43.1791358Z   allow-unsafe-pr-checkout: false
+2026-12-05T00:58:43.1792759Z env:
+2026-12-05T00:58:43.1793835Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:58:43.1794983Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:58:43.1796351Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:58:43.1797533Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:58:43.1798707Z ##[endgroup]
+2026-12-05T00:58:43.4907147Z Syncing repository: link-foundation/browser-commander
+2026-12-05T00:58:43.4910052Z ##[group]Getting Git version info
+2026-12-05T00:58:43.4911663Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T00:58:43.4915011Z [command]/usr/bin/git version
+2026-12-05T00:58:43.4996260Z git version 2.56.1
+2026-12-05T00:58:43.5016328Z ##[endgroup]
+2026-12-05T00:58:43.5029913Z Temporarily overriding HOME='/home/runner/work/_temp/dfd0ecdd-533a-4042-8c08-2737f2f4717f' before making global git config changes
+2026-12-05T00:58:43.5036679Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T00:58:43.5040622Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T00:58:43.5082308Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T00:58:43.5089324Z ##[group]Determining repository object format
+2026-12-05T00:58:43.5091986Z ##[endgroup]
+2026-12-05T00:58:43.5094509Z ##[group]Initializing the repository
+2026-12-05T00:58:43.5096912Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+2026-12-05T00:58:43.5198172Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+2026-12-05T00:58:43.5235284Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+2026-12-05T00:58:43.5287979Z ##[endgroup]
+2026-12-05T00:58:43.5290477Z ##[group]Disabling automatic garbage collection
+2026-12-05T00:58:43.5292794Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T00:58:43.5347596Z ##[endgroup]
+2026-12-05T00:58:43.5350002Z ##[group]Setting up auth
+2026-12-05T00:58:43.5352473Z Removing SSH command configuration
+2026-12-05T00:58:43.5355435Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T00:58:43.5434572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T00:58:43.5872830Z Removing HTTP extra header
+2026-12-05T00:58:43.5880503Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T00:58:43.5968282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T00:58:43.6182221Z Removing includeIf entries pointing to credentials config files
+2026-12-05T00:58:43.6184583Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T00:58:43.6217271Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T00:58:43.6419260Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T00:58:43.6457916Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:43.6492896Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:43.6527989Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:43.6561187Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:43.6592282Z ##[endgroup]
+2026-12-05T00:58:43.6594197Z ##[group]Fetching the repository
+2026-12-05T00:58:43.6599033Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +63233a20908900b6214611e6cabca983b6a81ef4:refs/remotes/pull/199/merge
+2026-12-05T00:58:46.0765963Z From https://github.com/link-foundation/browser-commander
+2026-12-05T00:58:46.0766775Z  * [new ref]         63233a20908900b6214611e6cabca983b6a81ef4 -> pull/199/merge
+2026-12-05T00:58:46.0768878Z ##[endgroup]
+2026-12-05T00:58:46.0769428Z ##[group]Determining the checkout info
+2026-12-05T00:58:46.0769996Z ##[endgroup]
+2026-12-05T00:58:46.0775564Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T00:58:46.0838578Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T00:58:46.0871927Z ##[group]Checking out the ref
+2026-12-05T00:58:46.0877365Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+2026-12-05T00:58:46.4578482Z Note: switching to 'refs/remotes/pull/199/merge'.
+2026-12-05T00:58:46.4579195Z 
+2026-12-05T00:58:46.4579600Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T00:58:46.4580192Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T00:58:46.4581004Z state without impacting any branches by switching back to a branch.
+2026-12-05T00:58:46.4581514Z 
+2026-12-05T00:58:46.4581963Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T00:58:46.4582913Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T00:58:46.4583769Z 
+2026-12-05T00:58:46.4584032Z   git switch -c <new-branch-name>
+2026-12-05T00:58:46.4584362Z 
+2026-12-05T00:58:46.4584536Z Or undo this operation with:
+2026-12-05T00:58:46.4584779Z 
+2026-12-05T00:58:46.4584935Z   git switch -
+2026-12-05T00:58:46.4585146Z 
+2026-12-05T00:58:46.4585473Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T00:58:46.4585901Z 
+2026-12-05T00:58:46.4586385Z HEAD is now at 63233a2 Merge d3bf5b3541a26a04d0799ee99143415addda0b54 into 81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T00:58:46.4605077Z ##[endgroup]
+2026-12-05T00:58:46.4660728Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T00:58:46.4690402Z 63233a20908900b6214611e6cabca983b6a81ef4
+2026-12-05T00:58:46.4699663Z ##[group]Removing auth
+2026-12-05T00:58:46.4700052Z Removing SSH command configuration
+2026-12-05T00:58:46.4705206Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T00:58:46.4742487Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T00:58:46.4956786Z Removing HTTP extra header
+2026-12-05T00:58:46.4974517Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T00:58:46.4997535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T00:58:46.5212919Z Removing includeIf entries pointing to credentials config files
+2026-12-05T00:58:46.5219958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T00:58:46.5245303Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T00:58:46.5246219Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T00:58:46.5246981Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T00:58:46.5247623Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T00:58:46.5254211Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T00:58:46.5277565Z /home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:46.5295436Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9f690bf9\-3b43\-4de7\-919f\-a9516c2a38f0\.config
+2026-12-05T00:58:46.5333230Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T00:58:46.5362835Z /home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:46.5371608Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9f690bf9\-3b43\-4de7\-919f\-a9516c2a38f0\.config
+2026-12-05T00:58:46.5410235Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T00:58:46.5436193Z /github/runner_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:46.5445149Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9f690bf9\-3b43\-4de7\-919f\-a9516c2a38f0\.config
+2026-12-05T00:58:46.5485333Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T00:58:46.5508750Z /github/runner_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config
+2026-12-05T00:58:46.5515339Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9f690bf9\-3b43\-4de7\-919f\-a9516c2a38f0\.config
+2026-12-05T00:58:46.5550115Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T00:58:46.5742321Z Removing credentials config '/home/runner/work/_temp/git-credentials-9f690bf9-3b43-4de7-919f-a9516c2a38f0.config'
+2026-12-05T00:58:46.5754130Z ##[endgroup]
+2026-12-05T00:58:46.6016109Z ##[group]Run actions/setup-node@v7
+2026-12-05T00:58:46.6016393Z with:
+2026-12-05T00:58:46.6016614Z   node-version: 24.x
+2026-12-05T00:58:46.6016865Z   check-latest: false
+2026-12-05T00:58:46.6017094Z   allow-alpha: false
+2026-12-05T00:58:46.6019519Z   token: ***
+2026-12-05T00:58:46.6019751Z   package-manager-cache: true
+2026-12-05T00:58:46.6020041Z env:
+2026-12-05T00:58:46.6020255Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:58:46.6020486Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:58:46.6020750Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:58:46.6020992Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:58:46.6021268Z ##[endgroup]
+2026-12-05T00:58:46.7520049Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-05T00:58:46.8351893Z ##[group]Environment details
+2026-12-05T00:58:47.1924510Z node: v24.22.3
+2026-12-05T00:58:47.1924970Z npm: 11.19.1
+2026-12-05T00:58:47.1925201Z yarn: 1.22.22
+2026-12-05T00:58:47.1925990Z ##[endgroup]
+2026-12-05T00:58:47.2102884Z ##[group]Run npm ci --ignore-scripts
+2026-12-05T00:58:47.2103660Z [36;1mnpm ci --ignore-scripts[0m
+2026-12-05T00:58:47.2142805Z shell: /usr/bin/bash -e {0}
+2026-12-05T00:58:47.2143357Z env:
+2026-12-05T00:58:47.2143760Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:58:47.2144097Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:58:47.2144458Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:58:47.2144839Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:58:47.2145190Z ##[endgroup]
+2026-12-05T00:58:52.1773082Z 
+2026-12-05T00:58:52.1781814Z added 246 packages, and audited 247 packages in 5s
+2026-12-05T00:58:52.1782842Z 
+2026-12-05T00:58:52.1783500Z 59 packages are looking for funding
+2026-12-05T00:58:52.1784176Z   run `npm fund` for details
+2026-12-05T00:58:52.1786715Z 
+2026-12-05T00:58:52.1787018Z found 0 vulnerabilities
+2026-12-05T00:58:52.2163276Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-05T00:58:52.2163732Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-05T00:58:52.2191879Z shell: /usr/bin/bash -e {0}
+2026-12-05T00:58:52.2192173Z env:
+2026-12-05T00:58:52.2192383Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:58:52.2192625Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:58:52.2192900Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:58:52.2193329Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:58:52.2193599Z ##[endgroup]
+2026-12-05T00:58:52.9764753Z Installing dependencies...
+2026-12-05T00:58:52.9849226Z Switching to root user to install dependencies...
+2026-12-05T00:58:53.0784542Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T00:58:53.1177027Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-05T00:58:53.1564514Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-05T00:58:53.1588214Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-05T00:58:53.1660892Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-05T00:58:53.1681829Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-05T00:58:53.2127717Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [903 kB]
+2026-12-05T00:58:53.2365673Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [825 kB]
+2026-12-05T00:58:53.3170063Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-05T00:58:53.3264891Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-05T00:58:53.3277568Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+2026-12-05T00:58:53.3455847Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-05T00:58:53.3467300Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-05T00:58:53.3578503Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-05T00:58:53.3609621Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-05T00:58:53.3623981Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-05T00:58:53.3701586Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-05T00:58:53.4154796Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+2026-12-05T00:58:53.4628073Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-05T00:58:53.4650704Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+2026-12-05T00:58:53.4714345Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+2026-12-05T00:58:53.4741480Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-05T00:58:53.4819575Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-05T00:58:53.4847080Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-05T00:58:53.4859807Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-05T00:58:58.7029620Z Fetched 14.0 MB in 2s (9235 kB/s)
+2026-12-05T00:59:00.0925927Z Reading package lists...
+2026-12-05T00:59:00.1256498Z Reading package lists...
+2026-12-05T00:59:00.4350436Z Building dependency tree...
+2026-12-05T00:59:00.4357716Z Reading state information...
+2026-12-05T00:59:00.6136929Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-05T00:59:00.6137526Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-05T00:59:00.6138639Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-05T00:59:00.6139102Z libatk1.0-0t64 set to manually installed.
+2026-12-05T00:59:00.6139618Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-05T00:59:00.6140084Z libatspi2.0-0t64 set to manually installed.
+2026-12-05T00:59:00.6140512Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-05T00:59:00.6140931Z libcairo2 set to manually installed.
+2026-12-05T00:59:00.6141483Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+2026-12-05T00:59:00.6141958Z libcups2t64 set to manually installed.
+2026-12-05T00:59:00.6142336Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+2026-12-05T00:59:00.6142707Z libdbus-1-3 set to manually installed.
+2026-12-05T00:59:00.6143375Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-05T00:59:00.6144147Z libdrm2 set to manually installed.
+2026-12-05T00:59:00.6144660Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-05T00:59:00.6145135Z libgbm1 set to manually installed.
+2026-12-05T00:59:00.6145675Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-05T00:59:00.6146196Z libglib2.0-0t64 set to manually installed.
+2026-12-05T00:59:00.6146707Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-05T00:59:00.6147194Z libnspr4 set to manually installed.
+2026-12-05T00:59:00.6147860Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-05T00:59:00.6148339Z libnss3 set to manually installed.
+2026-12-05T00:59:00.6148876Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-05T00:59:00.6149423Z libpango-1.0-0 set to manually installed.
+2026-12-05T00:59:00.6149940Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-05T00:59:00.6150455Z libx11-6 set to manually installed.
+2026-12-05T00:59:00.6151099Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-05T00:59:00.6151739Z libxcb1 set to manually installed.
+2026-12-05T00:59:00.6152326Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-05T00:59:00.6152920Z libxcomposite1 set to manually installed.
+2026-12-05T00:59:00.6153897Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-05T00:59:00.6154485Z libxdamage1 set to manually installed.
+2026-12-05T00:59:00.6155045Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-05T00:59:00.6155568Z libxext6 set to manually installed.
+2026-12-05T00:59:00.6156142Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-05T00:59:00.6156720Z libxfixes3 set to manually installed.
+2026-12-05T00:59:00.6157306Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-05T00:59:00.6157924Z libxkbcommon0 set to manually installed.
+2026-12-05T00:59:00.6158531Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-05T00:59:00.6159104Z libxrandr2 set to manually installed.
+2026-12-05T00:59:00.6159701Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-05T00:59:00.6160468Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-05T00:59:00.6161303Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-05T00:59:00.6161928Z libfontconfig1 set to manually installed.
+2026-12-05T00:59:00.6162589Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-05T00:59:00.6163381Z libfreetype6 set to manually installed.
+2026-12-05T00:59:00.6163932Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-05T00:59:00.6164503Z fonts-liberation set to manually installed.
+2026-12-05T00:59:00.6165073Z The following additional packages will be installed:
+2026-12-05T00:59:00.6165692Z   libasound2-data xfonts-encodings xfonts-utils
+2026-12-05T00:59:00.6166111Z Suggested packages:
+2026-12-05T00:59:00.6166479Z   alsa-utils libasound2-plugins
+2026-12-05T00:59:00.6166881Z Recommended packages:
+2026-12-05T00:59:00.6167758Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-05T00:59:00.6340883Z The following NEW packages will be installed:
+2026-12-05T00:59:00.6341535Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-05T00:59:00.6349467Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-05T00:59:00.6350072Z   xfonts-utils
+2026-12-05T00:59:00.6354343Z The following packages will be upgraded:
+2026-12-05T00:59:00.6360140Z   libasound2-data libasound2t64
+2026-12-05T00:59:00.6542166Z 2 upgraded, 9 newly installed, 0 to remove and 52 not upgraded.
+2026-12-05T00:59:00.6542849Z Need to get 21.5 MB of archives.
+2026-12-05T00:59:00.6543713Z After this operation, 79.5 MB of additional disk space will be used.
+2026-12-05T00:59:00.6544203Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T00:59:00.7079208Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-05T00:59:00.7306896Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-05T00:59:00.7639059Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-05T00:59:00.7654719Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-05T00:59:00.7841995Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-05T00:59:00.8328503Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-05T00:59:00.8358575Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-05T00:59:00.8369421Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-05T00:59:00.8413136Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-05T00:59:00.8427634Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-05T00:59:00.8458604Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-05T00:59:01.1260233Z Fetched 21.5 MB in 0s (106 MB/s)
+2026-12-05T00:59:01.1552789Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-05T00:59:01.1725984Z (Reading database ... 
+2026-12-05T00:59:01.1726496Z (Reading database ... 5%
+2026-12-05T00:59:01.1726779Z (Reading database ... 10%
+2026-12-05T00:59:01.1727034Z (Reading database ... 15%
+2026-12-05T00:59:01.1727274Z (Reading database ... 20%
+2026-12-05T00:59:01.1727530Z (Reading database ... 25%
+2026-12-05T00:59:01.1727781Z (Reading database ... 30%
+2026-12-05T00:59:01.1728015Z (Reading database ... 35%
+2026-12-05T00:59:01.1728291Z (Reading database ... 40%
+2026-12-05T00:59:01.1728530Z (Reading database ... 45%
+2026-12-05T00:59:01.1728781Z (Reading database ... 50%
+2026-12-05T00:59:01.1771913Z (Reading database ... 55%
+2026-12-05T00:59:01.3286552Z (Reading database ... 60%
+2026-12-05T00:59:01.4306320Z (Reading database ... 65%
+2026-12-05T00:59:01.5884888Z (Reading database ... 70%
+2026-12-05T00:59:01.8186696Z (Reading database ... 75%
+2026-12-05T00:59:01.9378831Z (Reading database ... 80%
+2026-12-05T00:59:02.0571662Z (Reading database ... 85%
+2026-12-05T00:59:02.1428516Z (Reading database ... 90%
+2026-12-05T00:59:02.2280332Z (Reading database ... 95%
+2026-12-05T00:59:02.2280819Z (Reading database ... 100%
+2026-12-05T00:59:02.2281246Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-05T00:59:02.2328949Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-05T00:59:02.2488400Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-05T00:59:02.5684762Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-05T00:59:02.5825031Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-05T00:59:02.5835963Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-05T00:59:02.6898930Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-05T00:59:02.7034831Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-05T00:59:02.7048336Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-05T00:59:02.7260492Z Selecting previously unselected package fonts-unifont.
+2026-12-05T00:59:02.7395823Z Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-05T00:59:02.7408817Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-05T00:59:02.9735969Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-05T00:59:02.9870873Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-05T00:59:02.9980243Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-05T00:59:03.6493478Z Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-05T00:59:03.6539437Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-05T00:59:03.7006380Z Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-05T00:59:03.7036642Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-05T00:59:03.7446922Z Selecting previously unselected package xfonts-encodings.
+2026-12-05T00:59:03.7579503Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-05T00:59:03.7591942Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-05T00:59:03.7859372Z Selecting previously unselected package xfonts-utils.
+2026-12-05T00:59:03.7992942Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-05T00:59:03.8005558Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-05T00:59:03.8496346Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-05T00:59:03.8631803Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-05T00:59:03.8640777Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-05T00:59:03.8918266Z Selecting previously unselected package xfonts-scalable.
+2026-12-05T00:59:03.9053833Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-05T00:59:03.9062685Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-05T00:59:03.9577348Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-05T00:59:03.9702486Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-05T00:59:03.9726341Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-05T00:59:03.9749165Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-05T00:59:03.9774420Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-05T00:59:03.9796278Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-05T00:59:03.9817643Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-05T00:59:03.9878713Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-05T00:59:03.9898312Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-05T00:59:03.9925067Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-05T00:59:03.9969935Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-05T00:59:04.0257043Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-05T00:59:04.0704357Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-05T00:59:04.0987353Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-05T00:59:04.1009825Z Not building database; man-db/auto-update is not 'true'.
+2026-12-05T00:59:04.1027363Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-05T00:59:04.7598592Z 
+2026-12-05T00:59:04.7599318Z Running kernel seems to be up-to-date.
+2026-12-05T00:59:04.7599704Z 
+2026-12-05T00:59:04.7599965Z No services need to be restarted.
+2026-12-05T00:59:04.7600289Z 
+2026-12-05T00:59:04.7600521Z No containers need to be restarted.
+2026-12-05T00:59:04.7600820Z 
+2026-12-05T00:59:04.7601598Z No user sessions are running outdated binaries.
+2026-12-05T00:59:04.7601833Z 
+2026-12-05T00:59:04.7602154Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T00:59:05.9144899Z Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-linux64.zip
+2026-12-05T00:59:06.3264510Z |                                                                                |   0% of 186.8 MiB
+2026-12-05T00:59:06.4892760Z |■■■■■■■■                                                                        |  10% of 186.8 MiB
+2026-12-05T00:59:06.5512799Z |■■■■■■■■■■■■■■■■                                                                |  20% of 186.8 MiB
+2026-12-05T00:59:06.6417038Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 186.8 MiB
+2026-12-05T00:59:06.6941361Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 186.8 MiB
+2026-12-05T00:59:06.7658134Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 186.8 MiB
+2026-12-05T00:59:06.8568174Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 186.8 MiB
+2026-12-05T00:59:06.9316201Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 186.8 MiB
+2026-12-05T00:59:07.0223171Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 186.8 MiB
+2026-12-05T00:59:07.1035112Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 186.8 MiB
+2026-12-05T00:59:07.1862048Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 186.8 MiB
+2026-12-05T00:59:10.5620920Z Chrome for Testing 153.0.8010.12 (playwright chromium v1243) downloaded to /home/runner/.cache/ms-playwright/chromium-1243
+2026-12-05T00:59:10.5625340Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-05T00:59:11.1040129Z |                                                                                |   0% of 2.3 MiB
+2026-12-05T00:59:11.1390697Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-05T00:59:11.1547278Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-05T00:59:11.1641474Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-05T00:59:11.1700650Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-05T00:59:11.1762876Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-05T00:59:11.1803677Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-05T00:59:11.1841117Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-05T00:59:11.1979134Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-05T00:59:11.2033740Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-05T00:59:11.2051473Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-05T00:59:11.2726300Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-05T00:59:11.2728497Z Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-headless-shell-linux64.zip
+2026-12-05T00:59:11.6696003Z |                                                                                |   0% of 114.3 MiB
+2026-12-05T00:59:11.7948396Z |■■■■■■■■                                                                        |  10% of 114.3 MiB
+2026-12-05T00:59:11.8599090Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.3 MiB
+2026-12-05T00:59:11.8993905Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.3 MiB
+2026-12-05T00:59:11.9494997Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.3 MiB
+2026-12-05T00:59:11.9934906Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.3 MiB
+2026-12-05T00:59:12.0219620Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.3 MiB
+2026-12-05T00:59:12.0857739Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.3 MiB
+2026-12-05T00:59:12.1189497Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.3 MiB
+2026-12-05T00:59:12.1626675Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.3 MiB
+2026-12-05T00:59:12.2184573Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.3 MiB
+2026-12-05T00:59:14.6376806Z Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1243
+2026-12-05T00:59:14.6799966Z ##[group]Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+2026-12-05T00:59:14.6800366Z with:
+2026-12-05T00:59:14.6800579Z   toolchain: stable
+2026-12-05T00:59:14.6800799Z env:
+2026-12-05T00:59:14.6800994Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:14.6801275Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:14.6801565Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:14.6801812Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:14.6802099Z ##[endgroup]
+2026-12-05T00:59:14.6866893Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-05T00:59:14.6910994Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-05T00:59:14.6911356Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-05T00:59:14.6911846Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-05T00:59:14.6912352Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-05T00:59:14.6912700Z [36;1m  exit 1[0m
+2026-12-05T00:59:14.6913203Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-05T00:59:14.6913610Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-05T00:59:14.6914120Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:14.6914613Z [36;1m  else[0m
+2026-12-05T00:59:14.6915000Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:14.6915587Z [36;1m  fi[0m
+2026-12-05T00:59:14.6915884Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-05T00:59:14.6916383Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:14.6916818Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-05T00:59:14.6917310Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:14.6917761Z [36;1melse[0m
+2026-12-05T00:59:14.6917960Z [36;1m  delimiter=EOF[0m
+2026-12-05T00:59:14.6918266Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-05T00:59:14.6918743Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:14.6919131Z [36;1mfi[0m
+2026-12-05T00:59:14.6948853Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:14.6949183Z env:
+2026-12-05T00:59:14.6949377Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:14.6949608Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:14.6949867Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:14.6950107Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:14.6950379Z   toolchain: stable
+2026-12-05T00:59:14.6950592Z ##[endgroup]
+2026-12-05T00:59:14.7029820Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=16]
+2026-12-05T00:59:14.7034195Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-05T00:59:14.7054972Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-05T00:59:14.7055441Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-05T00:59:14.7079073Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:14.7079408Z env:
+2026-12-05T00:59:14.7079630Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:14.7079870Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:14.7080134Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:14.7080386Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:14.7080642Z ##[endgroup]
+2026-12-05T00:59:14.7135335Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=10]
+2026-12-05T00:59:14.7137506Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-05T00:59:14.7161257Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-05T00:59:14.7161625Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-05T00:59:14.7162328Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-05T00:59:14.7163259Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-05T00:59:14.7163550Z [36;1mfi[0m
+2026-12-05T00:59:14.7186436Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:14.7186936Z env:
+2026-12-05T00:59:14.7187223Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:14.7187581Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:14.7187965Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:14.7188332Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:14.7188707Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:14.7189038Z ##[endgroup]
+2026-12-05T00:59:14.7241390Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=10]
+2026-12-05T00:59:14.7243571Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-05T00:59:14.7248708Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-05T00:59:14.7259441Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-05T00:59:14.7346985Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-05T00:59:14.7347722Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-05T00:59:14.7348133Z [36;1mflags=()[0m
+2026-12-05T00:59:14.7348407Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-05T00:59:14.7348801Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-05T00:59:14.7349296Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-05T00:59:14.7349703Z [36;1mlog=$(mktemp)[0m
+2026-12-05T00:59:14.7349940Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-05T00:59:14.7350198Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-05T00:59:14.7350744Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-05T00:59:14.7351277Z [36;1m    break[0m
+2026-12-05T00:59:14.7351478Z [36;1m  else[0m
+2026-12-05T00:59:14.7351687Z [36;1m    status=$?[0m
+2026-12-05T00:59:14.7351897Z [36;1m  fi[0m
+2026-12-05T00:59:14.7352188Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-05T00:59:14.7352727Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-05T00:59:14.7353411Z [36;1m    exit "$status"[0m
+2026-12-05T00:59:14.7353693Z [36;1m  fi[0m
+2026-12-05T00:59:14.7354439Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-05T00:59:14.7354855Z [36;1m  sleep 30[0m
+2026-12-05T00:59:14.7355069Z [36;1mdone[0m
+2026-12-05T00:59:14.7378000Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:14.7378336Z env:
+2026-12-05T00:59:14.7378542Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:14.7378787Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:14.7379061Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:14.7379312Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:14.7379594Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:14.7379842Z   toolchain: stable
+2026-12-05T00:59:14.7380051Z   targets: 
+2026-12-05T00:59:14.7380246Z   components: 
+2026-12-05T00:59:14.7380458Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-05T00:59:14.7380691Z ##[endgroup]
+2026-12-05T00:59:14.9172359Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-05T00:59:15.0174562Z 
+2026-12-05T00:59:15.0255786Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-05T00:59:15.0256334Z 
+2026-12-05T00:59:15.0300705Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=304]
+2026-12-05T00:59:15.0306366Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-05T00:59:15.0325149Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-05T00:59:15.0325852Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-05T00:59:15.0353370Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.0353886Z env:
+2026-12-05T00:59:15.0354203Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.0354574Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.0354972Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.0355323Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.0355705Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.0356019Z   toolchain: stable
+2026-12-05T00:59:15.0356347Z ##[endgroup]
+2026-12-05T00:59:15.0449967Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-05T00:59:15.0463413Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-05T00:59:15.0463922Z 
+2026-12-05T00:59:15.0539784Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-05T00:59:15.0540263Z 
+2026-12-05T00:59:15.0555167Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=24]
+2026-12-05T00:59:15.0559141Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-05T00:59:15.0583504Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-05T00:59:15.0584442Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-05T00:59:15.0585142Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-05T00:59:15.0585747Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-05T00:59:15.0611552Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.0611989Z env:
+2026-12-05T00:59:15.0612295Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.0612686Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.0613388Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.0613741Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.0614136Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.0614483Z   toolchain: stable
+2026-12-05T00:59:15.0614830Z ##[endgroup]
+2026-12-05T00:59:15.0951460Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=39]
+2026-12-05T00:59:15.0954608Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-05T00:59:15.0978469Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-05T00:59:15.0979007Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-05T00:59:15.0979419Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-05T00:59:15.0979822Z [36;1mfi[0m
+2026-12-05T00:59:15.1005852Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.1006368Z env:
+2026-12-05T00:59:15.1006713Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.1007062Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.1007436Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.1007775Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.1008215Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.1008581Z ##[endgroup]
+2026-12-05T00:59:15.1065525Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=10]
+2026-12-05T00:59:15.1069180Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-05T00:59:15.1101226Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-05T00:59:15.1102128Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-05T00:59:15.1102790Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-05T00:59:15.1103591Z [36;1mfi[0m
+2026-12-05T00:59:15.1138284Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.1139033Z env:
+2026-12-05T00:59:15.1139501Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.1139962Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.1140578Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.1141081Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.1141657Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.1142204Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:15.1142635Z ##[endgroup]
+2026-12-05T00:59:15.1213847Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=14]
+2026-12-05T00:59:15.1219918Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-05T00:59:15.1255368Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-05T00:59:15.1256352Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-05T00:59:15.1257637Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-05T00:59:15.1258877Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-05T00:59:15.1259833Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-05T00:59:15.1261012Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-05T00:59:15.1261908Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-05T00:59:15.1262868Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-05T00:59:15.1264110Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-05T00:59:15.1264750Z [36;1m  fi[0m
+2026-12-05T00:59:15.1265228Z [36;1mfi[0m
+2026-12-05T00:59:15.1297851Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.1298594Z env:
+2026-12-05T00:59:15.1298999Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.1299537Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.1300077Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.1300578Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.1301177Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.1301718Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:15.1302172Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:15.1302637Z   toolchain: stable
+2026-12-05T00:59:15.1303263Z ##[endgroup]
+2026-12-05T00:59:15.1609503Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=38]
+2026-12-05T00:59:15.1614062Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-05T00:59:15.1637041Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-05T00:59:15.1637854Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-05T00:59:15.1638497Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-05T00:59:15.1639074Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-05T00:59:15.1639452Z [36;1mfi[0m
+2026-12-05T00:59:15.1666411Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.1666840Z env:
+2026-12-05T00:59:15.1667263Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.1667604Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.1667990Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.1668383Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.1668736Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.1669150Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:15.1669477Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:15.1669948Z   toolchain: stable
+2026-12-05T00:59:15.1670269Z ##[endgroup]
+2026-12-05T00:59:15.1848021Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=23]
+2026-12-05T00:59:15.1856202Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-05T00:59:15.1879086Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-05T00:59:15.1879541Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-05T00:59:15.1904004Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:15.1904433Z env:
+2026-12-05T00:59:15.1904746Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.1905090Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.1905468Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.1905862Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.1906224Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.1906563Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:15.1906885Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:15.1907217Z   toolchain: stable
+2026-12-05T00:59:15.1907554Z ##[endgroup]
+2026-12-05T00:59:15.2056305Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-05T00:59:15.2057189Z binary: rustc
+2026-12-05T00:59:15.2058252Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-05T00:59:15.2058999Z commit-date: 2026-11-25
+2026-12-05T00:59:15.2059753Z host: x86_64-unknown-linux-gnu
+2026-12-05T00:59:15.2060399Z release: 1.100.1
+2026-12-05T00:59:15.2060987Z LLVM version: 23.1.5
+2026-12-05T00:59:15.2077759Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]
+2026-12-05T00:59:15.2754911Z ##[group]Run actions/cache@v5
+2026-12-05T00:59:15.2755275Z with:
+2026-12-05T00:59:15.2755624Z   path: ~/.cargo/registry
+~/.cargo/git
+rust/target
+
+2026-12-05T00:59:15.2756329Z   key: Linux-persistent-profile-cargo-2a282aedf7ac0a0aa7a5fb29ba7e8eee823c0bebcda75f685292ddf0ae94ca5d
+2026-12-05T00:59:15.2757073Z   restore-keys: Linux-persistent-profile-cargo-
+Linux-storage-state-cargo-
+
+2026-12-05T00:59:15.2757682Z   enableCrossOsArchive: false
+2026-12-05T00:59:15.2758029Z   fail-on-cache-miss: false
+2026-12-05T00:59:15.2758411Z   lookup-only: false
+2026-12-05T00:59:15.2758760Z   save-always: false
+2026-12-05T00:59:15.2759059Z env:
+2026-12-05T00:59:15.2759366Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:15.2759686Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:15.2760032Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:15.2760431Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:15.2760802Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:15.2761140Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:15.2761720Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:15.2762063Z ##[endgroup]
+2026-12-05T00:59:15.5681419Z Cache hit for: Linux-persistent-profile-cargo-2a282aedf7ac0a0aa7a5fb29ba7e8eee823c0bebcda75f685292ddf0ae94ca5d
+2026-12-05T00:59:16.7467472Z Received 134217728 of 1272547024 (10.5%), 126.6 MBs/sec
+2026-12-05T00:59:17.7524092Z Received 343932928 of 1272547024 (27.0%), 162.7 MBs/sec
+2026-12-05T00:59:18.7584756Z Received 553648128 of 1272547024 (43.5%), 175.0 MBs/sec
+2026-12-05T00:59:19.7540802Z Received 771751936 of 1272547024 (60.6%), 183.2 MBs/sec
+2026-12-05T00:59:20.7543727Z Received 968884224 of 1272547024 (76.1%), 184.1 MBs/sec
+2026-12-05T00:59:21.7846923Z Received 1207959552 of 1272547024 (94.9%), 190.4 MBs/sec
+2026-12-05T00:59:22.1424819Z Received 1272547024 of 1272547024 (100.0%), 189.4 MBs/sec
+2026-12-05T00:59:22.1425871Z Cache Size: ~1214 MB (1272547024 B)
+2026-12-05T00:59:22.1614233Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4d78cd0a-2cbe-481a-ad9a-7936d15cb5b0/cache.tzst -P -C /home/runner/work/browser-commander/browser-commander --use-compress-program unzstd
+2026-12-05T00:59:55.9353829Z Cache restored successfully
+2026-12-05T00:59:57.2379240Z Cache restored from key: Linux-persistent-profile-cargo-2a282aedf7ac0a0aa7a5fb29ba7e8eee823c0bebcda75f685292ddf0ae94ca5d
+2026-12-05T00:59:57.3226191Z ##[group]Run test -x "$CHROME_PATH" || {
+2026-12-05T00:59:57.3226677Z [36;1mtest -x "$CHROME_PATH" || {[0m
+2026-12-05T00:59:57.3227137Z [36;1m  echo "::error::no Chrome binary at $CHROME_PATH"[0m
+2026-12-05T00:59:57.3227552Z [36;1m  exit 1[0m
+2026-12-05T00:59:57.3227910Z [36;1m}[0m
+2026-12-05T00:59:57.3228234Z [36;1mfor tool in firefox geckodriver; do[0m
+2026-12-05T00:59:57.3228630Z [36;1m  command -v "$tool" || {[0m
+2026-12-05T00:59:57.3229151Z [36;1m    echo "::error::no $tool on PATH; the Firefox launch would fail"[0m
+2026-12-05T00:59:57.3229603Z [36;1m    exit 1[0m
+2026-12-05T00:59:57.3229946Z [36;1m  }[0m
+2026-12-05T00:59:57.3230236Z [36;1mdone[0m
+2026-12-05T00:59:57.3259320Z shell: /usr/bin/bash -e {0}
+2026-12-05T00:59:57.3259774Z env:
+2026-12-05T00:59:57.3260106Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:57.3260465Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:57.3260941Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:57.3261397Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.3261810Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:57.3262250Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:57.3262580Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:57.3263078Z ##[endgroup]
+2026-12-05T00:59:57.3484539Z /usr/bin/firefox
+2026-12-05T00:59:57.3485132Z /usr/bin/geckodriver
+2026-12-05T00:59:57.3727065Z ##[group]Run node experiments/issue-110/resolve-webdriver.mjs >> "$GITHUB_ENV"
+2026-12-05T00:59:57.3727725Z [36;1mnode experiments/issue-110/resolve-webdriver.mjs >> "$GITHUB_ENV"[0m
+2026-12-05T00:59:57.3754992Z shell: /usr/bin/bash -e {0}
+2026-12-05T00:59:57.3755689Z env:
+2026-12-05T00:59:57.3756063Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:57.3756672Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:57.3757046Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:57.3757440Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.3757809Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:57.3758149Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:57.3758505Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:57.3758831Z ##[endgroup]
+2026-12-05T00:59:57.5345110Z ##[group]Run sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+2026-12-05T00:59:57.5345808Z [36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-05T00:59:57.5373202Z shell: /usr/bin/bash -e {0}
+2026-12-05T00:59:57.5373596Z env:
+2026-12-05T00:59:57.5373919Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:57.5374334Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:57.5374701Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:57.5375058Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.5375431Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:57.5375831Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:57.5376154Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:57.5377373Z   WEBDRIVER_PATH: /usr/bin/chromedriver
+2026-12-05T00:59:57.5377924Z   WEBDRIVER_BROWSER_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.5378457Z ##[endgroup]
+2026-12-05T00:59:57.5665214Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-05T00:59:57.6952297Z ##[group]Run bash ../scripts/run-with-budget-warning.sh 900 "Rust persistent profile session cookies" \
+2026-12-05T00:59:57.6953374Z [36;1mbash ../scripts/run-with-budget-warning.sh 900 "Rust persistent profile session cookies" \[0m
+2026-12-05T00:59:57.6954330Z [36;1m  xvfb-run -a --server-args="-screen 0 1920x1080x24" cargo test --locked --test persistent_profile -- --ignored --nocapture --test-threads=1[0m
+2026-12-05T00:59:57.6982438Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T00:59:57.6982954Z env:
+2026-12-05T00:59:57.6983605Z   GIT_CONFIG_COUNT: 1
+2026-12-05T00:59:57.6983936Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T00:59:57.6984341Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T00:59:57.6984682Z   CHROME_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.6985102Z   CARGO_HOME: /home/runner/.cargo
+2026-12-05T00:59:57.6985472Z   CARGO_INCREMENTAL: 0
+2026-12-05T00:59:57.6985778Z   CARGO_TERM_COLOR: always
+2026-12-05T00:59:57.6986269Z   WEBDRIVER_PATH: /usr/bin/chromedriver
+2026-12-05T00:59:57.6986649Z   WEBDRIVER_BROWSER_PATH: /usr/bin/google-chrome
+2026-12-05T00:59:57.6987124Z ##[endgroup]
+2026-12-05T00:59:57.7152338Z Running Rust persistent profile session cookies with a 900s budget (warning at 630s).
+2026-12-05T00:59:59.7548066Z [1m[92m   Compiling[0m browser-commander v0.22.1 (/home/runner/work/browser-commander/browser-commander/rust)
+2026-12-05T01:00:34.5710938Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 35.58s
+2026-12-05T01:00:34.5712907Z [1m[92m     Running[0m tests/persistent_profile.rs (target/debug/build/browser-commander/ed245bdb28331d5f/out/persistent_profile-ed245bdb28331d5f)
+2026-12-05T01:00:34.5715754Z 
+2026-12-05T01:00:34.5718951Z running 5 tests
+2026-12-05T01:00:36.6264249Z test a_temporary_profile_launches_as_before ... chromiumoxide real: temporary profile unchanged
+2026-12-05T01:00:38.6850706Z playwright real: temporary profile unchanged
+2026-12-05T01:00:39.7194083Z puppeteer real: temporary profile unchanged
+2026-12-05T01:00:42.7737471Z chromiumoxide engine: temporary profile unchanged
+2026-12-05T01:00:43.8007662Z playwright engine: temporary profile unchanged
+2026-12-05T01:00:44.8200361Z puppeteer engine: temporary profile unchanged
+2026-12-05T01:00:51.9688812Z fantoccini chrome engine: temporary profile unchanged
+2026-12-05T01:01:23.4329137Z Error: fantoccini firefox engine
+2026-12-05T01:01:23.4330035Z 
+2026-12-05T01:01:23.4353425Z Caused by:
+2026-12-05T01:01:23.4371232Z     0: Browser launch failed (engine_launch: startup_timeout): WebDriver launch timed out: 1796432451630	geckodriver	INFO	Listening on 127.0.0.1:40519
+2026-12-05T01:01:23.4375407Z        1796432451823	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "[path]" "--m ... r-profile-3720-18ee35cbd7a4c5cc-14" "-headless" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote"
+2026-12-05T01:01:23.4378814Z        *** You are running in headless mode.
+2026-12-05T01:01:23.4379849Z        1796432470595	Marionette	INFO	Marionette enabled
+2026-12-05T01:01:23.4380905Z        1796432473265	Marionette	INFO	Listening on port 33697
+2026-12-05T01:01:23.4381771Z        Read port: 33697
+2026-12-05T01:01:23.4382690Z        WebDriver BiDi listening on [url]
+2026-12-05T01:01:23.4383807Z        [GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt
+2026-12-05T01:01:23.4384921Z        1796432481066	webdriver::server	INFO	Shutting down
+2026-12-05T01:01:23.4386234Z        
+2026-12-05T01:01:23.4387367Z     1: WebDriver launch timed out: 1796432451630	geckodriver	INFO	Listening on 127.0.0.1:40519
+2026-12-05T01:01:23.4390514Z        1796432451823	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "[path]" "--m ... r-profile-3720-18ee35cbd7a4c5cc-14" "-headless" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote"
+2026-12-05T01:01:23.4392926Z        *** You are running in headless mode.
+2026-12-05T01:01:23.4394212Z        1796432470595	Marionette	INFO	Marionette enabled
+2026-12-05T01:01:23.4395079Z        1796432473265	Marionette	INFO	Listening on port 33697
+2026-12-05T01:01:23.4395878Z        Read port: 33697
+2026-12-05T01:01:23.4396649Z        WebDriver BiDi listening on [url]
+2026-12-05T01:01:23.4397539Z        [GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt
+2026-12-05T01:01:23.4399669Z        1796432481066	webdriver::server	INFO	Shutting down
+2026-12-05T01:01:23.4400603Z        
+2026-12-05T01:01:23.4401364Z FAILED
+2026-12-05T01:01:27.5184783Z test connect_or_launch_keeps_the_session_cookie ... ok
+2026-12-05T01:01:28.5391690Z test keep_session_cookies_false_loses_it ... chromiumoxide real: lost with the opt-out
+2026-12-05T01:01:30.5824470Z playwright real: lost with the opt-out
+2026-12-05T01:01:31.6011881Z puppeteer real: lost with the opt-out
+2026-12-05T01:01:32.6349434Z chromiumoxide engine: lost with the opt-out
+2026-12-05T01:01:33.6581561Z playwright engine: lost with the opt-out
+2026-12-05T01:01:35.6981371Z puppeteer engine: lost with the opt-out
+2026-12-05T01:01:41.8190869Z fantoccini chrome engine: lost with the opt-out
+2026-12-05T01:01:55.0241135Z fantoccini firefox engine: lost with the opt-out
+2026-12-05T01:01:55.0244030Z ok
+2026-12-05T01:01:56.0580636Z test restore_tabs_reopens_the_last_session_tabs_with_the_cookie ... ok
+2026-12-05T01:01:57.0872627Z test the_session_cookie_survives_close_and_relaunch ... chromiumoxide real: kept sid=logged-in
+2026-12-05T01:01:59.1612262Z playwright real: kept sid=logged-in
+2026-12-05T01:02:00.1923859Z puppeteer real: kept sid=logged-in
+2026-12-05T01:02:01.2197682Z chromiumoxide engine: kept sid=logged-in
+2026-12-05T01:02:02.2434753Z playwright engine: kept sid=logged-in
+2026-12-05T01:02:03.2705193Z puppeteer engine: kept sid=logged-in
+2026-12-05T01:02:09.3683722Z fantoccini chrome engine: kept sid=logged-in
+2026-12-05T01:02:18.5329322Z fantoccini firefox engine: kept sid=logged-in
+2026-12-05T01:02:18.5329899Z ok
+2026-12-05T01:02:18.5330187Z 
+2026-12-05T01:02:18.5330430Z failures:
+2026-12-05T01:02:18.5330646Z 
+2026-12-05T01:02:18.5330840Z failures:
+2026-12-05T01:02:18.5331191Z     a_temporary_profile_launches_as_before
+2026-12-05T01:02:18.5331443Z 
+2026-12-05T01:02:18.5331856Z test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 103.84s
+2026-12-05T01:02:18.5332246Z 
+2026-12-05T01:02:18.5332867Z [1m[91merror[0m: test failed, to rerun pass `--test persistent_profile`
+2026-12-05T01:02:18.5361986Z Rust persistent profile session cookies finished in 141s of its 900s budget (exit 101).
+2026-12-05T01:02:18.5393695Z ##[error]Process completed with exit code 101.
+2026-12-05T01:02:18.5526683Z Post job cleanup.
+2026-12-05T01:02:18.6434402Z [command]/usr/bin/git version
+2026-12-05T01:02:18.6477384Z git version 2.56.1
+2026-12-05T01:02:18.6512142Z Temporarily overriding HOME='/home/runner/work/_temp/44329c12-7534-4370-a78f-4102712635e9' before making global git config changes
+2026-12-05T01:02:18.6514471Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:02:18.6516012Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:02:18.6546179Z Removing SSH command configuration
+2026-12-05T01:02:18.6552429Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:02:18.6602419Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:02:18.6808442Z Removing HTTP extra header
+2026-12-05T01:02:18.6810294Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:02:18.6841765Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:02:18.7086186Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:02:18.7092239Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:02:18.7124357Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:02:18.7518472Z Cleaning up orphan processes

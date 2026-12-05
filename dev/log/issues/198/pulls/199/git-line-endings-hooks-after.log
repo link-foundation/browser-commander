@@ -1,0 +1,48 @@
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check json...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+detect private key.......................................................Passed
+ESLint (js/).............................................................Failed
+- hook id: js-eslint
+- exit code: 1
+
+npm notice run browser-commander@0.35.1 lint
+npm notice run eslint . --max-warnings 0
+
+/tmp/gh-issue-solver-1796413194023/js/tests/unit/scripts/changed-files.test.js
+  19:19  error  Replace `·(dir,·env·=·process.env)·=>` with `⏎··(dir,·env·=·process.env)·=>⏎·`  prettier/prettier
+  20:1   error  Insert `··`                                                                     prettier/prettier
+  21:1   error  Replace `····` with `······`                                                    prettier/prettier
+  22:1   error  Insert `··`                                                                     prettier/prettier
+  23:5   error  Insert `··`                                                                     prettier/prettier
+  24:1   error  Insert `··`                                                                     prettier/prettier
+
+✖ 6 problems (6 errors, 0 warnings)
+  6 errors and 0 warnings potentially fixable with the `--fix` option.
+
+Prettier (js/)...........................................................Failed
+- hook id: js-prettier
+- exit code: 1
+
+npm notice run browser-commander@0.35.1 format:check
+npm notice run prettier --check .
+Checking formatting...
+[warn] tests/unit/scripts/changed-files.test.js
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+
+jscpd duplication baseline (js/).........................................Passed
+Ruff lint (python/)..................................(no files to check)Skipped
+Ruff format check (python/)..........................(no files to check)Skipped
+mypy (python/).......................................(no files to check)Skipped
+mypy (python/scripts)................................(no files to check)Skipped
+rustfmt (rust/)......................................(no files to check)Skipped
+Clippy (rust/)..........................................................Skipped
+File line limits (1500)..................................................Passed
+Shared fingerprint assets are identical..............(no files to check)Skipped
+Required documents and shared README sections........(no files to check)Skipped
+ESLint (scripts outside js/).........................(no files to check)Skipped
+CI workflow policy...................................(no files to check)Skipped

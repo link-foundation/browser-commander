@@ -1,0 +1,71 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_profile_settings_merge_and_named_override ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-6/test_profile_settings_merge_an0')
+
+    def test_profile_settings_merge_and_named_override(tmp_path: Path) -> None:
+        prepare_user_data_dir(tmp_path)
+        (tmp_path / "Default" / "Preferences").write_text(
+            '{"browser":{"check_default_browser":true,"show_home_button":false},"intl":{"accept_languages":"en"}}'
+        )
+>       prepare_user_data_dir(
+            tmp_path,
+            default_browser_check=False,
+            preferences={"browser": {"show_home_button": True}},
+            local_state={"browser": {"extra": 1}},
+        )
+
+tests/unit/browser/test_launch_building_blocks.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/browser_commander/browser/profile_directory.py:194: in prepare_user_data_dir
+    configure_user_data_dir(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+user_data_dir = PosixPath('/tmp/pytest-of-box/pytest-6/test_profile_settings_merge_an0')
+default_browser_check = False
+preferences = {'browser': {'show_home_button': True}}
+local_state = {'browser': {'extra': 1}}, profile_directory = 'Default'
+
+    def configure_user_data_dir(
+        user_data_dir: str | os.PathLike[str],
+        *,
+        default_browser_check: bool | None = None,
+        preferences: Mapping[str, Any] | None = None,
+        local_state: Mapping[str, Any] | None = None,
+        profile_directory: str = "Default",
+    ) -> None:
+        """Apply launch preferences after fresh creation, migration, or snapshot."""
+        if default_browser_check is not None and not isinstance(
+            default_browser_check, bool
+        ):
+            raise TypeError("default_browser_check must be a boolean")
+        if preferences is not None and not isinstance(preferences, Mapping):
+            raise TypeError("preferences must be a JSON object")
+        if local_state is not None and not isinstance(local_state, Mapping):
+            raise TypeError("local_state must be a JSON object")
+        overrides = _plain(preferences or {})
+        for key in (
+            "session.restore_on_startup",
+            "session.startup_urls",
+            "homepage",
+            "homepage_is_newtabpage",
+            "browser.show_home_button",
+            "extensions.settings",
+            "default_search_provider_data",
+        ):
+            value = overrides
+            for part in key.split("."):
+                value = value.get(part) if isinstance(value, dict) else None
+            if value is not None or key in overrides:
+>               warnings.warn(
+                    f"Chrome protects {key} in Secure Preferences and may reset it. Use browser settings or managed policy.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+E               UserWarning: Chrome protects browser.show_home_button in Secure Preferences and may reset it. Use browser settings or managed policy.
+
+src/browser_commander/browser/profile_directory.py:122: UserWarning
+=========================== short test summary info ============================
+FAILED tests/unit/browser/test_launch_building_blocks.py::test_profile_settings_merge_and_named_override
+1 failed in 1.48s

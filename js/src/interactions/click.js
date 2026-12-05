@@ -985,9 +985,14 @@ export async function clickButton(options = {}) {
   // button click cannot quietly cost several times the timeout asked for.
   const { deadline, elapsed, activationOptions } = beginClickAction({
     activation,
-    scroll,
+    scroll:
+      scroll ??
+      (scrollIntoView === undefined
+        ? undefined
+        : scrollIntoView
+          ? 'auto'
+          : 'none'),
     actionability,
-    noAutoScroll: scrollIntoView === undefined ? undefined : !scrollIntoView,
     timeout,
     log,
   });

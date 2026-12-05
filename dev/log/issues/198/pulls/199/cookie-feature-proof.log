@@ -1,0 +1,1 @@
+::notice title=Cookie advisory applicability verified::RUSTSEC-2026-0594 affects PrivateJar, which is not compiled: cookie 0.16.2 resolved features [] under --locked --all-features. All other advisories and warnings remain denied.

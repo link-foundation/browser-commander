@@ -1,0 +1,61 @@
+[
+  {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 145336032373,
+        "run_id": 47417220573,
+        "workflow_name": "Broken Link Checker",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220573",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPcdQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336032373",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220573/job/145336032373",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Check Links",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336032373",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341867996,
+        "run_id": 47417220573,
+        "workflow_name": "Broken Link Checker",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220573",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzn3A",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341867996",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220573/job/145341867996",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:28:11Z",
+        "completed_at": "2026-12-04T20:38:35Z",
+        "name": "Pipeline Status",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341867996",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

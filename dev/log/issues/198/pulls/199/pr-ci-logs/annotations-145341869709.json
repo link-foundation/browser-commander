@@ -1,0 +1,16 @@
+[
+  [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/link-foundation/browser-commander/blob/6945a060899e75984948775826f6e9aa23ef3a80/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Canceling since a higher priority waiting request for check-Repository Quality Gates-refs/pull/199/merge-pipeline-status exists",
+      "raw_details": ""
+    }
+  ]
+]

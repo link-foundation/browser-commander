@@ -1,0 +1,230 @@
+﻿2026-12-05T01:27:43.6599815Z Current runner version: '2.338.2'
+2026-12-05T01:27:43.6627014Z ##[group]Runner Image Provisioner
+2026-12-05T01:27:43.6627948Z Hosted Compute Agent
+2026-12-05T01:27:43.6628496Z Version: 20261111.635
+2026-12-05T01:27:43.6629130Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:27:43.6629832Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:27:43.6630572Z Worker ID: {415a2f50-3664-4bd7-8a2e-bc7db320585a}
+2026-12-05T01:27:43.6631571Z Region: us-east-1
+2026-12-05T01:27:43.6632185Z Cloud: AWS
+2026-12-05T01:27:43.6632739Z ##[endgroup]
+2026-12-05T01:27:43.6634229Z ##[group]Operating System
+2026-12-05T01:27:43.6634816Z Ubuntu
+2026-12-05T01:27:43.6635369Z 24.04.5
+2026-12-05T01:27:43.6635833Z LTS
+2026-12-05T01:27:43.6636305Z ##[endgroup]
+2026-12-05T01:27:43.6636840Z ##[group]Runner Image
+2026-12-05T01:27:43.6637488Z Image: ubuntu-24.04
+2026-12-05T01:27:43.6638026Z Version: 20261129.29.1
+2026-12-05T01:27:43.6639309Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T01:27:43.6640804Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T01:27:43.6642075Z ##[endgroup]
+2026-12-05T01:27:43.6643136Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:27:43.6645330Z Contents: read
+2026-12-05T01:27:43.6645869Z Metadata: read
+2026-12-05T01:27:43.6646373Z ##[endgroup]
+2026-12-05T01:27:43.6648528Z Secret source: Actions
+2026-12-05T01:27:43.6649440Z Cache mode: write
+2026-12-05T01:27:43.6650113Z Prepare workflow directory
+2026-12-05T01:27:43.8171702Z Prepare all required actions
+2026-12-05T01:27:43.8235133Z Getting action download info
+2026-12-05T01:27:43.9439737Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-05T01:27:44.9224025Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-05T01:27:45.2348979Z Complete job name: Audit npm lock
+2026-12-05T01:27:45.5984165Z ##[group]Run actions/checkout@v7
+2026-12-05T01:27:45.5984893Z with:
+2026-12-05T01:27:45.5985259Z   persist-credentials: false
+2026-12-05T01:27:45.5985717Z   repository: link-foundation/browser-commander
+2026-12-05T01:27:45.5989058Z   token: ***
+2026-12-05T01:27:45.5989402Z   ssh-strict: true
+2026-12-05T01:27:45.5989760Z   ssh-user: git
+2026-12-05T01:27:45.5990097Z   clean: true
+2026-12-05T01:27:45.5990453Z   sparse-checkout-cone-mode: true
+2026-12-05T01:27:45.5990873Z   fetch-depth: 1
+2026-12-05T01:27:45.5991441Z   fetch-tags: false
+2026-12-05T01:27:45.5991832Z   show-progress: true
+2026-12-05T01:27:45.5992303Z   lfs: false
+2026-12-05T01:27:45.5992677Z   submodules: false
+2026-12-05T01:27:45.5993035Z   set-safe-directory: true
+2026-12-05T01:27:45.5993438Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:27:45.5993992Z env:
+2026-12-05T01:27:45.5994323Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:27:45.5994714Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:27:45.5995203Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:27:45.5995587Z ##[endgroup]
+2026-12-05T01:27:47.0771689Z Syncing repository: link-foundation/browser-commander
+2026-12-05T01:27:47.0774023Z ##[group]Getting Git version info
+2026-12-05T01:27:47.0775143Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T01:27:47.0776771Z [command]/usr/bin/git version
+2026-12-05T01:27:47.1425932Z git version 2.56.1
+2026-12-05T01:27:47.1452796Z ##[endgroup]
+2026-12-05T01:27:47.1469056Z Temporarily overriding HOME='/home/runner/work/_temp/88c5cb49-6fa9-4c7e-88b1-45668cbe1c96' before making global git config changes
+2026-12-05T01:27:47.1472293Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:27:47.1474850Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:27:47.1525107Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T01:27:47.1527639Z ##[group]Determining repository object format
+2026-12-05T01:27:47.1529721Z ##[endgroup]
+2026-12-05T01:27:47.1531488Z ##[group]Initializing the repository
+2026-12-05T01:27:47.1533149Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:27:47.2369536Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+2026-12-05T01:27:47.2379328Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+2026-12-05T01:27:47.2430354Z ##[endgroup]
+2026-12-05T01:27:47.2432892Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:27:47.2434859Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T01:27:47.2461022Z ##[endgroup]
+2026-12-05T01:27:47.2463222Z ##[group]Setting up auth
+2026-12-05T01:27:47.2465097Z Removing SSH command configuration
+2026-12-05T01:27:47.2467287Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:27:47.2498337Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:27:47.4809795Z Removing HTTP extra header
+2026-12-05T01:27:47.4816251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:27:47.4846028Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:27:47.5000201Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:27:47.5004623Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:27:47.5030337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:27:47.5180686Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T01:27:47.5207072Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:47.5228717Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:47.5251728Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:47.5275548Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:47.5295142Z ##[endgroup]
+2026-12-05T01:27:47.5295495Z ##[group]Fetching the repository
+2026-12-05T01:27:47.5300479Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5eb1bda77fd6ab60e5ef429a69dbf897a9016877:refs/remotes/pull/199/merge
+2026-12-05T01:27:49.6564214Z From https://github.com/link-foundation/browser-commander
+2026-12-05T01:27:49.6564905Z  * [new ref]         5eb1bda77fd6ab60e5ef429a69dbf897a9016877 -> pull/199/merge
+2026-12-05T01:27:49.6571712Z ##[endgroup]
+2026-12-05T01:27:49.6572091Z ##[group]Determining the checkout info
+2026-12-05T01:27:49.6572465Z ##[endgroup]
+2026-12-05T01:27:49.6573066Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T01:27:49.6634060Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:27:49.6660265Z ##[group]Checking out the ref
+2026-12-05T01:27:49.6663712Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+2026-12-05T01:27:49.9570995Z Note: switching to 'refs/remotes/pull/199/merge'.
+2026-12-05T01:27:49.9572080Z 
+2026-12-05T01:27:49.9572474Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T01:27:49.9572928Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T01:27:49.9573376Z state without impacting any branches by switching back to a branch.
+2026-12-05T01:27:49.9573646Z 
+2026-12-05T01:27:49.9573849Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T01:27:49.9574289Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T01:27:49.9574542Z 
+2026-12-05T01:27:49.9574706Z   git switch -c <new-branch-name>
+2026-12-05T01:27:49.9574929Z 
+2026-12-05T01:27:49.9575038Z Or undo this operation with:
+2026-12-05T01:27:49.9575257Z 
+2026-12-05T01:27:49.9575354Z   git switch -
+2026-12-05T01:27:49.9575508Z 
+2026-12-05T01:27:49.9575760Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T01:27:49.9576090Z 
+2026-12-05T01:27:49.9576442Z HEAD is now at 5eb1bda Merge a8f510f7124a61ccca48ce8ee4c1c04863e6741a into 81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T01:27:49.9596058Z ##[endgroup]
+2026-12-05T01:27:49.9636942Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T01:27:49.9658193Z 5eb1bda77fd6ab60e5ef429a69dbf897a9016877
+2026-12-05T01:27:49.9665366Z ##[group]Removing auth
+2026-12-05T01:27:49.9665691Z Removing SSH command configuration
+2026-12-05T01:27:49.9668740Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:27:49.9693835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:27:49.9850378Z Removing HTTP extra header
+2026-12-05T01:27:49.9853253Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:27:49.9876837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:27:50.0028908Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:27:50.0032399Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:27:50.0054776Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T01:27:50.0055237Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:27:50.0055666Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:27:50.0055937Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:27:50.0061538Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T01:27:50.0078614Z /home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:50.0087414Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c707f322\-b54c\-4f68\-bb2d\-040cc646886d\.config
+2026-12-05T01:27:50.0115308Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:27:50.0132952Z /home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:50.0138138Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c707f322\-b54c\-4f68\-bb2d\-040cc646886d\.config
+2026-12-05T01:27:50.0162309Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:27:50.0186211Z /github/runner_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:50.0187699Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c707f322\-b54c\-4f68\-bb2d\-040cc646886d\.config
+2026-12-05T01:27:50.0208487Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:27:50.0226062Z /github/runner_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config
+2026-12-05T01:27:50.0230817Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c707f322\-b54c\-4f68\-bb2d\-040cc646886d\.config
+2026-12-05T01:27:50.0255999Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:27:50.0407432Z Removing credentials config '/home/runner/work/_temp/git-credentials-c707f322-b54c-4f68-bb2d-040cc646886d.config'
+2026-12-05T01:27:50.0413827Z ##[endgroup]
+2026-12-05T01:27:50.3220020Z ##[group]Run actions/setup-node@v7
+2026-12-05T01:27:50.3220252Z with:
+2026-12-05T01:27:50.3220405Z   node-version: 24.x
+2026-12-05T01:27:50.3220599Z   check-latest: false
+2026-12-05T01:27:50.3220763Z   allow-alpha: false
+2026-12-05T01:27:50.3222875Z   token: ***
+2026-12-05T01:27:50.3223051Z   package-manager-cache: true
+2026-12-05T01:27:50.3223233Z env:
+2026-12-05T01:27:50.3223375Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:27:50.3223549Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:27:50.3223749Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:27:50.3223926Z ##[endgroup]
+2026-12-05T01:27:50.5358261Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-05T01:27:51.7262541Z ##[group]Environment details
+2026-12-05T01:27:53.9261056Z node: v24.22.3
+2026-12-05T01:27:53.9261512Z npm: 11.19.1
+2026-12-05T01:27:53.9261663Z yarn: 1.22.22
+2026-12-05T01:27:53.9262082Z ##[endgroup]
+2026-12-05T01:27:53.9480635Z ##[group]Run bash ../scripts/audit-npm-locks.sh
+2026-12-05T01:27:53.9480985Z [36;1mbash ../scripts/audit-npm-locks.sh[0m
+2026-12-05T01:27:54.5528343Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:27:54.5528563Z env:
+2026-12-05T01:27:54.5528721Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:27:54.5528903Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:27:54.5529102Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:27:54.5529270Z ##[endgroup]
+2026-12-05T01:27:54.5656959Z ##[group]Auditing js/examples/react-test-app/package-lock.json
+2026-12-05T01:27:55.6688082Z found 0 vulnerabilities
+2026-12-05T01:27:55.6836719Z ##[endgroup]
+2026-12-05T01:27:55.6837106Z ##[group]Auditing js/package-lock.json
+2026-12-05T01:27:56.0182908Z found 0 vulnerabilities
+2026-12-05T01:27:56.0237614Z ##[endgroup]
+2026-12-05T01:27:56.0404155Z ##[group]Run bash ../experiments/issue-164/audit-consumer.sh
+2026-12-05T01:27:56.0404528Z [36;1mbash ../experiments/issue-164/audit-consumer.sh[0m
+2026-12-05T01:27:56.0434166Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:27:56.0434366Z env:
+2026-12-05T01:27:56.0434517Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:27:56.0434686Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:27:56.0434895Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:27:56.0435056Z ##[endgroup]
+2026-12-05T01:27:58.3677209Z 
+2026-12-05T01:27:58.3677809Z up to date in 2s
+2026-12-05T01:27:58.3677982Z 
+2026-12-05T01:27:58.3678227Z 16 packages are looking for funding
+2026-12-05T01:27:58.3678494Z   run `npm fund` for details
+2026-12-05T01:27:58.3980548Z node_modules/command-stream: 3.0.1
+2026-12-05T01:27:58.6790602Z found 0 vulnerabilities
+2026-12-05T01:27:58.7004980Z ##[group]Run bash ../experiments/issue-168/check-consumer.sh
+2026-12-05T01:27:58.7005331Z [36;1mbash ../experiments/issue-168/check-consumer.sh[0m
+2026-12-05T01:27:58.7034881Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:27:58.7035077Z env:
+2026-12-05T01:27:58.7035229Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:27:58.7035406Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:27:58.7035606Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:27:58.7035771Z ##[endgroup]
+2026-12-05T01:28:01.6083588Z 
+2026-12-05T01:28:01.6084183Z added 69 packages in 2s
+2026-12-05T01:28:01.9786580Z Shared dependencies, shell CLI, Links Notation config and trace round trips pass.
+2026-12-05T01:28:02.4966649Z 
+2026-12-05T01:28:02.4967203Z added 3 packages in 472ms
+2026-12-05T01:28:08.6655685Z npm warn rebuild 1 package has install scripts not yet covered by allowScripts. Run `npm install-scripts ls` to review.
+2026-12-05T01:28:08.6656351Z rebuilt dependencies successfully
+2026-12-05T01:28:11.8975358Z Recorded the packaged CLI through a PTY and produced asciicast and GIF artifacts.
+2026-12-05T01:28:12.0272542Z Post job cleanup.
+2026-12-05T01:28:12.2312013Z Post job cleanup.
+2026-12-05T01:28:12.3062350Z [command]/usr/bin/git version
+2026-12-05T01:28:12.3092347Z git version 2.56.1
+2026-12-05T01:28:12.3124979Z Temporarily overriding HOME='/home/runner/work/_temp/21cadc30-d24e-4130-a4d8-d4cfc900c013' before making global git config changes
+2026-12-05T01:28:12.3125883Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:28:12.3132523Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:28:12.3176646Z Removing SSH command configuration
+2026-12-05T01:28:12.3177304Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:28:12.3226472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:28:12.3475835Z Removing HTTP extra header
+2026-12-05T01:28:12.3504582Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:28:12.3533352Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:28:12.3795904Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:28:12.3803070Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:28:12.3845467Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:28:12.4138313Z Cleaning up orphan processes

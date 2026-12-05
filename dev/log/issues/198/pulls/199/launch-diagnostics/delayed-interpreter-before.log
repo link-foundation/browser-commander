@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_bad_executable_preserves_stderr_and_cleanup _______________
+
+    async def test_bad_executable_preserves_stderr_and_cleanup():
+        with pytest.raises(BrowserLaunchError) as failure:
+            await launch_real_browser(
+                RealBrowserOptions(
+                    executable_path=sys.executable, headless=True, startup_timeout=1000
+                )
+            )
+        error = failure.value
+        assert error.phase == "endpoint"
+>       assert error.category == "early_exit"
+E       AssertionError: assert 'startup_timeout' == 'early_exit'
+E         
+E         - early_exit
+E         + startup_timeout
+
+../issue-198-launch-uno52oyx/test_before.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED python::test_bad_executable_preserves_stderr_and_cleanup - AssertionEr...

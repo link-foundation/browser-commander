@@ -1,0 +1,18 @@
+Reviewed CodeQL false positive: "https://github.com/owner/repo/security/code-scanning/12": "rust/legacy-format" "src/legacy.rs":"10": "Read [legacy data](1)."
+Reviewed CodeQL false positive: "https://github.com/owner/repo/security/code-scanning/12": "rust/legacy-format" "src/legacy.rs":"10": "Read [legacy data](1)."
+✔ only an exact current-commit GitHub-reviewed false positive is accepted (9.131443ms)
+✔ SARIF gate rejects missing/invalid reports and checks every file/run/severity (1409.501757ms)
+✔ SARIF invocation diagnostics gate extraction even with no findings (1910.834836ms)
+✔ SARIF collects malformed items, diagnostics and findings across files without workflow commands (50.832828ms)
+✔ all check workflows preserve full review/manual runs and use reproducible runners (144.832349ms)
+✔ all language dispatches and planners have usable defaults and full push evidence (38.380637ms)
+✔ security requires validated SARIF and raw verified artifact extraction (20.300986ms)
+✔ security, release and packed-consumer audits reject every vulnerability severity (13.374054ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3491.236458

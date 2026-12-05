@@ -1,0 +1,490 @@
+[
+  {
+    "total_count": 8,
+    "jobs": [
+      {
+        "id": 145336032587,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPdSw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336032587",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145336032587",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Detect Changes",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336032587",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145336033173,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPflQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336033173",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145336033173",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Release Preflight",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336033173",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341869917,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzvXQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341869917",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341869917",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:28:11Z",
+        "completed_at": null,
+        "name": "Test (Python 3.13 on macos-15)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341869917",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341869987,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzvow",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341869987",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341869987",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:28:11Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Lint and Format Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341869987",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 145341870235,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzwmw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341870235",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341870235",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:43:26Z",
+        "completed_at": "2026-12-04T20:46:25Z",
+        "name": "Test (Python 3.13 on windows-2025)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:43:27Z",
+            "completed_at": "2026-12-04T20:43:28Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:43:28Z",
+            "completed_at": "2026-12-04T20:43:37Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:43:37Z",
+            "completed_at": "2026-12-04T20:43:37Z"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:43:37Z",
+            "completed_at": "2026-12-04T20:43:37Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:43:37Z",
+            "completed_at": "2026-12-04T20:44:29Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6,
+            "started_at": "2026-12-04T20:44:29Z",
+            "completed_at": "2026-12-04T20:46:21Z"
+          },
+          {
+            "name": "Upload coverage to Codecov",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:46:21Z",
+            "completed_at": "2026-12-04T20:46:21Z"
+          },
+          {
+            "name": "Report skipped Codecov upload",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-04T20:46:21Z",
+            "completed_at": "2026-12-04T20:46:21Z"
+          },
+          {
+            "name": "Post Setup Python",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15,
+            "started_at": "2026-12-04T20:46:21Z",
+            "completed_at": "2026-12-04T20:46:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:46:21Z",
+            "completed_at": "2026-12-04T20:46:24Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:46:24Z",
+            "completed_at": "2026-12-04T20:46:24Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341870235",
+        "labels": [
+          "windows-2025"
+        ],
+        "runner_id": 1000338417,
+        "runner_name": "GitHub Actions 1000338417",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341870347,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzxCw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341870347",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341870347",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:47:26Z",
+        "completed_at": "2026-12-04T20:48:45Z",
+        "name": "Test (Python 3.9 on ubuntu-24.04)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:47:26Z",
+            "completed_at": "2026-12-04T20:47:29Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:47:29Z",
+            "completed_at": "2026-12-04T20:47:34Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:47:34Z",
+            "completed_at": "2026-12-04T20:47:35Z"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:47:35Z",
+            "completed_at": "2026-12-04T20:47:42Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:47:42Z",
+            "completed_at": "2026-12-04T20:47:57Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:47:57Z",
+            "completed_at": "2026-12-04T20:48:43Z"
+          },
+          {
+            "name": "Upload coverage to Codecov",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:48:43Z",
+            "completed_at": "2026-12-04T20:48:43Z"
+          },
+          {
+            "name": "Report skipped Codecov upload",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-04T20:48:43Z",
+            "completed_at": "2026-12-04T20:48:43Z"
+          },
+          {
+            "name": "Post Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:48:43Z",
+            "completed_at": "2026-12-04T20:48:44Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:48:44Z",
+            "completed_at": "2026-12-04T20:48:44Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:48:44Z",
+            "completed_at": "2026-12-04T20:48:44Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341870347",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338462,
+        "runner_name": "GitHub Actions 1000338462",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341870475,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzxiw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341870475",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341870475",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:48:51Z",
+        "completed_at": "2026-12-04T20:50:06Z",
+        "name": "Test (Python 3.13 on ubuntu-24.04)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:48:51Z",
+            "completed_at": "2026-12-04T20:48:53Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:48:53Z",
+            "completed_at": "2026-12-04T20:48:59Z"
+          },
+          {
+            "name": "Simulate fresh merge with base branch (PR only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:48:59Z",
+            "completed_at": "2026-12-04T20:49:00Z"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-04T20:49:00Z",
+            "completed_at": "2026-12-04T20:49:00Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:49:00Z",
+            "completed_at": "2026-12-04T20:49:20Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:49:20Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          },
+          {
+            "name": "Upload coverage to Codecov",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:50:05Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          },
+          {
+            "name": "Report skipped Codecov upload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:50:05Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          },
+          {
+            "name": "Post Setup Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:50:05Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T20:50:05Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T20:50:05Z",
+            "completed_at": "2026-12-04T20:50:05Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341870475",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338472,
+        "runner_name": "GitHub Actions 1000338472",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341870998,
+        "run_id": 47417220545,
+        "workflow_name": "Python CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220545",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzzlg",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341870998",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220545/job/145341870998",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-04T20:28:12Z",
+        "started_at": "2026-12-04T20:28:12Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Changelog Fragment Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341870998",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+]

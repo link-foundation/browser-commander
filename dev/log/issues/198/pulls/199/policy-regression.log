@@ -1,0 +1,61 @@
+▶ CI workflow policy
+  ✔ accepts bounded job-scoped checks (6.160296ms)
+  ✔ rejects workflow-wide cancellation and unbounded jobs (2.770553ms)
+  ✔ rejects untrusted expressions interpolated into run bodies (0.955535ms)
+  ✔ rejects a condition that starts with the YAML tag indicator (0.746221ms)
+  ✔ rejects outdated setup-python and codecov versions (1.121895ms)
+  ✔ rejects download-artifact v7 after its runtime emitted DEP0005 (1.036998ms)
+  ✔ rejects the moving ubuntu-latest label in runs-on and in a matrix (0.961164ms)
+  ✔ rejects a checker that npx fetches at whatever version is newest (0.933802ms)
+  ✔ rejects a cargo audit that passes on advisory warnings (0.998039ms)
+  ✔ rejects a checkout that leaves the job token in .git/config (1.130118ms)
+  ✔ rejects a persisted credential in a job that does not write to main (1.954526ms)
+  ✔ accepts a persisted credential in a main-writer job that pushes (1.415817ms)
+  ✔ accepts a base_ref bound to any environment variable name (1.114946ms)
+  ✔ still rejects a base_ref spliced into a run body (0.956857ms)
+  ✔ rejects a version scraped out of pyproject.toml with grep (1.000322ms)
+  ✔ rejects a crate name scraped out of Cargo.toml with head -1 (0.919973ms)
+  ✔ rejects a workflow with no pipeline-status gate (0.885871ms)
+  ✔ rejects a gate that has stopped watching a job (0.920042ms)
+  ✔ accepts the table-aware manifest readers (1.10478ms)
+  ✔ leaves a commented-out manifest grep alone (0.975757ms)
+✔ CI workflow policy (30.708877ms)
+▶ fast-fail job ordering
+  ✔ rejects a test matrix that does not wait for lint (1.765812ms)
+  ✔ rejects a lint gate neutralised by !cancelled() (1.032051ms)
+  ✔ accepts a lint gate that restates the failure guard (2.343601ms)
+  ✔ accepts a lint gate stated as an explicit result comparison (0.808124ms)
+  ✔ accepts a plain dependency with no status function at all (0.810548ms)
+✔ fast-fail job ordering (7.604916ms)
+▶ local hooks run the commands CI runs
+  ✔ js-eslint runs `npm run lint`, the same as js.yml (2.033264ms)
+  ✔ js-prettier runs `npm run format:check`, the same as js.yml (0.474753ms)
+  ✔ js-duplication runs `npm run check:duplication`, the same as js.yml (0.240862ms)
+  ✔ python-ruff runs `ruff check .`, the same as python.yml (0.342564ms)
+  ✔ python-ruff-format runs `ruff format --check .`, the same as python.yml (0.293671ms)
+  ✔ python-mypy runs `mypy src`, the same as python.yml (1.452272ms)
+  ✔ python-mypy-scripts runs `mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts`, the same as python.yml (0.438158ms)
+  ✔ rust-fmt runs `cargo fmt --all -- --check`, the same as rust.yml (0.258017ms)
+  ✔ rust-clippy runs `cargo clippy --all-targets --all-features`, the same as rust.yml (0.562946ms)
+  ✔ file-line-limits runs `bash scripts/check-file-line-limits.sh`, the same as quality.yml (3.628021ms)
+  ✔ shared-fingerprint-assets runs `bash scripts/check-shared-fingerprint-assets.sh`, the same as quality.yml (0.230426ms)
+  ✔ required-docs runs `bash scripts/check-required-docs.sh`, the same as quality.yml (0.131778ms)
+  ✔ repo-scripts-lint runs `node js/node_modules/eslint/bin/eslint.js scripts experiments rust/scripts`, the same as quality.yml (0.130616ms)
+  ✔ ci-workflow-policy runs `node scripts/check-ci-workflows.mjs`, the same as ci-policy.yml (0.138388ms)
+  ✔ reads a workflow checked out with Windows line endings (0.460451ms)
+  ✔ leaves no local hook unpinned (0.617669ms)
+  ✔ never lets pre-commit append filenames to a `bash -c` entry (0.304507ms)
+  ✔ gives clippy the flag that makes a warning fatal in CI (0.173641ms)
+✔ local hooks run the commands CI runs (14.540745ms)
+▶ the previous hook wiring is gone
+  ✔ installs no git hook through a masked command (0.390206ms)
+  ✔ keeps no husky wiring that cannot reach .git from js/ (0.127481ms)
+✔ the previous hook wiring is gone (0.621224ms)
+ℹ tests 45
+ℹ suites 4
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.373511

@@ -1,0 +1,32 @@
+    Updating crates.io index
+     Locking 30 packages to highest compatible versions
+    Updating anyhow v1.0.104 -> v1.0.105
+    Updating bytes v1.12.1 -> v1.12.2
+    Updating errno v0.3.14 -> v0.3.15
+    Updating form_urlencoded v1.2.2 -> v1.2.3
+    Updating icu_collections v2.3.0 -> v2.4.0
+    Updating icu_locale_core v2.3.0 -> v2.4.0
+    Updating icu_normalizer v2.3.0 -> v2.4.0
+    Updating icu_normalizer_data v2.3.0 -> v2.4.0
+    Updating icu_properties v2.3.0 -> v2.4.0
+    Updating icu_properties_data v2.3.0 -> v2.4.0
+    Updating icu_provider v2.3.1 -> v2.4.0
+    Updating itoa v1.0.18 -> v1.0.19
+    Updating libc v0.2.189 -> v0.2.191
+    Updating mio v1.2.3 -> v1.2.5
+    Updating pin-project-lite v0.2.17 -> v0.2.19
+    Updating regex v1.13.1 -> v1.13.2
+    Updating regex-automata v0.4.18 -> v0.4.19
+    Updating regex-syntax v0.8.11 -> v0.8.12
+    Updating serde_json v1.0.151 -> v1.0.154
+    Updating smallvec v1.16.2 -> v1.16.6
+    Updating syn v3.0.6 -> v3.0.10
+    Updating tinystr v0.8.4 -> v0.8.5
+    Updating tokio v1.53.1 -> v1.54.1
+    Updating unicode-ident v1.0.26 -> v1.0.27
+    Updating url v2.5.8 -> v2.5.9
+    Updating utf8_iter v1.0.4 -> v1.1.0
+      Adding utf_types v1.0.0
+    Updating yoke v0.8.3 -> v0.8.4
+    Updating zerovec v0.11.8 -> v0.11.9
+    Updating zerovec-derive v0.11.6 -> v0.11.7

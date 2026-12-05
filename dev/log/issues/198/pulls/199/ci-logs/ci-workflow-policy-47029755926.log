@@ -1,0 +1,870 @@
+zizmor	UNKNOWN STEP	﻿2026-12-03T03:51:56.2590233Z Current runner version: '2.338.2'
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2609194Z ##[group]Runner Image Provisioner
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2609978Z Hosted Compute Agent
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2610409Z Version: 20261111.635
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2610853Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2611394Z Build Date: 2026-11-11T01:49:01Z
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2611896Z Worker ID: {ef99803c-fda0-45bb-96ba-58114d3c960c}
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2612640Z Region: us-west-2
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2613099Z Cloud: AWS
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2613480Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2614468Z ##[group]Operating System
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2614899Z Ubuntu
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2615242Z 24.04.5
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2615619Z LTS
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2615979Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2616350Z ##[group]Runner Image
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2616783Z Image: ubuntu-24.04
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2617170Z Version: 20261129.29.1
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2618079Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2619145Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2619887Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2620674Z ##[group]GITHUB_TOKEN Permissions
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2622176Z Contents: read
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2622858Z Metadata: read
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2623302Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2624823Z Secret source: Actions
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2625466Z Cache mode: write
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2625963Z Prepare workflow directory
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2893407Z Prepare all required actions
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.2945864Z Getting action download info
+zizmor	UNKNOWN STEP	2026-12-03T03:51:56.7610307Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+zizmor	UNKNOWN STEP	2026-12-03T03:51:58.0584509Z Download action repository 'zizmorcore/zizmor-action@v0.6.4' (SHA:cc914d7f3750a2d13d75c7f184a1060aa0e9d482)
+zizmor	UNKNOWN STEP	2026-12-03T03:51:58.4164618Z Getting action download info
+zizmor	UNKNOWN STEP	2026-12-03T03:51:58.6623058Z Download action repository 'github/codeql-action@cdf488f595d80d6e07e03d4674febd5ab45fa938' (SHA:cdf488f595d80d6e07e03d4674febd5ab45fa938)
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.0861101Z Complete job name: zizmor
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1441449Z ##[group]Run actions/checkout@v6
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1441933Z with:
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1442514Z   persist-credentials: false
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1442858Z   repository: link-foundation/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1445049Z   token: ***
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1445368Z   ssh-strict: true
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1445651Z   ssh-user: git
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1445910Z   clean: true
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1446177Z   sparse-checkout-cone-mode: true
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1446462Z   fetch-depth: 1
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1446741Z   fetch-tags: false
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1447028Z   show-progress: true
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1447292Z   lfs: false
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1447543Z   submodules: false
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1447807Z   set-safe-directory: true
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1448144Z   allow-unsafe-pr-checkout: false
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1448616Z env:
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1448928Z   GIT_CONFIG_COUNT: 1
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1449224Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1449610Z   GIT_CONFIG_VALUE_0: main
+zizmor	UNKNOWN STEP	2026-12-03T03:51:59.1449885Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.5339236Z Syncing repository: link-foundation/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.5340563Z ##[group]Getting Git version info
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.5341010Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.5341548Z [command]/usr/bin/git version
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7371899Z git version 2.56.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7395524Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7406934Z Temporarily overriding HOME='/home/runner/work/_temp/144b4d2a-6852-4573-85be-1abbb652e651' before making global git config changes
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7407760Z Adding repository directory to the temporary git global config as a safe directory
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7410792Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7779480Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7781627Z ##[group]Determining repository object format
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7782777Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7783387Z ##[group]Initializing the repository
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.7786744Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.8978640Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.8988065Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9038396Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9038920Z ##[group]Disabling automatic garbage collection
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9042442Z [command]/usr/bin/git config --local gc.auto 0
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9064658Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9065541Z ##[group]Setting up auth
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9065877Z Removing SSH command configuration
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9069257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	UNKNOWN STEP	2026-12-03T03:52:02.9099621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2284420Z Removing HTTP extra header
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2289179Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2315569Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2464368Z Removing includeIf entries pointing to credentials config files
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2469213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2495675Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2648368Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2680669Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2703323Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2725967Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2755516Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2775888Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2776410Z ##[group]Fetching the repository
+zizmor	UNKNOWN STEP	2026-12-03T03:52:03.2781605Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3420988Z From https://github.com/link-foundation/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3421715Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3433218Z [command]/usr/bin/git branch --list --remote origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3467827Z   origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3473487Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3500308Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3503627Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3504402Z ##[group]Determining the checkout info
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3505603Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3507991Z [command]/usr/bin/git sparse-checkout disable
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3562563Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3587449Z ##[group]Checking out the ref
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.3588148Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5417181Z Reset branch 'main'
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5422476Z branch 'main' set up to track 'origin/main'.
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5436351Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5482753Z [command]/usr/bin/git log -1 --format=%H
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5503094Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5504918Z ##[group]Removing auth
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5505360Z Removing SSH command configuration
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5506803Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5530898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5686331Z Removing HTTP extra header
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5688938Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5713185Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5860727Z Removing includeIf entries pointing to credentials config files
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5864120Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5886863Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5887591Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5888124Z includeif.gitdir:/github/workspace/.git.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5888622Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5893602Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5911267Z /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5917270Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5940258Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5957413Z /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.5964344Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6019901Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6037076Z /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6041594Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6064546Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6080682Z /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6085904Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6107838Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6252878Z Removing credentials config '/home/runner/work/_temp/git-credentials-e4a91234-5d13-49d1-9061-2c6f9e8be228.config'
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6259705Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6476304Z ##[group]Run zizmorcore/zizmor-action@v0.6.4
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6476702Z with:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6476949Z   advanced-security: false
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6477192Z   annotations: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6477422Z   config: .github/zizmor.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6477665Z   inputs: .github/workflows
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6477911Z   min-confidence: low
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6478126Z   version: 1.30.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6478593Z   collect: default
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6478812Z   online-audits: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6479030Z   persona: regular
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6481025Z   token: ***
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6481243Z   color: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6481458Z   fail-on-no-inputs: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6481735Z env:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6481933Z   GIT_CONFIG_COUNT: 1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6482170Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6482652Z   GIT_CONFIG_VALUE_0: main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6482865Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6534214Z ##[start-action display=Run zizmor;id=__zizmorcore_zizmor-action.run-zizmor]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6564736Z ##[group]Run "${GITHUB_ACTION_PATH}/action.sh"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:04.6565136Z ^[[36;1m"${GITHUB_ACTION_PATH}/action.sh"^[[0m
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2347547Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2348162Z env:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2348462Z   GIT_CONFIG_COUNT: 1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2348792Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2349140Z   GIT_CONFIG_VALUE_0: main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2349490Z   GHA_ZIZMOR_INPUTS: .github/workflows
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2349889Z   GHA_ZIZMOR_COLLECT: default
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2350269Z   GHA_ZIZMOR_ONLINE_AUDITS: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2350629Z   GHA_ZIZMOR_PERSONA: regular
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2350983Z   GHA_ZIZMOR_MIN_SEVERITY: 
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2351358Z   GHA_ZIZMOR_MIN_CONFIDENCE: low
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2351722Z   GHA_ZIZMOR_VERSION: 1.30.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2354578Z   GHA_ZIZMOR_TOKEN: ***
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2354975Z   GHA_ZIZMOR_ADVANCED_SECURITY: false
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2355300Z   GHA_ZIZMOR_COLOR: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2355608Z   GHA_ZIZMOR_ANNOTATIONS: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2355933Z   GHA_ZIZMOR_CONFIG: .github/zizmor.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2356310Z   GHA_ZIZMOR_FAIL_ON_NO_INPUTS: true
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2356707Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:05.2448248Z ##[group]Pulling zizmor image
+zizmor	UNKNOWN STEP	2026-12-03T03:52:06.8718351Z ghcr.io/zizmorcore/zizmor@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101: Pulling from zizmorcore/zizmor
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0860142Z 60bbc66affbe: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0860586Z 38dd630df65a: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0861186Z 392fc32e63fc: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0861465Z cdb5af441f92: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0861755Z 0e3a84f7427f: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0862050Z b10d4a946640: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0862505Z ed4725379a22: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0862789Z bc0f2d8a7aba: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0863115Z 8900cb4f88ab: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0863381Z cdea145aa115: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0863666Z b3ca4e6573bf: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0863926Z 0fa1472e71e2: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0864202Z 4f4fb700ef54: Pulling fs layer
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0864491Z 0e3a84f7427f: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0864770Z b10d4a946640: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0865050Z ed4725379a22: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0865302Z b3ca4e6573bf: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0865581Z 0fa1472e71e2: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0865801Z bc0f2d8a7aba: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0866025Z cdb5af441f92: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0866511Z 8900cb4f88ab: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0866718Z cdea145aa115: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.0866912Z 4f4fb700ef54: Waiting
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.3104071Z 38dd630df65a: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.3107288Z 38dd630df65a: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.3177255Z 392fc32e63fc: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.3300252Z 60bbc66affbe: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.3300968Z 60bbc66affbe: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.4009095Z 60bbc66affbe: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5102971Z 0e3a84f7427f: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5115976Z cdb5af441f92: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5180255Z 38dd630df65a: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5283515Z 392fc32e63fc: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5327134Z b10d4a946640: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5350388Z cdb5af441f92: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5409819Z 0e3a84f7427f: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.5483034Z b10d4a946640: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7031191Z bc0f2d8a7aba: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7031956Z bc0f2d8a7aba: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7110522Z ed4725379a22: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7111475Z ed4725379a22: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7146202Z 8900cb4f88ab: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7147061Z 8900cb4f88ab: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7180764Z ed4725379a22: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7229919Z bc0f2d8a7aba: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.7316532Z 8900cb4f88ab: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.8900800Z cdea145aa115: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.8903088Z cdea145aa115: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.8958675Z cdea145aa115: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.9072381Z b3ca4e6573bf: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.9073053Z b3ca4e6573bf: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.9286869Z b3ca4e6573bf: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.9577935Z 0fa1472e71e2: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:07.9578292Z 0fa1472e71e2: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0554096Z 0fa1472e71e2: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0879516Z 4f4fb700ef54: Verifying Checksum
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0879984Z 4f4fb700ef54: Download complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0935427Z 4f4fb700ef54: Pull complete
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0972750Z Digest: sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0975766Z Status: Downloaded newer image for ghcr.io/zizmorcore/zizmor@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0982417Z ghcr.io/zizmorcore/zizmor:1.30.1@sha256:a2eb396d886c053073405c7a980f2139ba2248ec172243cfa3841e57196e8101
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.0991554Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:08.7437713Z ^[[32m INFO^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 zizmor v1.30.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:09.5046619Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/ci-policy.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:10.4136319Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/docs.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:10.4145076Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/feature-parity.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:10.7077613Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/js.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:11.1038669Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/links.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:11.3890968Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/parity.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:11.9776815Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/python.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:11.9796656Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/quality.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:12.4383316Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/rust.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:12.7177901Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/safari.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.1779565Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/security.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2394472Z ##[end-action id=__zizmorcore_zizmor-action.run-zizmor;outcome=success;conclusion=success;duration_ms=8585]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2399730Z ##[start-action display=Upload SARIF file to GitHub Advanced Security;id=__zizmorcore_zizmor-action.__github_codeql-action]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2414988Z ##[end-action id=__zizmorcore_zizmor-action.__github_codeql-action;outcome=skipped;conclusion=skipped;duration_ms=0]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2464109Z ##[group]Run pipx run zizmor==1.30.1 --config .github/zizmor.yml \
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2464532Z ^[[36;1mpipx run zizmor==1.30.1 --config .github/zizmor.yml \^[[0m
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2464924Z ^[[36;1m  --persona pedantic --min-severity high --min-confidence high \^[[0m
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2465280Z ^[[36;1m  .github/workflows^[[0m
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2494043Z shell: /usr/bin/bash -e {0}
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2494304Z env:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2494561Z   GIT_CONFIG_COUNT: 1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2494823Z   GIT_CONFIG_KEY_0: init.defaultBranch
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2495090Z   GIT_CONFIG_VALUE_0: main
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.2495359Z ##[endgroup]
+zizmor	UNKNOWN STEP	2026-12-03T03:52:13.9276345Z creating virtual environment...
+zizmor	UNKNOWN STEP	2026-12-03T03:52:14.2676820Z installing zizmor from spec 'zizmor==1.30.1'...
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5093393Z ^[[32m INFO^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 zizmor v1.30.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5544915Z ^[[33m WARN^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see https://docs.zizmor.sh/usage/#operating-modes for details
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5549815Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/ci-policy.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5557028Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/docs.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5559088Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/feature-parity.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5586269Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/js.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5590706Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/links.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5628969Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/parity.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5659538Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/python.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5665207Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/quality.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5706397Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/rust.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5710862Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/safari.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5717818Z ^[[32m INFO^[[0m ^[[1maudit^[[0m^[[2m:^[[0m ^[[2mzizmor^[[0m^[[2m:^[[0m 🌈 completed .github/workflows/security.yml
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5718476Z ^[[32mNo findings to report. Good job!^[[39m (^[[1m^[[93m37^[[39m ignored, ^[[93m14^[[39m suppressed^[[0m)
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5841032Z Post job cleanup.
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.5900539Z Post job cleanup.
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6541012Z [command]/usr/bin/git version
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6575725Z git version 2.56.1
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6608024Z Temporarily overriding HOME='/home/runner/work/_temp/cd90d91f-cd8a-41c9-b5d6-0876c16d3225' before making global git config changes
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6608855Z Adding repository directory to the temporary git global config as a safe directory
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6613202Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6640688Z Removing SSH command configuration
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6646753Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6672608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6831347Z Removing HTTP extra header
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6836388Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.6873716Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.7044163Z Removing includeIf entries pointing to credentials config files
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.7049378Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.7075373Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+zizmor	UNKNOWN STEP	2026-12-03T03:52:16.7370731Z Cleaning up orphan processes
+Check CI Workflow Policy	UNKNOWN STEP	﻿2026-12-03T03:56:35.9073255Z Current runner version: '2.338.2'
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9099878Z ##[group]Runner Image Provisioner
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9100824Z Hosted Compute Agent
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9101372Z Version: 20261111.635
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9102044Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9102742Z Build Date: 2026-11-11T01:49:01Z
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9103392Z Worker ID: {e0c9423e-fcb7-41a5-b09e-ce61b5c1ad6a}
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9104132Z Region: us-east-1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9104648Z Cloud: AWS
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9105175Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9106686Z ##[group]Operating System
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9107280Z Ubuntu
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9107781Z 24.04.5
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9108274Z LTS
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9108803Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9109306Z ##[group]Runner Image
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9110047Z Image: ubuntu-24.04
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9110646Z Version: 20261129.29.1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9111856Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9113445Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9114372Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9115514Z ##[group]GITHUB_TOKEN Permissions
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9117851Z Contents: read
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9118420Z Metadata: read
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9118933Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9121433Z Secret source: Actions
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9122278Z Cache mode: write
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9123238Z Prepare workflow directory
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9503392Z Prepare all required actions
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:35.9576927Z Getting action download info
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:36.2362777Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.3760945Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5357724Z Complete job name: Check CI Workflow Policy
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5973164Z ##[group]Run actions/checkout@v6
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5974840Z with:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5975325Z   persist-credentials: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5976041Z   repository: link-foundation/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5979828Z   token: ***
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5980322Z   ssh-strict: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5980750Z   ssh-user: git
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5981162Z   clean: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5981583Z   sparse-checkout-cone-mode: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5982120Z   fetch-depth: 1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5982613Z   fetch-tags: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5984031Z   show-progress: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5984490Z   lfs: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5984906Z   submodules: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5985346Z   set-safe-directory: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5985837Z   allow-unsafe-pr-checkout: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5986525Z env:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5986955Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5987410Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5988033Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:37.5989027Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.7897014Z Syncing repository: link-foundation/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.7898332Z ##[group]Getting Git version info
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.7898769Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.7899478Z [command]/usr/bin/git version
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8405770Z git version 2.56.1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8422562Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8450380Z Temporarily overriding HOME='/home/runner/work/_temp/dd0b5f59-7b6c-4ca7-a83d-4310d473d3a0' before making global git config changes
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8451484Z Adding repository directory to the temporary git global config as a safe directory
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8454206Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8887288Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8890735Z ##[group]Determining repository object format
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8892755Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8893405Z ##[group]Initializing the repository
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.8897000Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9751358Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9760403Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9816185Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9816653Z ##[group]Disabling automatic garbage collection
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9819406Z [command]/usr/bin/git config --local gc.auto 0
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9845784Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9846398Z ##[group]Setting up auth
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9846835Z Removing SSH command configuration
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9850782Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:39.9879798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1022662Z Removing HTTP extra header
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1029051Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1057360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1202540Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1207871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1235420Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1393276Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1424232Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1450533Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1477158Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1509389Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1530598Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1531082Z ##[group]Fetching the repository
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:40.1538716Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1136663Z From https://github.com/link-foundation/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1137153Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1145600Z [command]/usr/bin/git branch --list --remote origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1189185Z   origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1196665Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1215282Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1218114Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1218692Z ##[group]Determining the checkout info
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1219364Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1223090Z [command]/usr/bin/git sparse-checkout disable
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1279278Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1301670Z ##[group]Checking out the ref
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.1304643Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3132650Z Reset branch 'main'
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3143799Z branch 'main' set up to track 'origin/main'.
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3155617Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3196239Z [command]/usr/bin/git log -1 --format=%H
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3216281Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3222663Z ##[group]Removing auth
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3223049Z Removing SSH command configuration
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3225312Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3247817Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3401086Z Removing HTTP extra header
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3403623Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3425165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3571294Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3573693Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3606029Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3606596Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3607175Z includeif.gitdir:/github/workspace/.git.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3607626Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3613510Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3630985Z /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3636792Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3660929Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3676978Z /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3684840Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3708396Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3730092Z /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3731412Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3752769Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3768863Z /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3773607Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3796474Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3943068Z Removing credentials config '/home/runner/work/_temp/git-credentials-1efdfa42-9da2-4a9c-9981-a967b028aaca.config'
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.3948830Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4143757Z ##[group]Run actions/setup-node@v6
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4144029Z with:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4144234Z   node-version: 24.x
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4144485Z   check-latest: false
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4146270Z   token: ***
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4146497Z   package-manager-cache: true
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4146781Z env:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4146974Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4147229Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4147508Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.4147736Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.7482125Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:41.7485539Z ##[group]Environment details
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.0953685Z node: v24.22.3
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.0954149Z npm: 11.19.1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.0954365Z yarn: 1.22.22
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.0954873Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.1062530Z ##[group]Run node scripts/check-ci-workflows.mjs
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.1062921Z ^[[36;1mnode scripts/check-ci-workflows.mjs^[[0m
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6482203Z shell: /usr/bin/bash -e {0}
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6482570Z env:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6482864Z   GIT_CONFIG_COUNT: 1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6483166Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6483466Z   GIT_CONFIG_VALUE_0: main
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6483726Z ##[endgroup]
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.6962646Z CI workflow policy passed for 11 workflow(s).
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.7082160Z Post job cleanup.
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8087770Z Post job cleanup.
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8788702Z [command]/usr/bin/git version
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8819483Z git version 2.56.1
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8846281Z Temporarily overriding HOME='/home/runner/work/_temp/d35b648f-c56d-457c-a635-512ff7c1dbd1' before making global git config changes
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8847446Z Adding repository directory to the temporary git global config as a safe directory
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8848496Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8872657Z Removing SSH command configuration
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8877370Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.8901637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9064435Z Removing HTTP extra header
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9068981Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9107121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9286225Z Removing includeIf entries pointing to credentials config files
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9292281Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9312913Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check CI Workflow Policy	UNKNOWN STEP	2026-12-03T03:56:45.9594268Z Cleaning up orphan processes
+actionlint	UNKNOWN STEP	﻿2026-12-03T03:54:29.7420453Z Current runner version: '2.338.2'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7442241Z ##[group]Runner Image Provisioner
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7443008Z Hosted Compute Agent
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7443483Z Version: 20261111.635
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7444097Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7444695Z Build Date: 2026-11-11T01:49:01Z
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7445274Z Worker ID: {0636252e-2d99-475f-8af7-e9724e63c7da}
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7445861Z Region: westus3
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7446316Z Cloud: Azure
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7446844Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7447984Z ##[group]Operating System
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7448900Z Ubuntu
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7449357Z 24.04.5
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7449790Z LTS
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7450363Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7450838Z ##[group]Runner Image
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7451345Z Image: ubuntu-24.04
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7451905Z Version: 20261122.23.1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7452957Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7454309Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7455093Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7456107Z ##[group]GITHUB_TOKEN Permissions
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7457716Z Contents: read
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7458597Z Metadata: read
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7459086Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7460987Z Secret source: Actions
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7461789Z Cache mode: write
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7462433Z Prepare workflow directory
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7785741Z Prepare all required actions
+actionlint	UNKNOWN STEP	2026-12-03T03:54:29.7844450Z Getting action download info
+actionlint	UNKNOWN STEP	2026-12-03T03:54:30.1715848Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+actionlint	UNKNOWN STEP	2026-12-03T03:54:30.3844974Z Complete job name: actionlint
+actionlint	UNKNOWN STEP	2026-12-03T03:54:30.4327875Z ##[group]Pull down action image 'rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:30.4372570Z ##[command]/usr/bin/docker pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.2242636Z docker.io/rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667: Pulling from rhysd/actionlint
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.4822644Z 589002ba0eae: Pulling fs layer
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.4824375Z c09af8888d6a: Pulling fs layer
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.4825471Z 4ccd7d76ca98: Pulling fs layer
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.4826605Z b6b4b7b0e257: Pulling fs layer
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.4827918Z b6b4b7b0e257: Waiting
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7161764Z c09af8888d6a: Verifying Checksum
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7163583Z c09af8888d6a: Download complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7179297Z 4ccd7d76ca98: Verifying Checksum
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7180451Z 4ccd7d76ca98: Download complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7204151Z 589002ba0eae: Verifying Checksum
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.7205590Z 589002ba0eae: Download complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.8198688Z 589002ba0eae: Pull complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.9621489Z b6b4b7b0e257: Verifying Checksum
+actionlint	UNKNOWN STEP	2026-12-03T03:54:31.9622910Z b6b4b7b0e257: Download complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:33.2219999Z c09af8888d6a: Pull complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:33.3678937Z 4ccd7d76ca98: Pull complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2038594Z b6b4b7b0e257: Pull complete
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2076421Z Digest: sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2082494Z Status: Downloaded newer image for rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2089927Z docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2115772Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2368962Z ##[group]Run actions/checkout@v6
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2369486Z with:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2369722Z   persist-credentials: false
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2370019Z   repository: link-foundation/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2372152Z   token: ***
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2372368Z   ssh-strict: true
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2372823Z   ssh-user: git
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2373043Z   clean: true
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2373319Z   sparse-checkout-cone-mode: true
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2373575Z   fetch-depth: 1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2373790Z   fetch-tags: false
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2374000Z   show-progress: true
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2374215Z   lfs: false
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2374411Z   submodules: false
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2374636Z   set-safe-directory: true
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2374883Z   allow-unsafe-pr-checkout: false
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2375291Z env:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2375489Z   GIT_CONFIG_COUNT: 1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2375715Z   GIT_CONFIG_KEY_0: init.defaultBranch
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2376028Z   GIT_CONFIG_VALUE_0: main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.2376245Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.5401709Z Syncing repository: link-foundation/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.5403530Z ##[group]Getting Git version info
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.5404110Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.5404950Z [command]/usr/bin/git version
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6019532Z git version 2.56.1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6080168Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6087319Z Temporarily overriding HOME='/home/runner/work/_temp/d3fa7c40-ebdd-489e-af28-aceface26260' before making global git config changes
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6088468Z Adding repository directory to the temporary git global config as a safe directory
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6089358Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6137774Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6143321Z ##[group]Determining repository object format
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6144363Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6145028Z ##[group]Initializing the repository
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6145762Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6264791Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6278489Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6365019Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6365941Z ##[group]Disabling automatic garbage collection
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6366727Z [command]/usr/bin/git config --local gc.auto 0
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6405067Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6405704Z ##[group]Setting up auth
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6406335Z Removing SSH command configuration
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6414399Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6481845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6972807Z Removing HTTP extra header
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.6973469Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7005204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7259878Z Removing includeIf entries pointing to credentials config files
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7260871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7303746Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7588726Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7655189Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7709558Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7776090Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7817348Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7854595Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7855089Z ##[group]Fetching the repository
+actionlint	UNKNOWN STEP	2026-12-03T03:54:34.7865421Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3421358Z From https://github.com/link-foundation/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3422143Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3430768Z [command]/usr/bin/git branch --list --remote origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3474132Z   origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3481510Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3509703Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3514115Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3514793Z ##[group]Determining the checkout info
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3515705Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3519809Z [command]/usr/bin/git sparse-checkout disable
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3575992Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3610924Z ##[group]Checking out the ref
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.3619974Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5654958Z Reset branch 'main'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5668964Z branch 'main' set up to track 'origin/main'.
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5680916Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5737159Z [command]/usr/bin/git log -1 --format=%H
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5771754Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5784909Z ##[group]Removing auth
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5785248Z Removing SSH command configuration
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5786641Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.5827541Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6063186Z Removing HTTP extra header
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6089304Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6110081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6331540Z Removing includeIf entries pointing to credentials config files
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6340917Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6397171Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6397958Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6399186Z includeif.gitdir:/github/workspace/.git.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6400078Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6410311Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6442694Z /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6453261Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6500965Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6532495Z /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6545207Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6590690Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6623868Z /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6647509Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6680334Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6714123Z /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6722505Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6762872Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6975648Z Removing credentials config '/home/runner/work/_temp/git-credentials-742ae8ba-8c81-489c-89d3-ba13c09bbbb3.config'
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.6986507Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7157777Z ##[group]Run docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7158514Z with:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7158703Z   args: -color
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7158861Z env:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7159014Z   GIT_CONFIG_COUNT: 1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7159197Z   GIT_CONFIG_KEY_0: init.defaultBranch
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7159407Z   GIT_CONFIG_VALUE_0: main
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7159585Z ##[endgroup]
+actionlint	UNKNOWN STEP	2026-12-03T03:54:36.7237054Z ##[command]/usr/bin/docker run --name rhysdactionlint1712sha256b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667_000145 --label 678253 --workdir /github/workspace --rm -e "GIT_CONFIG_COUNT" -e "GIT_CONFIG_KEY_0" -e "GIT_CONFIG_VALUE_0" -e "INPUT_ARGS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/browser-commander/browser-commander":"/github/workspace" rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.4721747Z Post job cleanup.
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5460492Z [command]/usr/bin/git version
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5498614Z git version 2.56.1
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5530881Z Temporarily overriding HOME='/home/runner/work/_temp/41457801-88b2-4bf4-a7b4-e8472d5ec287' before making global git config changes
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5531915Z Adding repository directory to the temporary git global config as a safe directory
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5535007Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5571279Z Removing SSH command configuration
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5577407Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5611173Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5839934Z Removing HTTP extra header
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5846155Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.5890274Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.6115964Z Removing includeIf entries pointing to credentials config files
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.6123508Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.6161811Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+actionlint	UNKNOWN STEP	2026-12-03T03:54:38.6530949Z Cleaning up orphan processes
+Pipeline Status	UNKNOWN STEP	﻿2026-12-03T04:00:18.3986820Z Current runner version: '2.338.2'
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4014116Z ##[group]Runner Image Provisioner
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4015051Z Hosted Compute Agent
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4015663Z Version: 20261111.635
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4016274Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4017173Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4017834Z Worker ID: {58667004-0f65-44b6-b449-4c2fd8663b7b}
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4018539Z Region: northcentralus
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4019342Z Cloud: Azure
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4019865Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4021338Z ##[group]Operating System
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4021930Z Ubuntu
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4022406Z 24.04.5
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4023012Z LTS
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4023543Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4024110Z ##[group]Runner Image
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4024673Z Image: ubuntu-24.04
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4025197Z Version: 20261122.23.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4026536Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4028057Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4029145Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4030212Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4032250Z Contents: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4032777Z Metadata: read
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4033396Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4035487Z Secret source: Actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4036490Z Cache mode: write
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4037428Z Prepare workflow directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4414399Z Prepare all required actions
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.4467271Z Getting action download info
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.7737385Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:18.8629481Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0288833Z Complete job name: Pipeline Status
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0890191Z ##[group]Run actions/checkout@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0890671Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0890940Z   persist-credentials: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0891350Z   repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0893873Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0894131Z   ssh-strict: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0894396Z   ssh-user: git
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0894649Z   clean: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0894916Z   sparse-checkout-cone-mode: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0895228Z   fetch-depth: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0895488Z   fetch-tags: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0895759Z   show-progress: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0896030Z   lfs: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0896277Z   submodules: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0896546Z   set-safe-directory: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0896850Z   allow-unsafe-pr-checkout: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0897265Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0897508Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0897795Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0898137Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.0898420Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.2952260Z Syncing repository: link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.2953620Z ##[group]Getting Git version info
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.2954205Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.2955005Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.2995315Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3020031Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3106436Z Temporarily overriding HOME='/home/runner/work/_temp/c82f6597-4167-42dc-b1df-175be6eb49d8' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3109200Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3110440Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3162817Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3174304Z ##[group]Determining repository object format
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3175598Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3176273Z ##[group]Initializing the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3179560Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3300948Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3309986Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3361808Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3362525Z ##[group]Disabling automatic garbage collection
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3365614Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3405876Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3406771Z ##[group]Setting up auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3407451Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3421385Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3463288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3803750Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3810101Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.3852729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4069455Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4076430Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4125986Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4367104Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4427924Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4460350Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4502935Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4549069Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4586168Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4586659Z ##[group]Fetching the repository
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:19.4592804Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3f8e029488fa581a5d23c4f5eab6f8eb063882c:refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4038812Z From https://github.com/link-foundation/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4040215Z  * [new ref]         f3f8e029488fa581a5d23c4f5eab6f8eb063882c -> origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4064207Z [command]/usr/bin/git branch --list --remote origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4094187Z   origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4104177Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4140994Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4146675Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4147445Z ##[group]Determining the checkout info
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4148334Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4151181Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4214960Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4483730Z ##[group]Checking out the ref
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.4486969Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6480887Z Reset branch 'main'
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6481889Z branch 'main' set up to track 'origin/main'.
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6505010Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6556357Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6588334Z f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6597654Z ##[group]Removing auth
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6598267Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6601270Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6641189Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6850825Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6854519Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.6894731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7100689Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7102773Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7144925Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7147054Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7149411Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7150697Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7154718Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7184315Z /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7194090Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7235299Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7265397Z /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7275120Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7315662Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7345941Z /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7352345Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7390737Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7420235Z /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7426539Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7467751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7669739Z Removing credentials config '/home/runner/work/_temp/git-credentials-dd7ab508-df07-411b-8b1e-c667891ad23c.config'
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.7677544Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8009882Z ##[group]Run actions/setup-node@v6
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8010560Z with:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8011069Z   node-version: 24.x
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8011631Z   check-latest: false
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8016287Z   token: ***
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8016852Z   package-manager-cache: true
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8017458Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8017955Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8018555Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8019465Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.8020055Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.9070435Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:20.9072607Z ##[group]Environment details
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2090386Z node: v24.22.3
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2091331Z npm: 11.19.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2092000Z yarn: 1.22.22
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2093386Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2263644Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2264366Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2310980Z shell: /usr/bin/bash -e {0}
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2311522Z env:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2311993Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2312506Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2313054Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2313898Z   NEEDS_JSON: {
+Pipeline Status	UNKNOWN STEP	  "check": {
+Pipeline Status	UNKNOWN STEP	    "result": "success",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  },
+Pipeline Status	UNKNOWN STEP	  "actionlint": {
+Pipeline Status	UNKNOWN STEP	    "result": "success",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  },
+Pipeline Status	UNKNOWN STEP	  "zizmor": {
+Pipeline Status	UNKNOWN STEP	    "result": "success",
+Pipeline Status	UNKNOWN STEP	    "outputs": {}
+Pipeline Status	UNKNOWN STEP	  }
+Pipeline Status	UNKNOWN STEP	}
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2314773Z   RUN_SHA: f3f8e029488fa581a5d23c4f5eab6f8eb063882c
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2315332Z   BRANCH_NAME: main
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.2315824Z ##[endgroup]
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.3127465Z Failed jobs:    <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.3128319Z Cancelled jobs: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.3129101Z Unexpected job results: <none>
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.3129921Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.3227002Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.4323698Z Post job cleanup.
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5008044Z [command]/usr/bin/git version
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5055290Z git version 2.56.1
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5079403Z Temporarily overriding HOME='/home/runner/work/_temp/055c4372-47fd-4baf-b98c-69ee42409f19' before making global git config changes
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5081196Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5083876Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5122209Z Removing SSH command configuration
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5127725Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5190555Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5439719Z Removing HTTP extra header
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5466656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5497565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5747186Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5749516Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.5797704Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	UNKNOWN STEP	2026-12-03T04:00:21.6147630Z Cleaning up orphan processes

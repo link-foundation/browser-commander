@@ -22,12 +22,12 @@ const SLOW_JOB_PATTERN = /^(test|coverage)(-|$)/;
 
 const DISALLOWED_PATTERNS = [
   {
-    pattern: /\bactions\/checkout@v[1-5]\b/,
-    replacement: 'actions/checkout@v6',
+    pattern: /\bactions\/checkout@v[1-6]\b/,
+    replacement: 'actions/checkout@v7',
   },
   {
-    pattern: /\bactions\/setup-node@v[1-5]\b/,
-    replacement: 'actions/setup-node@v6',
+    pattern: /\bactions\/setup-node@v[1-6]\b/,
+    replacement: 'actions/setup-node@v7',
   },
   {
     pattern: /\bactions\/upload-artifact@v[1-6]\b/,
@@ -54,8 +54,8 @@ const DISALLOWED_PATTERNS = [
     replacement: 'actions/cache@v5',
   },
   {
-    pattern: /\bactions\/setup-python@v[1-5]\b/,
-    replacement: 'actions/setup-python@v6',
+    pattern: /\bactions\/setup-python@v[1-6]\b/,
+    replacement: 'actions/setup-python@v7',
   },
   {
     pattern: /\bpeter-evans\/create-pull-request@v[1-7]\b/,
@@ -74,6 +74,16 @@ const DISALLOWED_PATTERNS = [
     replacement: 'ubuntu-24.04',
     reason:
       'ubuntu-latest is a moving label that changes the OS under the job.',
+  },
+  {
+    pattern: /^[^#]*\bmacos-latest\b/,
+    replacement: 'macos-15',
+    reason: 'macos-latest changes the operating system under the job.',
+  },
+  {
+    pattern: /^[^#]*\bwindows-latest\b/,
+    replacement: 'windows-2025',
+    reason: 'windows-latest changes the operating system under the job.',
   },
   {
     // `npx -p pkg` fetches the newest release on every run, so a checker run

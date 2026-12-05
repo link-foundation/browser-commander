@@ -1,0 +1,6 @@
+Fresh gh pr diff 199 returned HTTP 406: GitHub maximum of 300 files exceeded.
+The full earlier GitHub diff was reviewed before that limit was reached.
+Final review used the complete paginated PR files API and the local origin/main...HEAD source diff, read in chunks.
+GitHub source blob IDs agree with locally reviewed source commit 44cb9b038ea35825fce76b16b45eafcfb0cedc79 for all 61 source/config/test files.
+The final rename/logging delta and reusable C++ probe were reviewed and tested separately.
+No feature support removed; public deprecated click aliases retain regression coverage.

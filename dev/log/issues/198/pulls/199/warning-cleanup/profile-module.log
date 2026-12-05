@@ -1,0 +1,34 @@
+▶ launch restrictions
+  ✔ has unique ids and a description for each entry (1.143707ms)
+  ✔ never offers a switch that turns AutomationControlled on (0.949146ms)
+  ✔ keeps the pre-#103 defaults available as a preset (1.015526ms)
+  ✔ adds the Google key override only to the browser environment (0.637968ms)
+  ✔ deduplicates ids and joins feature lists into one switch (1.682908ms)
+  ✔ rejects unknown names and non-arrays (0.614083ms)
+  ✔ merges repeated feature switches into the first position (0.353721ms)
+✔ launch restrictions (8.139864ms)
+▶ profile directory
+  ✔ creates a fresh profile with the First Run sentinel (19.72431ms)
+  ✔ preserves other Local State values that Chrome already wrote (9.291273ms)
+  ✔ deep-merges settings and lets the named default-browser option override a copied preference (15.869533ms)
+  ✔ keeps an existing sentinel untouched (15.579186ms)
+  ✔ allows an explicit first-run flow in a new profile (11.37369ms)
+  ✔ rejects malformed profile settings before writing them (7.246682ms)
+  ✔ configures a selected snapshot profile instead of Default (10.628421ms)
+✔ profile directory (91.718056ms)
+▶ debugging port
+  ✔ reserves a loopback port that can be bound again (4.523343ms)
+  ✔ refuses port 0 and out-of-range ports (0.255083ms)
+  ✔ parses the DevTools listening line (0.491338ms)
+  ✔ classifies ownership, fallback and give-up output (0.238219ms)
+  ✔ watches a stream across chunk boundaries (0.337437ms)
+  ✔ names the port in race errors (0.33292ms)
+✔ debugging port (6.578359ms)
+ℹ tests 20
+ℹ suites 3
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.196478

@@ -2,6 +2,8 @@
 """Stable, redacted launch failures, independent of browser error wording."""
 
 import sys
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -13,12 +15,11 @@ from browser_commander.browser.launch_diagnostics import (
 from browser_commander.browser.real_browser import (
     RealBrowserOptions,
     launch_real_browser,
+    launch_real_browser_with_dependencies,
 )
 
 
 def test_attachment_timeout_remains_visible_alongside_browser_stderr():
-    from types import SimpleNamespace
-
     error = launch_failure(
         TimeoutError("connect_over_cdp: Timeout 30000ms exceeded"),
         phase="connect",
@@ -34,11 +35,30 @@ def test_attachment_timeout_remains_visible_alongside_browser_stderr():
 
 
 async def test_bad_executable_preserves_stderr_and_cleanup():
-    with pytest.raises(BrowserLaunchError) as failure:
-        await launch_real_browser(
-            RealBrowserOptions(
-                executable_path=sys.executable, headless=True, startup_timeout=1000
+    # Model an observed process exit. Interpreter startup on a cold Windows
+    # runner can exceed the old one-second deadline before producing stderr.
+    profiles = []
+
+    def spawn(executable, arguments, **_options):
+        assert executable == sys.executable
+        profiles.append(
+            Path(
+                next(
+                    a.split("=", 1)[1]
+                    for a in arguments
+                    if a.startswith("--user-data-dir=")
+                )
             )
+        )
+        return SimpleNamespace(
+            exit_code=2, stderr_tail=f"unknown option: --user-data-dir={profiles[-1]}"
+        )
+
+    with pytest.raises(BrowserLaunchError) as failure:
+        await launch_real_browser_with_dependencies(
+            RealBrowserOptions(executable_path=sys.executable, headless=True),
+            resolve_executable=lambda **_options: sys.executable,
+            spawn_browser=spawn,
         )
     error = failure.value
     assert error.phase == "endpoint"
@@ -48,6 +68,17 @@ async def test_bad_executable_preserves_stderr_and_cleanup():
     assert len(error.stderr_tail) <= 4096
     assert error.__cause__ is not None
     assert sys.executable not in str(error)
+    assert profiles and all(not profile.exists() for profile in profiles)
+
+
+def test_timeout_stays_a_timeout_after_cleanup_exits_the_process():
+    error = launch_failure(
+        TimeoutError("DevTools startup timed out"),
+        phase="endpoint",
+        options=RealBrowserOptions(),
+        process=SimpleNamespace(exit_code=1, stderr_tail=""),
+    )
+    assert error.category == "startup_timeout"
 
 
 async def test_missing_executable_has_stable_category():

@@ -1,0 +1,35 @@
+▶ launch restrictions
+  ✔ has unique ids and a description for each entry (1.056756ms)
+  ✔ never offers a switch that turns AutomationControlled on (1.108325ms)
+  ✔ keeps the pre-#103 defaults available as a preset (0.702776ms)
+  ✔ adds the Google key override only to the browser environment (0.527181ms)
+  ✔ deduplicates ids and joins feature lists into one switch (0.190806ms)
+  ✔ rejects unknown names and non-arrays (0.50543ms)
+  ✔ merges repeated feature switches into the first position (2.19774ms)
+✔ launch restrictions (7.993173ms)
+▶ profile directory
+  ✔ creates a fresh profile with the First Run sentinel (30.559784ms)
+  ✔ preserves other Local State values that Chrome already wrote (14.200195ms)
+  ✔ deep-merges settings and lets the named default-browser option override a copied preference (18.69141ms)
+  ✔ keeps an existing sentinel untouched (7.81135ms)
+  ✔ allows an explicit first-run flow in a new profile (3.528629ms)
+  ✔ rejects malformed profile settings before writing them (8.084701ms)
+  ✔ configures a selected snapshot profile instead of Default (3.756031ms)
+✔ profile directory (88.310211ms)
+▶ debugging port
+  ✔ reserves a loopback port that can be bound again (3.532125ms)
+  ✔ refuses port 0 and out-of-range ports (0.175504ms)
+  ✔ parses the DevTools listening line (0.380712ms)
+  ✔ classifies ownership, fallback and give-up output (0.182154ms)
+  ✔ watches a stream across chunk boundaries (0.30613ms)
+  ✔ names the port in race errors (0.283856ms)
+✔ debugging port (5.541413ms)
+✔ consumer rebuild allows the PTY and blocks unused SQLite without warnings (2100.254593ms)
+ℹ tests 21
+ℹ suites 3
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2195.190924

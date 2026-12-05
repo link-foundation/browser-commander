@@ -1,0 +1,1548 @@
+﻿2026-12-04T20:40:28.0773747Z Current runner version: '2.338.2'
+2026-12-04T20:40:28.0791441Z ##[group]Runner Image Provisioner
+2026-12-04T20:40:28.0792137Z Hosted Compute Agent
+2026-12-04T20:40:28.0792620Z Version: 20261111.635
+2026-12-04T20:40:28.0793069Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T20:40:28.0793564Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T20:40:28.0794056Z Worker ID: {617fac17-d752-4455-9612-67d6a596d140}
+2026-12-04T20:40:28.0794560Z Region: us-west-2
+2026-12-04T20:40:28.0794962Z Cloud: AWS
+2026-12-04T20:40:28.0795345Z ##[endgroup]
+2026-12-04T20:40:28.0796300Z ##[group]Operating System
+2026-12-04T20:40:28.0796748Z Ubuntu
+2026-12-04T20:40:28.0797125Z 24.04.5
+2026-12-04T20:40:28.0797480Z LTS
+2026-12-04T20:40:28.0798068Z ##[endgroup]
+2026-12-04T20:40:28.0798455Z ##[group]Runner Image
+2026-12-04T20:40:28.0798876Z Image: ubuntu-24.04
+2026-12-04T20:40:28.0799285Z Version: 20261129.29.1
+2026-12-04T20:40:28.0800192Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T20:40:28.0801246Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T20:40:28.0801928Z ##[endgroup]
+2026-12-04T20:40:28.0802870Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T20:40:28.0804587Z Actions: read
+2026-12-04T20:40:28.0804978Z Contents: read
+2026-12-04T20:40:28.0805391Z Metadata: read
+2026-12-04T20:40:28.0805806Z SecurityEvents: write
+2026-12-04T20:40:28.0806258Z ##[endgroup]
+2026-12-04T20:40:28.0808009Z Secret source: Actions
+2026-12-04T20:40:28.0808645Z Cache mode: write
+2026-12-04T20:40:28.0809295Z Prepare workflow directory
+2026-12-04T20:40:28.1075400Z Prepare all required actions
+2026-12-04T20:40:28.1126257Z Getting action download info
+2026-12-04T20:40:28.4901443Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T20:40:29.8660443Z Download action repository 'github/codeql-action@v4' (SHA:915412ff23e8b7659517e607487dbeae018f2934)
+2026-12-04T20:40:30.2948418Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-04T20:40:30.6592254Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-04T20:40:31.0061815Z Complete job name: CodeQL (rust)
+2026-12-04T20:40:31.0767932Z ##[group]Run actions/checkout@v7
+2026-12-04T20:40:31.0769130Z with:
+2026-12-04T20:40:31.0769877Z   persist-credentials: false
+2026-12-04T20:40:31.0770813Z   repository: link-foundation/browser-commander
+2026-12-04T20:40:31.0777278Z   token: ***
+2026-12-04T20:40:31.0778169Z   ssh-strict: true
+2026-12-04T20:40:31.0778931Z   ssh-user: git
+2026-12-04T20:40:31.0779646Z   clean: true
+2026-12-04T20:40:31.0780397Z   sparse-checkout-cone-mode: true
+2026-12-04T20:40:31.0781325Z   fetch-depth: 1
+2026-12-04T20:40:31.0782068Z   fetch-tags: false
+2026-12-04T20:40:31.0782846Z   show-progress: true
+2026-12-04T20:40:31.0783613Z   lfs: false
+2026-12-04T20:40:31.0784313Z   submodules: false
+2026-12-04T20:40:31.0785101Z   set-safe-directory: true
+2026-12-04T20:40:31.0785994Z   allow-unsafe-pr-checkout: false
+2026-12-04T20:40:31.0787072Z env:
+2026-12-04T20:40:31.0787961Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:40:31.0788798Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:40:31.0789945Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:40:31.0790855Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:40:31.0791821Z ##[endgroup]
+2026-12-04T20:40:33.5210170Z Syncing repository: link-foundation/browser-commander
+2026-12-04T20:40:33.5211566Z ##[group]Getting Git version info
+2026-12-04T20:40:33.5211982Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+2026-12-04T20:40:33.5212599Z [command]/usr/bin/git version
+2026-12-04T20:40:33.7806890Z git version 2.56.1
+2026-12-04T20:40:33.7820110Z ##[endgroup]
+2026-12-04T20:40:33.7826336Z Temporarily overriding HOME='/home/runner/work/_temp/3c3e2a8c-68ad-4650-beeb-10ee0a34fdf4' before making global git config changes
+2026-12-04T20:40:33.7827173Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T20:40:33.7831272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-04T20:40:33.8204702Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+2026-12-04T20:40:33.8206903Z ##[group]Determining repository object format
+2026-12-04T20:40:33.8207977Z ##[endgroup]
+2026-12-04T20:40:33.8208397Z ##[group]Initializing the repository
+2026-12-04T20:40:33.8210840Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+2026-12-04T20:40:33.9431307Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+2026-12-04T20:40:33.9440071Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+2026-12-04T20:40:33.9493241Z ##[endgroup]
+2026-12-04T20:40:33.9493806Z ##[group]Disabling automatic garbage collection
+2026-12-04T20:40:33.9496386Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T20:40:33.9520618Z ##[endgroup]
+2026-12-04T20:40:33.9521303Z ##[group]Setting up auth
+2026-12-04T20:40:33.9521861Z Removing SSH command configuration
+2026-12-04T20:40:33.9525285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T20:40:33.9552538Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T20:40:34.2339215Z Removing HTTP extra header
+2026-12-04T20:40:34.2344241Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T20:40:34.2375613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T20:40:34.2519648Z Removing includeIf entries pointing to credentials config files
+2026-12-04T20:40:34.2523702Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T20:40:34.2547464Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T20:40:34.2695860Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T20:40:34.2728233Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:34.2745282Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:34.2768812Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:34.2791973Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:34.2813229Z ##[endgroup]
+2026-12-04T20:40:34.2813768Z ##[group]Fetching the repository
+2026-12-04T20:40:34.2818934Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d814a822fcde34bfdcf920cd0a60b909182dffb:refs/remotes/pull/199/merge
+2026-12-04T20:40:36.3671829Z From https://github.com/link-foundation/browser-commander
+2026-12-04T20:40:36.3672363Z  * [new ref]         1d814a822fcde34bfdcf920cd0a60b909182dffb -> pull/199/merge
+2026-12-04T20:40:36.3675956Z ##[endgroup]
+2026-12-04T20:40:36.3676942Z ##[group]Determining the checkout info
+2026-12-04T20:40:36.3677821Z ##[endgroup]
+2026-12-04T20:40:36.3681437Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T20:40:36.3743877Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T20:40:36.3766081Z ##[group]Checking out the ref
+2026-12-04T20:40:36.3768599Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+2026-12-04T20:40:36.6184462Z Note: switching to 'refs/remotes/pull/199/merge'.
+2026-12-04T20:40:36.6184816Z 
+2026-12-04T20:40:36.6185077Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T20:40:36.6185586Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T20:40:36.6186202Z state without impacting any branches by switching back to a branch.
+2026-12-04T20:40:36.6186499Z 
+2026-12-04T20:40:36.6186795Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T20:40:36.6187293Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T20:40:36.6187598Z 
+2026-12-04T20:40:36.6187985Z   git switch -c <new-branch-name>
+2026-12-04T20:40:36.6188298Z 
+2026-12-04T20:40:36.6188412Z Or undo this operation with:
+2026-12-04T20:40:36.6188617Z 
+2026-12-04T20:40:36.6188795Z   git switch -
+2026-12-04T20:40:36.6188947Z 
+2026-12-04T20:40:36.6189303Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T20:40:36.6189631Z 
+2026-12-04T20:40:36.6190035Z HEAD is now at 1d814a8 Merge 1da7179623d34788b5041854c55c6c78a2b8998b into 670ca142543972d5f5663e54df249551aeb7eeaa
+2026-12-04T20:40:36.6203694Z ##[endgroup]
+2026-12-04T20:40:36.6247526Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T20:40:36.6269720Z 1d814a822fcde34bfdcf920cd0a60b909182dffb
+2026-12-04T20:40:36.6276170Z ##[group]Removing auth
+2026-12-04T20:40:36.6276556Z Removing SSH command configuration
+2026-12-04T20:40:36.6279560Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T20:40:36.6303326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T20:40:36.6456786Z Removing HTTP extra header
+2026-12-04T20:40:36.6460047Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T20:40:36.6482636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T20:40:36.6630644Z Removing includeIf entries pointing to credentials config files
+2026-12-04T20:40:36.6633080Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T20:40:36.6656027Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-04T20:40:36.6656586Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-04T20:40:36.6657049Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T20:40:36.6657463Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T20:40:36.6661787Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-04T20:40:36.6679309Z /home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:36.6686062Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0868e618\-3f73\-4dc2\-a6bd\-a23c2fde57e8\.config
+2026-12-04T20:40:36.6712274Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-04T20:40:36.6734715Z /home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:36.6740469Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0868e618\-3f73\-4dc2\-a6bd\-a23c2fde57e8\.config
+2026-12-04T20:40:36.6762582Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T20:40:36.6779239Z /github/runner_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:36.6784521Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0868e618\-3f73\-4dc2\-a6bd\-a23c2fde57e8\.config
+2026-12-04T20:40:36.6812091Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T20:40:36.6830760Z /github/runner_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config
+2026-12-04T20:40:36.6835029Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0868e618\-3f73\-4dc2\-a6bd\-a23c2fde57e8\.config
+2026-12-04T20:40:36.6858511Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T20:40:36.7005956Z Removing credentials config '/home/runner/work/_temp/git-credentials-0868e618-3f73-4dc2-a6bd-a23c2fde57e8.config'
+2026-12-04T20:40:36.7011519Z ##[endgroup]
+2026-12-04T20:40:36.7230929Z ##[group]Run github/codeql-action/init@v4
+2026-12-04T20:40:36.7231230Z with:
+2026-12-04T20:40:36.7231448Z   languages: rust
+2026-12-04T20:40:36.7231682Z   build-mode: none
+2026-12-04T20:40:36.7231923Z   config-file: ./.github/codeql/codeql-config.yml
+2026-12-04T20:40:36.7232211Z   trap-caching: false
+2026-12-04T20:40:36.7232488Z   analysis-kinds: code-scanning
+2026-12-04T20:40:36.7234422Z   token: ***
+2026-12-04T20:40:36.7234644Z   matrix: {
+  "language": "rust"
+}
+2026-12-04T20:40:36.7234893Z   debug: false
+2026-12-04T20:40:36.7235122Z   check-run-id: 145341858517
+2026-12-04T20:40:36.7235370Z   job-status: success
+2026-12-04T20:40:36.7235574Z env:
+2026-12-04T20:40:36.7235792Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:40:36.7236021Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:40:36.7236317Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:40:36.7236574Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:40:36.7236823Z ##[endgroup]
+2026-12-04T20:40:36.9481313Z Job run UUID is 444cc016-d152-44d0-907f-62eb3261bf1e.
+2026-12-04T20:40:37.2936605Z Using configuration file input from workflow: ./.github/codeql/codeql-config.yml
+2026-12-04T20:40:39.0029935Z ##[group]Setup CodeQL tools
+2026-12-04T20:40:39.0047458Z [command]/usr/bin/tar --version
+2026-12-04T20:40:39.0078349Z tar (GNU tar) 1.35
+2026-12-04T20:40:39.0078834Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-04T20:40:39.0079434Z License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+2026-12-04T20:40:39.0080019Z This is free software: you are free to change and redistribute it.
+2026-12-04T20:40:39.0080552Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-04T20:40:39.0080842Z 
+2026-12-04T20:40:39.0080957Z Written by John Gilmore and Jay Fenlason.
+2026-12-04T20:40:39.0082128Z Found gnu tar version 1.35.
+2026-12-04T20:40:39.1936281Z No overlay-base databases found in Actions cache.
+2026-12-04T20:40:39.3216577Z Found CodeQL tools version 2.27.6 in the toolcache.
+2026-12-04T20:40:39.3217365Z Using CodeQL CLI version 2.27.6 from toolcache at /opt/hostedtoolcache/CodeQL/2.27.6/x64
+2026-12-04T20:40:43.6823474Z {
+2026-12-04T20:40:43.6823846Z   "productName": "CodeQL",
+2026-12-04T20:40:43.6824178Z   "vendor": "GitHub",
+2026-12-04T20:40:43.6824560Z   "version": "2.27.6",
+2026-12-04T20:40:43.6824904Z   "sha": "94ad80683a0316b5828a349df81edfda8805d15a",
+2026-12-04T20:40:43.6825320Z   "branches": [
+2026-12-04T20:40:43.6825587Z     "codeql-cli-2.27.6"
+2026-12-04T20:40:43.6825814Z   ],
+2026-12-04T20:40:43.6826096Z   "copyright": "Copyright (C) 2019-2026 GitHub, Inc.",
+2026-12-04T20:40:43.6826448Z   "unpackedLocation": "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql",
+2026-12-04T20:40:43.6827059Z   "configFileLocation": "/home/runner/.config/codeql/config",
+2026-12-04T20:40:43.6827368Z   "configFileFound": false,
+2026-12-04T20:40:43.6827607Z   "overlayVersion": 4,
+2026-12-04T20:40:43.6828004Z   "features": {
+2026-12-04T20:40:43.6828235Z     "analysisSummaryV2Default": true,
+2026-12-04T20:40:43.6828545Z     "buildModeOption": true,
+2026-12-04T20:40:43.6828818Z     "bundleSupportsIncludeDiagnostics": true,
+2026-12-04T20:40:43.6829194Z     "bundleSupportsIncludeLogs": true,
+2026-12-04T20:40:43.6829515Z     "bundleSupportsOverlay": true,
+2026-12-04T20:40:43.6829842Z     "databaseInterpretResultsSupportsSarifRunProperty": true,
+2026-12-04T20:40:43.6830170Z     "featuresInVersionResult": true,
+2026-12-04T20:40:43.6830491Z     "indirectTracingSupportsStaticBinaries": false,
+2026-12-04T20:40:43.6830812Z     "informsAboutUnsupportedPathFilters": true,
+2026-12-04T20:40:43.6831156Z     "supportsPython312": true,
+2026-12-04T20:40:43.6831401Z     "mrvaPackCreate": true,
+2026-12-04T20:40:43.6831654Z     "threatModelOption": true,
+2026-12-04T20:40:43.6831927Z     "traceCommandUseBuildMode": true,
+2026-12-04T20:40:43.6832189Z     "v2ramSizing": true,
+2026-12-04T20:40:43.6832460Z     "mrvaPackCreateMultipleQueries": true,
+2026-12-04T20:40:43.6832751Z     "setsCodeqlRunnerEnvVar": true,
+2026-12-04T20:40:43.6833159Z     "sarifMergeRunsFromEqualCategory": true,
+2026-12-04T20:40:43.6833449Z     "forceOverwrite": true,
+2026-12-04T20:40:43.6833705Z     "generateSummarySymbolMap": true,
+2026-12-04T20:40:43.6834109Z     "pythonDefaultIsToNotExtractStdlib": true,
+2026-12-04T20:40:43.6834429Z     "queryServerRunQueries": true,
+2026-12-04T20:40:43.6834699Z     "queryServerTrimCacheWithMode": true,
+2026-12-04T20:40:43.6835062Z     "builtinExtractorsSpecifyDefaultQueries": true,
+2026-12-04T20:40:43.6835357Z     "bqrsDiffResultSets": true,
+2026-12-04T20:40:43.6835622Z     "bundleSupportsIncludeOption": true,
+2026-12-04T20:40:43.6835935Z     "suppressesMissingFileBaselineWarning": true,
+2026-12-04T20:40:43.6836229Z     "jsonDataExtensions": true
+2026-12-04T20:40:43.6836458Z   }
+2026-12-04T20:40:43.6836683Z }
+2026-12-04T20:40:43.6837142Z ##[endgroup]
+2026-12-04T20:40:43.6837528Z ##[group]Validating workflow
+2026-12-04T20:40:44.1816760Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql resolve languages --format=betterjson --extractor-options-verbosity=4 --extractor-include-aliases
+2026-12-04T20:40:46.6929211Z {
+2026-12-04T20:40:46.6958503Z   "aliases" : {
+2026-12-04T20:40:46.6966806Z     "c" : "cpp",
+2026-12-04T20:40:46.6967239Z     "c++" : "cpp",
+2026-12-04T20:40:46.6967756Z     "c-c++" : "cpp",
+2026-12-04T20:40:46.6968073Z     "c-cpp" : "cpp",
+2026-12-04T20:40:46.6968339Z     "c#" : "csharp",
+2026-12-04T20:40:46.6968651Z     "java-kotlin" : "java",
+2026-12-04T20:40:46.6968967Z     "kotlin" : "java",
+2026-12-04T20:40:46.6969295Z     "javascript-typescript" : "javascript",
+2026-12-04T20:40:46.6969639Z     "typescript" : "javascript"
+2026-12-04T20:40:46.6969936Z   },
+2026-12-04T20:40:46.6970308Z   "extractors" : {
+2026-12-04T20:40:46.6970569Z     "python" : [
+2026-12-04T20:40:46.6970825Z       {
+2026-12-04T20:40:46.6971244Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/python",
+2026-12-04T20:40:46.6971627Z         "extractor_options" : {
+2026-12-04T20:40:46.6971926Z           "logging" : {
+2026-12-04T20:40:46.6972228Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:46.6972602Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:46.6972952Z             "type" : "object",
+2026-12-04T20:40:46.6973277Z             "properties" : {
+2026-12-04T20:40:46.6973575Z               "verbosity" : {
+2026-12-04T20:40:46.6973928Z                 "title" : "Python extractor logging verbosity level.",
+2026-12-04T20:40:46.6974794Z                 "description" : "Controls the level of verbosity of the CodeQL Python extractor.\nThe supported levels are (in order of increasing verbosity):\n\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:46.6975900Z                 "type" : "string",
+2026-12-04T20:40:46.6976418Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:46.6976947Z               }
+2026-12-04T20:40:46.6977244Z             }
+2026-12-04T20:40:46.6977546Z           },
+2026-12-04T20:40:46.6977997Z           "python_executable_name" : {
+2026-12-04T20:40:46.6978478Z             "title" : "Controls the name of the Python executable used by the Python extractor.",
+2026-12-04T20:40:46.6979758Z             "description" : "The Python extractor uses platform-dependent heuristics to determine the name of the Python executable to use. Specifying a value for this option overrides the name of the Python executable used by the extractor. Accepted values are py, python and python3. Use this setting with caution, the Python extractor requires Python 3 to run.\n",
+2026-12-04T20:40:46.6980742Z             "type" : "string",
+2026-12-04T20:40:46.6981065Z             "pattern" : "^(py|python|python3)$"
+2026-12-04T20:40:46.6981486Z           }
+2026-12-04T20:40:46.6981737Z         }
+2026-12-04T20:40:46.6982042Z       }
+2026-12-04T20:40:46.6982279Z     ],
+2026-12-04T20:40:46.6982536Z     "cpp" : [
+2026-12-04T20:40:46.6982921Z       {
+2026-12-04T20:40:46.6983252Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/cpp",
+2026-12-04T20:40:46.6983658Z         "extractor_options" : {
+2026-12-04T20:40:46.6983934Z           "trap" : {
+2026-12-04T20:40:46.6984252Z             "title" : "TRAP options",
+2026-12-04T20:40:46.6984643Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:46.6985007Z             "type" : "object",
+2026-12-04T20:40:46.6985320Z             "visibility" : 3,
+2026-12-04T20:40:46.6985597Z             "properties" : {
+2026-12-04T20:40:46.6985867Z               "cache" : {
+2026-12-04T20:40:46.6986232Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:46.6986637Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:46.6987044Z                 "type" : "object",
+2026-12-04T20:40:46.6987341Z                 "properties" : {
+2026-12-04T20:40:46.6989896Z                   "dir" : {
+2026-12-04T20:40:46.6990322Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:46.6990754Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:46.6991226Z                     "type" : "string"
+2026-12-04T20:40:46.6991504Z                   },
+2026-12-04T20:40:46.6991768Z                   "bound" : {
+2026-12-04T20:40:46.6992076Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:46.6992482Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:46.6992835Z                     "type" : "string",
+2026-12-04T20:40:46.6993163Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:46.6993428Z                   },
+2026-12-04T20:40:46.6993787Z                   "write" : {
+2026-12-04T20:40:46.6994052Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:46.6994418Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:46.6994753Z                     "type" : "string",
+2026-12-04T20:40:46.6995030Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:46.6995288Z                   }
+2026-12-04T20:40:46.6995550Z                 }
+2026-12-04T20:40:46.6995753Z               }
+2026-12-04T20:40:46.6995978Z             }
+2026-12-04T20:40:46.6996192Z           },
+2026-12-04T20:40:46.6996397Z           "scale_timeouts" : {
+2026-12-04T20:40:46.6996687Z             "title" : "Value to scale compiler introspection timeouts with",
+2026-12-04T20:40:46.6997945Z             "description" : "The extractor attempts to determine what compiler the source code being extracted is compiled with. To this end the extractor makes additional calls to the compiler, some of which are expected to return within a certain fixed time (either 10s or 15s). On some systems that are under high load this time might be too short, and can be scaled up using this option.\n",
+2026-12-04T20:40:46.6999137Z             "type" : "string",
+2026-12-04T20:40:46.6999451Z             "pattern" : "[0-9]+"
+2026-12-04T20:40:46.6999679Z           },
+2026-12-04T20:40:46.6999906Z           "log_verbosity" : {
+2026-12-04T20:40:46.7000174Z             "title" : "Verbosity of the extractor logging",
+2026-12-04T20:40:46.7000667Z             "description" : "Set the verbosity of the extractor logging to 'quiet' (0), 'normal' (1), 'chatty' (2), or 'noisy' (3). The default is 'normal'.\n",
+2026-12-04T20:40:46.7001138Z             "type" : "string",
+2026-12-04T20:40:46.7001372Z             "pattern" : "[0-3]"
+2026-12-04T20:40:46.7001607Z           },
+2026-12-04T20:40:46.7001840Z           "frontend_options" : {
+2026-12-04T20:40:46.7002133Z             "title" : "C/C++ extractor frontend options",
+2026-12-04T20:40:46.7002544Z             "description" : "Set additional options that should be passed to the C/C++ extractor frontend.\n",
+2026-12-04T20:40:46.7002922Z             "type" : "array",
+2026-12-04T20:40:46.7003161Z             "visibility" : 3
+2026-12-04T20:40:46.7003469Z           }
+2026-12-04T20:40:46.7003664Z         }
+2026-12-04T20:40:46.7003860Z       }
+2026-12-04T20:40:46.7004058Z     ],
+2026-12-04T20:40:46.7004279Z     "properties" : [
+2026-12-04T20:40:46.7004526Z       {
+2026-12-04T20:40:46.7004811Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/properties"
+2026-12-04T20:40:46.7005139Z       }
+2026-12-04T20:40:46.7005334Z     ],
+2026-12-04T20:40:46.7005544Z     "html" : [
+2026-12-04T20:40:46.7005751Z       {
+2026-12-04T20:40:46.7006020Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/html"
+2026-12-04T20:40:46.7006320Z       }
+2026-12-04T20:40:46.7006528Z     ],
+2026-12-04T20:40:46.7006755Z     "rust" : [
+2026-12-04T20:40:46.7006990Z       {
+2026-12-04T20:40:46.7007255Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/rust",
+2026-12-04T20:40:46.7007567Z         "extractor_options" : {
+2026-12-04T20:40:46.7008026Z           "trap" : {
+2026-12-04T20:40:46.7008353Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7008687Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7009023Z             "type" : "object",
+2026-12-04T20:40:46.7009253Z             "properties" : {
+2026-12-04T20:40:46.7009495Z               "compression" : {
+2026-12-04T20:40:46.7009863Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:46.7010663Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (to write gzip-compressed TRAP) 'zstd' (the default, to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:46.7011374Z                 "type" : "string",
+2026-12-04T20:40:46.7011624Z                 "pattern" : "^(none|gzip|zstd)$"
+2026-12-04T20:40:46.7011885Z               }
+2026-12-04T20:40:46.7012118Z             }
+2026-12-04T20:40:46.7012299Z           },
+2026-12-04T20:40:46.7012529Z           "cargo_target_dir" : {
+2026-12-04T20:40:46.7012834Z             "title" : "Directory to use for cargo output files.",
+2026-12-04T20:40:46.7013847Z             "description" : "This value is an optional path to use as `CARGO_TARGET_DIR` for the internal cargo commands the extractor uses. Pointing it to a persistent directory may reduce execution time of consecutive extractor runs. By default, a new scratch directory is used for each extraction, while qltests use the test's `target` directory so artifacts can be reused across runs.\n",
+2026-12-04T20:40:46.7014849Z             "type" : "string"
+2026-12-04T20:40:46.7015129Z           },
+2026-12-04T20:40:46.7015358Z           "cargo_target" : {
+2026-12-04T20:40:46.7015598Z             "title" : "Target architecture",
+2026-12-04T20:40:46.7016075Z             "description" : "Target architecture to use for analysis, analogous to `cargo --target`. By default the host architecture is used.\n",
+2026-12-04T20:40:46.7016594Z             "type" : "string"
+2026-12-04T20:40:46.7016807Z           },
+2026-12-04T20:40:46.7017034Z           "cargo_features" : {
+2026-12-04T20:40:46.7017282Z             "title" : "Cargo features to turn on",
+2026-12-04T20:40:46.7018275Z             "description" : "Comma-separated list of features to turn on. By default all features are enabled. If any features are specified, then only those features are enabled. The `default` feature must be explicitly specified if only default features are desired. Can be repeated.\n",
+2026-12-04T20:40:46.7019046Z             "type" : "array"
+2026-12-04T20:40:46.7019269Z           },
+2026-12-04T20:40:46.7019536Z           "cargo_cfg_overrides" : {
+2026-12-04T20:40:46.7019800Z             "title" : "Cargo cfg overrides",
+2026-12-04T20:40:46.7020253Z             "description" : "Comma-separated list of cfg settings to enable, or disable if prefixed with `-`. Can be repeated.\n",
+2026-12-04T20:40:46.7020682Z             "type" : "array"
+2026-12-04T20:40:46.7020907Z           },
+2026-12-04T20:40:46.7021233Z           "logging" : {
+2026-12-04T20:40:46.7021480Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:46.7021794Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:46.7022100Z             "type" : "object",
+2026-12-04T20:40:46.7022356Z             "properties" : {
+2026-12-04T20:40:46.7022589Z               "verbosity" : {
+2026-12-04T20:40:46.7022844Z                 "title" : "Extractor logging verbosity level.",
+2026-12-04T20:40:46.7023595Z                 "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:46.7024303Z                 "type" : "string",
+2026-12-04T20:40:46.7024704Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:46.7025109Z               },
+2026-12-04T20:40:46.7025366Z               "flamegraph" : {
+2026-12-04T20:40:46.7025652Z                 "title" : "[Experimental] File path for write flame graph log",
+2026-12-04T20:40:46.7026349Z                 "description" : "Collect flame graph data using the `tracing-flame` crate. To render a flame graph or chart, run the `inferno-flamegraph` command. See also: https://crates.io/crates/tracing-flame\n",
+2026-12-04T20:40:46.7026956Z                 "type" : "string"
+2026-12-04T20:40:46.7027185Z               }
+2026-12-04T20:40:46.7027389Z             }
+2026-12-04T20:40:46.7027738Z           },
+2026-12-04T20:40:46.7028046Z           "extract_dependencies_as_source" : {
+2026-12-04T20:40:46.7028417Z             "title" : "Extract dependencies as source code",
+2026-12-04T20:40:46.7028848Z             "description" : "Extract the full source code of dependencies instead of only extracting signatures.\n",
+2026-12-04T20:40:46.7029344Z             "type" : "string",
+2026-12-04T20:40:46.7029600Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7029866Z           }
+2026-12-04T20:40:46.7030106Z         }
+2026-12-04T20:40:46.7030296Z       }
+2026-12-04T20:40:46.7030512Z     ],
+2026-12-04T20:40:46.7030722Z     "yaml" : [
+2026-12-04T20:40:46.7030919Z       {
+2026-12-04T20:40:46.7031225Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/yaml"
+2026-12-04T20:40:46.7031521Z       }
+2026-12-04T20:40:46.7031755Z     ],
+2026-12-04T20:40:46.7031945Z     "swift" : [
+2026-12-04T20:40:46.7032143Z       {
+2026-12-04T20:40:46.7032419Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/swift"
+2026-12-04T20:40:46.7032799Z       }
+2026-12-04T20:40:46.7033016Z     ],
+2026-12-04T20:40:46.7033206Z     "ruby" : [
+2026-12-04T20:40:46.7033394Z       {
+2026-12-04T20:40:46.7033720Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/ruby",
+2026-12-04T20:40:46.7034048Z         "extractor_options" : {
+2026-12-04T20:40:46.7034308Z           "trap" : {
+2026-12-04T20:40:46.7034551Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7034844Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7035147Z             "type" : "object",
+2026-12-04T20:40:46.7035382Z             "properties" : {
+2026-12-04T20:40:46.7035632Z               "compression" : {
+2026-12-04T20:40:46.7035971Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:46.7036807Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (the default, to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:46.7037538Z                 "type" : "string",
+2026-12-04T20:40:46.7037976Z                 "pattern" : "^(none|gzip|zstd)$"
+2026-12-04T20:40:46.7038296Z               }
+2026-12-04T20:40:46.7038497Z             }
+2026-12-04T20:40:46.7038789Z           }
+2026-12-04T20:40:46.7039007Z         }
+2026-12-04T20:40:46.7039200Z       }
+2026-12-04T20:40:46.7039478Z     ],
+2026-12-04T20:40:46.7039753Z     "go" : [
+2026-12-04T20:40:46.7039993Z       {
+2026-12-04T20:40:46.7040408Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/go",
+2026-12-04T20:40:46.7040845Z         "extractor_options" : {
+2026-12-04T20:40:46.7041208Z           "extract_tests" : {
+2026-12-04T20:40:46.7041528Z             "title" : "Whether to include Go test files in the CodeQL database.",
+2026-12-04T20:40:46.7042055Z             "description" : "A value indicating whether Go test files should be included in the CodeQL database. The default is 'false'.\n",
+2026-12-04T20:40:46.7042525Z             "type" : "string",
+2026-12-04T20:40:46.7042768Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7043018Z           },
+2026-12-04T20:40:46.7043250Z           "extract_vendor_dirs" : {
+2026-12-04T20:40:46.7043587Z             "title" : "Whether to include Go vendor directories in the CodeQL database.",
+2026-12-04T20:40:46.7044176Z             "description" : "A value indicating whether Go vendor directories should be included in the CodeQL database. The default is 'false'.\n",
+2026-12-04T20:40:46.7044657Z             "type" : "string",
+2026-12-04T20:40:46.7044887Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7045153Z           }
+2026-12-04T20:40:46.7045353Z         }
+2026-12-04T20:40:46.7045541Z       }
+2026-12-04T20:40:46.7045739Z     ],
+2026-12-04T20:40:46.7045947Z     "csv" : [
+2026-12-04T20:40:46.7046150Z       {
+2026-12-04T20:40:46.7046423Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/csv"
+2026-12-04T20:40:46.7046764Z       }
+2026-12-04T20:40:46.7046979Z     ],
+2026-12-04T20:40:46.7047175Z     "javascript" : [
+2026-12-04T20:40:46.7047403Z       {
+2026-12-04T20:40:46.7047825Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/javascript",
+2026-12-04T20:40:46.7048198Z         "extractor_options" : {
+2026-12-04T20:40:46.7048533Z           "trap" : {
+2026-12-04T20:40:46.7048812Z             "title" : "TRAP options",
+2026-12-04T20:40:46.7049311Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:46.7049753Z             "type" : "object",
+2026-12-04T20:40:46.7049974Z             "visibility" : 3,
+2026-12-04T20:40:46.7050254Z             "properties" : {
+2026-12-04T20:40:46.7050534Z               "cache" : {
+2026-12-04T20:40:46.7050773Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:46.7051221Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:46.7051721Z                 "type" : "object",
+2026-12-04T20:40:46.7051995Z                 "properties" : {
+2026-12-04T20:40:46.7052226Z                   "dir" : {
+2026-12-04T20:40:46.7052502Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:46.7052855Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:46.7053183Z                     "type" : "string"
+2026-12-04T20:40:46.7053448Z                   },
+2026-12-04T20:40:46.7053661Z                   "bound" : {
+2026-12-04T20:40:46.7053888Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:46.7054237Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:46.7054559Z                     "type" : "string",
+2026-12-04T20:40:46.7054859Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:46.7055135Z                   },
+2026-12-04T20:40:46.7055330Z                   "write" : {
+2026-12-04T20:40:46.7055596Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:46.7055946Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:46.7056299Z                     "type" : "string",
+2026-12-04T20:40:46.7056600Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:46.7056942Z                   }
+2026-12-04T20:40:46.7057158Z                 }
+2026-12-04T20:40:46.7057355Z               }
+2026-12-04T20:40:46.7057594Z             }
+2026-12-04T20:40:46.7057957Z           },
+2026-12-04T20:40:46.7058189Z           "skip_types" : {
+2026-12-04T20:40:46.7058463Z             "title" : "Skip type extraction for TypeScript",
+2026-12-04T20:40:46.7058849Z             "description" : "Whether to skip the extraction of types in a TypeScript application",
+2026-12-04T20:40:46.7059243Z             "type" : "string",
+2026-12-04T20:40:46.7059517Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7059754Z           }
+2026-12-04T20:40:46.7059947Z         }
+2026-12-04T20:40:46.7060186Z       }
+2026-12-04T20:40:46.7060388Z     ],
+2026-12-04T20:40:46.7060598Z     "actions" : [
+2026-12-04T20:40:46.7060794Z       {
+2026-12-04T20:40:46.7061112Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/actions",
+2026-12-04T20:40:46.7061449Z         "extractor_options" : {
+2026-12-04T20:40:46.7061699Z           "trap" : {
+2026-12-04T20:40:46.7061963Z             "title" : "TRAP options",
+2026-12-04T20:40:46.7062270Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:46.7062574Z             "type" : "object",
+2026-12-04T20:40:46.7062858Z             "visibility" : 3,
+2026-12-04T20:40:46.7063102Z             "properties" : {
+2026-12-04T20:40:46.7063332Z               "cache" : {
+2026-12-04T20:40:46.7063565Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:46.7063889Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:46.7064246Z                 "type" : "object",
+2026-12-04T20:40:46.7064508Z                 "properties" : {
+2026-12-04T20:40:46.7064738Z                   "dir" : {
+2026-12-04T20:40:46.7064986Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:46.7065307Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:46.7065629Z                     "type" : "string"
+2026-12-04T20:40:46.7065878Z                   },
+2026-12-04T20:40:46.7066086Z                   "bound" : {
+2026-12-04T20:40:46.7066330Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:46.7066654Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:46.7066987Z                     "type" : "string",
+2026-12-04T20:40:46.7067251Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:46.7067470Z                   },
+2026-12-04T20:40:46.7067884Z                   "write" : {
+2026-12-04T20:40:46.7068201Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:46.7068583Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:46.7068922Z                     "type" : "string",
+2026-12-04T20:40:46.7069261Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:46.7069551Z                   }
+2026-12-04T20:40:46.7069761Z                 }
+2026-12-04T20:40:46.7069968Z               }
+2026-12-04T20:40:46.7070197Z             }
+2026-12-04T20:40:46.7070410Z           }
+2026-12-04T20:40:46.7070632Z         }
+2026-12-04T20:40:46.7070821Z       }
+2026-12-04T20:40:46.7071074Z     ],
+2026-12-04T20:40:46.7071275Z     "xml" : [
+2026-12-04T20:40:46.7071484Z       {
+2026-12-04T20:40:46.7071773Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/xml"
+2026-12-04T20:40:46.7072104Z       }
+2026-12-04T20:40:46.7072280Z     ],
+2026-12-04T20:40:46.7072509Z     "java" : [
+2026-12-04T20:40:46.7072703Z       {
+2026-12-04T20:40:46.7073013Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/java",
+2026-12-04T20:40:46.7073333Z         "extractor_options" : {
+2026-12-04T20:40:46.7073571Z           "exclude" : {
+2026-12-04T20:40:46.7073840Z             "title" : "A glob excluding files from analysis.",
+2026-12-04T20:40:46.7074478Z             "description" : "A glob indicating what files to exclude from the analysis. This accepts glob patterns that are supported by Java's 'getPathMatcher' implementation.\n",
+2026-12-04T20:40:46.7075007Z             "type" : "string"
+2026-12-04T20:40:46.7075231Z           },
+2026-12-04T20:40:46.7075456Z           "add_prefer_source" : {
+2026-12-04T20:40:46.7075806Z             "title" : "Whether to always prefer source files over class files.",
+2026-12-04T20:40:46.7076651Z             "description" : "A value indicating whether source files should be preferred over class files. If set to 'true', the extraction adds '-Xprefer:source' to the javac command line. If set to 'false', the extraction uses the default javac behavior ('-Xprefer:newer'). The default is 'true'.\n",
+2026-12-04T20:40:46.7077433Z             "type" : "string",
+2026-12-04T20:40:46.7078011Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7078319Z           },
+2026-12-04T20:40:46.7078540Z           "buildless" : {
+2026-12-04T20:40:46.7078849Z             "title" : "Whether to use buildless (standalone) extraction (experimental).",
+2026-12-04T20:40:46.7080048Z             "description" : "A value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+2026-12-04T20:40:46.7081140Z             "type" : "string",
+2026-12-04T20:40:46.7081397Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7081694Z           },
+2026-12-04T20:40:46.7081904Z           "buildless_dependency_dir" : {
+2026-12-04T20:40:46.7082252Z             "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+2026-12-04T20:40:46.7082900Z             "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+2026-12-04T20:40:46.7083455Z             "type" : "string"
+2026-12-04T20:40:46.7083757Z           },
+2026-12-04T20:40:46.7084037Z           "minimize_dependency_jars" : {
+2026-12-04T20:40:46.7084509Z             "title" : "Whether to rewrite and minimize downloaded JAR dependencies (experimental).",
+2026-12-04T20:40:46.7085158Z             "description" : "If 'true', JAR dependencies downloaded during extraction will be rewritten to remove unneeded data, such as method bodies. The default is 'false'.\n",
+2026-12-04T20:40:46.7085690Z             "type" : "string",
+2026-12-04T20:40:46.7085933Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7086288Z           }
+2026-12-04T20:40:46.7086471Z         }
+2026-12-04T20:40:46.7086698Z       }
+2026-12-04T20:40:46.7086885Z     ],
+2026-12-04T20:40:46.7087081Z     "csharp" : [
+2026-12-04T20:40:46.7087288Z       {
+2026-12-04T20:40:46.7087561Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/csharp",
+2026-12-04T20:40:46.7088258Z         "extractor_options" : {
+2026-12-04T20:40:46.7088490Z           "trap" : {
+2026-12-04T20:40:46.7088713Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7089051Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:46.7089331Z             "type" : "object",
+2026-12-04T20:40:46.7089588Z             "properties" : {
+2026-12-04T20:40:46.7089819Z               "compression" : {
+2026-12-04T20:40:46.7090128Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:46.7090868Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'brotli' (the default, to write brotli-compressed TRAP), 'gzip', and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:46.7091505Z                 "type" : "string",
+2026-12-04T20:40:46.7091811Z                 "pattern" : "^(none|gzip|brotli)$"
+2026-12-04T20:40:46.7092110Z               }
+2026-12-04T20:40:46.7092361Z             }
+2026-12-04T20:40:46.7092580Z           },
+2026-12-04T20:40:46.7092781Z           "buildless" : {
+2026-12-04T20:40:46.7093150Z             "title" : "DEPRECATED - Whether to use buildless (standalone) extraction.",
+2026-12-04T20:40:46.7094709Z             "description" : "DEPRECATED: Use `--build-mode none` instead.\nA value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+2026-12-04T20:40:46.7095973Z             "type" : "string",
+2026-12-04T20:40:46.7096239Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:46.7096476Z           },
+2026-12-04T20:40:46.7096692Z           "logging" : {
+2026-12-04T20:40:46.7096951Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:46.7097249Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:46.7097566Z             "type" : "object",
+2026-12-04T20:40:46.7098005Z             "properties" : {
+2026-12-04T20:40:46.7098263Z               "verbosity" : {
+2026-12-04T20:40:46.7098537Z                 "title" : "Extractor logging verbosity level.",
+2026-12-04T20:40:46.7099281Z                 "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:46.7100006Z                 "type" : "string",
+2026-12-04T20:40:46.7100406Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:46.7100852Z               }
+2026-12-04T20:40:46.7101095Z             }
+2026-12-04T20:40:46.7101324Z           },
+2026-12-04T20:40:46.7101570Z           "binlog" : {
+2026-12-04T20:40:46.7101790Z             "title" : "Binlog",
+2026-12-04T20:40:46.7102375Z             "description" : "[EXPERIMENTAL] The value is a path to the MsBuild binary log file that should be extracted. This option only works when `--build-mode none` is also specified.\n",
+2026-12-04T20:40:46.7102947Z             "type" : "array"
+2026-12-04T20:40:46.7103162Z           },
+2026-12-04T20:40:46.7103382Z           "buildless_dependency_dir" : {
+2026-12-04T20:40:46.7103792Z             "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+2026-12-04T20:40:46.7104357Z             "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+2026-12-04T20:40:46.7104773Z             "type" : "string"
+2026-12-04T20:40:46.7104993Z           }
+2026-12-04T20:40:46.7105181Z         }
+2026-12-04T20:40:46.7105395Z       }
+2026-12-04T20:40:46.7105584Z     ]
+2026-12-04T20:40:46.7105780Z   }
+2026-12-04T20:40:46.7105974Z }
+2026-12-04T20:40:46.7106288Z Detected no issues with the code scanning workflow.
+2026-12-04T20:40:46.7106831Z ##[endgroup]
+2026-12-04T20:40:46.7107467Z ##[group]Load language configuration
+2026-12-04T20:40:46.7108683Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql resolve languages --format=betterjson --extractor-options-verbosity=4 --extractor-include-aliases --filter-to-languages-with-queries
+2026-12-04T20:40:47.4278446Z {
+2026-12-04T20:40:47.4298930Z   "aliases" : {
+2026-12-04T20:40:47.4321799Z     "c" : "cpp",
+2026-12-04T20:40:47.4322398Z     "c++" : "cpp",
+2026-12-04T20:40:47.4322819Z     "c-c++" : "cpp",
+2026-12-04T20:40:47.4323242Z     "c-cpp" : "cpp",
+2026-12-04T20:40:47.4323588Z     "c#" : "csharp",
+2026-12-04T20:40:47.4323923Z     "java-kotlin" : "java",
+2026-12-04T20:40:47.4324353Z     "kotlin" : "java",
+2026-12-04T20:40:47.4324801Z     "javascript-typescript" : "javascript",
+2026-12-04T20:40:47.4325723Z     "typescript" : "javascript"
+2026-12-04T20:40:47.4326103Z   },
+2026-12-04T20:40:47.4326407Z   "extractors" : {
+2026-12-04T20:40:47.4326808Z     "rust" : [
+2026-12-04T20:40:47.4327149Z       {
+2026-12-04T20:40:47.4327575Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/rust",
+2026-12-04T20:40:47.4328289Z         "extractor_options" : {
+2026-12-04T20:40:47.4328820Z           "trap" : {
+2026-12-04T20:40:47.4329332Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4329754Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4330232Z             "type" : "object",
+2026-12-04T20:40:47.4330577Z             "properties" : {
+2026-12-04T20:40:47.4330958Z               "compression" : {
+2026-12-04T20:40:47.4331442Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:47.4332472Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (to write gzip-compressed TRAP) 'zstd' (the default, to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:47.4333416Z                 "type" : "string",
+2026-12-04T20:40:47.4333732Z                 "pattern" : "^(none|gzip|zstd)$"
+2026-12-04T20:40:47.4334171Z               }
+2026-12-04T20:40:47.4334460Z             }
+2026-12-04T20:40:47.4334702Z           },
+2026-12-04T20:40:47.4334957Z           "cargo_target_dir" : {
+2026-12-04T20:40:47.4335348Z             "title" : "Directory to use for cargo output files.",
+2026-12-04T20:40:47.4336418Z             "description" : "This value is an optional path to use as `CARGO_TARGET_DIR` for the internal cargo commands the extractor uses. Pointing it to a persistent directory may reduce execution time of consecutive extractor runs. By default, a new scratch directory is used for each extraction, while qltests use the test's `target` directory so artifacts can be reused across runs.\n",
+2026-12-04T20:40:47.4337432Z             "type" : "string"
+2026-12-04T20:40:47.4337864Z           },
+2026-12-04T20:40:47.4338122Z           "cargo_target" : {
+2026-12-04T20:40:47.4338399Z             "title" : "Target architecture",
+2026-12-04T20:40:47.4338887Z             "description" : "Target architecture to use for analysis, analogous to `cargo --target`. By default the host architecture is used.\n",
+2026-12-04T20:40:47.4339365Z             "type" : "string"
+2026-12-04T20:40:47.4339654Z           },
+2026-12-04T20:40:47.4339870Z           "cargo_features" : {
+2026-12-04T20:40:47.4340142Z             "title" : "Cargo features to turn on",
+2026-12-04T20:40:47.4341123Z             "description" : "Comma-separated list of features to turn on. By default all features are enabled. If any features are specified, then only those features are enabled. The `default` feature must be explicitly specified if only default features are desired. Can be repeated.\n",
+2026-12-04T20:40:47.4341911Z             "type" : "array"
+2026-12-04T20:40:47.4342145Z           },
+2026-12-04T20:40:47.4342355Z           "cargo_cfg_overrides" : {
+2026-12-04T20:40:47.4342642Z             "title" : "Cargo cfg overrides",
+2026-12-04T20:40:47.4343117Z             "description" : "Comma-separated list of cfg settings to enable, or disable if prefixed with `-`. Can be repeated.\n",
+2026-12-04T20:40:47.4343532Z             "type" : "array"
+2026-12-04T20:40:47.4343760Z           },
+2026-12-04T20:40:47.4343958Z           "logging" : {
+2026-12-04T20:40:47.4344297Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4344623Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4344900Z             "type" : "object",
+2026-12-04T20:40:47.4345153Z             "properties" : {
+2026-12-04T20:40:47.4345390Z               "verbosity" : {
+2026-12-04T20:40:47.4345686Z                 "title" : "Extractor logging verbosity level.",
+2026-12-04T20:40:47.4346492Z                 "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:47.4347290Z                 "type" : "string",
+2026-12-04T20:40:47.4368245Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:47.4368975Z               },
+2026-12-04T20:40:47.4369338Z               "flamegraph" : {
+2026-12-04T20:40:47.4369767Z                 "title" : "[Experimental] File path for write flame graph log",
+2026-12-04T20:40:47.4370847Z                 "description" : "Collect flame graph data using the `tracing-flame` crate. To render a flame graph or chart, run the `inferno-flamegraph` command. See also: https://crates.io/crates/tracing-flame\n",
+2026-12-04T20:40:47.4371797Z                 "type" : "string"
+2026-12-04T20:40:47.4372169Z               }
+2026-12-04T20:40:47.4372424Z             }
+2026-12-04T20:40:47.4372684Z           },
+2026-12-04T20:40:47.4372959Z           "extract_dependencies_as_source" : {
+2026-12-04T20:40:47.4373362Z             "title" : "Extract dependencies as source code",
+2026-12-04T20:40:47.4373988Z             "description" : "Extract the full source code of dependencies instead of only extracting signatures.\n",
+2026-12-04T20:40:47.4374574Z             "type" : "string",
+2026-12-04T20:40:47.4374897Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4375218Z           }
+2026-12-04T20:40:47.4375479Z         }
+2026-12-04T20:40:47.4375735Z       }
+2026-12-04T20:40:47.4375963Z     ],
+2026-12-04T20:40:47.4376239Z     "python" : [
+2026-12-04T20:40:47.4376483Z       {
+2026-12-04T20:40:47.4376853Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/python",
+2026-12-04T20:40:47.4377351Z         "extractor_options" : {
+2026-12-04T20:40:47.4377800Z           "logging" : {
+2026-12-04T20:40:47.4378152Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4378528Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4378879Z             "type" : "object",
+2026-12-04T20:40:47.4379183Z             "properties" : {
+2026-12-04T20:40:47.4379484Z               "verbosity" : {
+2026-12-04T20:40:47.4379863Z                 "title" : "Python extractor logging verbosity level.",
+2026-12-04T20:40:47.4380810Z                 "description" : "Controls the level of verbosity of the CodeQL Python extractor.\nThe supported levels are (in order of increasing verbosity):\n\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:47.4381950Z                 "type" : "string",
+2026-12-04T20:40:47.4382441Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:47.4382937Z               }
+2026-12-04T20:40:47.4383183Z             }
+2026-12-04T20:40:47.4383383Z           },
+2026-12-04T20:40:47.4383585Z           "python_executable_name" : {
+2026-12-04T20:40:47.4383971Z             "title" : "Controls the name of the Python executable used by the Python extractor.",
+2026-12-04T20:40:47.4385054Z             "description" : "The Python extractor uses platform-dependent heuristics to determine the name of the Python executable to use. Specifying a value for this option overrides the name of the Python executable used by the extractor. Accepted values are py, python and python3. Use this setting with caution, the Python extractor requires Python 3 to run.\n",
+2026-12-04T20:40:47.4386011Z             "type" : "string",
+2026-12-04T20:40:47.4386262Z             "pattern" : "^(py|python|python3)$"
+2026-12-04T20:40:47.4386518Z           }
+2026-12-04T20:40:47.4386748Z         }
+2026-12-04T20:40:47.4386939Z       }
+2026-12-04T20:40:47.4387123Z     ],
+2026-12-04T20:40:47.4387323Z     "cpp" : [
+2026-12-04T20:40:47.4387515Z       {
+2026-12-04T20:40:47.4388087Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/cpp",
+2026-12-04T20:40:47.4388421Z         "extractor_options" : {
+2026-12-04T20:40:47.4388654Z           "trap" : {
+2026-12-04T20:40:47.4388887Z             "title" : "TRAP options",
+2026-12-04T20:40:47.4389299Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:47.4389652Z             "type" : "object",
+2026-12-04T20:40:47.4389883Z             "visibility" : 3,
+2026-12-04T20:40:47.4390108Z             "properties" : {
+2026-12-04T20:40:47.4390365Z               "cache" : {
+2026-12-04T20:40:47.4390656Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:47.4391013Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:47.4391349Z                 "type" : "object",
+2026-12-04T20:40:47.4391588Z                 "properties" : {
+2026-12-04T20:40:47.4391847Z                   "dir" : {
+2026-12-04T20:40:47.4392122Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:47.4392457Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:47.4392812Z                     "type" : "string"
+2026-12-04T20:40:47.4393108Z                   },
+2026-12-04T20:40:47.4393406Z                   "bound" : {
+2026-12-04T20:40:47.4393771Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:47.4394193Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:47.4394630Z                     "type" : "string",
+2026-12-04T20:40:47.4394962Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:47.4395307Z                   },
+2026-12-04T20:40:47.4395599Z                   "write" : {
+2026-12-04T20:40:47.4395895Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:47.4396399Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:47.4396850Z                     "type" : "string",
+2026-12-04T20:40:47.4397215Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:47.4397838Z                   }
+2026-12-04T20:40:47.4398109Z                 }
+2026-12-04T20:40:47.4398383Z               }
+2026-12-04T20:40:47.4398622Z             }
+2026-12-04T20:40:47.4398863Z           },
+2026-12-04T20:40:47.4399178Z           "scale_timeouts" : {
+2026-12-04T20:40:47.4399551Z             "title" : "Value to scale compiler introspection timeouts with",
+2026-12-04T20:40:47.4400869Z             "description" : "The extractor attempts to determine what compiler the source code being extracted is compiled with. To this end the extractor makes additional calls to the compiler, some of which are expected to return within a certain fixed time (either 10s or 15s). On some systems that are under high load this time might be too short, and can be scaled up using this option.\n",
+2026-12-04T20:40:47.4402432Z             "type" : "string",
+2026-12-04T20:40:47.4402777Z             "pattern" : "[0-9]+"
+2026-12-04T20:40:47.4403131Z           },
+2026-12-04T20:40:47.4403404Z           "log_verbosity" : {
+2026-12-04T20:40:47.4403779Z             "title" : "Verbosity of the extractor logging",
+2026-12-04T20:40:47.4404525Z             "description" : "Set the verbosity of the extractor logging to 'quiet' (0), 'normal' (1), 'chatty' (2), or 'noisy' (3). The default is 'normal'.\n",
+2026-12-04T20:40:47.4405197Z             "type" : "string",
+2026-12-04T20:40:47.4405542Z             "pattern" : "[0-3]"
+2026-12-04T20:40:47.4405833Z           },
+2026-12-04T20:40:47.4406130Z           "frontend_options" : {
+2026-12-04T20:40:47.4406491Z             "title" : "C/C++ extractor frontend options",
+2026-12-04T20:40:47.4407010Z             "description" : "Set additional options that should be passed to the C/C++ extractor frontend.\n",
+2026-12-04T20:40:47.4408060Z             "type" : "array",
+2026-12-04T20:40:47.4408347Z             "visibility" : 3
+2026-12-04T20:40:47.4408691Z           }
+2026-12-04T20:40:47.4409098Z         }
+2026-12-04T20:40:47.4409368Z       }
+2026-12-04T20:40:47.4409664Z     ],
+2026-12-04T20:40:47.4409926Z     "csharp" : [
+2026-12-04T20:40:47.4410182Z       {
+2026-12-04T20:40:47.4410556Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/csharp",
+2026-12-04T20:40:47.4411038Z         "extractor_options" : {
+2026-12-04T20:40:47.4411361Z           "trap" : {
+2026-12-04T20:40:47.4411677Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4412134Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4412476Z             "type" : "object",
+2026-12-04T20:40:47.4412801Z             "properties" : {
+2026-12-04T20:40:47.4413126Z               "compression" : {
+2026-12-04T20:40:47.4413555Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:47.4414524Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'brotli' (the default, to write brotli-compressed TRAP), 'gzip', and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:47.4415401Z                 "type" : "string",
+2026-12-04T20:40:47.4415791Z                 "pattern" : "^(none|gzip|brotli)$"
+2026-12-04T20:40:47.4416140Z               }
+2026-12-04T20:40:47.4416400Z             }
+2026-12-04T20:40:47.4416642Z           },
+2026-12-04T20:40:47.4416939Z           "buildless" : {
+2026-12-04T20:40:47.4417386Z             "title" : "DEPRECATED - Whether to use buildless (standalone) extraction.",
+2026-12-04T20:40:47.4419810Z             "description" : "DEPRECATED: Use `--build-mode none` instead.\nA value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+2026-12-04T20:40:47.4421471Z             "type" : "string",
+2026-12-04T20:40:47.4421759Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4422073Z           },
+2026-12-04T20:40:47.4422321Z           "logging" : {
+2026-12-04T20:40:47.4422600Z             "title" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4422955Z             "description" : "Options pertaining to logging.",
+2026-12-04T20:40:47.4423283Z             "type" : "object",
+2026-12-04T20:40:47.4423587Z             "properties" : {
+2026-12-04T20:40:47.4423863Z               "verbosity" : {
+2026-12-04T20:40:47.4424501Z                 "title" : "Extractor logging verbosity level.",
+2026-12-04T20:40:47.4425535Z                 "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+2026-12-04T20:40:47.4426425Z                 "type" : "string",
+2026-12-04T20:40:47.4426956Z                 "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+2026-12-04T20:40:47.4427518Z               }
+2026-12-04T20:40:47.4428038Z             }
+2026-12-04T20:40:47.4428294Z           },
+2026-12-04T20:40:47.4428546Z           "binlog" : {
+2026-12-04T20:40:47.4428855Z             "title" : "Binlog",
+2026-12-04T20:40:47.4429615Z             "description" : "[EXPERIMENTAL] The value is a path to the MsBuild binary log file that should be extracted. This option only works when `--build-mode none` is also specified.\n",
+2026-12-04T20:40:47.4430334Z             "type" : "array"
+2026-12-04T20:40:47.4430687Z           },
+2026-12-04T20:40:47.4430936Z           "buildless_dependency_dir" : {
+2026-12-04T20:40:47.4431368Z             "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+2026-12-04T20:40:47.4432045Z             "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+2026-12-04T20:40:47.4432451Z             "type" : "string"
+2026-12-04T20:40:47.4432704Z           }
+2026-12-04T20:40:47.4432902Z         }
+2026-12-04T20:40:47.4433112Z       }
+2026-12-04T20:40:47.4433314Z     ],
+2026-12-04T20:40:47.4433510Z     "java" : [
+2026-12-04T20:40:47.4433726Z       {
+2026-12-04T20:40:47.4434000Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/java",
+2026-12-04T20:40:47.4434372Z         "extractor_options" : {
+2026-12-04T20:40:47.4434617Z           "exclude" : {
+2026-12-04T20:40:47.4434878Z             "title" : "A glob excluding files from analysis.",
+2026-12-04T20:40:47.4435529Z             "description" : "A glob indicating what files to exclude from the analysis. This accepts glob patterns that are supported by Java's 'getPathMatcher' implementation.\n",
+2026-12-04T20:40:47.4436067Z             "type" : "string"
+2026-12-04T20:40:47.4436300Z           },
+2026-12-04T20:40:47.4436531Z           "add_prefer_source" : {
+2026-12-04T20:40:47.4436838Z             "title" : "Whether to always prefer source files over class files.",
+2026-12-04T20:40:47.4437916Z             "description" : "A value indicating whether source files should be preferred over class files. If set to 'true', the extraction adds '-Xprefer:source' to the javac command line. If set to 'false', the extraction uses the default javac behavior ('-Xprefer:newer'). The default is 'true'.\n",
+2026-12-04T20:40:47.4438734Z             "type" : "string",
+2026-12-04T20:40:47.4438991Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4439294Z           },
+2026-12-04T20:40:47.4439665Z           "buildless" : {
+2026-12-04T20:40:47.4440068Z             "title" : "Whether to use buildless (standalone) extraction (experimental).",
+2026-12-04T20:40:47.4441805Z             "description" : "A value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+2026-12-04T20:40:47.4443006Z             "type" : "string",
+2026-12-04T20:40:47.4443283Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4443523Z           },
+2026-12-04T20:40:47.4443748Z           "buildless_dependency_dir" : {
+2026-12-04T20:40:47.4444131Z             "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+2026-12-04T20:40:47.4444798Z             "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+2026-12-04T20:40:47.4445242Z             "type" : "string"
+2026-12-04T20:40:47.4445472Z           },
+2026-12-04T20:40:47.4445685Z           "minimize_dependency_jars" : {
+2026-12-04T20:40:47.4446148Z             "title" : "Whether to rewrite and minimize downloaded JAR dependencies (experimental).",
+2026-12-04T20:40:47.4447057Z             "description" : "If 'true', JAR dependencies downloaded during extraction will be rewritten to remove unneeded data, such as method bodies. The default is 'false'.\n",
+2026-12-04T20:40:47.4448036Z             "type" : "string",
+2026-12-04T20:40:47.4448345Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4448657Z           }
+2026-12-04T20:40:47.4448990Z         }
+2026-12-04T20:40:47.4449211Z       }
+2026-12-04T20:40:47.4449454Z     ],
+2026-12-04T20:40:47.4449711Z     "go" : [
+2026-12-04T20:40:47.4449930Z       {
+2026-12-04T20:40:47.4450315Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/go",
+2026-12-04T20:40:47.4450731Z         "extractor_options" : {
+2026-12-04T20:40:47.4451052Z           "extract_tests" : {
+2026-12-04T20:40:47.4451663Z             "title" : "Whether to include Go test files in the CodeQL database.",
+2026-12-04T20:40:47.4452388Z             "description" : "A value indicating whether Go test files should be included in the CodeQL database. The default is 'false'.\n",
+2026-12-04T20:40:47.4453045Z             "type" : "string",
+2026-12-04T20:40:47.4453360Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4453667Z           },
+2026-12-04T20:40:47.4453929Z           "extract_vendor_dirs" : {
+2026-12-04T20:40:47.4454362Z             "title" : "Whether to include Go vendor directories in the CodeQL database.",
+2026-12-04T20:40:47.4455197Z             "description" : "A value indicating whether Go vendor directories should be included in the CodeQL database. The default is 'false'.\n",
+2026-12-04T20:40:47.4455960Z             "type" : "string",
+2026-12-04T20:40:47.4456331Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4456667Z           }
+2026-12-04T20:40:47.4456905Z         }
+2026-12-04T20:40:47.4457222Z       }
+2026-12-04T20:40:47.4457473Z     ],
+2026-12-04T20:40:47.4458283Z     "actions" : [
+2026-12-04T20:40:47.4458534Z       {
+2026-12-04T20:40:47.4458861Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/actions",
+2026-12-04T20:40:47.4459378Z         "extractor_options" : {
+2026-12-04T20:40:47.4459663Z           "trap" : {
+2026-12-04T20:40:47.4459990Z             "title" : "TRAP options",
+2026-12-04T20:40:47.4460403Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:47.4460804Z             "type" : "object",
+2026-12-04T20:40:47.4461171Z             "visibility" : 3,
+2026-12-04T20:40:47.4461493Z             "properties" : {
+2026-12-04T20:40:47.4461810Z               "cache" : {
+2026-12-04T20:40:47.4462149Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:47.4462628Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:47.4463153Z                 "type" : "object",
+2026-12-04T20:40:47.4463511Z                 "properties" : {
+2026-12-04T20:40:47.4463848Z                   "dir" : {
+2026-12-04T20:40:47.4464195Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:47.4464633Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:47.4465093Z                     "type" : "string"
+2026-12-04T20:40:47.4465405Z                   },
+2026-12-04T20:40:47.4465661Z                   "bound" : {
+2026-12-04T20:40:47.4466017Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:47.4466451Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:47.4467136Z                     "type" : "string",
+2026-12-04T20:40:47.4467471Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:47.4468162Z                   },
+2026-12-04T20:40:47.4468489Z                   "write" : {
+2026-12-04T20:40:47.4468831Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:47.4469410Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:47.4469905Z                     "type" : "string",
+2026-12-04T20:40:47.4470271Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:47.4470678Z                   }
+2026-12-04T20:40:47.4470987Z                 }
+2026-12-04T20:40:47.4471286Z               }
+2026-12-04T20:40:47.4471597Z             }
+2026-12-04T20:40:47.4471874Z           }
+2026-12-04T20:40:47.4472154Z         }
+2026-12-04T20:40:47.4472402Z       }
+2026-12-04T20:40:47.4472613Z     ],
+2026-12-04T20:40:47.4472889Z     "javascript" : [
+2026-12-04T20:40:47.4473166Z       {
+2026-12-04T20:40:47.4473548Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/javascript",
+2026-12-04T20:40:47.4474068Z         "extractor_options" : {
+2026-12-04T20:40:47.4474367Z           "trap" : {
+2026-12-04T20:40:47.4474685Z             "title" : "TRAP options",
+2026-12-04T20:40:47.4475234Z             "description" : "Options about how the extractor handles TRAP files",
+2026-12-04T20:40:47.4475704Z             "type" : "object",
+2026-12-04T20:40:47.4476058Z             "visibility" : 3,
+2026-12-04T20:40:47.4476372Z             "properties" : {
+2026-12-04T20:40:47.4476694Z               "cache" : {
+2026-12-04T20:40:47.4477005Z                 "title" : "TRAP cache options",
+2026-12-04T20:40:47.4477519Z                 "description" : "Options about how the extractor handles its TRAP cache",
+2026-12-04T20:40:47.4478216Z                 "type" : "object",
+2026-12-04T20:40:47.4478541Z                 "properties" : {
+2026-12-04T20:40:47.4478916Z                   "dir" : {
+2026-12-04T20:40:47.4479248Z                     "title" : "TRAP cache directory",
+2026-12-04T20:40:47.4479654Z                     "description" : "The directory of the TRAP cache to use",
+2026-12-04T20:40:47.4480118Z                     "type" : "string"
+2026-12-04T20:40:47.4480440Z                   },
+2026-12-04T20:40:47.4480728Z                   "bound" : {
+2026-12-04T20:40:47.4481107Z                     "title" : "TRAP cache bound",
+2026-12-04T20:40:47.4481565Z                     "description" : "A soft limit (in MB) on the size of the TRAP cache",
+2026-12-04T20:40:47.4482082Z                     "type" : "string",
+2026-12-04T20:40:47.4482425Z                     "pattern" : "[0-9]+"
+2026-12-04T20:40:47.4482758Z                   },
+2026-12-04T20:40:47.4483055Z                   "write" : {
+2026-12-04T20:40:47.4483394Z                     "title" : "TRAP cache writeable",
+2026-12-04T20:40:47.4483915Z                     "description" : "Whether to write to the TRAP cache as well as reading it",
+2026-12-04T20:40:47.4484445Z                     "type" : "string",
+2026-12-04T20:40:47.4484813Z                     "pattern" : "(true|TRUE|false|FALSE)"
+2026-12-04T20:40:47.4485183Z                   }
+2026-12-04T20:40:47.4485463Z                 }
+2026-12-04T20:40:47.4485770Z               }
+2026-12-04T20:40:47.4486022Z             }
+2026-12-04T20:40:47.4486247Z           },
+2026-12-04T20:40:47.4486550Z           "skip_types" : {
+2026-12-04T20:40:47.4486901Z             "title" : "Skip type extraction for TypeScript",
+2026-12-04T20:40:47.4487485Z             "description" : "Whether to skip the extraction of types in a TypeScript application",
+2026-12-04T20:40:47.4488278Z             "type" : "string",
+2026-12-04T20:40:47.4488590Z             "pattern" : "^(false|true)$"
+2026-12-04T20:40:47.4489491Z           }
+2026-12-04T20:40:47.4489752Z         }
+2026-12-04T20:40:47.4490036Z       }
+2026-12-04T20:40:47.4490303Z     ],
+2026-12-04T20:40:47.4490562Z     "swift" : [
+2026-12-04T20:40:47.4490979Z       {
+2026-12-04T20:40:47.4491565Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/swift"
+2026-12-04T20:40:47.4492022Z       }
+2026-12-04T20:40:47.4492358Z     ],
+2026-12-04T20:40:47.4492613Z     "ruby" : [
+2026-12-04T20:40:47.4492909Z       {
+2026-12-04T20:40:47.4493284Z         "extractor_root" : "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/ruby",
+2026-12-04T20:40:47.4493785Z         "extractor_options" : {
+2026-12-04T20:40:47.4494164Z           "trap" : {
+2026-12-04T20:40:47.4494507Z             "title" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4494944Z             "description" : "Options pertaining to TRAP.",
+2026-12-04T20:40:47.4495375Z             "type" : "object",
+2026-12-04T20:40:47.4495719Z             "properties" : {
+2026-12-04T20:40:47.4496086Z               "compression" : {
+2026-12-04T20:40:47.4496569Z                 "title" : "Controls compression for the TRAP files written by the extractor.",
+2026-12-04T20:40:47.4497967Z                 "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (the default, to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+2026-12-04T20:40:47.4499025Z                 "type" : "string",
+2026-12-04T20:40:47.4499403Z                 "pattern" : "^(none|gzip|zstd)$"
+2026-12-04T20:40:47.4499782Z               }
+2026-12-04T20:40:47.4500198Z             }
+2026-12-04T20:40:47.4500519Z           }
+2026-12-04T20:40:47.4500807Z         }
+2026-12-04T20:40:47.4501073Z       }
+2026-12-04T20:40:47.4501336Z     ]
+2026-12-04T20:40:47.4501593Z   }
+2026-12-04T20:40:47.4501853Z }
+2026-12-04T20:40:47.4502591Z Languages from configuration: rust
+2026-12-04T20:40:47.4503318Z Using Git version 2.56.1
+2026-12-04T20:40:47.4504482Z Using overlay database mode: none without caching.
+2026-12-04T20:40:47.4505492Z ##[endgroup]
+2026-12-04T20:40:47.4506892Z While resolving threads, found a cgroup CPUs file with 4 CPUs in /sys/fs/cgroup/cpuset.cpus.effective.
+2026-12-04T20:40:47.4508528Z Writing augmented user configuration file to /home/runner/work/_temp/user-config.yaml
+2026-12-04T20:40:47.4509480Z ##[group]Augmented user configuration file contents
+2026-12-04T20:40:47.4509910Z name: Browser Commander CodeQL configuration
+2026-12-04T20:40:47.4510296Z paths-ignore:
+2026-12-04T20:40:47.4510631Z   - docs/case-studies/**/template-snapshots/**
+2026-12-04T20:40:47.4511074Z   - dev/log/**
+2026-12-04T20:40:47.4511222Z 
+2026-12-04T20:40:47.4511561Z ##[endgroup]
+2026-12-04T20:40:47.4513120Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql database init --force-overwrite --db-cluster /home/runner/work/_temp/codeql_databases --source-root=/home/runner/work/browser-commander/browser-commander --no-calculate-baseline --extractor-include-aliases --language=rust --codescanning-config=/home/runner/work/_temp/user-config.yaml --build-mode=none
+2026-12-04T20:40:49.0108659Z Package install location: /home/runner/.codeql/packages
+2026-12-04T20:40:49.0139137Z Nothing downloaded.
+2026-12-04T20:40:50.0065543Z Resolving extractor rust.
+2026-12-04T20:40:50.0100719Z Successfully loaded extractor Rust (rust) from /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/rust.
+2026-12-04T20:40:50.0336479Z Created skeleton CodeQL database at /home/runner/work/_temp/codeql_databases/rust. This in-progress database is ready to be populated by an extractor.
+2026-12-04T20:40:50.4073534Z ##[group]Run github/codeql-action/analyze@v4
+2026-12-04T20:40:50.4073821Z with:
+2026-12-04T20:40:50.4074041Z   output: codeql-results
+2026-12-04T20:40:50.4074281Z   upload: always
+2026-12-04T20:40:50.4074502Z   skip-queries: false
+2026-12-04T20:40:50.4074790Z   checkout_path: /home/runner/work/browser-commander/browser-commander
+2026-12-04T20:40:50.4075097Z   upload-database: true
+2026-12-04T20:40:50.4075354Z   wait-for-processing: true
+2026-12-04T20:40:50.4077272Z   token: ***
+2026-12-04T20:40:50.4077494Z   matrix: {
+  "language": "rust"
+}
+2026-12-04T20:40:50.4078138Z   expect-error: false
+2026-12-04T20:40:50.4078352Z env:
+2026-12-04T20:40:50.4078684Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:40:50.4078923Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:40:50.4079256Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:40:50.4079544Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:40:50.4079846Z   CODEQL_ACTION_JOB_RUN_UUID: 444cc016-d152-44d0-907f-62eb3261bf1e
+2026-12-04T20:40:50.4080286Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+2026-12-04T20:40:50.4080552Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+2026-12-04T20:40:50.4080832Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+2026-12-04T20:40:50.4081101Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+2026-12-04T20:40:50.4081357Z   CODEQL_ACTION_VERSION: 4.39.5
+2026-12-04T20:40:50.4081623Z   CODEQL_ACTION_INIT_HAS_RUN: true
+2026-12-04T20:40:50.4081926Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/security.yml:codeql
+2026-12-04T20:40:50.4082270Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-04T20:40:36.947Z
+2026-12-04T20:40:50.4082575Z   CODEQL_ACTION_HAS_SET_UP_CODEQL: true
+2026-12-04T20:40:50.4082821Z   CODEQL_RAM: 14302
+2026-12-04T20:40:50.4083058Z   CODEQL_THREADS: 4
+2026-12-04T20:40:50.4083269Z ##[endgroup]
+2026-12-04T20:40:50.6286177Z Existing job run UUID is 444cc016-d152-44d0-907f-62eb3261bf1e.
+2026-12-04T20:40:50.9494357Z While resolving threads, found a cgroup CPUs file with 4 CPUs in /sys/fs/cgroup/cpuset.cpus.effective.
+2026-12-04T20:40:50.9578795Z ##[group]Generating diff range extension pack
+2026-12-04T20:40:50.9579578Z No precomputed diff ranges found; skipping diff-informed analysis stage.
+2026-12-04T20:40:50.9580184Z ##[endgroup]
+2026-12-04T20:40:50.9623761Z ##[group]Extracting rust
+2026-12-04T20:40:50.9626062Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql database trace-command --use-build-mode --working-dir /home/runner/work/browser-commander/browser-commander /home/runner/work/_temp/codeql_databases/rust
+2026-12-04T20:40:51.5958835Z Running command in /home/runner/work/browser-commander/browser-commander: [/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/rust/tools/autobuild.sh]
+2026-12-04T20:40:52.1921113Z [2026-12-04 20:40:52] [build-stderr] Scanning for files in /home/runner/work/browser-commander/browser-commander...
+2026-12-04T20:40:52.2837457Z [2026-12-04 20:40:52] [build-stderr] /home/runner/work/_temp/codeql_databases/rust: Indexing files in in /home/runner/work/browser-commander/browser-commander...
+2026-12-04T20:40:52.3084337Z [2026-12-04 20:40:52] [build-stderr] Running command in /home/runner/work/browser-commander/browser-commander: [/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/rust/tools/index-files.sh, /home/runner/work/_temp/codeql_databases/rust/working/files-to-index9018569011462813587.list]
+2026-12-04T20:40:53.2326735Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout] [32m INFO[0m configuration: {
+2026-12-04T20:40:53.2328445Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     scratch_dir: "/home/runner/work/_temp/codeql_databases/rust/working",
+2026-12-04T20:40:53.2329786Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     trap_dir: "/home/runner/work/_temp/codeql_databases/rust/trap/rust",
+2026-12-04T20:40:53.2330844Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     source_archive_dir: "/home/runner/work/_temp/codeql_databases/rust/src",
+2026-12-04T20:40:53.2332442Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     diagnostic_dir: "/home/runner/work/_temp/codeql_databases/rust/diagnostic/extractors/rust",
+2026-12-04T20:40:53.2335313Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_target_dir: None,
+2026-12-04T20:40:53.2335899Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_target: None,
+2026-12-04T20:40:53.2336557Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_features: [],
+2026-12-04T20:40:53.2337140Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_cfg_overrides: [],
+2026-12-04T20:40:53.2346445Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_extra_env: {},
+2026-12-04T20:40:53.2356954Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_extra_args: [],
+2026-12-04T20:40:53.2357495Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     cargo_all_targets: false,
+2026-12-04T20:40:53.2358246Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     logging_flamegraph: None,
+2026-12-04T20:40:53.2358932Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     logging_verbosity: Some(
+2026-12-04T20:40:53.2359683Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]         "progress",
+2026-12-04T20:40:53.2368071Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     ),
+2026-12-04T20:40:53.2368800Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     trap_compression: Zstd,
+2026-12-04T20:40:53.2369474Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     file_list: Some(
+2026-12-04T20:40:53.2370414Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]         "/home/runner/work/_temp/codeql_databases/rust/working/files-to-index9018569011462813587.list",
+2026-12-04T20:40:53.2371254Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     ),
+2026-12-04T20:40:53.2371805Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     qltest: false,
+2026-12-04T20:40:53.2372472Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     qltest_cargo_check: false,
+2026-12-04T20:40:53.2373179Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     qltest_dependencies: [],
+2026-12-04T20:40:53.2373856Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     qltest_use_nightly: false,
+2026-12-04T20:40:53.2374503Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     qltest_edition: None,
+2026-12-04T20:40:53.2375119Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     sysroot: None,
+2026-12-04T20:40:53.2375762Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     sysroot_src: None,
+2026-12-04T20:40:53.2376378Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     rustc_src: None,
+2026-12-04T20:40:53.2377039Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     build_script_command: [],
+2026-12-04T20:40:53.2377864Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     extra_includes: [],
+2026-12-04T20:40:53.2378505Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     proc_macro_server: None,
+2026-12-04T20:40:53.2379237Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     extract_dependencies_as_source: false,
+2026-12-04T20:40:53.2379953Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]     force_library_mode: false,
+2026-12-04T20:40:53.2380548Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout] }
+2026-12-04T20:40:53.2381367Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout] [32m INFO[0m number of inputs: 318
+2026-12-04T20:40:53.2446351Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout] [32m INFO[0m found manifests:
+2026-12-04T20:40:53.2447225Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]   /home/runner/work/browser-commander/browser-commander/rust/Cargo.toml
+2026-12-04T20:40:53.2448348Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]   /home/runner/work/browser-commander/browser-commander/experiments/playwright-harness/Cargo.toml
+2026-12-04T20:40:53.2449398Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]   /home/runner/work/browser-commander/browser-commander/experiments/issue-128/cookie-fixture-equivalence/Cargo.toml
+2026-12-04T20:40:53.2450287Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout]   /home/runner/work/browser-commander/browser-commander/experiments/trace-harness/Cargo.toml
+2026-12-04T20:40:53.6255546Z [2026-12-04 20:40:53] [build-stdout] [2026-12-04 20:40:53] [build-stdout] [32m INFO[0m project Rust toolchain: stable-x86_64-unknown-linux-gnu (default)
+2026-12-04T20:44:21.6406562Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (Extract): 9.025s
+2026-12-04T20:44:21.6414609Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (CrateGraph): 0.060s
+2026-12-04T20:44:21.6415706Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (ParseLibrary): 44.131s
+2026-12-04T20:44:21.6416865Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (LoadManifest): 59.682s
+2026-12-04T20:44:21.6418222Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (FindManifests): 0.010s
+2026-12-04T20:44:21.6419297Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (Parse): 0.001s
+2026-12-04T20:44:21.6420463Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (LoadSource): 31.741s
+2026-12-04T20:44:21.6421462Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration (ExtractLibrary): 34.833s
+2026-12-04T20:44:21.6422570Z [2026-12-04 20:44:21] [build-stdout] [2026-12-04 20:44:21] [build-stdout] [32m INFO[0m total duration: 3min28.652s
+2026-12-04T20:44:22.0289116Z ##[endgroup]
+2026-12-04T20:44:22.0293970Z ##[group]Finalizing rust
+2026-12-04T20:44:22.0296019Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql database finalize --finalize-dataset --threads=4 --ram=14302 /home/runner/work/_temp/codeql_databases/rust
+2026-12-04T20:44:22.7066433Z Running TRAP import for CodeQL database at /home/runner/work/_temp/codeql_databases/rust...
+2026-12-04T20:44:23.6410189Z Importing TRAP files
+2026-12-04T20:44:39.6779050Z Merging relations
+2026-12-04T20:44:49.5999702Z Finished writing database (relations: 217.20 MiB; string pool: 22.03 MiB).
+2026-12-04T20:44:49.7906471Z TRAP import complete (27.1s).
+2026-12-04T20:44:54.1325289Z Finished zipping source archive (39.36 MiB).
+2026-12-04T20:44:54.1445598Z ##[endgroup]
+2026-12-04T20:44:54.1450025Z ##[group]Running queries for rust
+2026-12-04T20:44:54.1451213Z [command]/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql database run-queries --ram=14302 --threads=4 --expect-discarded-cache /home/runner/work/_temp/codeql_databases/rust --min-disk-free=1024 -v
+2026-12-04T20:44:54.7374886Z Writing logs to /home/runner/work/_temp/codeql_databases/rust/log/database-run-queries-20261204.204454.735.log.
+2026-12-04T20:44:55.2270970Z Writing logs to /home/runner/work/_temp/codeql_databases/rust/log/execute-queries-20261204.204455.223.log.
+2026-12-04T20:44:55.4931621Z Recording pack reference codeql/rust-queries at /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48.
+2026-12-04T20:44:55.6505054Z Resolving data extensions.
+2026-12-04T20:44:56.1459298Z Finished resolving data extensions.
+2026-12-04T20:44:56.1869373Z Merging data extensions.
+2026-12-04T20:44:56.2103124Z Finished merging data extensions.
+2026-12-04T20:44:57.3429840Z [1/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-311/CleartextTransmission.qlx.
+2026-12-04T20:44:57.3739388Z [2/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-319/UseOfHttp.qlx.
+2026-12-04T20:44:57.3809138Z [3/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-020/RegexInjection.qlx.
+2026-12-04T20:44:57.3869174Z [4/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-022/TaintedPath.qlx.
+2026-12-04T20:44:57.5139778Z [5/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-295/DisabledCertificateCheck.qlx.
+2026-12-04T20:44:57.5209377Z [6/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-798/HardcodedCryptographicValue.qlx.
+2026-12-04T20:44:57.5239066Z [7/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-770/UncontrolledAllocationSize.qlx.
+2026-12-04T20:44:57.5406133Z [8/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-079/XSS.qlx.
+2026-12-04T20:44:57.5939696Z [9/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessInvalidPointer.qlx.
+2026-12-04T20:44:57.6339623Z [10/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-089/SqlInjection.qlx.
+2026-12-04T20:44:57.6459568Z [11/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextLogging.qlx.
+2026-12-04T20:44:57.6613042Z [12/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextStorageDatabase.qlx.
+2026-12-04T20:44:57.7008876Z [13/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-078/CommandInjection.qlx.
+2026-12-04T20:44:57.7302835Z [14/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/BrokenCryptoAlgorithm.qlx.
+2026-12-04T20:44:57.7403326Z [15/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-918/RequestForgery.qlx.
+2026-12-04T20:44:57.7521334Z [16/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-502/UnsafeDeserialization.qlx.
+2026-12-04T20:44:57.7598989Z [17/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractedFiles.qlx.
+2026-12-04T20:44:57.7679037Z [18/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionWarnings.qlx.
+2026-12-04T20:44:57.7861585Z [19/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/AstConsistencyCounts.qlx.
+2026-12-04T20:44:57.8550103Z [20/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/TypeInferenceConsistencyCounts.qlx.
+2026-12-04T20:44:57.8699254Z [21/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnextractedElements.qlx.
+2026-12-04T20:44:57.8729197Z [22/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/WeakSensitiveDataHashing.qlx.
+2026-12-04T20:44:57.8789122Z [23/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionErrors.qlx.
+2026-12-04T20:44:57.8849243Z [24/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/CfgConsistencyCounts.qlx.
+2026-12-04T20:44:57.8909004Z [25/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnresolvedMacroCalls.qlx.
+2026-12-04T20:44:57.9058895Z [26/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/SsaConsistencyCounts.qlx.
+2026-12-04T20:44:57.9118895Z [27/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/DatabaseQualityDiagnostics.qlx.
+2026-12-04T20:44:57.9208861Z [28/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/DataFlowConsistencyCounts.qlx.
+2026-12-04T20:44:57.9268887Z [29/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-614/InsecureCookie.qlx.
+2026-12-04T20:44:57.9328938Z [30/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfCode.qlx.
+2026-12-04T20:44:57.9358894Z [31/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfSuccessfullyExtractedFiles.qlx.
+2026-12-04T20:44:57.9388692Z [32/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NodesWithTypeAtLengthLimit.qlx.
+2026-12-04T20:44:57.9414070Z [33/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfUserCode.qlx.
+2026-12-04T20:44:57.9438698Z [34/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfFilesExtractedWithErrors.qlx.
+2026-12-04T20:44:57.9538172Z [35/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/ExtractorInformation.qlx.
+2026-12-04T20:44:57.9613973Z [36/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/QuerySinkCounts.qlx.
+2026-12-04T20:44:57.9701824Z [37/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStatsReduced.qlx.
+2026-12-04T20:44:58.0082625Z [38/38] Loaded /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStats.qlx.
+2026-12-04T20:44:58.1884191Z Starting evaluation of codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.ql.
+2026-12-04T20:44:58.1889631Z Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractedFiles.ql.
+2026-12-04T20:44:58.1893201Z Starting evaluation of codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.ql.
+2026-12-04T20:44:58.1895252Z Starting evaluation of codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.ql.
+2026-12-04T20:44:58.1913781Z Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractionErrors.ql.
+2026-12-04T20:44:58.1917039Z Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractionWarnings.ql.
+2026-12-04T20:45:01.5829636Z [1/38 eval 3.4s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractionErrors.bqrs.
+2026-12-04T20:45:01.5961008Z [2/38 eval 3.4s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractionWarnings.bqrs.
+2026-12-04T20:45:02.1659113Z Starting evaluation of codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.ql.
+2026-12-04T20:45:02.2169432Z Starting evaluation of codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.ql.
+2026-12-04T20:45:02.2746180Z Starting evaluation of codeql/rust-queries/queries/diagnostics/UnextractedElements.ql.
+2026-12-04T20:45:02.2778694Z Starting evaluation of codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.ql.
+2026-12-04T20:45:02.2809087Z Starting evaluation of codeql/rust-queries/queries/security/CWE-020/RegexInjection.ql.
+2026-12-04T20:45:02.3219303Z Starting evaluation of codeql/rust-queries/queries/security/CWE-022/TaintedPath.ql.
+2026-12-04T20:45:02.3308731Z Starting evaluation of codeql/rust-queries/queries/security/CWE-078/CommandInjection.ql.
+2026-12-04T20:45:02.3518663Z Starting evaluation of codeql/rust-queries/queries/security/CWE-079/XSS.ql.
+2026-12-04T20:45:02.3751749Z Starting evaluation of codeql/rust-queries/queries/security/CWE-089/SqlInjection.ql.
+2026-12-04T20:45:02.3920670Z Starting evaluation of codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.ql.
+2026-12-04T20:45:02.4076701Z Starting evaluation of codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.ql.
+2026-12-04T20:45:02.4350847Z Starting evaluation of codeql/rust-queries/queries/security/CWE-312/CleartextLogging.ql.
+2026-12-04T20:45:02.4529120Z Starting evaluation of codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.ql.
+2026-12-04T20:45:02.4698699Z Starting evaluation of codeql/rust-queries/queries/security/CWE-319/UseOfHttp.ql.
+2026-12-04T20:45:02.8889363Z Starting evaluation of codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.ql.
+2026-12-04T20:45:02.8959222Z Starting evaluation of codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.ql.
+2026-12-04T20:45:02.9159068Z Starting evaluation of codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.ql.
+2026-12-04T20:45:02.9489057Z Starting evaluation of codeql/rust-queries/queries/security/CWE-614/InsecureCookie.ql.
+2026-12-04T20:45:02.9787153Z Starting evaluation of codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.ql.
+2026-12-04T20:45:03.0019015Z Starting evaluation of codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.ql.
+2026-12-04T20:45:03.0348972Z Starting evaluation of codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.ql.
+2026-12-04T20:45:03.0729424Z Starting evaluation of codeql/rust-queries/queries/security/CWE-918/RequestForgery.ql.
+2026-12-04T20:45:03.0856139Z Starting evaluation of codeql/rust-queries/queries/summary/LinesOfCode.ql.
+2026-12-04T20:45:03.0868564Z Starting evaluation of codeql/rust-queries/queries/summary/LinesOfUserCode.ql.
+2026-12-04T20:45:03.0897469Z Starting evaluation of codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.ql.
+2026-12-04T20:45:03.0928538Z Starting evaluation of codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.ql.
+2026-12-04T20:45:03.0958733Z Starting evaluation of codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.ql.
+2026-12-04T20:45:03.0959611Z Starting evaluation of codeql/rust-queries/queries/summary/QuerySinkCounts.ql.
+2026-12-04T20:45:03.1390402Z Starting evaluation of codeql/rust-queries/queries/summary/SummaryStats.ql.
+2026-12-04T20:45:03.2029477Z Starting evaluation of codeql/rust-queries/queries/summary/SummaryStatsReduced.ql.
+2026-12-04T20:45:03.2079158Z Starting evaluation of codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.ql.
+2026-12-04T20:45:03.2131359Z Starting evaluation of codeql/rust-queries/queries/telemetry/ExtractorInformation.ql.
+2026-12-04T20:45:09.4899725Z [3/38 eval 7.2s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/UnextractedElements.bqrs.
+2026-12-04T20:45:12.0489854Z [4/38 eval 13.9s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractedFiles.bqrs.
+2026-12-04T20:45:12.0786539Z [5/38 eval 9s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.bqrs.
+2026-12-04T20:45:12.0859518Z [6/38 eval 9s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.bqrs.
+2026-12-04T20:45:54.0543644Z [7/38 eval 51s] Evaluation done; writing results to codeql/rust-queries/queries/summary/LinesOfCode.bqrs.
+2026-12-04T20:45:54.0629315Z [8/38 eval 51s] Evaluation done; writing results to codeql/rust-queries/queries/summary/LinesOfUserCode.bqrs.
+2026-12-04T20:45:54.6669577Z [9/38 eval 52.4s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.bqrs.
+2026-12-04T20:46:31.2408050Z [10/38 eval 1m33s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.bqrs.
+2026-12-04T20:46:47.1221486Z [11/38 eval 1m49s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.bqrs.
+2026-12-04T20:46:49.2889305Z [12/38 eval 1m47s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.bqrs.
+2026-12-04T20:47:41.2920220Z [13/38 eval 2m38s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.bqrs.
+2026-12-04T20:47:43.4399683Z [14/38 eval 2m41s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.bqrs.
+2026-12-04T20:47:45.8459198Z [15/38 eval 2m43s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.bqrs.
+2026-12-04T20:47:47.7551906Z [16/38 eval 2m50s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.bqrs.
+2026-12-04T20:47:48.5479710Z [17/38 eval 2m46s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+2026-12-04T20:47:49.5899619Z [18/38 eval 2m47s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+2026-12-04T20:47:50.0339497Z [19/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-020/RegexInjection.bqrs.
+2026-12-04T20:47:50.0562092Z [20/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+2026-12-04T20:47:50.1191175Z [21/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+2026-12-04T20:47:50.2130012Z [22/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+2026-12-04T20:47:50.5630765Z [23/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+2026-12-04T20:47:50.7019828Z [24/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+2026-12-04T20:47:50.7909679Z [25/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+2026-12-04T20:47:50.7959241Z [26/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+2026-12-04T20:47:51.2809288Z [27/38 eval 2m49s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+2026-12-04T20:47:51.3436669Z [28/38 eval 2m48s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+2026-12-04T20:47:51.7502695Z [29/38 eval 2m49s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+2026-12-04T20:47:51.7779087Z [30/38 eval 2m49s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+2026-12-04T20:47:52.1730031Z [31/38 eval 2m49s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+2026-12-04T20:47:54.1350153Z [32/38 eval 2m51s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+2026-12-04T20:47:54.3619036Z [33/38 eval 2m51s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+2026-12-04T20:47:55.1039528Z [34/38 eval 2m52s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+2026-12-04T20:47:56.1989207Z [35/38 eval 2m53s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+2026-12-04T20:47:59.9929602Z [36/38 eval 2m57s] Evaluation done; writing results to codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+2026-12-04T20:48:00.8366750Z [37/38 eval 2m58s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+2026-12-04T20:48:01.5046753Z [38/38 eval 2m59s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+2026-12-04T20:48:01.5053499Z Shutting down query evaluator.
+2026-12-04T20:48:02.0452959Z Interpreting code scanning results for rust
+2026-12-04T20:48:02.6146409Z Writing logs to /home/runner/work/_temp/codeql_databases/rust/log/database-interpret-results-20261204.204802.611.log.
+2026-12-04T20:48:02.7383636Z Recording pack reference codeql/rust-queries at /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48.
+2026-12-04T20:48:02.7582704Z Resolving extensions
+2026-12-04T20:48:03.0119601Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-022/TaintedPath.ql...
+2026-12-04T20:48:03.0289214Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+2026-12-04T20:48:03.0403264Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-311/CleartextTransmission.ql...
+2026-12-04T20:48:03.0511018Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.bqrs.
+2026-12-04T20:48:03.0540399Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-020/RegexInjection.ql...
+2026-12-04T20:48:03.0590444Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-020/RegexInjection.bqrs.
+2026-12-04T20:48:03.0619057Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-319/UseOfHttp.ql...
+2026-12-04T20:48:03.0678671Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+2026-12-04T20:48:03.0681234Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-798/HardcodedCryptographicValue.ql...
+2026-12-04T20:48:03.0760341Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+2026-12-04T20:48:03.0788923Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-295/DisabledCertificateCheck.ql...
+2026-12-04T20:48:03.0849958Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+2026-12-04T20:48:03.0851191Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-079/XSS.ql...
+2026-12-04T20:48:03.0891541Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+2026-12-04T20:48:03.0899885Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-770/UncontrolledAllocationSize.ql...
+2026-12-04T20:48:03.0956910Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+2026-12-04T20:48:03.0980052Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextLogging.ql...
+2026-12-04T20:48:03.1030082Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+2026-12-04T20:48:03.1050538Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextStorageDatabase.ql...
+2026-12-04T20:48:03.1069925Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+2026-12-04T20:48:03.1081682Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessInvalidPointer.ql...
+2026-12-04T20:48:03.1150585Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+2026-12-04T20:48:03.1164605Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-089/SqlInjection.ql...
+2026-12-04T20:48:03.1208396Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+2026-12-04T20:48:03.1238697Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-078/CommandInjection.ql...
+2026-12-04T20:48:03.1273472Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+2026-12-04T20:48:03.1274988Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-918/RequestForgery.ql...
+2026-12-04T20:48:03.1321447Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+2026-12-04T20:48:03.1326153Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-502/UnsafeDeserialization.ql...
+2026-12-04T20:48:03.1388860Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+2026-12-04T20:48:03.1391543Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/WeakSensitiveDataHashing.ql...
+2026-12-04T20:48:03.1424154Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+2026-12-04T20:48:03.1448539Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/BrokenCryptoAlgorithm.ql...
+2026-12-04T20:48:03.1500374Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+2026-12-04T20:48:03.1501779Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-614/InsecureCookie.ql...
+2026-12-04T20:48:03.1540028Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+2026-12-04T20:48:03.1558883Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/CfgConsistencyCounts.ql...
+2026-12-04T20:48:03.1620060Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.bqrs.
+2026-12-04T20:48:03.1628691Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractedFiles.ql...
+2026-12-04T20:48:03.1678511Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractedFiles.bqrs.
+2026-12-04T20:48:03.1679992Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionWarnings.ql...
+2026-12-04T20:48:03.1714372Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractionWarnings.bqrs.
+2026-12-04T20:48:03.1739740Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/AstConsistencyCounts.ql...
+2026-12-04T20:48:03.1769270Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.bqrs.
+2026-12-04T20:48:03.1799852Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/TypeInferenceConsistencyCounts.ql...
+2026-12-04T20:48:03.1825125Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.bqrs.
+2026-12-04T20:48:03.1840736Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnextractedElements.ql...
+2026-12-04T20:48:03.1878807Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/UnextractedElements.bqrs.
+2026-12-04T20:48:03.1908914Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionErrors.ql...
+2026-12-04T20:48:03.1935784Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractionErrors.bqrs.
+2026-12-04T20:48:03.1942749Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/SsaConsistencyCounts.ql...
+2026-12-04T20:48:03.1998863Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.bqrs.
+2026-12-04T20:48:03.2028897Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/DataFlowConsistencyCounts.ql...
+2026-12-04T20:48:03.2059030Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.bqrs.
+2026-12-04T20:48:03.2088953Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnresolvedMacroCalls.ql...
+2026-12-04T20:48:03.2118762Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.bqrs.
+2026-12-04T20:48:03.2168908Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/DatabaseQualityDiagnostics.ql...
+2026-12-04T20:48:03.2191719Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+2026-12-04T20:48:03.2228790Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStatsReduced.ql...
+2026-12-04T20:48:03.2248783Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+2026-12-04T20:48:03.2288845Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStats.ql...
+2026-12-04T20:48:03.2289925Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+2026-12-04T20:48:03.2291127Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfCode.ql...
+2026-12-04T20:48:03.2292205Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/LinesOfCode.bqrs.
+2026-12-04T20:48:03.2293469Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfSuccessfullyExtractedFiles.ql...
+2026-12-04T20:48:03.2319255Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.bqrs.
+2026-12-04T20:48:03.2332221Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NodesWithTypeAtLengthLimit.ql...
+2026-12-04T20:48:03.2364724Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.bqrs.
+2026-12-04T20:48:03.2370485Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfUserCode.ql...
+2026-12-04T20:48:03.2428949Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/LinesOfUserCode.bqrs.
+2026-12-04T20:48:03.2438340Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/QuerySinkCounts.ql...
+2026-12-04T20:48:03.2468870Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+2026-12-04T20:48:03.2476223Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfFilesExtractedWithErrors.ql...
+2026-12-04T20:48:03.2526871Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.bqrs.
+2026-12-04T20:48:03.2528902Z Interpreting /opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/ExtractorInformation.ql...
+2026-12-04T20:48:03.2578878Z  ... found results file at /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+2026-12-04T20:48:03.3083869Z Interpreted pathproblem query "Uncontrolled data used in path expression" (rust/path-injection) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+2026-12-04T20:48:03.3093468Z Interpreted pathproblem query "Cleartext transmission of sensitive information" (rust/cleartext-transmission) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.bqrs.
+2026-12-04T20:48:03.3097006Z Interpreted pathproblem query "Regular expression injection" (rust/regex-injection) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-020/RegexInjection.bqrs.
+2026-12-04T20:48:03.3107817Z Interpreted pathproblem query "Failure to use HTTPS URLs" (rust/non-https-url) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+2026-12-04T20:48:03.3110792Z Interpreted pathproblem query "Hard-coded cryptographic value" (rust/hard-coded-cryptographic-value) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+2026-12-04T20:48:03.3113585Z Interpreted pathproblem query "Disabled TLS certificate check" (rust/disabled-certificate-check) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+2026-12-04T20:48:03.3115430Z Interpreted pathproblem query "Cross-site scripting" (rust/xss) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+2026-12-04T20:48:03.3118063Z Interpreted pathproblem query "Uncontrolled allocation size" (rust/uncontrolled-allocation-size) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+2026-12-04T20:48:03.3159608Z Interpreted pathproblem query "Cleartext logging of sensitive information" (rust/cleartext-logging) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+2026-12-04T20:48:03.3168700Z Interpreted pathproblem query "Cleartext storage of sensitive information in a database" (rust/cleartext-storage-database) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+2026-12-04T20:48:03.3182854Z Interpreted pathproblem query "Access of invalid pointer" (rust/access-invalid-pointer) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+2026-12-04T20:48:03.3184816Z Interpreted pathproblem query "Database query built from user-controlled sources" (rust/sql-injection) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+2026-12-04T20:48:03.3187469Z Interpreted pathproblem query "Uncontrolled command line" (rust/command-line-injection) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+2026-12-04T20:48:03.3189651Z Interpreted pathproblem query "Server-side request forgery" (rust/request-forgery) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+2026-12-04T20:48:03.3191676Z Interpreted pathproblem query "Deserialization of user-controlled data" (rust/unsafe-deserialization) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+2026-12-04T20:48:03.3194040Z Interpreted pathproblem query "Use of a broken or weak cryptographic hashing algorithm on sensitive data" (rust/weak-sensitive-data-hashing) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+2026-12-04T20:48:03.3208054Z Interpreted problem query "Use of a broken or weak cryptographic algorithm" (rust/weak-cryptographic-algorithm) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+2026-12-04T20:48:03.3215215Z Interpreted pathproblem query "'Secure' attribute is not set to true" (rust/insecure-cookie) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+2026-12-04T20:48:03.3218037Z Interpreted diagnostic query "Control flow graph inconsistency counts" (rust/diagnostics/cfg-consistency-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.bqrs.
+2026-12-04T20:48:03.3221676Z Interpreted diagnostic query "Extracted files" (rust/diagnostics/successfully-extracted-files) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractedFiles.bqrs.
+2026-12-04T20:48:03.3223606Z Interpreted diagnostic query "Extraction warnings" (rust/diagnostics/extraction-warnings) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractionWarnings.bqrs.
+2026-12-04T20:48:03.3225568Z Interpreted diagnostic query "Abstract syntax tree inconsistency counts" (rust/diagnostics/ast-consistency-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.bqrs.
+2026-12-04T20:48:03.3227801Z Interpreted diagnostic query "Type inference inconsistency counts" (rust/diagnostics/type-inference-consistency-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.bqrs.
+2026-12-04T20:48:03.3230030Z Interpreted diagnostic query "Unextracted Elements" (rust/diagnostics/unextracted-elements) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/UnextractedElements.bqrs.
+2026-12-04T20:48:03.3232163Z Interpreted diagnostic query "Extraction errors" (rust/diagnostics/extraction-errors) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/ExtractionErrors.bqrs.
+2026-12-04T20:48:03.3234156Z Interpreted diagnostic query "Static single assignment inconsistency counts" (rust/diagnostics/ssa-consistency-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.bqrs.
+2026-12-04T20:48:03.3236342Z Interpreted diagnostic query "Data flow inconsistency counts" (rust/diagnostics/data-flow-consistency-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.bqrs.
+2026-12-04T20:48:03.3238651Z Interpreted diagnostic query "Unresolved Macro Calls" (rust/diagnostics/unresolved-macro-calls) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.bqrs.
+2026-12-04T20:48:03.3240627Z Interpreted diagnostic query "Low Rust analysis quality" (rust/diagnostic/database-quality) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+2026-12-04T20:48:03.3242591Z Interpreted metric query "Summary Statistics Reduced" (rust/summary/reduced-summary-statistics) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+2026-12-04T20:48:03.3244439Z Interpreted metric query "Summary Statistics" (rust/summary/summary-statistics) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+2026-12-04T20:48:03.3246186Z Interpreted metric query "Total lines of Rust code in the database" (rust/summary/lines-of-code) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/LinesOfCode.bqrs.
+2026-12-04T20:48:03.3248635Z Interpreted metric query "Total number of Rust files that were extracted without error" (rust/summary/number-of-successfully-extracted-files) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.bqrs.
+2026-12-04T20:48:03.3251118Z Interpreted metric query "Nodes With Type At Length Limit" (rust/summary/nodes-at-type-path-length-limit) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.bqrs.
+2026-12-04T20:48:03.3253178Z Interpreted metric query "Total lines of user written Rust code in the database" (rust/summary/lines-of-user-code) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/LinesOfUserCode.bqrs.
+2026-12-04T20:48:03.3255163Z Interpreted metric query "Query Sink Counts" (rust/summary/query-sink-counts) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+2026-12-04T20:48:03.3257231Z Interpreted metric query "Total number of Rust files that were extracted with errors" (rust/summary/number-of-files-extracted-with-errors) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.bqrs.
+2026-12-04T20:48:03.3259658Z Interpreted metric query "Rust extraction information" (rust/telemetry/extraction-information) at path /home/runner/work/_temp/codeql_databases/rust/results/codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+2026-12-04T20:48:03.3261082Z Reading source archive /home/runner/work/_temp/codeql_databases/rust/src.zip
+2026-12-04T20:48:03.6475308Z Interpreting diagnostic messages...
+2026-12-04T20:48:03.6709364Z Found 2 raw diagnostic messages.
+2026-12-04T20:48:03.6775229Z Processed diagnostic messages (removed 0 due to limits, created 0 summary diagnostics for status page).
+2026-12-04T20:48:03.6788738Z Interpreted diagnostic messages (30ms).
+2026-12-04T20:48:03.8271079Z Exporting results to SARIF...
+2026-12-04T20:48:04.0299279Z Exported results to SARIF (201ms).
+2026-12-04T20:48:04.0507897Z ##[endgroup]
+2026-12-04T20:48:04.0508289Z Analysis produced the following metric data:
+2026-12-04T20:48:04.0508549Z 
+2026-12-04T20:48:04.0508755Z |                            Metric                            | Value |
+2026-12-04T20:48:04.0509229Z +--------------------------------------------------------------+-------+
+2026-12-04T20:48:04.0509771Z | Total number of Rust files that were extracted without error |   318 |
+2026-12-04T20:48:04.0510260Z | Total number of Rust files that were extracted with errors   |     0 |
+2026-12-04T20:48:04.0510565Z 
+2026-12-04T20:48:04.0510570Z 
+2026-12-04T20:48:04.0511197Z To speed up pull request analysis, file coverage information is only enabled when analyzing the default branch and protected branches.
+2026-12-04T20:48:04.0517046Z Post-processing sarif files: ["/home/runner/work/browser-commander/browser-commander/codeql-results/rust.sarif"]
+2026-12-04T20:48:04.0537001Z Adding fingerprints to SARIF file. See https://docs.github.com/en/code-security/reference/code-scanning/sarif-support-for-code-scanning#data-for-preventing-duplicated-alerts for more information.
+2026-12-04T20:48:04.0825813Z ##[group]Uploading code scanning results
+2026-12-04T20:48:04.1020930Z Uploading results
+2026-12-04T20:48:04.9798329Z Successfully uploaded results
+2026-12-04T20:48:04.9799194Z ##[endgroup]
+2026-12-04T20:48:04.9884898Z ##[group]Waiting for processing to finish
+2026-12-04T20:48:10.3096799Z Analysis upload status is complete.
+2026-12-04T20:48:10.3097604Z ##[endgroup]
+2026-12-04T20:48:10.5956656Z ##[group]Run actions/setup-node@v7
+2026-12-04T20:48:10.5956928Z with:
+2026-12-04T20:48:10.5957167Z   node-version: 24.x
+2026-12-04T20:48:10.5957392Z   check-latest: false
+2026-12-04T20:48:10.5957798Z   allow-alpha: false
+2026-12-04T20:48:10.5959773Z   token: ***
+2026-12-04T20:48:10.5960009Z   package-manager-cache: true
+2026-12-04T20:48:10.5960261Z env:
+2026-12-04T20:48:10.5960467Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:48:10.5960740Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:48:10.5961011Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:48:10.5961252Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:48:10.5961599Z   CODEQL_ACTION_JOB_RUN_UUID: 444cc016-d152-44d0-907f-62eb3261bf1e
+2026-12-04T20:48:10.5961952Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+2026-12-04T20:48:10.5962256Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+2026-12-04T20:48:10.5962527Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+2026-12-04T20:48:10.5962788Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+2026-12-04T20:48:10.5963157Z   CODEQL_ACTION_VERSION: 4.39.5
+2026-12-04T20:48:10.5963415Z   CODEQL_ACTION_INIT_HAS_RUN: true
+2026-12-04T20:48:10.5963752Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/security.yml:codeql
+2026-12-04T20:48:10.5964099Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-04T20:40:36.947Z
+2026-12-04T20:48:10.5964387Z   CODEQL_ACTION_HAS_SET_UP_CODEQL: true
+2026-12-04T20:48:10.5964649Z   CODEQL_RAM: 14302
+2026-12-04T20:48:10.5964885Z   CODEQL_THREADS: 4
+2026-12-04T20:48:10.5965181Z   CODEQL_ACTION_SARIF_RESULTS_OUTPUT_DIR: codeql-results
+2026-12-04T20:48:10.5965738Z   CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL: CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL
+2026-12-04T20:48:10.5966297Z   CODEQL_ACTION_ANALYZE_DID_COMPLETE_SUCCESSFULLY: true
+2026-12-04T20:48:10.5966590Z ##[endgroup]
+2026-12-04T20:48:10.8325076Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-04T20:48:12.2606577Z ##[group]Environment details
+2026-12-04T20:48:14.7785394Z node: v24.22.3
+2026-12-04T20:48:14.7785789Z npm: 11.19.1
+2026-12-04T20:48:14.7785997Z yarn: 1.22.22
+2026-12-04T20:48:14.7786541Z ##[endgroup]
+2026-12-04T20:48:14.7894163Z ##[group]Run node scripts/check-codeql-results.mjs codeql-results
+2026-12-04T20:48:14.7894673Z [36;1mnode scripts/check-codeql-results.mjs codeql-results[0m
+2026-12-04T20:48:15.2432786Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:48:15.2433165Z env:
+2026-12-04T20:48:15.2433640Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:48:15.2433891Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:48:15.2434168Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:48:15.2434475Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:48:15.2434813Z   CODEQL_ACTION_JOB_RUN_UUID: 444cc016-d152-44d0-907f-62eb3261bf1e
+2026-12-04T20:48:15.2435183Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+2026-12-04T20:48:15.2435468Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+2026-12-04T20:48:15.2435741Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+2026-12-04T20:48:15.2436080Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+2026-12-04T20:48:15.2436365Z   CODEQL_ACTION_VERSION: 4.39.5
+2026-12-04T20:48:15.2436916Z   CODEQL_ACTION_INIT_HAS_RUN: true
+2026-12-04T20:48:15.2437242Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/security.yml:codeql
+2026-12-04T20:48:15.2437606Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-04T20:40:36.947Z
+2026-12-04T20:48:15.2438125Z   CODEQL_ACTION_HAS_SET_UP_CODEQL: true
+2026-12-04T20:48:15.2438395Z   CODEQL_RAM: 14302
+2026-12-04T20:48:15.2438625Z   CODEQL_THREADS: 4
+2026-12-04T20:48:15.2438882Z   CODEQL_ACTION_SARIF_RESULTS_OUTPUT_DIR: codeql-results
+2026-12-04T20:48:15.2439443Z   CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL: CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL
+2026-12-04T20:48:15.2440011Z   CODEQL_ACTION_ANALYZE_DID_COMPLETE_SUCCESSFULLY: true
+2026-12-04T20:48:15.2440290Z ##[endgroup]
+2026-12-04T20:48:15.2824091Z 22 CodeQL gate problem(s):
+2026-12-04T20:48:15.2825235Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/browser_cookie_crypto.rs":"27": "This hard-coded value is used as [a key](1).\nThis hard-coded value is used as [a key](2)."
+2026-12-04T20:48:15.2826634Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/browser_cookies.rs":"375": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2827933Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/browser_cookies.rs":"373": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2829104Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/browser_cookies.rs":"383": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2830408Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/os_crypt_keys.rs":"110": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2831623Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/chromium_crypto.rs":"14": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2832847Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/firefox.rs":"117": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2833991Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/firefox.rs":"140": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2835375Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/firefox.rs":"149": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2836845Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/index.rs":"65": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2838148Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/os_crypt_keys.rs":"53": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2839351Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/os_crypt_keys.rs":"73": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2840518Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/os_crypt_keys.rs":"100": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2841822Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/os_crypt_keys.rs":"103": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2842990Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/passwords.rs":"327": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2844160Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/passwords.rs":"328": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2845336Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/passwords.rs":"370": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2846493Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/passwords.rs":"395": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2848424Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/migration/tests/passwords.rs":"416": "This hard-coded value is used as [a password](1)."
+2026-12-04T20:48:15.2849797Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/hard-coded-cryptographic-value" ("warning") "rust/src/browser/browser_cookie_crypto.rs":"128": "This hard-coded value is used as [a key](1).\nThis hard-coded value is used as [a key](2)."
+2026-12-04T20:48:15.2851329Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/weak-cryptographic-algorithm" ("warning") "rust/src/browser/migration/firefox_nss.rs":"141": "[The cryptographic algorithm 3DES](1) is broken or weak, and should not be used.\n[The cryptographic algorithm DES](2) is broken or weak, and should not be used."
+2026-12-04T20:48:15.2852980Z Unresolved CodeQL finding: "codeql-results/rust.sarif", run 1: "rust/weak-cryptographic-algorithm" ("warning") "rust/src/browser/migration/tests/fixtures.rs":"327": "[The cryptographic algorithm 3DES](1) is broken or weak, and should not be used.\n[The cryptographic algorithm DES](2) is broken or weak, and should not be used."
+2026-12-04T20:48:15.2882876Z ##[error]Process completed with exit code 1.
+2026-12-04T20:48:15.2955665Z ##[group]Run actions/upload-artifact@v7
+2026-12-04T20:48:15.2955921Z with:
+2026-12-04T20:48:15.2956163Z   name: codeql-results-rust
+2026-12-04T20:48:15.2956430Z   path: codeql-results
+2026-12-04T20:48:15.2956670Z   if-no-files-found: error
+2026-12-04T20:48:15.2956944Z   compression-level: 6
+2026-12-04T20:48:15.2957151Z   overwrite: false
+2026-12-04T20:48:15.2957391Z   include-hidden-files: false
+2026-12-04T20:48:15.2958095Z   archive: true
+2026-12-04T20:48:15.2958331Z env:
+2026-12-04T20:48:15.2958534Z   GIT_CONFIG_COUNT: 1
+2026-12-04T20:48:15.2958762Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-04T20:48:15.2959034Z   GIT_CONFIG_VALUE_0: main
+2026-12-04T20:48:15.2959302Z   CODEQL_ACTION_DIFF_INFORMED_QUERIES: false
+2026-12-04T20:48:15.2959662Z   CODEQL_ACTION_JOB_RUN_UUID: 444cc016-d152-44d0-907f-62eb3261bf1e
+2026-12-04T20:48:15.2960005Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+2026-12-04T20:48:15.2960290Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+2026-12-04T20:48:15.2960647Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+2026-12-04T20:48:15.2960993Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+2026-12-04T20:48:15.2961274Z   CODEQL_ACTION_VERSION: 4.39.5
+2026-12-04T20:48:15.2961530Z   CODEQL_ACTION_INIT_HAS_RUN: true
+2026-12-04T20:48:15.2961824Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/security.yml:codeql
+2026-12-04T20:48:15.2962199Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-04T20:40:36.947Z
+2026-12-04T20:48:15.2962503Z   CODEQL_ACTION_HAS_SET_UP_CODEQL: true
+2026-12-04T20:48:15.2962907Z   CODEQL_RAM: 14302
+2026-12-04T20:48:15.2963124Z   CODEQL_THREADS: 4
+2026-12-04T20:48:15.2963368Z   CODEQL_ACTION_SARIF_RESULTS_OUTPUT_DIR: codeql-results
+2026-12-04T20:48:15.2963947Z   CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL: CODEQL_UPLOAD_SARIF__GITHUB_WORKFLOWS_SECURITY_YML_CODEQL_LANGUAGE_RUST__CODEQL
+2026-12-04T20:48:15.2964490Z   CODEQL_ACTION_ANALYZE_DID_COMPLETE_SUCCESSFULLY: true
+2026-12-04T20:48:15.2964767Z ##[endgroup]
+2026-12-04T20:48:15.4293845Z With the provided path, there will be 1 file uploaded
+2026-12-04T20:48:15.4296327Z Artifact name is valid!
+2026-12-04T20:48:15.4296862Z Root directory input is valid!
+2026-12-04T20:48:15.8218974Z Uploading artifact: codeql-results-rust.zip
+2026-12-04T20:48:15.8246322Z Beginning upload of artifact content to blob storage
+2026-12-04T20:48:16.2539681Z Uploaded bytes 30473
+2026-12-04T20:48:16.3448216Z Finished uploading artifact content to blob storage!
+2026-12-04T20:48:16.3449060Z SHA256 digest of uploaded artifact is 854311ad2028c6a4eea6ca495b66b2197ce5aea813386d9132722dd037b15a19
+2026-12-04T20:48:16.3449731Z Finalizing artifact upload
+2026-12-04T20:48:16.9159637Z Artifact codeql-results-rust successfully finalized. Artifact ID 15889795793
+2026-12-04T20:48:16.9160243Z Artifact codeql-results-rust has been successfully uploaded! Final size is 30473 bytes. Artifact ID is 15889795793
+2026-12-04T20:48:16.9162826Z Artifact download URL: https://github.com/link-foundation/browser-commander/actions/runs/47418889747/artifacts/15889795793
+2026-12-04T20:48:16.9315521Z Post job cleanup.
+2026-12-04T20:48:17.1644195Z Post job cleanup.
+2026-12-04T20:48:17.3858925Z Existing job run UUID is 444cc016-d152-44d0-907f-62eb3261bf1e.
+2026-12-04T20:48:17.3947546Z CodeQL job status was success.
+2026-12-04T20:48:17.3999260Z Sending status report for init-post step.
+2026-12-04T20:48:17.7300147Z Status report sent for init-post step.
+2026-12-04T20:48:17.7735884Z Post job cleanup.
+2026-12-04T20:48:17.8448490Z [command]/usr/bin/git version
+2026-12-04T20:48:17.8479440Z git version 2.56.1
+2026-12-04T20:48:17.8515438Z Temporarily overriding HOME='/home/runner/work/_temp/eed91323-8900-42f8-b4a6-b4590d6b02c1' before making global git config changes
+2026-12-04T20:48:17.8516449Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T20:48:17.8522306Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-04T20:48:17.8553579Z Removing SSH command configuration
+2026-12-04T20:48:17.8559694Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T20:48:17.8593734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T20:48:17.8778080Z Removing HTTP extra header
+2026-12-04T20:48:17.8783777Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T20:48:17.8811990Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T20:48:17.8974109Z Removing includeIf entries pointing to credentials config files
+2026-12-04T20:48:17.8981659Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T20:48:17.9007214Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T20:48:17.9316322Z Cleaning up orphan processes

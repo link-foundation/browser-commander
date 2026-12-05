@@ -1,0 +1,6 @@
+npm notice run npx
+npm notice run 'node' experiments/issue-198/check-secret-evidence.mjs
+Tracked ignored plaintext: baseline passed; corrected scan rejects synthetic credential.
+Compressed evidence: corrected scan rejects synthetic credential.
+Clean evidence: corrected scan passes.
+Only the exact synthetic fixture is allowed; a one-byte different private-key pattern in compressed evidence is rejected.

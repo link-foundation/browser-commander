@@ -1,0 +1,115 @@
+[
+  {
+    "total_count": 4,
+    "jobs": [
+      {
+        "id": 145333581671,
+        "run_id": 47416521090,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416521090",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1o53Zw",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333581671",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416521090/job/145333581671",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:14:19Z",
+        "started_at": "2026-12-04T20:14:19Z",
+        "completed_at": "2026-12-04T20:18:22Z",
+        "name": "Safari (javascript)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333581671",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145333582356,
+        "run_id": 47416521090,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416521090",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1o56FA",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333582356",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416521090/job/145333582356",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:14:19Z",
+        "started_at": "2026-12-04T20:14:19Z",
+        "completed_at": "2026-12-04T20:18:22Z",
+        "name": "Safari (rust)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333582356",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145333582468,
+        "run_id": 47416521090,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416521090",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1o56hA",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145333582468",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416521090/job/145333582468",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:14:19Z",
+        "started_at": "2026-12-04T20:14:19Z",
+        "completed_at": "2026-12-04T20:18:22Z",
+        "name": "Safari (python)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145333582468",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145336042650,
+        "run_id": 47416521090,
+        "workflow_name": "Safari WebDriver",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47416521090",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rQEmg",
+        "head_sha": "ec438f645c0b248ad06697ea27fa888ae6370045",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336042650",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47416521090/job/145336042650",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:23Z",
+        "started_at": "2026-12-04T20:18:23Z",
+        "completed_at": "2026-12-04T20:28:12Z",
+        "name": "Pipeline Status",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336042650",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

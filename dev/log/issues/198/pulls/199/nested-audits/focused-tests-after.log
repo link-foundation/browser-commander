@@ -1,0 +1,14 @@
+✔ all check workflows preserve full review/manual runs and use reproducible runners (260.127048ms)
+✔ all language dispatches and planners have usable defaults and full push evidence (48.176131ms)
+✔ security requires validated SARIF and raw verified artifact extraction (65.80905ms)
+✔ security, release and packed-consumer audits reject every vulnerability severity (62.34715ms)
+✔ npm audits every active nested lock and fails closed (650.838445ms)
+✔ cargo audits every active nested lock and fails closed (411.301277ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1222.958847

@@ -1,0 +1,793 @@
+﻿2026-12-05T01:31:42.1831258Z Current runner version: '2.338.2'
+2026-12-05T01:31:42.1849905Z ##[group]Runner Image Provisioner
+2026-12-05T01:31:42.1850650Z Hosted Compute Agent
+2026-12-05T01:31:42.1851057Z Version: 20261111.635
+2026-12-05T01:31:42.1851486Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:31:42.1852048Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:31:42.1852538Z Worker ID: {cbc4ad32-92c9-433e-b18b-8a67e8a20164}
+2026-12-05T01:31:42.1853043Z Region: us-west-2
+2026-12-05T01:31:42.1853688Z Cloud: AWS
+2026-12-05T01:31:42.1854061Z ##[endgroup]
+2026-12-05T01:31:42.1855102Z ##[group]Operating System
+2026-12-05T01:31:42.1855527Z Ubuntu
+2026-12-05T01:31:42.1855923Z 24.04.5
+2026-12-05T01:31:42.1856297Z LTS
+2026-12-05T01:31:42.1856707Z ##[endgroup]
+2026-12-05T01:31:42.1857111Z ##[group]Runner Image
+2026-12-05T01:31:42.1857531Z Image: ubuntu-24.04
+2026-12-05T01:31:42.1857910Z Version: 20261129.29.1
+2026-12-05T01:31:42.1858836Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T01:31:42.1859928Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T01:31:42.1860594Z ##[endgroup]
+2026-12-05T01:31:42.1861472Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:31:42.1863549Z Contents: read
+2026-12-05T01:31:42.1863971Z Metadata: read
+2026-12-05T01:31:42.1864403Z PullRequests: write
+2026-12-05T01:31:42.1864800Z ##[endgroup]
+2026-12-05T01:31:42.1866414Z Secret source: Actions
+2026-12-05T01:31:42.1867135Z Cache mode: write
+2026-12-05T01:31:42.1867769Z Prepare workflow directory
+2026-12-05T01:31:42.3310769Z Prepare all required actions
+2026-12-05T01:31:42.3367095Z Getting action download info
+2026-12-05T01:31:42.6723967Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-05T01:31:44.6104481Z Download action repository 'actions/dependency-review-action@v5' (SHA:bbc44d14a204704ccc493733616cd1e93a0321ec)
+2026-12-05T01:31:45.2990222Z Complete job name: Dependency Review
+2026-12-05T01:31:45.6588405Z ##[group]Run actions/checkout@v7
+2026-12-05T01:31:45.6588993Z with:
+2026-12-05T01:31:45.6589298Z   persist-credentials: false
+2026-12-05T01:31:45.6589629Z   repository: link-foundation/browser-commander
+2026-12-05T01:31:45.6591751Z   token: ***
+2026-12-05T01:31:45.6592002Z   ssh-strict: true
+2026-12-05T01:31:45.6592265Z   ssh-user: git
+2026-12-05T01:31:45.6592538Z   clean: true
+2026-12-05T01:31:45.6592809Z   sparse-checkout-cone-mode: true
+2026-12-05T01:31:45.6593111Z   fetch-depth: 1
+2026-12-05T01:31:45.6593593Z   fetch-tags: false
+2026-12-05T01:31:45.6593994Z   show-progress: true
+2026-12-05T01:31:45.6594271Z   lfs: false
+2026-12-05T01:31:45.6594516Z   submodules: false
+2026-12-05T01:31:45.6594789Z   set-safe-directory: true
+2026-12-05T01:31:45.6595075Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:31:45.6595509Z env:
+2026-12-05T01:31:45.6595777Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:31:45.6596046Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:31:45.6596470Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:31:45.6596764Z ##[endgroup]
+2026-12-05T01:31:49.3555899Z Syncing repository: link-foundation/browser-commander
+2026-12-05T01:31:49.3557731Z ##[group]Getting Git version info
+2026-12-05T01:31:49.3558292Z Working directory is '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T01:31:49.3558943Z [command]/usr/bin/git version
+2026-12-05T01:31:49.6962342Z git version 2.56.1
+2026-12-05T01:31:49.6978446Z ##[endgroup]
+2026-12-05T01:31:49.6986008Z Temporarily overriding HOME='/home/runner/work/_temp/3af51348-ece1-4958-9688-62cca0ca8fdf' before making global git config changes
+2026-12-05T01:31:49.6987023Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:31:49.6991186Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:31:49.7324010Z Deleting the contents of '/home/runner/work/browser-commander/browser-commander'
+2026-12-05T01:31:49.7328525Z ##[group]Determining repository object format
+2026-12-05T01:31:49.7329669Z ##[endgroup]
+2026-12-05T01:31:49.7330194Z ##[group]Initializing the repository
+2026-12-05T01:31:49.7334375Z [command]/usr/bin/git init /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:31:49.9118378Z Initialized empty Git repository in /home/runner/work/browser-commander/browser-commander/.git/
+2026-12-05T01:31:49.9145675Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/browser-commander
+2026-12-05T01:31:49.9181184Z ##[endgroup]
+2026-12-05T01:31:49.9181814Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:31:49.9183996Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T01:31:49.9301300Z ##[endgroup]
+2026-12-05T01:31:49.9302183Z ##[group]Setting up auth
+2026-12-05T01:31:49.9302557Z Removing SSH command configuration
+2026-12-05T01:31:49.9302991Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:31:49.9306084Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:31:50.2919537Z Removing HTTP extra header
+2026-12-05T01:31:50.2925267Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:31:50.2960020Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:31:50.3108251Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:31:50.3112876Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:31:50.3136818Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:31:50.3286018Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T01:31:50.3314007Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path /home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:50.3336461Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:50.3361278Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:50.3386032Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:50.3407344Z ##[endgroup]
+2026-12-05T01:31:50.3407719Z ##[group]Fetching the repository
+2026-12-05T01:31:50.3414183Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5eb1bda77fd6ab60e5ef429a69dbf897a9016877:refs/remotes/pull/199/merge
+2026-12-05T01:31:52.6356724Z From https://github.com/link-foundation/browser-commander
+2026-12-05T01:31:52.6357373Z  * [new ref]         5eb1bda77fd6ab60e5ef429a69dbf897a9016877 -> pull/199/merge
+2026-12-05T01:31:52.6360299Z ##[endgroup]
+2026-12-05T01:31:52.6360622Z ##[group]Determining the checkout info
+2026-12-05T01:31:52.6361032Z ##[endgroup]
+2026-12-05T01:31:52.6365718Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T01:31:52.6430307Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:31:52.6453405Z ##[group]Checking out the ref
+2026-12-05T01:31:52.6456448Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199/merge
+2026-12-05T01:31:52.9367889Z Note: switching to 'refs/remotes/pull/199/merge'.
+2026-12-05T01:31:52.9368175Z 
+2026-12-05T01:31:52.9368396Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T01:31:52.9368836Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T01:31:52.9369184Z state without impacting any branches by switching back to a branch.
+2026-12-05T01:31:52.9369373Z 
+2026-12-05T01:31:52.9369516Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T01:31:52.9369838Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T01:31:52.9370043Z 
+2026-12-05T01:31:52.9370138Z   git switch -c <new-branch-name>
+2026-12-05T01:31:52.9370268Z 
+2026-12-05T01:31:52.9370343Z Or undo this operation with:
+2026-12-05T01:31:52.9370464Z 
+2026-12-05T01:31:52.9370526Z   git switch -
+2026-12-05T01:31:52.9370617Z 
+2026-12-05T01:31:52.9370769Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T01:31:52.9370995Z 
+2026-12-05T01:31:52.9371249Z HEAD is now at 5eb1bda Merge a8f510f7124a61ccca48ce8ee4c1c04863e6741a into 81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T01:31:52.9391415Z ##[endgroup]
+2026-12-05T01:31:52.9432491Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T01:31:52.9453115Z 5eb1bda77fd6ab60e5ef429a69dbf897a9016877
+2026-12-05T01:31:52.9459654Z ##[group]Removing auth
+2026-12-05T01:31:52.9460008Z Removing SSH command configuration
+2026-12-05T01:31:52.9462467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:31:52.9486418Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:31:52.9645962Z Removing HTTP extra header
+2026-12-05T01:31:52.9648832Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:31:52.9671558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:31:52.9821477Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:31:52.9825143Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:31:52.9847389Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T01:31:52.9847904Z includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:31:52.9848265Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:31:52.9848570Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:31:52.9853489Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path
+2026-12-05T01:31:52.9871865Z /home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:52.9880049Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0a06cb3a\-53c8\-4251\-b8ae\-dfb118f02f78\.config
+2026-12-05T01:31:52.9911479Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path
+2026-12-05T01:31:52.9929039Z /home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:52.9935691Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/browser-commander/browser-commander/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0a06cb3a\-53c8\-4251\-b8ae\-dfb118f02f78\.config
+2026-12-05T01:31:52.9959635Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T01:31:52.9976686Z /github/runner_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:52.9982228Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0a06cb3a\-53c8\-4251\-b8ae\-dfb118f02f78\.config
+2026-12-05T01:31:53.0006459Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T01:31:53.0024021Z /github/runner_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config
+2026-12-05T01:31:53.0028795Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0a06cb3a\-53c8\-4251\-b8ae\-dfb118f02f78\.config
+2026-12-05T01:31:53.0052890Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:31:53.0204397Z Removing credentials config '/home/runner/work/_temp/git-credentials-0a06cb3a-53c8-4251-b8ae-dfb118f02f78.config'
+2026-12-05T01:31:53.0210293Z ##[endgroup]
+2026-12-05T01:31:53.1067609Z ##[group]Run bash scripts/check-dependency-graph.sh "$BASE_SHA" "$HEAD_SHA" "$REQUIRE_GRAPH"
+2026-12-05T01:31:53.1068155Z [36;1mbash scripts/check-dependency-graph.sh "$BASE_SHA" "$HEAD_SHA" "$REQUIRE_GRAPH"[0m
+2026-12-05T01:31:53.7169822Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:31:53.7170069Z env:
+2026-12-05T01:31:53.7170234Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:31:53.7170445Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:31:53.7170652Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:31:53.7172727Z   GH_TOKEN: ***
+2026-12-05T01:31:53.7172910Z   REPO: link-foundation/browser-commander
+2026-12-05T01:31:53.7173311Z   BASE_SHA: 81e8eafbf6918f5fb9c39658a6add8e398dd0d9c
+2026-12-05T01:31:53.7173597Z   HEAD_SHA: a8f510f7124a61ccca48ce8ee4c1c04863e6741a
+2026-12-05T01:31:53.7173815Z   REQUIRE_GRAPH: 
+2026-12-05T01:31:53.7173974Z ##[endgroup]
+2026-12-05T01:31:58.0395995Z The dependency graph is enabled.
+2026-12-05T01:31:58.1311381Z ##[group]Run actions/dependency-review-action@v5
+2026-12-05T01:31:58.1311638Z with:
+2026-12-05T01:31:58.1311791Z   fail-on-severity: low
+2026-12-05T01:31:58.1311975Z   comment-summary-in-pr: on-failure
+2026-12-05T01:31:58.1314142Z   repo-token: ***
+2026-12-05T01:31:58.1314315Z env:
+2026-12-05T01:31:58.1314461Z   GIT_CONFIG_COUNT: 1
+2026-12-05T01:31:58.1314634Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-12-05T01:31:58.1314834Z   GIT_CONFIG_VALUE_0: main
+2026-12-05T01:31:58.1315000Z ##[endgroup]
+2026-12-05T01:32:10.0223015Z ##[group]Vulnerabilities
+2026-12-05T01:32:10.0223551Z Dependency review did not detect any vulnerable packages with severity level "low" or higher.
+2026-12-05T01:32:10.0224074Z ##[endgroup]
+2026-12-05T01:32:10.0227054Z ##[group]Licenses
+2026-12-05T01:32:10.0229532Z 
+2026-12-05T01:32:10.0229765Z We could not detect a license for the following dependencies:
+2026-12-05T01:32:10.0230354Z [1m.github/workflows/links.yml » actions/checkout@7.*.*[22m
+2026-12-05T01:32:10.0230821Z [1m.github/workflows/links.yml » actions/setup-node@7.*.*[22m
+2026-12-05T01:32:10.0231264Z [1m.github/workflows/safari.yml » actions/checkout@7.*.*[22m
+2026-12-05T01:32:10.0231706Z [1m.github/workflows/safari.yml » actions/setup-node@7.*.*[22m
+2026-12-05T01:32:10.0232270Z [1m.github/workflows/safari.yml » actions/setup-python@7.*.*[22m
+2026-12-05T01:32:10.0232689Z [1m.github/workflows/security.yml » actions/checkout@7.*.*[22m
+2026-12-05T01:32:10.0233092Z [1m.github/workflows/security.yml » actions/setup-node@7.*.*[22m
+2026-12-05T01:32:10.0233700Z [1m.github/workflows/security.yml » actions/setup-python@7.*.*[22m
+2026-12-05T01:32:10.0234155Z [1m.github/workflows/security.yml » actions/upload-artifact@7.*.*[22m
+2026-12-05T01:32:10.0234625Z ##[endgroup]
+2026-12-05T01:32:10.0234926Z ##[group]Denied
+2026-12-05T01:32:10.0235179Z Dependency review did not detect any denied packages
+2026-12-05T01:32:10.0235579Z ##[endgroup]
+2026-12-05T01:32:10.0297593Z ##[group]Scorecard
+2026-12-05T01:32:10.0297943Z actions/actions/checkout: OpenSSF Scorecard Score: 6
+2026-12-05T01:32:10.0298653Z actions/actions/setup-node: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0299013Z actions/actions/checkout: OpenSSF Scorecard Score: 6
+2026-12-05T01:32:10.0299363Z actions/actions/setup-node: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0299766Z actions/actions/setup-python: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0300153Z actions/actions/checkout: OpenSSF Scorecard Score: 6
+2026-12-05T01:32:10.0300500Z actions/actions/setup-node: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0300862Z actions/actions/setup-python: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0301248Z actions/actions/upload-artifact: OpenSSF Scorecard Score: 5.3
+2026-12-05T01:32:10.0301631Z cargo/aes: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0301978Z cargo/block-buffer: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0302343Z cargo/block-padding: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0302679Z cargo/cbc: OpenSSF Scorecard Score: 3.1
+2026-12-05T01:32:10.0302993Z cargo/cfg-if: OpenSSF Scorecard Score: 3.9
+2026-12-05T01:32:10.0303534Z cargo/cipher: OpenSSF Scorecard Score: 5.2
+2026-12-05T01:32:10.0303912Z cargo/cmov: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0304224Z cargo/const-oid: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0304551Z cargo/cpubits: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0304866Z cargo/cpufeatures: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0305211Z cargo/crypto-common: OpenSSF Scorecard Score: 5.2
+2026-12-05T01:32:10.0305554Z cargo/ctutils: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0305880Z cargo/digest: OpenSSF Scorecard Score: 5.2
+2026-12-05T01:32:10.0306183Z cargo/hmac: OpenSSF Scorecard Score: 3.8
+2026-12-05T01:32:10.0306583Z cargo/hybrid-array: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0306945Z cargo/inout: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0307213Z cargo/libc: OpenSSF Scorecard Score: 7.7
+2026-12-05T01:32:10.0307796Z cargo/pbkdf2: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0308137Z cargo/sha1: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0308443Z cargo/sha2: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0308734Z cargo/typenum: OpenSSF Scorecard Score: 3.8
+2026-12-05T01:32:10.0309338Z [31mcargo/allocator-api2: OpenSSF Scorecard Score: 2.6[39m
+2026-12-05T01:32:10.0309724Z cargo/allocator-api2: OpenSSF Scorecard Score: 2.6
+2026-12-05T01:32:10.0310052Z cargo/anstream: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0310379Z cargo/anstyle: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0310718Z cargo/anstyle-parse: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0311070Z cargo/anstyle-query: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0311422Z cargo/anstyle-wincon: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0311760Z cargo/anyhow: OpenSSF Scorecard Score: 4.9
+2026-12-05T01:32:10.0312072Z cargo/arrayvec: OpenSSF Scorecard Score: 3.9
+2026-12-05T01:32:10.0312398Z cargo/bitflags: OpenSSF Scorecard Score: 7.1
+2026-12-05T01:32:10.0312728Z cargo/block-buffer: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0313065Z cargo/bumpalo: OpenSSF Scorecard Score: 4.5
+2026-12-05T01:32:10.0313584Z cargo/bytes: OpenSSF Scorecard Score: 6
+2026-12-05T01:32:10.0313893Z cargo/cc: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0314188Z cargo/cfg-if: OpenSSF Scorecard Score: 3.9
+2026-12-05T01:32:10.0314484Z cargo/clap: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0314865Z cargo/clap_builder: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0315250Z cargo/clap_derive: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0315573Z cargo/clap_lex: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0315856Z cargo/colorchoice: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0316205Z cargo/command-stream: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0316586Z cargo/const-oid: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0317080Z [31mcargo/counter: OpenSSF Scorecard Score: 2.9[39m
+2026-12-05T01:32:10.0317425Z cargo/counter: OpenSSF Scorecard Score: 2.9
+2026-12-05T01:32:10.0318013Z cargo/cpufeatures: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0318348Z cargo/crossbeam-deque: OpenSSF Scorecard Score: 6.9
+2026-12-05T01:32:10.0318694Z cargo/crossbeam-epoch: OpenSSF Scorecard Score: 6.9
+2026-12-05T01:32:10.0319034Z cargo/crossbeam-utils: OpenSSF Scorecard Score: 6.9
+2026-12-05T01:32:10.0319384Z cargo/crypto-common: OpenSSF Scorecard Score: 5.2
+2026-12-05T01:32:10.0319708Z cargo/dashmap: OpenSSF Scorecard Score: 3.4
+2026-12-05T01:32:10.0320001Z cargo/digest: OpenSSF Scorecard Score: 5.2
+2026-12-05T01:32:10.0320304Z cargo/either: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0320623Z cargo/equivalent: OpenSSF Scorecard Score: 3.5
+2026-12-05T01:32:10.0320941Z cargo/errno: OpenSSF Scorecard Score: 3.4
+2026-12-05T01:32:10.0321262Z cargo/fastrand: OpenSSF Scorecard Score: 4.5
+2026-12-05T01:32:10.0321597Z cargo/find-msvc-tools: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0321950Z cargo/foldhash: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0322285Z cargo/foldhash: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0322625Z cargo/font8x8: OpenSSF Scorecard Score: 5.6
+2026-12-05T01:32:10.0322942Z cargo/fst: OpenSSF Scorecard Score: 4
+2026-12-05T01:32:10.0323468Z cargo/getrandom: OpenSSF Scorecard Score: 6.5
+2026-12-05T01:32:10.0323785Z cargo/gif: OpenSSF Scorecard Score: 5.7
+2026-12-05T01:32:10.0324091Z cargo/hashbrown: OpenSSF Scorecard Score: 7.2
+2026-12-05T01:32:10.0324366Z cargo/hashbrown: OpenSSF Scorecard Score: 7.2
+2026-12-05T01:32:10.0324663Z cargo/hashbrown: OpenSSF Scorecard Score: 7.2
+2026-12-05T01:32:10.0324948Z cargo/heck: OpenSSF Scorecard Score: 3
+2026-12-05T01:32:10.0325285Z cargo/hybrid-array: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0325582Z cargo/include_dir: OpenSSF Scorecard Score: 3.2
+2026-12-05T01:32:10.0325865Z cargo/include_dir_macros: OpenSSF Scorecard Score: 3.2
+2026-12-05T01:32:10.0326206Z cargo/indexmap: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0326789Z cargo/is_terminal_polyfill: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0327183Z cargo/itertools: OpenSSF Scorecard Score: 5.4
+2026-12-05T01:32:10.0327461Z cargo/itoa: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0327745Z cargo/jiff: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0328080Z cargo/jiff-core: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0328426Z cargo/jiff-static: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0328800Z cargo/js-sys: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0329137Z cargo/lazy_static: OpenSSF Scorecard Score: 5.6
+2026-12-05T01:32:10.0329419Z cargo/libc: OpenSSF Scorecard Score: 7.7
+2026-12-05T01:32:10.0329728Z cargo/lingua: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0330126Z cargo/lingua-arabic-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0330611Z cargo/lingua-bengali-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0331130Z cargo/lingua-chinese-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0331601Z cargo/lingua-english-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0332109Z cargo/lingua-french-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0332590Z cargo/lingua-hindi-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0333089Z cargo/lingua-portuguese-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0333812Z cargo/lingua-russian-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0334253Z cargo/lingua-spanish-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0334669Z cargo/lingua-urdu-language-model: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0335044Z cargo/links-notation: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0335297Z cargo/log: OpenSSF Scorecard Score: 7.2
+2026-12-05T01:32:10.0335676Z [31mcargo/maplit: OpenSSF Scorecard Score: 2.3[39m
+2026-12-05T01:32:10.0335922Z cargo/maplit: OpenSSF Scorecard Score: 2.3
+2026-12-05T01:32:10.0336328Z cargo/meta-language: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0336567Z cargo/mio: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0336769Z cargo/nix: OpenSSF Scorecard Score: 6.2
+2026-12-05T01:32:10.0336995Z cargo/nom: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0337254Z cargo/once_cell_polyfill: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0337531Z cargo/pin-project-lite: OpenSSF Scorecard Score: 7.3
+2026-12-05T01:32:10.0337783Z cargo/portable-atomic: OpenSSF Scorecard Score: 7.3
+2026-12-05T01:32:10.0338067Z cargo/portable-atomic-util: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0338384Z [31mcargo/r-efi: OpenSSF Scorecard Score: 2.8[39m
+2026-12-05T01:32:10.0338612Z cargo/r-efi: OpenSSF Scorecard Score: 2.8
+2026-12-05T01:32:10.0338825Z cargo/rayon: OpenSSF Scorecard Score: 4.3
+2026-12-05T01:32:10.0339043Z cargo/rayon-core: OpenSSF Scorecard Score: 4.3
+2026-12-05T01:32:10.0339275Z cargo/regex: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0339505Z cargo/regex-automata: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0339753Z cargo/regex-syntax: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0340021Z cargo/serde-wasm-bindgen: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0340288Z cargo/serde_json: OpenSSF Scorecard Score: 6.5
+2026-12-05T01:32:10.0340519Z cargo/serial2: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0340744Z cargo/sha2: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0340962Z cargo/smallvec: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0341275Z [31mcargo/streaming-iterator: OpenSSF Scorecard Score: 2.3[39m
+2026-12-05T01:32:10.0341566Z cargo/streaming-iterator: OpenSSF Scorecard Score: 2.3
+2026-12-05T01:32:10.0341815Z cargo/strsim: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0342031Z cargo/strum: OpenSSF Scorecard Score: 4.6
+2026-12-05T01:32:10.0342240Z cargo/strum_macros: OpenSSF Scorecard Score: 4.6
+2026-12-05T01:32:10.0342542Z cargo/syn: OpenSSF Scorecard Score: 5.8
+2026-12-05T01:32:10.0342754Z cargo/thiserror: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0342988Z cargo/thiserror-impl: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0343394Z cargo/tinyvec: OpenSSF Scorecard Score: 4.1
+2026-12-05T01:32:10.0343622Z cargo/tokio: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0343936Z cargo/tree-sitter: OpenSSF Scorecard Score: 3.9
+2026-12-05T01:32:10.0344193Z cargo/tree-sitter-bash: OpenSSF Scorecard Score: 3.1
+2026-12-05T01:32:10.0344452Z cargo/tree-sitter-c-sharp: OpenSSF Scorecard Score: 4.1
+2026-12-05T01:32:10.0344746Z cargo/tree-sitter-elixir: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0345017Z cargo/tree-sitter-elm: OpenSSF Scorecard Score: 3.2
+2026-12-05T01:32:10.0345278Z cargo/tree-sitter-haskell: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0345646Z cargo/tree-sitter-javascript: OpenSSF Scorecard Score: 3.1
+2026-12-05T01:32:10.0346053Z cargo/tree-sitter-kotlin-ng: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0346472Z cargo/tree-sitter-language: OpenSSF Scorecard Score: 3.9
+2026-12-05T01:32:10.0346867Z cargo/tree-sitter-matlab: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0347177Z cargo/tree-sitter-md-025: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0347451Z cargo/tree-sitter-ocaml: OpenSSF Scorecard Score: 3.5
+2026-12-05T01:32:10.0347712Z cargo/tree-sitter-php: OpenSSF Scorecard Score: 4.9
+2026-12-05T01:32:10.0347965Z cargo/tree-sitter-ruby: OpenSSF Scorecard Score: 3.2
+2026-12-05T01:32:10.0348234Z cargo/tree-sitter-scala: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0348528Z cargo/tree-sitter-swift: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0348806Z cargo/tree-sitter-yaml: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0349078Z cargo/ts-parser-perl: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0349328Z cargo/typenum: OpenSSF Scorecard Score: 3.8
+2026-12-05T01:32:10.0349559Z cargo/unicode-bidi: OpenSSF Scorecard Score: 4.4
+2026-12-05T01:32:10.0349806Z cargo/unicode-ident: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0350163Z cargo/unicode-normalization: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0350442Z cargo/unicode-segmentation: OpenSSF Scorecard Score: 4.9
+2026-12-05T01:32:10.0350710Z cargo/unicode-width: OpenSSF Scorecard Score: 4.3
+2026-12-05T01:32:10.0350937Z cargo/vt100: OpenSSF Scorecard Score: 4.2
+2026-12-05T01:32:10.0351148Z cargo/vte: OpenSSF Scorecard Score: 6.2
+2026-12-05T01:32:10.0351376Z cargo/wasm-bindgen: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0351644Z cargo/wasm-bindgen-macro: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0351961Z cargo/wasm-bindgen-macro-support: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0352290Z cargo/wasm-bindgen-shared: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0352653Z cargo/weezl: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0352935Z cargo/whatlang: OpenSSF Scorecard Score: 3.2
+2026-12-05T01:32:10.0353324Z cargo/which: OpenSSF Scorecard Score: 3.5
+2026-12-05T01:32:10.0353587Z cargo/windows-link: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0353817Z cargo/windows-sys: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0354043Z cargo/anyhow: OpenSSF Scorecard Score: 4.9
+2026-12-05T01:32:10.0354253Z cargo/bytes: OpenSSF Scorecard Score: 6
+2026-12-05T01:32:10.0354454Z cargo/errno: OpenSSF Scorecard Score: 3.4
+2026-12-05T01:32:10.0354683Z cargo/form_urlencoded: OpenSSF Scorecard Score: 6.8
+2026-12-05T01:32:10.0354918Z cargo/icu_collections: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0355154Z cargo/icu_locale_core: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0355386Z cargo/icu_normalizer: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0355653Z cargo/icu_normalizer_data: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0355940Z cargo/icu_properties: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0356189Z cargo/icu_properties_data: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0356500Z cargo/icu_provider: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0356805Z cargo/itoa: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0357048Z cargo/libc: OpenSSF Scorecard Score: 7.7
+2026-12-05T01:32:10.0357276Z cargo/mio: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0357658Z cargo/pin-project-lite: OpenSSF Scorecard Score: 7.3
+2026-12-05T01:32:10.0357988Z cargo/regex: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0358303Z cargo/regex-automata: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0358629Z cargo/regex-syntax: OpenSSF Scorecard Score: 5.9
+2026-12-05T01:32:10.0358958Z cargo/serde_json: OpenSSF Scorecard Score: 6.5
+2026-12-05T01:32:10.0359211Z cargo/smallvec: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0359443Z cargo/syn: OpenSSF Scorecard Score: 5.8
+2026-12-05T01:32:10.0359652Z cargo/tinystr: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0359866Z cargo/tokio: OpenSSF Scorecard Score: 6.7
+2026-12-05T01:32:10.0360094Z cargo/unicode-ident: OpenSSF Scorecard Score: 5
+2026-12-05T01:32:10.0360316Z cargo/url: OpenSSF Scorecard Score: 6.8
+2026-12-05T01:32:10.0360526Z cargo/utf8_iter: OpenSSF Scorecard Score: 4.5
+2026-12-05T01:32:10.0360763Z cargo/utf_types: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0360982Z cargo/yoke: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0361196Z cargo/zerovec: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0361424Z cargo/zerovec-derive: OpenSSF Scorecard Score: 6.4
+2026-12-05T01:32:10.0361682Z npm/@oxc-project/types: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0362001Z npm/@rolldown/binding-android-arm-eabi: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0362362Z npm/@rolldown/binding-android-arm64: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0362701Z npm/@rolldown/binding-darwin-arm64: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0363034Z npm/@rolldown/binding-darwin-x64: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0363508Z npm/@rolldown/binding-freebsd-x64: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0363873Z npm/@rolldown/binding-linux-arm-gnueabihf: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0364377Z npm/@rolldown/binding-linux-arm64-gnu: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0364738Z npm/@rolldown/binding-linux-arm64-musl: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0365118Z npm/@rolldown/binding-linux-ppc64-gnu: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0365468Z npm/@rolldown/binding-linux-s390x-gnu: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0365804Z npm/@rolldown/binding-linux-x64-gnu: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0366135Z npm/@rolldown/binding-linux-x64-musl: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0366492Z npm/@rolldown/binding-openharmony-arm64: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0366835Z npm/@rolldown/binding-wasm32-wasi: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0367178Z npm/@rolldown/binding-win32-arm64-msvc: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0367516Z npm/@rolldown/binding-win32-x64-msvc: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0367863Z npm/napi-windows-process-start-time: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0368160Z npm/postcss: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0368396Z npm/rolldown: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0368633Z npm/source-map-js: OpenSSF Scorecard Score: 4.8
+2026-12-05T01:32:10.0368860Z npm/vite: OpenSSF Scorecard Score: 6.8
+2026-12-05T01:32:10.0369067Z npm/vite: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0369313Z npm/@eslint/config-array: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0369701Z npm/@isaacs/nonrecursive-glob-match: OpenSSF Scorecard Score: undefined
+2026-12-05T01:32:10.0370106Z npm/brace-expansion: OpenSSF Scorecard Score: 7.1
+2026-12-05T01:32:10.0370422Z npm/eslint: OpenSSF Scorecard Score: 6.6
+2026-12-05T01:32:10.0370714Z npm/minimatch: OpenSSF Scorecard Score: 6.1
+2026-12-05T01:32:10.0390283Z ##[warning]cargo/allocator-api2 has an OpenSSF Scorecard of 2.6, which is less than this repository's threshold of 3.
+2026-12-05T01:32:10.0396646Z ##[warning]cargo/counter has an OpenSSF Scorecard of 2.9, which is less than this repository's threshold of 3.
+2026-12-05T01:32:10.0397944Z ##[warning]cargo/maplit has an OpenSSF Scorecard of 2.3, which is less than this repository's threshold of 3.
+2026-12-05T01:32:10.0399076Z ##[warning]cargo/r-efi has an OpenSSF Scorecard of 2.8, which is less than this repository's threshold of 3.
+2026-12-05T01:32:10.0400208Z ##[warning]cargo/streaming-iterator has an OpenSSF Scorecard of 2.3, which is less than this repository's threshold of 3.
+2026-12-05T01:32:10.0400944Z ##[group]Dependency Changes
+2026-12-05T01:32:10.0401275Z File: [1m.github/workflows/links.yml[22m
+2026-12-05T01:32:10.0401510Z [32m+ actions/checkout@7.*.*[39m
+2026-12-05T01:32:10.0401727Z [32m+ actions/setup-node@7.*.*[39m
+2026-12-05T01:32:10.0401949Z [31m- actions/checkout@6.*.*[39m
+2026-12-05T01:32:10.0402162Z [31m- actions/setup-node@6.*.*[39m
+2026-12-05T01:32:10.0402401Z File: [1m.github/workflows/safari.yml[22m
+2026-12-05T01:32:10.0402634Z [32m+ actions/checkout@7.*.*[39m
+2026-12-05T01:32:10.0402849Z [32m+ actions/setup-node@7.*.*[39m
+2026-12-05T01:32:10.0403071Z [32m+ actions/setup-python@7.*.*[39m
+2026-12-05T01:32:10.0403509Z [31m- actions/checkout@6.*.*[39m
+2026-12-05T01:32:10.0403717Z [31m- actions/setup-node@6.*.*[39m
+2026-12-05T01:32:10.0403933Z [31m- actions/setup-python@6.*.*[39m
+2026-12-05T01:32:10.0404165Z File: [1m.github/workflows/security.yml[22m
+2026-12-05T01:32:10.0404403Z [32m+ actions/checkout@7.*.*[39m
+2026-12-05T01:32:10.0404608Z [32m+ actions/setup-node@7.*.*[39m
+2026-12-05T01:32:10.0404819Z [32m+ actions/setup-python@7.*.*[39m
+2026-12-05T01:32:10.0405042Z [32m+ actions/upload-artifact@7.*.*[39m
+2026-12-05T01:32:10.0405263Z [31m- actions/checkout@6.*.*[39m
+2026-12-05T01:32:10.0405467Z [31m- actions/setup-node@6.*.*[39m
+2026-12-05T01:32:10.0405675Z [31m- actions/setup-python@6.*.*[39m
+2026-12-05T01:32:10.0405983Z File: [1mexperiments/issue-128/cookie-fixture-equivalence/Cargo.lock[22m
+2026-12-05T01:32:10.0406550Z [32m+ aes@0.9.4[39m
+2026-12-05T01:32:10.0406745Z [32m+ block-buffer@0.12.1[39m
+2026-12-05T01:32:10.0406955Z [32m+ block-padding@0.4.2[39m
+2026-12-05T01:32:10.0407160Z [32m+ cbc@0.2.1[39m
+2026-12-05T01:32:10.0407344Z [32m+ cfg-if@1.0.5[39m
+2026-12-05T01:32:10.0407532Z [32m+ cipher@0.5.2[39m
+2026-12-05T01:32:10.0407710Z [32m+ cmov@0.5.4[39m
+2026-12-05T01:32:10.0407968Z [32m+ const-oid@0.10.3[39m
+2026-12-05T01:32:10.0408166Z [32m+ cpubits@0.1.1[39m
+2026-12-05T01:32:10.0408363Z [32m+ cpufeatures@0.3.1[39m
+2026-12-05T01:32:10.0408565Z [32m+ crypto-common@0.2.2[39m
+2026-12-05T01:32:10.0408761Z [32m+ ctutils@0.4.8[39m
+2026-12-05T01:32:10.0408944Z [32m+ digest@0.11.3[39m
+2026-12-05T01:32:10.0409120Z [32m+ hmac@0.13.0[39m
+2026-12-05T01:32:10.0409315Z [32m+ hybrid-array@0.4.15[39m
+2026-12-05T01:32:10.0409505Z [32m+ inout@0.2.6[39m
+2026-12-05T01:32:10.0409686Z [32m+ libc@0.2.191[39m
+2026-12-05T01:32:10.0409864Z [32m+ pbkdf2@0.13.0[39m
+2026-12-05T01:32:10.0410043Z [32m+ sha1@0.11.0[39m
+2026-12-05T01:32:10.0410218Z [32m+ sha2@0.11.3[39m
+2026-12-05T01:32:10.0410400Z [32m+ typenum@1.20.1[39m
+2026-12-05T01:32:10.0410648Z File: [1mexperiments/playwright-harness/Cargo.lock[22m
+2026-12-05T01:32:10.0410909Z [32m+ allocator-api2@0.2.22[39m
+2026-12-05T01:32:10.0411105Z [32m+ anstream@1.0.1[39m
+2026-12-05T01:32:10.0411284Z [32m+ anstyle@1.0.15[39m
+2026-12-05T01:32:10.0411480Z [32m+ anstyle-parse@1.0.1[39m
+2026-12-05T01:32:10.0411678Z [32m+ anstyle-query@1.1.6[39m
+2026-12-05T01:32:10.0411876Z [32m+ anstyle-wincon@3.0.12[39m
+2026-12-05T01:32:10.0412075Z [32m+ anyhow@1.0.105[39m
+2026-12-05T01:32:10.0412258Z [32m+ arrayvec@0.7.9[39m
+2026-12-05T01:32:10.0412441Z [32m+ bitflags@2.13.2[39m
+2026-12-05T01:32:10.0412633Z [32m+ block-buffer@0.12.1[39m
+2026-12-05T01:32:10.0412826Z [32m+ bumpalo@3.20.4[39m
+2026-12-05T01:32:10.0413005Z [32m+ bytes@1.12.2[39m
+2026-12-05T01:32:10.0413395Z [32m+ cc@1.13.0[39m
+2026-12-05T01:32:10.0413596Z [32m+ cfg-if@1.0.5[39m
+2026-12-05T01:32:10.0413785Z [32m+ clap@4.6.10[39m
+2026-12-05T01:32:10.0413969Z [32m+ clap_builder@4.6.10[39m
+2026-12-05T01:32:10.0414168Z [32m+ clap_derive@4.6.9[39m
+2026-12-05T01:32:10.0438784Z [32m+ clap_lex@1.1.2[39m
+2026-12-05T01:32:10.0439203Z [32m+ colorchoice@1.0.6[39m
+2026-12-05T01:32:10.0439425Z [32m+ command-stream@1.14.0[39m
+2026-12-05T01:32:10.0439638Z [32m+ const-oid@0.10.3[39m
+2026-12-05T01:32:10.0439828Z [32m+ counter@0.7.1[39m
+2026-12-05T01:32:10.0440026Z [32m+ cpufeatures@0.3.1[39m
+2026-12-05T01:32:10.0440223Z [32m+ crossbeam-deque@0.8.8[39m
+2026-12-05T01:32:10.0440429Z [32m+ crossbeam-epoch@0.9.21[39m
+2026-12-05T01:32:10.0440641Z [32m+ crossbeam-utils@0.8.23[39m
+2026-12-05T01:32:10.0440845Z [32m+ crypto-common@0.2.2[39m
+2026-12-05T01:32:10.0441042Z [32m+ dashmap@6.2.1[39m
+2026-12-05T01:32:10.0441221Z [32m+ digest@0.11.3[39m
+2026-12-05T01:32:10.0441412Z [32m+ either@1.19.0[39m
+2026-12-05T01:32:10.0441587Z [32m+ equivalent@1.0.3[39m
+2026-12-05T01:32:10.0441777Z [32m+ errno@0.3.15[39m
+2026-12-05T01:32:10.0441958Z [32m+ fastrand@2.5.0[39m
+2026-12-05T01:32:10.0442154Z [32m+ find-msvc-tools@0.1.17[39m
+2026-12-05T01:32:10.0442353Z [32m+ foldhash@0.1.5[39m
+2026-12-05T01:32:10.0442534Z [32m+ foldhash@0.2.0[39m
+2026-12-05T01:32:10.0442709Z [32m+ font8x8@0.3.1[39m
+2026-12-05T01:32:10.0442879Z [32m+ fst@0.4.7[39m
+2026-12-05T01:32:10.0443050Z [32m+ getrandom@0.4.3[39m
+2026-12-05T01:32:10.0443467Z [32m+ gif@0.14.2[39m
+2026-12-05T01:32:10.0443660Z [32m+ hashbrown@0.14.5[39m
+2026-12-05T01:32:10.0443852Z [32m+ hashbrown@0.15.5[39m
+2026-12-05T01:32:10.0444039Z [32m+ hashbrown@0.17.2[39m
+2026-12-05T01:32:10.0444222Z [32m+ heck@0.5.0[39m
+2026-12-05T01:32:10.0444412Z [32m+ hybrid-array@0.4.15[39m
+2026-12-05T01:32:10.0444606Z [32m+ include_dir@0.7.4[39m
+2026-12-05T01:32:10.0444807Z [32m+ include_dir_macros@0.7.4[39m
+2026-12-05T01:32:10.0445016Z [32m+ indexmap@2.14.2[39m
+2026-12-05T01:32:10.0445220Z [32m+ is_terminal_polyfill@1.70.2[39m
+2026-12-05T01:32:10.0445590Z [32m+ itertools@0.14.0[39m
+2026-12-05T01:32:10.0445777Z [32m+ itoa@1.0.19[39m
+2026-12-05T01:32:10.0445956Z [32m+ jiff@1.1.0[39m
+2026-12-05T01:32:10.0446134Z [32m+ jiff-core@1.1.0[39m
+2026-12-05T01:32:10.0446324Z [32m+ jiff-static@1.1.0[39m
+2026-12-05T01:32:10.0446520Z [32m+ js-sys@0.3.107[39m
+2026-12-05T01:32:10.0446717Z [32m+ lazy_static@1.5.1[39m
+2026-12-05T01:32:10.0446910Z [32m+ libc@0.2.191[39m
+2026-12-05T01:32:10.0447093Z [32m+ lingua@1.8.0[39m
+2026-12-05T01:32:10.0447317Z [32m+ lingua-arabic-language-model@1.3.0[39m
+2026-12-05T01:32:10.0447619Z [32m+ lingua-bengali-language-model@1.3.0[39m
+2026-12-05T01:32:10.0447890Z [32m+ lingua-chinese-language-model@1.3.0[39m
+2026-12-05T01:32:10.0448159Z [32m+ lingua-english-language-model@1.3.0[39m
+2026-12-05T01:32:10.0448421Z [32m+ lingua-french-language-model@1.3.0[39m
+2026-12-05T01:32:10.0448680Z [32m+ lingua-hindi-language-model@1.3.0[39m
+2026-12-05T01:32:10.0448956Z [32m+ lingua-portuguese-language-model@1.3.0[39m
+2026-12-05T01:32:10.0449243Z [32m+ lingua-russian-language-model@1.3.0[39m
+2026-12-05T01:32:10.0449508Z [32m+ lingua-spanish-language-model@1.3.0[39m
+2026-12-05T01:32:10.0449765Z [32m+ lingua-urdu-language-model@1.3.0[39m
+2026-12-05T01:32:10.0450002Z [32m+ links-notation@0.22.0[39m
+2026-12-05T01:32:10.0450199Z [32m+ log@0.4.35[39m
+2026-12-05T01:32:10.0450379Z [32m+ maplit@1.0.2[39m
+2026-12-05T01:32:10.0450579Z [32m+ meta-language@1.1.1[39m
+2026-12-05T01:32:10.0450772Z [32m+ mio@1.2.5[39m
+2026-12-05T01:32:10.0450947Z [32m+ nix@0.32.0[39m
+2026-12-05T01:32:10.0451112Z [32m+ nom@8.0.0[39m
+2026-12-05T01:32:10.0451294Z [32m+ once_cell_polyfill@1.70.2[39m
+2026-12-05T01:32:10.0451513Z [32m+ pin-project-lite@0.2.19[39m
+2026-12-05T01:32:10.0451731Z [32m+ portable-atomic@1.15.0[39m
+2026-12-05T01:32:10.0451954Z [32m+ portable-atomic-util@0.2.8[39m
+2026-12-05T01:32:10.0452241Z [32m+ r-efi@6.0.0[39m
+2026-12-05T01:32:10.0452424Z [32m+ rayon@1.12.0[39m
+2026-12-05T01:32:10.0452617Z [32m+ rayon-core@1.13.0[39m
+2026-12-05T01:32:10.0452805Z [32m+ regex@1.13.2[39m
+2026-12-05T01:32:10.0452997Z [32m+ regex-automata@0.4.19[39m
+2026-12-05T01:32:10.0453371Z [32m+ regex-syntax@0.8.12[39m
+2026-12-05T01:32:10.0453603Z [32m+ serde-wasm-bindgen@0.6.5[39m
+2026-12-05T01:32:10.0453822Z [32m+ serde_json@1.0.154[39m
+2026-12-05T01:32:10.0454030Z [32m+ serial2@0.2.39[39m
+2026-12-05T01:32:10.0454213Z [32m+ sha2@0.11.3[39m
+2026-12-05T01:32:10.0454395Z [32m+ smallvec@1.16.6[39m
+2026-12-05T01:32:10.0454601Z [32m+ streaming-iterator@0.1.9[39m
+2026-12-05T01:32:10.0454808Z [32m+ strsim@0.11.1[39m
+2026-12-05T01:32:10.0454990Z [32m+ strum@0.27.2[39m
+2026-12-05T01:32:10.0455178Z [32m+ strum_macros@0.27.2[39m
+2026-12-05T01:32:10.0455368Z [32m+ syn@3.0.10[39m
+2026-12-05T01:32:10.0455549Z [32m+ thiserror@2.0.21[39m
+2026-12-05T01:32:10.0455750Z [32m+ thiserror-impl@2.0.21[39m
+2026-12-05T01:32:10.0455956Z [32m+ tinyvec@1.13.3[39m
+2026-12-05T01:32:10.0456150Z [32m+ tokio@1.54.1[39m
+2026-12-05T01:32:10.0456339Z [32m+ tree-sitter@0.27.0[39m
+2026-12-05T01:32:10.0456544Z [32m+ tree-sitter-bash@0.25.1[39m
+2026-12-05T01:32:10.0456768Z [32m+ tree-sitter-c-sharp@0.23.5[39m
+2026-12-05T01:32:10.0456990Z [32m+ tree-sitter-elixir@0.3.5[39m
+2026-12-05T01:32:10.0457207Z [32m+ tree-sitter-elm@5.9.4[39m
+2026-12-05T01:32:10.0457426Z [32m+ tree-sitter-haskell@0.24.1[39m
+2026-12-05T01:32:10.0457659Z [32m+ tree-sitter-javascript@0.25.0[39m
+2026-12-05T01:32:10.0457894Z [32m+ tree-sitter-kotlin-ng@1.1.0[39m
+2026-12-05T01:32:10.0458120Z [32m+ tree-sitter-language@0.1.9[39m
+2026-12-05T01:32:10.0458346Z [32m+ tree-sitter-matlab@1.3.1[39m
+2026-12-05T01:32:10.0458576Z [32m+ tree-sitter-md-025@0.5.6[39m
+2026-12-05T01:32:10.0458790Z [32m+ tree-sitter-ocaml@0.26.0[39m
+2026-12-05T01:32:10.0459003Z [32m+ tree-sitter-php@0.24.2[39m
+2026-12-05T01:32:10.0459215Z [32m+ tree-sitter-ruby@0.23.1[39m
+2026-12-05T01:32:10.0459430Z [32m+ tree-sitter-scala@0.26.2[39m
+2026-12-05T01:32:10.0459706Z [32m+ tree-sitter-swift@0.7.4[39m
+2026-12-05T01:32:10.0459911Z [32m+ tree-sitter-yaml@0.7.2[39m
+2026-12-05T01:32:10.0460122Z [32m+ ts-parser-perl@2.0.0[39m
+2026-12-05T01:32:10.0460325Z [32m+ typenum@1.20.1[39m
+2026-12-05T01:32:10.0460518Z [32m+ unicode-bidi@0.3.18[39m
+2026-12-05T01:32:10.0460728Z [32m+ unicode-ident@1.0.27[39m
+2026-12-05T01:32:10.0460958Z [32m+ unicode-normalization@0.1.26[39m
+2026-12-05T01:32:10.0461192Z [32m+ unicode-segmentation@1.13.3[39m
+2026-12-05T01:32:10.0461406Z [32m+ unicode-width@0.2.3[39m
+2026-12-05T01:32:10.0461598Z [32m+ vt100@0.18.1[39m
+2026-12-05T01:32:10.0461774Z [32m+ vte@0.15.0[39m
+2026-12-05T01:32:10.0461958Z [32m+ wasm-bindgen@0.2.130[39m
+2026-12-05T01:32:10.0462167Z [32m+ wasm-bindgen-macro@0.2.130[39m
+2026-12-05T01:32:10.0462408Z [32m+ wasm-bindgen-macro-support@0.2.130[39m
+2026-12-05T01:32:10.0462643Z [32m+ wasm-bindgen-shared@0.2.130[39m
+2026-12-05T01:32:10.0462847Z [32m+ weezl@0.1.12[39m
+2026-12-05T01:32:10.0463042Z [32m+ whatlang@0.18.0[39m
+2026-12-05T01:32:10.0463380Z [32m+ which@8.0.7[39m
+2026-12-05T01:32:10.0463572Z [32m+ windows-link@0.101.0[39m
+2026-12-05T01:32:10.0463864Z [32m+ windows-sys@0.101.0[39m
+2026-12-05T01:32:10.0464082Z [31m- android_system_properties@0.1.6[39m
+2026-12-05T01:32:10.0464307Z [31m- anyhow@1.0.104[39m
+2026-12-05T01:32:10.0464491Z [31m- arrayvec@0.7.8[39m
+2026-12-05T01:32:10.0464678Z [31m- bitflags@2.13.1[39m
+2026-12-05T01:32:10.0464867Z [31m- bumpalo@3.20.3[39m
+2026-12-05T01:32:10.0465053Z [31m- bytes@1.12.1[39m
+2026-12-05T01:32:10.0465235Z [31m- cc@1.4.5[39m
+2026-12-05T01:32:10.0465418Z [31m- cfg-if@1.0.4[39m
+2026-12-05T01:32:10.0465598Z [31m- chrono@0.4.45[39m
+2026-12-05T01:32:10.0465793Z [31m- command-stream@1.1.1[39m
+2026-12-05T01:32:10.0466007Z [31m- core-foundation-sys@0.8.7[39m
+2026-12-05T01:32:10.0466213Z [31m- either@1.18.0[39m
+2026-12-05T01:32:10.0466392Z [31m- env_home@0.1.0[39m
+2026-12-05T01:32:10.0466634Z [31m- errno@0.3.14[39m
+2026-12-05T01:32:10.0466822Z [31m- filetime@0.2.29[39m
+2026-12-05T01:32:10.0467019Z [31m- find-msvc-tools@0.1.12[39m
+2026-12-05T01:32:10.0467228Z [31m- iana-time-zone@0.1.65[39m
+2026-12-05T01:32:10.0467439Z [31m- iana-time-zone-haiku@0.1.2[39m
+2026-12-05T01:32:10.0467640Z [31m- itoa@1.0.18[39m
+2026-12-05T01:32:10.0467823Z [31m- js-sys@0.3.104[39m
+2026-12-05T01:32:10.0468004Z [31m- lazy_static@1.5.0[39m
+2026-12-05T01:32:10.0468188Z [31m- libc@0.2.189[39m
+2026-12-05T01:32:10.0468373Z [31m- linux-raw-sys@0.12.1[39m
+2026-12-05T01:32:10.0468562Z [31m- log@0.4.34[39m
+2026-12-05T01:32:10.0468729Z [31m- mio@1.2.3[39m
+2026-12-05T01:32:10.0468894Z [31m- nix@0.29.0[39m
+2026-12-05T01:32:10.0469079Z [31m- pin-project-lite@0.2.17[39m
+2026-12-05T01:32:10.0469278Z [31m- regex@1.13.1[39m
+2026-12-05T01:32:10.0469465Z [31m- regex-automata@0.4.18[39m
+2026-12-05T01:32:10.0469668Z [31m- regex-syntax@0.8.11[39m
+2026-12-05T01:32:10.0469867Z [31m- rustix@1.1.4[39m
+2026-12-05T01:32:10.0470055Z [31m- serde_json@1.0.151[39m
+2026-12-05T01:32:10.0470246Z [31m- serial2@0.2.38[39m
+2026-12-05T01:32:10.0470427Z [31m- smallvec@1.16.0[39m
+2026-12-05T01:32:10.0470612Z [31m- syn@3.0.5[39m
+2026-12-05T01:32:10.0470789Z [31m- thiserror@2.0.20[39m
+2026-12-05T01:32:10.0470987Z [31m- thiserror-impl@2.0.20[39m
+2026-12-05T01:32:10.0471185Z [31m- tokio@1.53.1[39m
+2026-12-05T01:32:10.0471372Z [31m- unicode-ident@1.0.24[39m
+2026-12-05T01:32:10.0471577Z [31m- unicode-width@0.1.14[39m
+2026-12-05T01:32:10.0471770Z [31m- vt100@0.15.2[39m
+2026-12-05T01:32:10.0471951Z [31m- vte@0.11.1[39m
+2026-12-05T01:32:10.0472135Z [31m- vte_generate_state_changes@0.1.2[39m
+2026-12-05T01:32:10.0472346Z [31m- wasm-bindgen@0.2.127[39m
+2026-12-05T01:32:10.0472553Z [31m- wasm-bindgen-macro@0.2.127[39m
+2026-12-05T01:32:10.0472790Z [31m- wasm-bindgen-macro-support@0.2.127[39m
+2026-12-05T01:32:10.0473040Z [31m- wasm-bindgen-shared@0.2.127[39m
+2026-12-05T01:32:10.0473399Z [31m- which@7.0.3[39m
+2026-12-05T01:32:10.0473592Z [31m- windows-core@0.62.2[39m
+2026-12-05T01:32:10.0473870Z [31m- windows-implement@0.60.2[39m
+2026-12-05T01:32:10.0474087Z [31m- windows-interface@0.59.3[39m
+2026-12-05T01:32:10.0474310Z [31m- windows-result@0.4.1[39m
+2026-12-05T01:32:10.0474512Z [31m- windows-strings@0.5.1[39m
+2026-12-05T01:32:10.0474714Z [31m- winsafe@0.0.19[39m
+2026-12-05T01:32:10.0474943Z File: [1mexperiments/trace-harness/Cargo.lock[22m
+2026-12-05T01:32:10.0475183Z [32m+ anyhow@1.0.105[39m
+2026-12-05T01:32:10.0475363Z [32m+ bytes@1.12.2[39m
+2026-12-05T01:32:10.0475541Z [32m+ errno@0.3.15[39m
+2026-12-05T01:32:10.0475726Z [32m+ form_urlencoded@1.2.3[39m
+2026-12-05T01:32:10.0475921Z [32m+ icu_collections@2.4.0[39m
+2026-12-05T01:32:10.0476116Z [32m+ icu_locale_core@2.4.0[39m
+2026-12-05T01:32:10.0476313Z [32m+ icu_normalizer@2.4.0[39m
+2026-12-05T01:32:10.0476533Z [32m+ icu_normalizer_data@2.4.0[39m
+2026-12-05T01:32:10.0476743Z [32m+ icu_properties@2.4.0[39m
+2026-12-05T01:32:10.0476954Z [32m+ icu_properties_data@2.4.0[39m
+2026-12-05T01:32:10.0477165Z [32m+ icu_provider@2.4.0[39m
+2026-12-05T01:32:10.0477348Z [32m+ itoa@1.0.19[39m
+2026-12-05T01:32:10.0477526Z [32m+ libc@0.2.191[39m
+2026-12-05T01:32:10.0477699Z [32m+ mio@1.2.5[39m
+2026-12-05T01:32:10.0477878Z [32m+ pin-project-lite@0.2.19[39m
+2026-12-05T01:32:10.0478073Z [32m+ regex@1.13.2[39m
+2026-12-05T01:32:10.0478255Z [32m+ regex-automata@0.4.19[39m
+2026-12-05T01:32:10.0478452Z [32m+ regex-syntax@0.8.12[39m
+2026-12-05T01:32:10.0478651Z [32m+ serde_json@1.0.154[39m
+2026-12-05T01:32:10.0478840Z [32m+ smallvec@1.16.6[39m
+2026-12-05T01:32:10.0479020Z [32m+ syn@3.0.10[39m
+2026-12-05T01:32:10.0479194Z [32m+ tinystr@0.8.5[39m
+2026-12-05T01:32:10.0479373Z [32m+ tokio@1.54.1[39m
+2026-12-05T01:32:10.0479549Z [32m+ unicode-ident@1.0.27[39m
+2026-12-05T01:32:10.0479730Z [32m+ url@2.5.9[39m
+2026-12-05T01:32:10.0479898Z [32m+ utf8_iter@1.1.0[39m
+2026-12-05T01:32:10.0480075Z [32m+ utf_types@1.0.0[39m
+2026-12-05T01:32:10.0480290Z [32m+ yoke@0.8.4[39m
+2026-12-05T01:32:10.0480471Z [32m+ zerovec@0.11.9[39m
+2026-12-05T01:32:10.0480660Z [32m+ zerovec-derive@0.11.7[39m
+2026-12-05T01:32:10.0480845Z [31m- anyhow@1.0.104[39m
+2026-12-05T01:32:10.0481012Z [31m- bytes@1.12.1[39m
+2026-12-05T01:32:10.0481187Z [31m- errno@0.3.14[39m
+2026-12-05T01:32:10.0481372Z [31m- form_urlencoded@1.2.2[39m
+2026-12-05T01:32:10.0481570Z [31m- icu_collections@2.3.0[39m
+2026-12-05T01:32:10.0481772Z [31m- icu_locale_core@2.3.0[39m
+2026-12-05T01:32:10.0481972Z [31m- icu_normalizer@2.3.0[39m
+2026-12-05T01:32:10.0482178Z [31m- icu_normalizer_data@2.3.0[39m
+2026-12-05T01:32:10.0482387Z [31m- icu_properties@2.3.0[39m
+2026-12-05T01:32:10.0482588Z [31m- icu_properties_data@2.3.0[39m
+2026-12-05T01:32:10.0482801Z [31m- icu_provider@2.3.1[39m
+2026-12-05T01:32:10.0482992Z [31m- itoa@1.0.18[39m
+2026-12-05T01:32:10.0483296Z [31m- libc@0.2.189[39m
+2026-12-05T01:32:10.0483488Z [31m- mio@1.2.3[39m
+2026-12-05T01:32:10.0483683Z [31m- pin-project-lite@0.2.17[39m
+2026-12-05T01:32:10.0483885Z [31m- regex@1.13.1[39m
+2026-12-05T01:32:10.0484074Z [31m- regex-automata@0.4.18[39m
+2026-12-05T01:32:10.0484279Z [31m- regex-syntax@0.8.11[39m
+2026-12-05T01:32:10.0484480Z [31m- serde_json@1.0.151[39m
+2026-12-05T01:32:10.0484668Z [31m- smallvec@1.16.2[39m
+2026-12-05T01:32:10.0484848Z [31m- syn@3.0.6[39m
+2026-12-05T01:32:10.0485035Z [31m- tinystr@0.8.4[39m
+2026-12-05T01:32:10.0485216Z [31m- tokio@1.53.1[39m
+2026-12-05T01:32:10.0485400Z [31m- unicode-ident@1.0.26[39m
+2026-12-05T01:32:10.0485588Z [31m- url@2.5.8[39m
+2026-12-05T01:32:10.0485761Z [31m- utf8_iter@1.0.4[39m
+2026-12-05T01:32:10.0485938Z [31m- yoke@0.8.3[39m
+2026-12-05T01:32:10.0486104Z [31m- zerovec@0.11.8[39m
+2026-12-05T01:32:10.0486291Z [31m- zerovec-derive@0.11.6[39m
+2026-12-05T01:32:10.0486553Z File: [1mjs/examples/react-test-app/package-lock.json[22m
+2026-12-05T01:32:10.0486810Z [31m- vite@8.3.2[39m
+2026-12-05T01:32:10.0486999Z [32m+ @oxc-project/types@0.160.0[39m
+2026-12-05T01:32:10.0487259Z [32m+ @rolldown/binding-android-arm-eabi@1.3.4[39m
+2026-12-05T01:32:10.0487596Z [32m+ @rolldown/binding-android-arm64@1.3.4[39m
+2026-12-05T01:32:10.0487858Z [32m+ @rolldown/binding-darwin-arm64@1.3.4[39m
+2026-12-05T01:32:10.0488115Z [32m+ @rolldown/binding-darwin-x64@1.3.4[39m
+2026-12-05T01:32:10.0488371Z [32m+ @rolldown/binding-freebsd-x64@1.3.4[39m
+2026-12-05T01:32:10.0488653Z [32m+ @rolldown/binding-linux-arm-gnueabihf@1.3.4[39m
+2026-12-05T01:32:10.0488939Z [32m+ @rolldown/binding-linux-arm64-gnu@1.3.4[39m
+2026-12-05T01:32:10.0489209Z [32m+ @rolldown/binding-linux-arm64-musl@1.3.4[39m
+2026-12-05T01:32:10.0489482Z [32m+ @rolldown/binding-linux-ppc64-gnu@1.3.4[39m
+2026-12-05T01:32:10.0489746Z [32m+ @rolldown/binding-linux-s390x-gnu@1.3.4[39m
+2026-12-05T01:32:10.0490013Z [32m+ @rolldown/binding-linux-x64-gnu@1.3.4[39m
+2026-12-05T01:32:10.0490272Z [32m+ @rolldown/binding-linux-x64-musl@1.3.4[39m
+2026-12-05T01:32:10.0490550Z [32m+ @rolldown/binding-openharmony-arm64@1.3.4[39m
+2026-12-05T01:32:10.0490820Z [32m+ @rolldown/binding-wasm32-wasi@1.3.4[39m
+2026-12-05T01:32:10.0491083Z [32m+ @rolldown/binding-win32-arm64-msvc@1.3.4[39m
+2026-12-05T01:32:10.0491349Z [32m+ @rolldown/binding-win32-x64-msvc@1.3.4[39m
+2026-12-05T01:32:10.0491614Z [32m+ napi-windows-process-start-time@0.1.0[39m
+2026-12-05T01:32:10.0491851Z [32m+ postcss@8.5.34[39m
+2026-12-05T01:32:10.0492037Z [32m+ rolldown@1.3.4[39m
+2026-12-05T01:32:10.0492240Z [32m+ source-map-js@1.3.0[39m
+2026-12-05T01:32:10.0492434Z [32m+ vite@8.4.1[39m
+2026-12-05T01:32:10.0492625Z [31m- @oxc-project/types@0.152.0[39m
+2026-12-05T01:32:10.0492873Z [31m- @rolldown/binding-android-arm-eabi@1.2.12[39m
+2026-12-05T01:32:10.0493291Z [31m- @rolldown/binding-android-arm64@1.2.12[39m
+2026-12-05T01:32:10.0493576Z [31m- @rolldown/binding-darwin-arm64@1.2.12[39m
+2026-12-05T01:32:10.0493833Z [31m- @rolldown/binding-darwin-x64@1.2.12[39m
+2026-12-05T01:32:10.0494141Z [31m- @rolldown/binding-freebsd-x64@1.2.12[39m
+2026-12-05T01:32:10.0494427Z [31m- @rolldown/binding-linux-arm-gnueabihf@1.2.12[39m
+2026-12-05T01:32:10.0494719Z [31m- @rolldown/binding-linux-arm64-gnu@1.2.12[39m
+2026-12-05T01:32:10.0495003Z [31m- @rolldown/binding-linux-arm64-musl@1.2.12[39m
+2026-12-05T01:32:10.0495275Z [31m- @rolldown/binding-linux-ppc64-gnu@1.2.12[39m
+2026-12-05T01:32:10.0495542Z [31m- @rolldown/binding-linux-s390x-gnu@1.2.12[39m
+2026-12-05T01:32:10.0495799Z [31m- @rolldown/binding-linux-x64-gnu@1.2.12[39m
+2026-12-05T01:32:10.0496063Z [31m- @rolldown/binding-linux-x64-musl@1.2.12[39m
+2026-12-05T01:32:10.0496334Z [31m- @rolldown/binding-openharmony-arm64@1.2.12[39m
+2026-12-05T01:32:10.0496610Z [31m- @rolldown/binding-win32-arm64-msvc@1.2.12[39m
+2026-12-05T01:32:10.0496873Z [31m- @rolldown/binding-win32-x64-msvc@1.2.12[39m
+2026-12-05T01:32:10.0497097Z [31m- postcss@8.5.29[39m
+2026-12-05T01:32:10.0497293Z [31m- rolldown@1.2.12[39m
+2026-12-05T01:32:10.0497493Z [31m- source-map-js@1.2.2[39m
+2026-12-05T01:32:10.0497735Z File: [1mjs/examples/react-test-app/package.json[22m
+2026-12-05T01:32:10.0497969Z [32m+ vite@^8.3.3[39m
+2026-12-05T01:32:10.0498140Z [31m- vite@^8.3.2[39m
+2026-12-05T01:32:10.0498327Z File: [1mjs/package-lock.json[22m
+2026-12-05T01:32:10.0498545Z [31m- minimatch@10.2.6[39m
+2026-12-05T01:32:10.0498749Z [32m+ @eslint/config-array@0.23.7[39m
+2026-12-05T01:32:10.0498995Z [32m+ @isaacs/nonrecursive-glob-match@1.1.0[39m
+2026-12-05T01:32:10.0499234Z [32m+ brace-expansion@5.1.2[39m
+2026-12-05T01:32:10.0499436Z [32m+ eslint@10.16.0[39m
+2026-12-05T01:32:10.0499636Z [32m+ minimatch@11.0.10[39m
+2026-12-05T01:32:10.0499842Z [31m- @eslint/config-array@0.23.5[39m
+2026-12-05T01:32:10.0500062Z [31m- brace-expansion@5.0.12[39m
+2026-12-05T01:32:10.0500261Z [31m- eslint@10.12.0[39m
+2026-12-05T01:32:10.0500599Z ##[endgroup]
+2026-12-05T01:32:10.0500853Z ##[endgroup]
+2026-12-05T01:32:10.4462958Z Post job cleanup.
+2026-12-05T01:32:10.5142433Z [command]/usr/bin/git version
+2026-12-05T01:32:10.5174483Z git version 2.56.1
+2026-12-05T01:32:10.5198300Z Temporarily overriding HOME='/home/runner/work/_temp/6565e13f-6d6d-47e6-b3bd-cfc62bb0ab1b' before making global git config changes
+2026-12-05T01:32:10.5199208Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:32:10.5201860Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/browser-commander/browser-commander
+2026-12-05T01:32:10.5226846Z Removing SSH command configuration
+2026-12-05T01:32:10.5231474Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:32:10.5256092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:32:10.5475173Z Removing HTTP extra header
+2026-12-05T01:32:10.5475811Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:32:10.5502152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:32:10.5678847Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:32:10.5684883Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:32:10.5712718Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:32:10.6017585Z Cleaning up orphan processes

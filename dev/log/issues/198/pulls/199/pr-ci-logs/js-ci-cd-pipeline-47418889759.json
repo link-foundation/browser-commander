@@ -1,0 +1,221 @@
+[
+  {
+    "total_count": 4,
+    "jobs": [
+      {
+        "id": 145341858729,
+        "run_id": 47418889759,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889759",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzDqQ",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341858729",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889759/job/145341858729",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:36:22Z",
+        "completed_at": "2026-12-04T20:36:32Z",
+        "name": "Release Preflight",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:36:23Z",
+            "completed_at": "2026-12-04T20:36:23Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:36:23Z",
+            "completed_at": "2026-12-04T20:36:26Z"
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:36:26Z",
+            "completed_at": "2026-12-04T20:36:27Z"
+          },
+          {
+            "name": "Require strict npm audits before release",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:36:27Z",
+            "completed_at": "2026-12-04T20:36:27Z"
+          },
+          {
+            "name": "Probe the npm trusted publisher",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:36:27Z",
+            "completed_at": "2026-12-04T20:36:28Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:36:28Z",
+            "completed_at": "2026-12-04T20:36:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:36:29Z",
+            "completed_at": "2026-12-04T20:36:29Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:36:29Z",
+            "completed_at": "2026-12-04T20:36:29Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341858729",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338335,
+        "runner_name": "GitHub Actions 1000338335",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145341859741,
+        "run_id": 47418889759,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889759",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wzHnQ",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341859741",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889759/job/145341859741",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:28:10Z",
+        "started_at": "2026-12-04T20:42:32Z",
+        "completed_at": "2026-12-04T20:42:43Z",
+        "name": "Detect Changes",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:42:32Z",
+            "completed_at": "2026-12-04T20:42:33Z"
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:42:33Z",
+            "completed_at": "2026-12-04T20:42:37Z"
+          },
+          {
+            "name": "Detect changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:42:37Z",
+            "completed_at": "2026-12-04T20:42:41Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-04T20:42:41Z",
+            "completed_at": "2026-12-04T20:42:42Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-04T20:42:42Z",
+            "completed_at": "2026-12-04T20:42:42Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341859741",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000338407,
+        "runner_name": "GitHub Actions 1000338407",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 145350406358,
+        "run_id": 47418889759,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889759",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh148w1g",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145350406358",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889759/job/145350406358",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:42:43Z",
+        "started_at": "2026-12-04T20:42:43Z",
+        "completed_at": null,
+        "name": "Lint and Format Check",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145350406358",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145350406389,
+        "run_id": 47418889759,
+        "workflow_name": "JS CI/CD Pipeline",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47418889759",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh148w9Q",
+        "head_sha": "1da7179623d34788b5041854c55c6c78a2b8998b",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145350406389",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47418889759/job/145350406389",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-04T20:42:43Z",
+        "started_at": "2026-12-04T20:42:43Z",
+        "completed_at": null,
+        "name": "Check for Changesets",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145350406389",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

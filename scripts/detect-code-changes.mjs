@@ -8,7 +8,7 @@
  *
  * Key behavior:
  * - For PRs: compares PR head against base branch
- * - For pushes: compares HEAD against HEAD^
+ * - For pushes: compares the full event range, widened to the last green ancestor when available
  * - Excludes certain folders and file types from "code changes" detection
  *
  * Excluded from code changes (don't require changelog/changeset):
@@ -40,23 +40,8 @@
  *   - rust-code-changed: 'true' if any Rust code files changed
  */
 
-import { execSync } from 'child_process';
 import { appendFileSync } from 'fs';
-
-/**
- * Execute a shell command and return trimmed output
- * @param {string} command - The command to execute
- * @returns {string} - The trimmed command output
- */
-function exec(command) {
-  try {
-    return execSync(command, { encoding: 'utf-8' }).trim();
-  } catch (error) {
-    console.error(`Error executing command: ${command}`);
-    console.error(error.message);
-    return '';
-  }
-}
+import { getChangedFiles } from './changed-files.mjs';
 
 /**
  * Write output to GitHub Actions output file
@@ -69,48 +54,6 @@ function setOutput(name, value) {
     appendFileSync(outputFile, `${name}=${value}\n`);
   }
   console.log(`${name}=${value}`);
-}
-
-/**
- * Get the list of changed files between two commits
- * @returns {string[]} Array of changed file paths
- */
-function getChangedFiles() {
-  const eventName = process.env.GITHUB_EVENT_NAME || 'local';
-
-  if (eventName === 'pull_request') {
-    const baseSha = process.env.GITHUB_BASE_SHA;
-    const headSha = process.env.GITHUB_HEAD_SHA;
-
-    if (baseSha && headSha) {
-      console.log(`Comparing PR: ${baseSha}...${headSha}`);
-      try {
-        // Ensure we have the base commit
-        try {
-          execSync(`git cat-file -e ${baseSha}`, { stdio: 'ignore' });
-        } catch {
-          console.log('Base commit not available locally, attempting fetch...');
-          execSync(`git fetch origin ${baseSha}`, { stdio: 'inherit' });
-        }
-        const output = exec(`git diff --name-only ${baseSha} ${headSha}`);
-        return output ? output.split('\n').filter(Boolean) : [];
-      } catch (error) {
-        console.error(`Git diff failed: ${error.message}`);
-      }
-    }
-  }
-
-  // For push events or fallback
-  console.log('Comparing HEAD^ to HEAD');
-  try {
-    const output = exec('git diff --name-only HEAD^ HEAD');
-    return output ? output.split('\n').filter(Boolean) : [];
-  } catch {
-    // If HEAD^ doesn't exist (first commit), list all files in HEAD
-    console.log('HEAD^ not available, listing all files in HEAD');
-    const output = exec('git ls-tree --name-only -r HEAD');
-    return output ? output.split('\n').filter(Boolean) : [];
-  }
 }
 
 /**
@@ -160,7 +103,7 @@ function detectChanges() {
   if (changedFiles.length === 0) {
     console.log('  (none)');
   } else {
-    changedFiles.forEach((file) => console.log(`  ${file}`));
+    changedFiles.forEach((file) => console.log(`  ${JSON.stringify(file)}`));
   }
   console.log('');
 
@@ -169,7 +112,9 @@ function detectChanges() {
   setOutput('rs-changed', rsChanged ? 'true' : 'false');
 
   // Detect .toml file changes (Cargo.toml, Cargo.lock, etc.)
-  const tomlChanged = changedFiles.some((file) => file.endsWith('.toml'));
+  const tomlChanged = changedFiles.some(
+    (file) => file.endsWith('.toml') || file === 'rust/Cargo.lock'
+  );
   setOutput('toml-changed', tomlChanged ? 'true' : 'false');
 
   // Detect .mjs file changes (scripts)
@@ -182,7 +127,10 @@ function detectChanges() {
 
   // Detect package.json changes
   const packageChanged = changedFiles.some(
-    (file) => file === 'js/package.json' || file === 'package.json'
+    (file) =>
+      file === 'js/package.json' ||
+      file === 'js/package-lock.json' ||
+      file === 'package.json'
   );
   setOutput('package-changed', packageChanged ? 'true' : 'false');
 
@@ -191,8 +139,9 @@ function detectChanges() {
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
 
   // Detect workflow changes
-  const workflowChanged = changedFiles.some((file) =>
-    file.startsWith('.github/workflows/')
+  const workflowChanged = changedFiles.some(
+    (file) =>
+      file.startsWith('.github/workflows/') || file.startsWith('scripts/')
   );
   setOutput('workflow-changed', workflowChanged ? 'true' : 'false');
 
@@ -205,12 +154,15 @@ function detectChanges() {
   if (codeChangedFiles.length === 0) {
     console.log('  (none)');
   } else {
-    codeChangedFiles.forEach((file) => console.log(`  ${file}`));
+    codeChangedFiles.forEach((file) =>
+      console.log(`  ${JSON.stringify(file)}`)
+    );
   }
   console.log('');
 
   // Check if any code files changed
-  const codePattern = /\.(rs|toml|mjs|js|json|yml|yaml)$|\.github\/workflows\//;
+  const codePattern =
+    /\.(rs|toml|mjs|js|json|yml|yaml|sh|py)$|^rust\/Cargo\.lock$|\.github\/workflows\//;
   const codeChanged = codeChangedFiles.some((file) => codePattern.test(file));
   setOutput('any-code-changed', codeChanged ? 'true' : 'false');
 
@@ -222,7 +174,7 @@ function detectChanges() {
   setOutput('js-code-changed', jsCodeChanged ? 'true' : 'false');
 
   // Check if any Rust-specific code files changed
-  const rustCodePattern = /\.(rs|toml)$/;
+  const rustCodePattern = /\.(rs|toml)$|^rust\/Cargo\.lock$/;
   const rustCodeChanged = codeChangedFiles.some(
     (file) => rustCodePattern.test(file) && file.startsWith('rust/')
   );

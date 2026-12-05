@@ -1,0 +1,7 @@
+fantoccini = "0.22.2"            # High-level API for programmatically interacting with web pages through WebDriver.
+deadpool-fantoccini = "0.4.0"    # Dead simple async session pool for fantoccini.
+fantoccini-stable = "0.7.2"      # High-level API for programmatically interacting with web pages through WebDriver.
+tauri-plugin-fanto = "0.2.0"     # tauri plugin fantoccini integrated with webdriver-downloader
+appium-client = "0.2.2"          # Client for Appium Server, for automated mobile app testing.
+... and 19 crates more (use --limit N to see more)
+note: to learn more about a package, run `cargo info <name>`

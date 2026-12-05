@@ -1,0 +1,152 @@
+    Updating crates.io index
+     Locking 134 packages to highest compatible versions
+      Adding allocator-api2 v0.2.22
+    Removing android_system_properties v0.1.6
+      Adding anstream v1.0.1
+      Adding anstyle v1.0.15
+      Adding anstyle-parse v1.0.1
+      Adding anstyle-query v1.1.6
+      Adding anstyle-wincon v3.0.12
+    Updating anyhow v1.0.104 -> v1.0.105
+    Updating arrayvec v0.7.8 -> v0.7.9
+    Updating bitflags v2.13.1 -> v2.13.2
+      Adding block-buffer v0.12.1
+    Updating bumpalo v3.20.3 -> v3.20.4
+    Updating bytes v1.12.1 -> v1.12.2
+    Updating cc v1.4.5 -> v1.13.0
+    Updating cfg-if v1.0.4 -> v1.0.5
+    Removing chrono v0.4.45
+      Adding clap v4.6.10
+      Adding clap_builder v4.6.10
+      Adding clap_derive v4.6.9
+      Adding clap_lex v1.1.2
+      Adding colorchoice v1.0.6
+    Updating command-stream v1.1.1 -> v1.14.0
+      Adding const-oid v0.10.3
+    Removing core-foundation-sys v0.8.7
+      Adding counter v0.7.1
+      Adding cpufeatures v0.3.1
+      Adding crossbeam-deque v0.8.8
+      Adding crossbeam-epoch v0.9.21
+      Adding crossbeam-utils v0.8.23
+      Adding crypto-common v0.2.2
+      Adding dashmap v6.2.1
+      Adding digest v0.11.3
+    Updating either v1.18.0 -> v1.19.0
+    Removing env_home v0.1.0
+      Adding equivalent v1.0.3
+    Updating errno v0.3.14 -> v0.3.15
+      Adding fastrand v2.5.0
+    Removing filetime v0.2.29
+    Updating find-msvc-tools v0.1.12 -> v0.1.17
+      Adding foldhash v0.1.5
+      Adding foldhash v0.2.0
+      Adding font8x8 v0.3.1
+      Adding fst v0.4.7
+      Adding getrandom v0.4.3
+      Adding gif v0.14.2
+      Adding hashbrown v0.14.5
+      Adding hashbrown v0.15.5
+      Adding hashbrown v0.17.2
+      Adding heck v0.5.0
+      Adding hybrid-array v0.4.15
+    Removing iana-time-zone v0.1.65
+    Removing iana-time-zone-haiku v0.1.2
+      Adding include_dir v0.7.4
+      Adding include_dir_macros v0.7.4
+      Adding indexmap v2.14.2
+      Adding is_terminal_polyfill v1.70.2
+      Adding itertools v0.14.0
+    Updating itoa v1.0.18 -> v1.0.19
+      Adding jiff v1.1.0
+      Adding jiff-core v1.1.0
+      Adding jiff-static v1.1.0
+    Updating js-sys v0.3.104 -> v0.3.107
+    Updating lazy_static v1.5.0 -> v1.5.1
+    Updating libc v0.2.189 -> v0.2.191
+      Adding lingua v1.8.0
+      Adding lingua-arabic-language-model v1.3.0
+      Adding lingua-bengali-language-model v1.3.0
+      Adding lingua-chinese-language-model v1.3.0
+      Adding lingua-english-language-model v1.3.0
+      Adding lingua-french-language-model v1.3.0
+      Adding lingua-hindi-language-model v1.3.0
+      Adding lingua-portuguese-language-model v1.3.0
+      Adding lingua-russian-language-model v1.3.0
+      Adding lingua-spanish-language-model v1.3.0
+      Adding lingua-urdu-language-model v1.3.0
+      Adding links-notation v0.22.0
+    Removing linux-raw-sys v0.12.1
+    Updating log v0.4.34 -> v0.4.35
+      Adding maplit v1.0.2
+      Adding meta-language v1.1.1
+    Updating mio v1.2.3 -> v1.2.5
+    Updating nix v0.29.0 -> v0.32.0
+      Adding nom v8.0.0
+      Adding once_cell_polyfill v1.70.2
+    Updating pin-project-lite v0.2.17 -> v0.2.19
+      Adding portable-atomic v1.15.0
+      Adding portable-atomic-util v0.2.8
+      Adding r-efi v6.0.0
+      Adding rayon v1.12.0
+      Adding rayon-core v1.13.0
+    Updating regex v1.13.1 -> v1.13.2
+    Updating regex-automata v0.4.18 -> v0.4.19
+    Updating regex-syntax v0.8.11 -> v0.8.12
+    Removing rustix v1.1.4
+      Adding serde-wasm-bindgen v0.6.5
+    Updating serde_json v1.0.151 -> v1.0.154
+    Updating serial2 v0.2.38 -> v0.2.39
+      Adding sha2 v0.11.3
+    Updating smallvec v1.16.0 -> v1.16.6
+      Adding streaming-iterator v0.1.9
+      Adding strsim v0.11.1
+      Adding strum v0.27.2
+      Adding strum_macros v0.27.2
+    Updating syn v3.0.5 -> v3.0.10
+    Updating thiserror v2.0.20 -> v2.0.21
+    Updating thiserror-impl v2.0.20 -> v2.0.21
+      Adding tinyvec v1.13.3
+    Updating tokio v1.53.1 -> v1.54.1
+      Adding tree-sitter v0.27.0 (available: v0.27.2)
+      Adding tree-sitter-bash v0.25.1
+      Adding tree-sitter-c-sharp v0.23.5
+      Adding tree-sitter-elixir v0.3.5
+      Adding tree-sitter-elm v5.9.4
+      Adding tree-sitter-haskell v0.24.1
+      Adding tree-sitter-javascript v0.25.0
+      Adding tree-sitter-kotlin-ng v1.1.0
+      Adding tree-sitter-language v0.1.9
+      Adding tree-sitter-matlab v1.3.1 (available: v1.3.4)
+      Adding tree-sitter-md-025 v0.5.6
+      Adding tree-sitter-ocaml v0.26.0
+      Adding tree-sitter-php v0.24.2
+      Adding tree-sitter-ruby v0.23.1
+      Adding tree-sitter-scala v0.26.2 (available: v0.26.14)
+      Adding tree-sitter-swift v0.7.4
+      Adding tree-sitter-yaml v0.7.2
+      Adding ts-parser-perl v2.0.0 (available: v2.1.2)
+      Adding typenum v1.20.1
+      Adding unicode-bidi v0.3.18
+    Updating unicode-ident v1.0.24 -> v1.0.27
+      Adding unicode-normalization v0.1.26
+      Adding unicode-segmentation v1.13.3
+    Updating unicode-width v0.1.14 -> v0.2.3
+    Updating vt100 v0.15.2 -> v0.18.1
+    Updating vte v0.11.1 -> v0.15.0
+    Removing vte_generate_state_changes v0.1.2
+    Updating wasm-bindgen v0.2.127 -> v0.2.130
+    Updating wasm-bindgen-macro v0.2.127 -> v0.2.130
+    Updating wasm-bindgen-macro-support v0.2.127 -> v0.2.130
+    Updating wasm-bindgen-shared v0.2.127 -> v0.2.130
+      Adding weezl v0.1.12
+      Adding whatlang v0.18.0
+    Updating which v7.0.3 -> v8.0.7
+    Removing windows-core v0.62.2
+    Removing windows-implement v0.60.2
+    Removing windows-interface v0.59.3
+      Adding windows-link v0.101.0
+    Removing windows-result v0.4.1
+    Removing windows-strings v0.5.1
+      Adding windows-sys v0.101.0
+    Removing winsafe v0.0.19

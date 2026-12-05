@@ -1,0 +1,28 @@
+(node:199030) [PROTECTED_CHROME_PREFERENCE] Warning: Chrome protects browser.show_home_button in Secure Preferences and may reset this value. Use browser settings or managed policy to set it.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ profile directory
+  ✖ deep-merges settings and lets the named default-browser option override a copied preference (15.135569ms)
+✖ profile directory (19.049757ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.957891
+
+✖ failing tests:
+
+test at ../issue-198-profile-warning-e0dxijyr/before.mjs:170:3
+✖ deep-merges settings and lets the named default-browser option override a copied preference (15.135569ms)
+  Warning: Chrome protects browser.show_home_button in Secure Preferences and may reset this value. Use browser settings or managed policy to set it.
+      at configureUserDataDir (file:///tmp/gh-issue-solver-1796413194023/js/src/browser/profile-directory.js:141:15)
+      at prepareUserDataDir (file:///tmp/gh-issue-solver-1796413194023/js/src/browser/profile-directory.js:208:9)
+      at async TestContext.<anonymous> (file:///tmp/issue-198-profile-warning-e0dxijyr/before.mjs:181:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'PROTECTED_CHROME_PREFERENCE'
+  }

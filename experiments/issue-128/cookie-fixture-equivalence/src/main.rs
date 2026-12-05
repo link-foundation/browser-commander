@@ -1,4 +1,4 @@
-// Run offline with rust/Cargo.lock copied beside Cargo.toml: cargo run --offline
+// Run with the audited, committed dependencies: cargo run --locked --offline
 // Issue #128: the CodeQL-friendly cookie fixture encrypts byte-for-byte as before.
 use aes::Aes128;
 use cbc::cipher::{block_padding::Pkcs7, BlockModeEncrypt, KeyIvInit};

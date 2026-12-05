@@ -1,0 +1,17 @@
+npm notice run browser-commander@0.35.1 lint:fix
+npm notice run eslint . --fix
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (804.629146ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (0.509175ms)
+✔ all check workflows preserve full review/manual runs and use reproducible runners (124.237003ms)
+✔ all language dispatches and planners have usable defaults and full push evidence (49.307931ms)
+✔ security requires validated SARIF and raw verified artifact extraction (20.986787ms)
+✔ security, release and packed-consumer audits reject every vulnerability severity (12.066426ms)
+✔ packed consumer checks accept npm 11 arrays and npm 12 package maps (0.74523ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1099.588842

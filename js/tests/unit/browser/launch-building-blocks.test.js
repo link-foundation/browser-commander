@@ -167,7 +167,11 @@ describe('profile directory', () => {
     }
   });
 
-  it('deep-merges settings and lets the named default-browser option override a copied preference', async () => {
+  it('deep-merges settings and lets the named default-browser option override a copied preference', async (t) => {
+    const warnings = [];
+    t.mock.method(process, 'emitWarning', (message, options) => {
+      warnings.push({ message, options });
+    });
     const dir = await mkdtemp(path.join(os.tmpdir(), 'bc-profile-test-'));
     try {
       await prepareUserDataDir(dir);
@@ -215,6 +219,13 @@ describe('profile directory', () => {
           .browser.default_browser_declined_count,
         0
       );
+      assert.deepEqual(warnings, [
+        {
+          message:
+            'Chrome protects browser.show_home_button in Secure Preferences and may reset this value. Use browser settings or managed policy to set it.',
+          options: { code: 'PROTECTED_CHROME_PREFERENCE' },
+        },
+      ]);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

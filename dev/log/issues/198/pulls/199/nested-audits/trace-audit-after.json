@@ -1,0 +1,1 @@
+{"database":{"advisory-count":1617,"last-commit":"7720381ba9643c278c87f0a39c94c5e129d1522d","last-updated":"2026-12-05T00:15:37+01:00"},"lockfile":{"dependency-count":78},"settings":{"target_arch":[],"target_os":[],"severity":null,"ignore":[],"informational_warnings":["unmaintained","unsound","notice"]},"vulnerabilities":{"found":false,"count":0,"list":[]},"warnings":{}}

@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-12-05T01:10:09.990466+00:00",
+  "active_locks": {
+    "npm": [
+      "js/package-lock.json",
+      "js/examples/react-test-app/package-lock.json"
+    ],
+    "cargo": [
+      "rust/Cargo.lock",
+      "experiments/playwright-harness/Cargo.lock",
+      "experiments/trace-harness/Cargo.lock",
+      "experiments/issue-128/cookie-fixture-equivalence/Cargo.lock"
+    ]
+  },
+  "python_manifest": "python/pyproject.toml (all extras)",
+  "npm_before_exit": 1,
+  "npm_after_exit": 0,
+  "cargo_before_exit": {
+    "playwright": 1,
+    "trace": 1
+  },
+  "cargo_after_exit": {
+    "playwright": 0,
+    "trace": 0
+  },
+  "advisory_database_commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+  "primary_sources": {
+    "github": "Authenticated GET /advisories/{GHSA}, plus paginated Dependabot alerts",
+    "rustsec": "crates/{package}/{RUSTSEC}.md at recorded advisory database commit"
+  },
+  "browser_lookup": "Web search/open tool returned internal_error; Playwright lookup of the project advisory URL returned 404. The authenticated global advisory API succeeds and is archived here. Browser closed.",
+  "newly_locked_crypto_fixture_audit_exit": 0
+}

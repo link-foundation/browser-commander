@@ -1,0 +1,7 @@
+experiments/issue-164/audit-consumer.sh:10:npm pack --ignore-scripts --pack-destination "$consumer_dir" --json > "$consumer_dir/pack.json"
+experiments/issue-164/audit-consumer.sh:11:tarball=$(node "$repo_root/scripts/npm-pack-result.mjs" "$consumer_dir/pack.json")
+experiments/issue-160/verify-package.mjs:15:    execFileSync('npm', ['pack', '--json', '--pack-destination', scratch], {
+experiments/issue-168/check-consumer.sh:10:npm pack --ignore-scripts --pack-destination "$consumer_dir" --json > "$consumer_dir/pack.json"
+experiments/issue-168/check-consumer.sh:11:tarball=$(node "$repo_root/scripts/npm-pack-result.mjs" "$consumer_dir/pack.json")
+js/scripts/changeset-version.mjs:9: * 2. Runs `npm install` to synchronize package-lock.json with the new versions
+scripts/preflight-credentials.sh:240:    bad 'npm: cannot tell which package to probe -- set NPM_PACKAGE or run from the directory holding package.json'

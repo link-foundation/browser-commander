@@ -1,0 +1,30 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Cache-Control: private, max-age=60, s-maxage=60
+Content-Length: 2
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Fri, 04 Dec 2026 20:09:46 GMT
+Etag: "187b42ae18be5d4681e3068b31a5bcabddad7bb2600323173fc9941c2dce1f3b"
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept, Authorization, Cookie, X-GitHub-OTP,Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Oauth-Scopes: repo
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Dependency-Graph-Snapshot-Warnings: 
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: A2FA:352BFC:1867E4D:22B046A:6B131E0A
+X-Oauth-Client-Id: 178c6fc778ccc68e1d6a
+X-Oauth-Scopes: gist, read:org, repo, user, workflow
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 2252
+X-Ratelimit-Reset: 1796416870
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 2748
+X-Xss-Protection: 0
+
+[]

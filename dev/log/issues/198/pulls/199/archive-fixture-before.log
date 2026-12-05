@@ -1,0 +1,9 @@
+npm notice run npx
+npm notice run 'node' scripts/check-secrets.mjs
+
+dev/log/issues/198/pulls/199/templates/cpp/source.tar.gz.decoded.txt
+  9650:101  error  [PrivateKey] found private key: ********************************************************************************************************************************************************************************  @secretlint/secretlint-rule-preset-recommend > @secretlint/secretlint-rule-privatekey
+
+✖ 1 problem (1 error, 0 warnings, 0 infos)
+
+"Secretlint rejected evidence (exit 1)"

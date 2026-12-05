@@ -1,0 +1,115 @@
+[
+  {
+    "total_count": 4,
+    "jobs": [
+      {
+        "id": 145336033656,
+        "run_id": 47417220836,
+        "workflow_name": "CI Workflow Policy",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220836",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPheA",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336033656",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220836/job/145336033656",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "Check CI Workflow Policy",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336033656",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145336034123,
+        "run_id": 47417220836,
+        "workflow_name": "CI Workflow Policy",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220836",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPjSw",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336034123",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220836/job/145336034123",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "actionlint",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336034123",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145336034133,
+        "run_id": 47417220836,
+        "workflow_name": "CI Workflow Policy",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220836",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1rPjVQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145336034133",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220836/job/145336034133",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:18:22Z",
+        "started_at": "2026-12-04T20:18:22Z",
+        "completed_at": "2026-12-04T20:28:11Z",
+        "name": "zizmor",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145336034133",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145341867961,
+        "run_id": 47417220836,
+        "workflow_name": "CI Workflow Policy",
+        "head_branch": "issue-198-267c57281fb5",
+        "run_url": "https://api.github.com/repos/link-foundation/browser-commander/actions/runs/47417220836",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQYTTi88AAAAh1wznuQ",
+        "head_sha": "6945a060899e75984948775826f6e9aa23ef3a80",
+        "url": "https://api.github.com/repos/link-foundation/browser-commander/actions/jobs/145341867961",
+        "html_url": "https://github.com/link-foundation/browser-commander/actions/runs/47417220836/job/145341867961",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-04T20:28:11Z",
+        "started_at": "2026-12-04T20:28:11Z",
+        "completed_at": "2026-12-04T20:39:41Z",
+        "name": "Pipeline Status",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/link-foundation/browser-commander/check-runs/145341867961",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  }
+]

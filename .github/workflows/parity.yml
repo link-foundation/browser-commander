@@ -748,6 +748,9 @@ jobs:
       - name: Restart every Rust engine on a persistent profile
         working-directory: rust
         shell: bash
+        env:
+          # Only phase/timing events, without WebDriver wire output or paths.
+          RUST_LOG: browser_commander::webdriver_startup=debug
         run: |
           bash ../scripts/run-with-budget-warning.sh 900 "Rust persistent profile session cookies" \
             xvfb-run -a --server-args="-screen 0 1920x1080x24" cargo test --locked --test persistent_profile -- --ignored --nocapture --test-threads=1

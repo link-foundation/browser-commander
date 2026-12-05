@@ -223,6 +223,9 @@ async fn restart(origin: &str, options: &LaunchOptions) -> anyhow::Result<Restar
 
 /// Every engine and launch mode a Rust caller can start a profile with.
 fn launches() -> Vec<(String, LaunchOptions)> {
+    let _ = tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+        .try_init();
     let mut launches = Vec::new();
     for mode in [LaunchMode::Real, LaunchMode::Engine] {
         for options in [

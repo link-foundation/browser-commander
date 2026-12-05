@@ -392,6 +392,9 @@ pub(super) async fn launch_owned(
         .await
         .with_context(|| format!("start WebDriver {}", executable.display()))?,
     ));
+    let startup_started = std::time::Instant::now();
+    let mut startup_phase = "driver readiness";
+    tracing::debug!(target: "browser_commander::webdriver_startup", browser = ?options.browser, phase = startup_phase, "WebDriver startup");
     let endpoint = format!("http://127.0.0.1:{port}");
     let launched = timeout(options.launch_timeout, async {
         loop {
@@ -406,10 +409,14 @@ pub(super) async fn launch_owned(
             }
             sleep(Duration::from_millis(25)).await;
         }
+        startup_phase = "new session";
+        tracing::debug!(target: "browser_commander::webdriver_startup", browser = ?options.browser, phase = startup_phase, elapsed_ms = startup_started.elapsed().as_millis(), "WebDriver startup");
         let client = fantoccini::ClientBuilder::rustls()?
             .capabilities(capabilities)
             .connect(&endpoint)
             .await?;
+        startup_phase = "initial navigation";
+        tracing::debug!(target: "browser_commander::webdriver_startup", browser = ?options.browser, phase = startup_phase, elapsed_ms = startup_started.elapsed().as_millis(), "WebDriver startup");
         // Safari reports an empty URL until its first navigation.
         if safari {
             client.goto("about:blank").await?;
@@ -434,12 +441,13 @@ pub(super) async fn launch_owned(
                     error
                 }),
                 _ => Err(anyhow!(
-                    "WebDriver launch timed out: {}",
+                    "WebDriver launch timed out during {startup_phase}: {}",
                     String::from_utf8_lossy(&output.lock().unwrap())
                 )),
             };
         }
     };
+    tracing::debug!(target: "browser_commander::webdriver_startup", browser = ?options.browser, phase = "ready", elapsed_ms = startup_started.elapsed().as_millis(), "WebDriver startup");
     let mut browser = ManagedWebDriver {
         browser: options.browser,
         client,

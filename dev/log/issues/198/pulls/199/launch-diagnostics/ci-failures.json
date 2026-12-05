@@ -1,0 +1,29 @@
+{
+  "head": "d3bf5b3541a26a04d0799ee99143415addda0b54",
+  "windows": {
+    "run": 47458154068,
+    "job": 145479945426,
+    "lines": [
+      774,
+      791,
+      1017,
+      1021
+    ],
+    "failure": "test_bad_executable_preserves_stderr_and_cleanup expected early_exit; observed startup_timeout with a one-second endpoint deadline",
+    "reproduction": "reproduce-launch-diagnostics.py adds a finite 1.1-second interpreter startup delay; old test fails with the same classification, deterministic fixture passes"
+  },
+  "firefox": {
+    "run": 47458154048,
+    "job": 145476738887,
+    "lines": [
+      769,
+      790,
+      817,
+      822
+    ],
+    "failure": "First Firefox session timed out with the existing 30-second launch deadline; later Firefox launches pass in the same process",
+    "observed_driver_to_marionette_ms": 21635,
+    "root_cause_limit": "Log proves cold-session deadline exhaustion but does not identify which awaited phase or why the runner was slower. No unsupported claim of a browser defect or increased timeout.",
+    "diagnostics": "Default-off browser_commander::webdriver_startup target reports phase and elapsed time; enabled only in the affected CI job. Timeout includes the last phase."
+  }
+}

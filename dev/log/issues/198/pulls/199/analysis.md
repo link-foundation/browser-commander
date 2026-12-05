@@ -593,3 +593,39 @@ provide the archived primary-source evidence. The browser was closed.
 Latest-head acceptance remains pending: the pre-fix d3bf5b3 run also exposed
 Windows test scheduling and Firefox cold-start failures, which are being
 investigated independently rather than treating this audit correction as their fix.
+
+
+## Windows diagnostics scheduling and cold Firefox evidence (01:10–01:21 UTC)
+
+Head d3bf5b3's Python run 47458154068 fails only on Windows (job 145479945426):
+`test_bad_executable_preserves_stderr_and_cleanup` expected `early_exit`, but the
+one-second endpoint deadline elapsed while the Python executable was still
+starting (`windows-python-d3bf5b3.log`, lines 774–791 and 1017–1021). All other
+1,409 tests passed. This is a timing assumption in the unit fixture, not evidence
+that the production timeout classification is wrong. A finite 1.1-second child
+startup delay reproduces the same failure on Linux. The unit test now injects an
+already observed failed process, retaining real endpoint failure classification,
+stderr bounds/redaction, cause and actual temporary-profile removal assertions.
+A separate check proves timeouts remain classified as timeouts after cleanup
+terminates a process. All 61 diagnostics, real-browser helper and subprocess
+unit tests pass with warnings treated as errors. No production deadline changes.
+
+The Rust persistent-profile job 145476738887 in run 47458154048 failed its first
+Firefox temporary-profile launch: geckodriver became ready, Marionette listened
+21.635 seconds later, and the existing 30-second session deadline expired
+(`rust-firefox-d3bf5b3.log`, lines 769–790). The remaining four tests passed,
+including Firefox opt-out and persistent-cookie restarts in that same job
+(lines 794–819). The bounded failure and cleanup worked. Those logs establish
+cold-session timeout exhaustion but do not identify the precise awaited phase
+or explain runner slowness; attributing it to a Firefox defect, Snap or resource
+contention would exceed the evidence.
+
+The existing bounded stderr tail is retained. A narrowly named, default-off
+`browser_commander::webdriver_startup` tracing target now reports driver readiness,
+new-session negotiation, initial navigation and completion with elapsed time.
+The timeout diagnostic includes its last phase. Only the affected CI job enables
+this target, without enabling WebDriver wire output or paths. No deadline is
+raised and no failure is retried or ignored. Latest-head CI must verify this
+instrumented path; another occurrence will carry the missing phase evidence.
+The complete original failed-job logs, reproducible Windows-equivalent probe,
+and focused passing checks are in `launch-diagnostics/`.

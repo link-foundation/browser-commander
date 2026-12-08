@@ -22,7 +22,7 @@ updates:
       react-runtime:
         applies-to: version-updates
         patterns: [react, react-dom]
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /python
     schedule:
       interval: weekly
@@ -42,6 +42,7 @@ updates:
     directory: /experiments/issue-128/cookie-fixture-equivalence
     schedule:
       interval: weekly
+  # The cargo-audit-warnings lockfile is a historical capture without a crate.
   - package-ecosystem: pre-commit
     directory: /
     schedule:

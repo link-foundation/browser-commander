@@ -1,0 +1,37 @@
+dependency	baseline	current	latest	registry_url	selection
+actions/cache	v6	v6.1.0	v6.1.0	https://github.com/actions/cache/releases/tag/v6.1.0	—
+actions/checkout	v7	v7.0.1	v7.0.1	https://github.com/actions/checkout/releases/tag/v7.0.1	—
+actions/configure-pages	v6	v6.0.0	v6.0.0	https://github.com/actions/configure-pages/releases/tag/v6.0.0	—
+actions/dependency-review-action	v5	v5.0.1	v5.0.1	https://github.com/actions/dependency-review-action/releases/tag/v5.0.1	—
+actions/deploy-pages	v5	v5.0.1	v5.0.1	https://github.com/actions/deploy-pages/releases/tag/v5.0.1	—
+actions/download-artifact	v8	v8.0.2	v8.0.2	https://github.com/actions/download-artifact/releases/tag/v8.0.2	—
+actions/setup-node	v7	v7.2.0	v7.2.0	https://github.com/actions/setup-node/releases/tag/v7.2.0	—
+actions/setup-python	v7	v7.1.0	v7.1.0	https://github.com/actions/setup-python/releases/tag/v7.1.0	—
+actions/upload-artifact	v7	v7.0.2	v7.0.2	https://github.com/actions/upload-artifact/releases/tag/v7.0.2	—
+actions/upload-pages-artifact	v5	v5.0.0	v5.0.0	https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0	—
+codecov/codecov-action	v7.1.1	v7.1.1	v7.1.1	https://github.com/codecov/codecov-action/releases/tag/v7.1.1	—
+dtolnay/rust-toolchain	v1 (683b588c)	v1 (683b588c)	v1	https://github.com/dtolnay/rust-toolchain/releases/tag/v1	—
+github/codeql-action	v4	v4.39.5	v4.39.5	https://github.com/github/codeql-action/releases/tag/v4.39.5	—
+lycheeverse/lychee-action	v2	v2.9.0	v2.9.0	https://github.com/lycheeverse/lychee-action/releases/tag/v2.9.0	—
+peter-evans/create-pull-request	v8.1.3	v8.1.3	v8.1.3	https://github.com/peter-evans/create-pull-request/releases/tag/v8.1.3	—
+pypa/gh-action-pypi-publish	v1.14.3	v1.14.3	v1.14.3	https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3	—
+rust-lang/crates-io-auth-action	v1.0.6	v1.0.6	v1.0.6	https://github.com/rust-lang/crates-io-auth-action/releases/tag/v1.0.6	—
+Swatinem/rust-cache	v2.9.3	v2.9.3	v2.9.3	https://github.com/Swatinem/rust-cache/releases/tag/v2.9.3	—
+taiki-e/install-action	v2.90.12	v2.90.16	v2.90.16	https://github.com/taiki-e/install-action/releases/tag/v2.90.16	—
+zizmorcore/zizmor-action	v0.9.2	v0.9.2	v0.9.2	https://github.com/zizmorcore/zizmor-action/releases/tag/v0.9.2	—
+pre-commit/pre-commit-hooks	v5.0.0	v6.0.0	v6.0.0	https://github.com/pre-commit/pre-commit-hooks/releases/tag/v6.0.0	—
+rhysd/actionlint	v1.7.12	v1.7.12	v1.7.12	https://github.com/rhysd/actionlint/releases/tag/v1.7.12	—
+zizmorcore/zizmor	v1.33.1	v1.33.1	v1.33.1	https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1	—
+astral-sh/setup-uv	untracked	v10.4.2	v10.4.2	https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2	—
+Node.js	24.x	26.14.0	26.14.0	https://nodejs.org/dist/index.json	Shared .node-version
+npm CLI	Node bundled	12.2.3	12.2.3	https://registry.npmjs.org/npm/latest	Bundled dependencies hold older versions, see README
+Python	3.13 (CI), >=3.9	3.15.2 (CI), >=3.11	3.15.2	https://www.python.org/downloads/	Oldest supported interpreter is also tested
+Rust	stable (floating), edition 2021	1.100.1, edition 2024	1.100.1	https://static.rust-lang.org/dist/channel-rust-stable.toml	Includes cargo, clippy and rustfmt
+uv	untracked	0.13.13	0.13.13	https://pypi.org/pypi/uv/json	—
+rust container	slim-bookworm (2c3a22f0)	1.100.1-slim-bookworm (e7e97f5b)	1.100.1-slim-bookworm	https://hub.docker.com/_/rust/tags	OpenSSL-free build against the Bookworm baseline
+cargo-llvm-cov	floating	0.9.4	0.9.4	https://index.crates.io/ca/rg/cargo-llvm-cov	—
+cargo-audit	0.22.2	0.23.0	0.23.0	https://index.crates.io/ca/rg/cargo-audit	—
+secretlint	14.1.0	14.1.0	14.1.0	https://registry.npmjs.org/secretlint/latest	—
+GitHub macOS runner	macos-15	macos-26 (Safari), macos-15 (matrix)	macos-26	https://github.com/actions/runner-images	Keep older matrix OS for coverage, use current ARM Safari runner
+GitHub Linux runner	ubuntu-24.04	ubuntu-24.04	ubuntu-24.04	https://github.com/actions/runner-images	Stable hosted runner label
+GitHub Windows runner	windows-2025	windows-2025	windows-2025	https://github.com/actions/runner-images	Stable hosted runner label

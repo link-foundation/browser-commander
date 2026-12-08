@@ -1,43 +1,42 @@
 registry	lockfile	package	resolved	latest	reason
-cargo	experiments/playwright-harness/Cargo.lock	allocator-api2	0.2.22	0.4.0	hashbrown@0.15.5 ^0.2.9
 cargo	experiments/playwright-harness/Cargo.lock	bitflags	1.3.2	2.13.2	portable-pty@0.9.0 ^1.3
 cargo	experiments/playwright-harness/Cargo.lock	cfg_aliases	0.1.1	0.2.2	nix@0.28.0 ^0.1.1
+cargo	experiments/playwright-harness/Cargo.lock	color_quant	1.1.0	2.0.0	gif@0.14.2 ^1.1
 cargo	experiments/playwright-harness/Cargo.lock	downcast-rs	1.2.1	2.0.2	portable-pty@0.9.0 ^1.0
-cargo	experiments/playwright-harness/Cargo.lock	foldhash	0.1.5	0.2.0	hashbrown@0.15.5 ^0.1.2
-cargo	experiments/playwright-harness/Cargo.lock	hashbrown	0.14.5	0.17.2	dashmap@6.2.1 ^0.14.5
-cargo	experiments/playwright-harness/Cargo.lock	hashbrown	0.15.5	0.17.2	whatlang@0.18.0 ^0.15
-cargo	experiments/playwright-harness/Cargo.lock	itertools	0.14.0	0.15.0	lingua@1.8.0 ^0.14.0
-cargo	experiments/playwright-harness/Cargo.lock	links-notation	0.22.0	0.33.0	meta-language@1.1.1 ^0.22.0
-cargo	experiments/playwright-harness/Cargo.lock	lock_api	0.4.14	0.5.0	dashmap@6.2.1 ^0.4.13, parking_lot@0.12.5 ^0.4.14
-cargo	experiments/playwright-harness/Cargo.lock	meta-language	1.1.1	2.4.0	command-stream@1.14.1 ^1.1.1
+cargo	experiments/playwright-harness/Cargo.lock	lock_api	0.4.14	0.5.0	parking_lot@0.12.5 ^0.4.14
+cargo	experiments/playwright-harness/Cargo.lock	miniz_oxide	0.8.9	0.9.1	png@0.18.1 ^0.8
+cargo	experiments/playwright-harness/Cargo.lock	moxcms	0.8.1	0.9.2	image@0.25.10 ^0.8.0
 cargo	experiments/playwright-harness/Cargo.lock	nix	0.28.0	0.32.0	portable-pty@0.9.0 ^0.28
 cargo	experiments/playwright-harness/Cargo.lock	parking_lot	0.12.5	0.13.0	tokio@1.54.1 ^0.12.0
-cargo	experiments/playwright-harness/Cargo.lock	parking_lot_core	0.9.12	0.10.0	dashmap@6.2.1 ^0.9.11, parking_lot@0.12.5 ^0.9.12
+cargo	experiments/playwright-harness/Cargo.lock	parking_lot_core	0.9.12	0.10.0	parking_lot@0.12.5 ^0.9.12
 cargo	experiments/playwright-harness/Cargo.lock	redox_syscall	0.5.18	0.10.0	parking_lot_core@0.9.12 ^0.5
-cargo	experiments/playwright-harness/Cargo.lock	strum	0.27.2	0.28.0	lingua@1.8.0 ^0.27.2
-cargo	experiments/playwright-harness/Cargo.lock	strum_macros	0.27.2	0.28.0	lingua@1.8.0 ^0.27.2
-cargo	experiments/playwright-harness/Cargo.lock	syn	2.0.119	3.0.10	strum_macros@0.27.2 ^2.0, thiserror-impl@1.0.69 ^2.0.87, tracing-attributes@0.1.31 ^2.0
+cargo	experiments/playwright-harness/Cargo.lock	syn	2.0.119	3.0.10	thiserror-impl@1.0.69 ^2.0.87, tracing-attributes@0.1.31 ^2.0
 cargo	experiments/playwright-harness/Cargo.lock	thiserror	1.0.69	2.0.21	filedescriptor@0.8.3 ^1.0
 cargo	experiments/playwright-harness/Cargo.lock	thiserror-impl	1.0.69	2.0.21	thiserror@1.0.69 =1.0.69
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter	0.27.0	0.27.2	command-stream@1.14.1 ^0.27.0, meta-language@1.1.1 =0.27.0
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-c-sharp	0.23.5	0.24.0	meta-language@1.1.1 =0.23.5
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-matlab	1.3.1	1.3.4	meta-language@1.1.1 =1.3.1
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-php	0.24.2	0.25.2	meta-language@1.1.1 =0.24.2
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-scala	0.26.2	0.26.14	meta-language@1.1.1 =0.26.2
-cargo	experiments/playwright-harness/Cargo.lock	ts-parser-perl	2.0.0	2.1.2	meta-language@1.1.1 =2.0.0
 cargo	experiments/playwright-harness/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	0.14.7+wasi-0.2.4	mio@1.2.5 ^0.11.0
 cargo	experiments/playwright-harness/Cargo.lock	weezl	0.1.12	0.2.1	gif@0.14.2 ^0.1.10
 cargo	experiments/playwright-harness/Cargo.lock	windows-link	0.2.1	0.101.0	parking_lot_core@0.9.12 ^0.2.0, windows-sys@0.61.2 ^0.2.1
 cargo	experiments/playwright-harness/Cargo.lock	windows-sys	0.61.2	0.101.0	errno@0.3.15 >=0.52, <0.62, mio@1.2.5 ^0.61, serial2@0.2.39 ^0.61, socket2@0.6.5 >=0.60, <0.62, tokio@1.54.1 ^0.61
 cargo	experiments/playwright-harness/Cargo.lock	winreg	0.10.1	0.56.0	portable-pty@0.9.0 ^0.10
+cargo	experiments/trace-harness/Cargo.lock	bitflags	1.3.2	2.13.2	portable-pty@0.9.0 ^1.3
+cargo	experiments/trace-harness/Cargo.lock	cfg_aliases	0.1.1	0.2.2	nix@0.28.0 ^0.1.1
+cargo	experiments/trace-harness/Cargo.lock	color_quant	1.1.0	2.0.0	gif@0.14.2 ^1.1
+cargo	experiments/trace-harness/Cargo.lock	downcast-rs	1.2.1	2.0.2	portable-pty@0.9.0 ^1.0
 cargo	experiments/trace-harness/Cargo.lock	lock_api	0.4.14	0.5.0	parking_lot@0.12.5 ^0.4.14
+cargo	experiments/trace-harness/Cargo.lock	miniz_oxide	0.8.9	0.9.1	png@0.18.1 ^0.8
+cargo	experiments/trace-harness/Cargo.lock	moxcms	0.8.1	0.9.2	image@0.25.10 ^0.8.0
+cargo	experiments/trace-harness/Cargo.lock	nix	0.28.0	0.32.0	portable-pty@0.9.0 ^0.28
 cargo	experiments/trace-harness/Cargo.lock	parking_lot	0.12.5	0.13.0	tokio@1.54.1 ^0.12.0
 cargo	experiments/trace-harness/Cargo.lock	parking_lot_core	0.9.12	0.10.0	parking_lot@0.12.5 ^0.9.12
 cargo	experiments/trace-harness/Cargo.lock	redox_syscall	0.5.18	0.10.0	parking_lot_core@0.9.12 ^0.5
+cargo	experiments/trace-harness/Cargo.lock	syn	2.0.119	3.0.10	thiserror-impl@1.0.69 ^2.0.87
+cargo	experiments/trace-harness/Cargo.lock	thiserror	1.0.69	2.0.21	filedescriptor@0.8.3 ^1.0
+cargo	experiments/trace-harness/Cargo.lock	thiserror-impl	1.0.69	2.0.21	thiserror@1.0.69 =1.0.69
 cargo	experiments/trace-harness/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	0.14.7+wasi-0.2.4	mio@1.2.5 ^0.11.0
+cargo	experiments/trace-harness/Cargo.lock	weezl	0.1.12	0.2.1	gif@0.14.2 ^0.1.10
 cargo	experiments/trace-harness/Cargo.lock	windows-link	0.2.1	0.101.0	parking_lot_core@0.9.12 ^0.2.0, windows-sys@0.61.2 ^0.2.1
-cargo	experiments/trace-harness/Cargo.lock	windows-sys	0.61.2	0.101.0	errno@0.3.15 >=0.52, <0.62, mio@1.2.5 ^0.61, socket2@0.6.5 >=0.60, <0.62, tokio@1.54.1 ^0.61
-cargo	rust/Cargo.lock	allocator-api2	0.2.22	0.4.0	hashbrown@0.15.5 ^0.2.9
+cargo	experiments/trace-harness/Cargo.lock	windows-sys	0.61.2	0.101.0	errno@0.3.15 >=0.52, <0.62, mio@1.2.5 ^0.61, serial2@0.2.39 ^0.61, socket2@0.6.5 >=0.60, <0.62, tokio@1.54.1 ^0.61
+cargo	experiments/trace-harness/Cargo.lock	winreg	0.10.1	0.56.0	portable-pty@0.9.0 ^0.10
 cargo	rust/Cargo.lock	async-tungstenite	0.32.1	0.35.0	chromiumoxide@0.9.1 ^0.32
 cargo	rust/Cargo.lock	base64	0.22.1	0.23.1	chromiumoxide@0.9.1 ^0.22, webdriver@0.54.0 ^0.22
 cargo	rust/Cargo.lock	bitflags	1.3.2	2.13.2	portable-pty@0.9.0 ^1.3
@@ -49,24 +48,18 @@ cargo	rust/Cargo.lock	cpufeatures	0.2.17	0.3.1	sha1@0.10.7 ^0.2
 cargo	rust/Cargo.lock	crypto-common	0.1.7	0.2.2	digest@0.10.7 ^0.1.3
 cargo	rust/Cargo.lock	digest	0.10.7	0.11.3	sha1@0.10.7 ^0.10.7
 cargo	rust/Cargo.lock	downcast-rs	1.2.1	2.0.2	portable-pty@0.9.0 ^1.0
-cargo	rust/Cargo.lock	foldhash	0.1.5	0.2.0	hashbrown@0.15.5 ^0.1.2
 cargo	rust/Cargo.lock	foreign-types	0.3.2	0.5.0	openssl@0.10.82 ^0.3.1
 cargo	rust/Cargo.lock	foreign-types-shared	0.1.1	0.3.1	foreign-types@0.3.2 ^0.1
 cargo	rust/Cargo.lock	generic-array	0.14.7	1.4.5	block-buffer@0.10.4 ^0.14, crypto-common@0.1.7 =0.14.7
 cargo	rust/Cargo.lock	getrandom	0.2.17	0.4.4	ring@0.17.14 ^0.2.10
 cargo	rust/Cargo.lock	getrandom	0.3.4	0.4.4	rand_core@0.9.5 ^0.3.0
-cargo	rust/Cargo.lock	hashbrown	0.14.5	0.17.2	dashmap@6.2.1 ^0.14.5
-cargo	rust/Cargo.lock	hashbrown	0.15.5	0.17.2	whatlang@0.18.0 ^0.15
-cargo	rust/Cargo.lock	itertools	0.14.0	0.15.0	lingua@1.8.0 ^0.14.0
 cargo	rust/Cargo.lock	libredox	0.1.25	0.2.2	redox_users@0.5.3 ^0.1.3
-cargo	rust/Cargo.lock	links-notation	0.22.0	0.33.0	meta-language@1.1.1 ^0.22.0
-cargo	rust/Cargo.lock	lock_api	0.4.14	0.5.0	dashmap@6.2.1 ^0.4.13, parking_lot@0.12.5 ^0.4.14
-cargo	rust/Cargo.lock	meta-language	1.1.1	2.4.0	command-stream@1.14.1 ^1.1.1
+cargo	rust/Cargo.lock	lock_api	0.4.14	0.5.0	parking_lot@0.12.5 ^0.4.14
 cargo	rust/Cargo.lock	miniz_oxide	0.8.9	0.9.1	png@0.18.1 ^0.8
 cargo	rust/Cargo.lock	moxcms	0.8.1	0.9.2	image@0.25.10 ^0.8.0
 cargo	rust/Cargo.lock	nix	0.28.0	0.32.0	portable-pty@0.9.0 ^0.28
 cargo	rust/Cargo.lock	parking_lot	0.12.5	0.13.0	tokio@1.54.1 ^0.12.0
-cargo	rust/Cargo.lock	parking_lot_core	0.9.12	0.10.0	dashmap@6.2.1 ^0.9.11, parking_lot@0.12.5 ^0.9.12
+cargo	rust/Cargo.lock	parking_lot_core	0.9.12	0.10.0	parking_lot@0.12.5 ^0.9.12
 cargo	rust/Cargo.lock	r-efi	5.3.0	7.2.0	getrandom@0.3.4 ^5.1
 cargo	rust/Cargo.lock	rand	0.9.5	0.10.4	tungstenite@0.28.0 ^0.9.0
 cargo	rust/Cargo.lock	rand_chacha	0.9.0	0.10.0	rand@0.9.5 ^0.9.0
@@ -74,18 +67,10 @@ cargo	rust/Cargo.lock	rand_core	0.9.5	0.10.1	rand@0.9.5 ^0.9.0, rand_chacha@0.9.
 cargo	rust/Cargo.lock	redox_syscall	0.5.18	0.10.0	parking_lot_core@0.9.12 ^0.5
 cargo	rust/Cargo.lock	sha1	0.10.7	0.11.0	tungstenite@0.28.0 ^0.10
 cargo	rust/Cargo.lock	sqlite-wasm-rs	0.6.3	0.7.0	rusqlite@0.43.0 >=0.6.3, <0.7.0
-cargo	rust/Cargo.lock	strum	0.27.2	0.28.0	lingua@1.8.0 ^0.27.2
-cargo	rust/Cargo.lock	strum_macros	0.27.2	0.28.0	lingua@1.8.0 ^0.27.2
-cargo	rust/Cargo.lock	syn	2.0.119	3.0.10	openssl-macros@0.1.1 ^2, strum_macros@0.27.2 ^2.0, thiserror-impl@1.0.69 ^2.0.87, tracing-attributes@0.1.31 ^2.0, zerocopy-derive@0.8.66 ^2.0.46
+cargo	rust/Cargo.lock	syn	2.0.119	3.0.10	openssl-macros@0.1.1 ^2, thiserror-impl@1.0.69 ^2.0.87, tracing-attributes@0.1.31 ^2.0, zerocopy-derive@0.8.66 ^2.0.46
 cargo	rust/Cargo.lock	thiserror	1.0.69	2.0.21	filedescriptor@0.8.3 ^1.0, webdriver@0.54.0 ^1
 cargo	rust/Cargo.lock	thiserror-impl	1.0.69	2.0.21	thiserror@1.0.69 =1.0.69
 cargo	rust/Cargo.lock	tower-http	0.6.11	0.7.1	reqwest@0.13.5 ^0.6.8
-cargo	rust/Cargo.lock	tree-sitter	0.27.0	0.27.2	command-stream@1.14.1 ^0.27.0, meta-language@1.1.1 =0.27.0
-cargo	rust/Cargo.lock	tree-sitter-c-sharp	0.23.5	0.24.0	meta-language@1.1.1 =0.23.5
-cargo	rust/Cargo.lock	tree-sitter-matlab	1.3.1	1.3.4	meta-language@1.1.1 =1.3.1
-cargo	rust/Cargo.lock	tree-sitter-php	0.24.2	0.25.2	meta-language@1.1.1 =0.24.2
-cargo	rust/Cargo.lock	tree-sitter-scala	0.26.2	0.26.14	meta-language@1.1.1 =0.26.2
-cargo	rust/Cargo.lock	ts-parser-perl	2.0.0	2.1.2	meta-language@1.1.1 =2.0.0
 cargo	rust/Cargo.lock	tungstenite	0.28.0	0.30.0	async-tungstenite@0.32.1 ^0.28
 cargo	rust/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	0.14.7+wasi-0.2.4	getrandom@0.2.17 ^0.11, mio@1.2.5 ^0.11.0
 cargo	rust/Cargo.lock	wasip2	1.0.4+wasi-0.2.12	2.0.2+wasi-0.2.12	getrandom@0.3.4 ^1
@@ -125,9 +110,9 @@ npm	js/package-lock.json	ansi-styles	6.2.3	7.0.0	wrap-ansi@9.0.2 ^6.2.1
 npm	js/package-lock.json	argparse	2.0.1	3.0.4	markdown-it@14.3.3 ^2.0.1
 npm	js/package-lock.json	balanced-match	4.0.4	5.0.0	brace-expansion@5.1.4 ^4.0.2
 npm	js/package-lock.json	catharsis	0.9.0	0.11.0	jsdoc@4.0.5 ^0.9.0
-npm	js/package-lock.json	chromium-bidi	157.0.8090-0	161.0.8208-0	puppeteer-core@26.0.0 157.0.8090-0, puppeteer@26.0.0 157.0.8090-0
+npm	js/package-lock.json	chromium-bidi	157.0.8090-0	161.0.8209-0	puppeteer-core@26.0.0 157.0.8090-0, puppeteer@26.0.0 157.0.8090-0
 npm	js/package-lock.json	commander	14.0.3	15.1.0	peggy@5.1.0 ^14.0.3
-npm	js/package-lock.json	cross-spawn	7.1.2	8.0.0	command-stream@3.0.1 ^7.1.2, eslint@10.16.0 ^7.0.6
+npm	js/package-lock.json	cross-spawn	7.1.2	8.0.0	command-stream@3.1.0 ^7.1.2, eslint@10.16.0 ^7.0.6
 npm	js/package-lock.json	devtools-protocol	0.0.1724436	0.0.1765323	chromium-bidi@157.0.8090-0 *, puppeteer-core@26.0.0 0.0.1724436, puppeteer@26.0.0 0.0.1724436
 npm	js/package-lock.json	emoji-regex	10.6.0	11.0.0	string-width@7.2.0 ^10.3.0
 npm	js/package-lock.json	entities	4.5.0	9.0.0	markdown-it@14.3.3 ^4.5.0

@@ -26,172 +26,213 @@ cargo	experiments/issue-128/cookie-fixture-equivalence/Cargo.toml	cbc	manifest	0
 cargo	experiments/issue-128/cookie-fixture-equivalence/Cargo.toml	pbkdf2	manifest	0.13.0	0.13.0	0.13.0	https://index.crates.io/pb/kd/pbkdf2
 cargo	experiments/issue-128/cookie-fixture-equivalence/Cargo.toml	sha1	manifest	0.11	0.11.0	0.11.0	https://index.crates.io/sh/a1/sha1
 cargo	experiments/issue-128/cookie-fixture-equivalence/Cargo.toml	sha2	manifest	0.11	0.11.3	0.11.3	https://index.crates.io/sh/a2/sha2
+cargo	experiments/playwright-harness/Cargo.lock	adler2	lock		2.0.1	2.0.1	https://index.crates.io/ad/le/adler2
 cargo	experiments/playwright-harness/Cargo.lock	aho-corasick	lock	1.1.5	1.1.5	1.1.5	https://index.crates.io/ah/o-/aho-corasick
-cargo	experiments/playwright-harness/Cargo.lock	allocator-api2	lock	0.2.22	0.2.22	0.4.0	https://index.crates.io/al/lo/allocator-api2
-cargo	experiments/playwright-harness/Cargo.lock	anstream	lock	1.0.1	1.0.1	1.0.1	https://index.crates.io/an/st/anstream
-cargo	experiments/playwright-harness/Cargo.lock	anstyle	lock	1.0.15	1.0.15	1.0.15	https://index.crates.io/an/st/anstyle
-cargo	experiments/playwright-harness/Cargo.lock	anstyle-parse	lock	1.0.1	1.0.1	1.0.1	https://index.crates.io/an/st/anstyle-parse
-cargo	experiments/playwright-harness/Cargo.lock	anstyle-query	lock	1.1.6	1.1.6	1.1.6	https://index.crates.io/an/st/anstyle-query
-cargo	experiments/playwright-harness/Cargo.lock	anstyle-wincon	lock	3.0.12	3.0.12	3.0.12	https://index.crates.io/an/st/anstyle-wincon
+cargo	experiments/playwright-harness/Cargo.lock	allocator-api2	lock	0.2.22		0.4.0	https://index.crates.io/al/lo/allocator-api2
+cargo	experiments/playwright-harness/Cargo.lock	anstream	lock	1.0.1		1.0.1	https://index.crates.io/an/st/anstream
+cargo	experiments/playwright-harness/Cargo.lock	anstyle	lock	1.0.15		1.0.15	https://index.crates.io/an/st/anstyle
+cargo	experiments/playwright-harness/Cargo.lock	anstyle-parse	lock	1.0.1		1.0.1	https://index.crates.io/an/st/anstyle-parse
+cargo	experiments/playwright-harness/Cargo.lock	anstyle-query	lock	1.1.6		1.1.6	https://index.crates.io/an/st/anstyle-query
+cargo	experiments/playwright-harness/Cargo.lock	anstyle-wincon	lock	3.0.12		3.0.12	https://index.crates.io/an/st/anstyle-wincon
 cargo	experiments/playwright-harness/Cargo.lock	anyhow	lock	1.0.105	1.0.105	1.0.105	https://index.crates.io/an/yh/anyhow
 cargo	experiments/playwright-harness/Cargo.lock	arrayvec	lock	0.7.9	0.7.9	0.7.9	https://index.crates.io/ar/ra/arrayvec
 cargo	experiments/playwright-harness/Cargo.lock	async-trait	lock	0.1.92	0.1.92	0.1.92	https://index.crates.io/as/yn/async-trait
 cargo	experiments/playwright-harness/Cargo.lock	autocfg	lock	1.5.1	1.5.1	1.5.1	https://index.crates.io/au/to/autocfg
 cargo	experiments/playwright-harness/Cargo.lock	base64	lock	0.23.1	0.23.1	0.23.1	https://index.crates.io/ba/se/base64
 cargo	experiments/playwright-harness/Cargo.lock	bitflags	lock	1.3.2; 2.13.2	1.3.2; 2.13.2	2.13.2	https://index.crates.io/bi/tf/bitflags
-cargo	experiments/playwright-harness/Cargo.lock	block-buffer	lock	0.12.1	0.12.2	0.12.2	https://index.crates.io/bl/oc/block-buffer
-cargo	experiments/playwright-harness/Cargo.lock	bumpalo	lock	3.20.4	3.20.4	3.20.4	https://index.crates.io/bu/mp/bumpalo
+cargo	experiments/playwright-harness/Cargo.lock	block-buffer	lock	0.12.1		0.12.2	https://index.crates.io/bl/oc/block-buffer
+cargo	experiments/playwright-harness/Cargo.lock	bumpalo	lock	3.20.4		3.20.4	https://index.crates.io/bu/mp/bumpalo
+cargo	experiments/playwright-harness/Cargo.lock	bytemuck	lock		1.25.2	1.25.2	https://index.crates.io/by/te/bytemuck
+cargo	experiments/playwright-harness/Cargo.lock	byteorder-lite	lock		0.1.0	0.1.0	https://index.crates.io/by/te/byteorder-lite
 cargo	experiments/playwright-harness/Cargo.lock	bytes	lock	1.12.2	1.12.2	1.12.2	https://index.crates.io/by/te/bytes
-cargo	experiments/playwright-harness/Cargo.lock	cc	lock	1.13.0	1.13.0	1.13.0	https://index.crates.io/2/cc
+cargo	experiments/playwright-harness/Cargo.lock	cc	lock	1.13.0		1.13.0	https://index.crates.io/2/cc
 cargo	experiments/playwright-harness/Cargo.lock	cfg-if	lock	1.0.5	1.0.5	1.0.5	https://index.crates.io/cf/g-/cfg-if
 cargo	experiments/playwright-harness/Cargo.lock	cfg_aliases	lock	0.1.1; 0.2.2	0.1.1; 0.2.2	0.2.2	https://index.crates.io/cf/g_/cfg_aliases
-cargo	experiments/playwright-harness/Cargo.lock	clap	lock	4.6.10	4.6.10	4.6.10	https://index.crates.io/cl/ap/clap
-cargo	experiments/playwright-harness/Cargo.lock	clap_builder	lock	4.6.10	4.6.10	4.6.10	https://index.crates.io/cl/ap/clap_builder
-cargo	experiments/playwright-harness/Cargo.lock	clap_derive	lock	4.6.9	4.6.9	4.6.9	https://index.crates.io/cl/ap/clap_derive
-cargo	experiments/playwright-harness/Cargo.lock	clap_lex	lock	1.1.2	1.1.2	1.1.2	https://index.crates.io/cl/ap/clap_lex
-cargo	experiments/playwright-harness/Cargo.lock	colorchoice	lock	1.0.6	1.0.6	1.0.6	https://index.crates.io/co/lo/colorchoice
-cargo	experiments/playwright-harness/Cargo.lock	command-stream	lock	1.14.0	1.14.1	1.14.1	https://index.crates.io/co/mm/command-stream
-cargo	experiments/playwright-harness/Cargo.lock	const-oid	lock	0.10.3	0.10.3	0.10.3	https://index.crates.io/co/ns/const-oid
-cargo	experiments/playwright-harness/Cargo.lock	counter	lock	0.7.1	0.7.1	0.7.1	https://index.crates.io/co/un/counter
-cargo	experiments/playwright-harness/Cargo.lock	cpufeatures	lock	0.3.1	0.3.1	0.3.1	https://index.crates.io/cp/uf/cpufeatures
-cargo	experiments/playwright-harness/Cargo.lock	crossbeam-deque	lock	0.8.8	0.8.8	0.8.8	https://index.crates.io/cr/os/crossbeam-deque
-cargo	experiments/playwright-harness/Cargo.lock	crossbeam-epoch	lock	0.9.21	0.9.21	0.9.21	https://index.crates.io/cr/os/crossbeam-epoch
-cargo	experiments/playwright-harness/Cargo.lock	crossbeam-utils	lock	0.8.23	0.8.23	0.8.23	https://index.crates.io/cr/os/crossbeam-utils
-cargo	experiments/playwright-harness/Cargo.lock	crypto-common	lock	0.2.2	0.2.2	0.2.2	https://index.crates.io/cr/yp/crypto-common
-cargo	experiments/playwright-harness/Cargo.lock	dashmap	lock	6.2.1	6.2.1	6.2.1	https://index.crates.io/da/sh/dashmap
-cargo	experiments/playwright-harness/Cargo.lock	digest	lock	0.11.3	0.11.3	0.11.3	https://index.crates.io/di/ge/digest
+cargo	experiments/playwright-harness/Cargo.lock	clap	lock	4.6.10		4.6.10	https://index.crates.io/cl/ap/clap
+cargo	experiments/playwright-harness/Cargo.lock	clap_builder	lock	4.6.10		4.6.10	https://index.crates.io/cl/ap/clap_builder
+cargo	experiments/playwright-harness/Cargo.lock	clap_derive	lock	4.6.9		4.6.9	https://index.crates.io/cl/ap/clap_derive
+cargo	experiments/playwright-harness/Cargo.lock	clap_lex	lock	1.1.2		1.1.2	https://index.crates.io/cl/ap/clap_lex
+cargo	experiments/playwright-harness/Cargo.lock	color_quant	lock		1.1.0	2.0.0	https://index.crates.io/co/lo/color_quant
+cargo	experiments/playwright-harness/Cargo.lock	colorchoice	lock	1.0.6		1.0.6	https://index.crates.io/co/lo/colorchoice
+cargo	experiments/playwright-harness/Cargo.lock	command-stream	lock	1.14.0	2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
+cargo	experiments/playwright-harness/Cargo.lock	const-oid	lock	0.10.3		0.10.3	https://index.crates.io/co/ns/const-oid
+cargo	experiments/playwright-harness/Cargo.lock	counter	lock	0.7.1		0.7.1	https://index.crates.io/co/un/counter
+cargo	experiments/playwright-harness/Cargo.lock	cpufeatures	lock	0.3.1		0.3.1	https://index.crates.io/cp/uf/cpufeatures
+cargo	experiments/playwright-harness/Cargo.lock	crc32fast	lock		1.5.6	1.5.6	https://index.crates.io/cr/c3/crc32fast
+cargo	experiments/playwright-harness/Cargo.lock	crossbeam-deque	lock	0.8.8		0.8.8	https://index.crates.io/cr/os/crossbeam-deque
+cargo	experiments/playwright-harness/Cargo.lock	crossbeam-epoch	lock	0.9.21		0.9.21	https://index.crates.io/cr/os/crossbeam-epoch
+cargo	experiments/playwright-harness/Cargo.lock	crossbeam-utils	lock	0.8.23		0.8.23	https://index.crates.io/cr/os/crossbeam-utils
+cargo	experiments/playwright-harness/Cargo.lock	crypto-common	lock	0.2.2		0.2.2	https://index.crates.io/cr/yp/crypto-common
+cargo	experiments/playwright-harness/Cargo.lock	dashmap	lock	6.2.1		6.2.1	https://index.crates.io/da/sh/dashmap
+cargo	experiments/playwright-harness/Cargo.lock	digest	lock	0.11.3		0.11.3	https://index.crates.io/di/ge/digest
+cargo	experiments/playwright-harness/Cargo.lock	displaydoc	lock		0.2.7	0.2.7	https://index.crates.io/di/sp/displaydoc
 cargo	experiments/playwright-harness/Cargo.lock	downcast-rs	lock	1.2.1	1.2.1	2.0.2	https://index.crates.io/do/wn/downcast-rs
-cargo	experiments/playwright-harness/Cargo.lock	either	lock	1.19.0	1.19.0	1.19.0	https://index.crates.io/ei/th/either
-cargo	experiments/playwright-harness/Cargo.lock	equivalent	lock	1.0.3	1.0.3	1.0.3	https://index.crates.io/eq/ui/equivalent
+cargo	experiments/playwright-harness/Cargo.lock	either	lock	1.19.0		1.19.0	https://index.crates.io/ei/th/either
+cargo	experiments/playwright-harness/Cargo.lock	equivalent	lock	1.0.3		1.0.3	https://index.crates.io/eq/ui/equivalent
 cargo	experiments/playwright-harness/Cargo.lock	errno	lock	0.3.15	0.3.15	0.3.15	https://index.crates.io/er/rn/errno
-cargo	experiments/playwright-harness/Cargo.lock	fastrand	lock	2.5.0	2.5.0	2.5.0	https://index.crates.io/fa/st/fastrand
+cargo	experiments/playwright-harness/Cargo.lock	fastrand	lock	2.5.0		2.5.0	https://index.crates.io/fa/st/fastrand
+cargo	experiments/playwright-harness/Cargo.lock	fdeflate	lock		0.3.7	0.3.7	https://index.crates.io/fd/ef/fdeflate
 cargo	experiments/playwright-harness/Cargo.lock	filedescriptor	lock	0.8.3	0.8.3	0.8.3	https://index.crates.io/fi/le/filedescriptor
-cargo	experiments/playwright-harness/Cargo.lock	find-msvc-tools	lock	0.1.17	0.1.17	0.1.17	https://index.crates.io/fi/nd/find-msvc-tools
-cargo	experiments/playwright-harness/Cargo.lock	foldhash	lock	0.1.5; 0.2.0	0.1.5; 0.2.0	0.2.0	https://index.crates.io/fo/ld/foldhash
+cargo	experiments/playwright-harness/Cargo.lock	find-msvc-tools	lock	0.1.17		0.1.17	https://index.crates.io/fi/nd/find-msvc-tools
+cargo	experiments/playwright-harness/Cargo.lock	flate2	lock		1.1.11	1.1.11	https://index.crates.io/fl/at/flate2
+cargo	experiments/playwright-harness/Cargo.lock	foldhash	lock	0.1.5; 0.2.0		0.2.0	https://index.crates.io/fo/ld/foldhash
 cargo	experiments/playwright-harness/Cargo.lock	font8x8	lock	0.3.1	0.3.1	0.3.1	https://index.crates.io/fo/nt/font8x8
-cargo	experiments/playwright-harness/Cargo.lock	fst	lock	0.4.7	0.4.7	0.4.7	https://index.crates.io/3/f/fst
+cargo	experiments/playwright-harness/Cargo.lock	form_urlencoded	lock		1.2.3	1.2.3	https://index.crates.io/fo/rm/form_urlencoded
+cargo	experiments/playwright-harness/Cargo.lock	fst	lock	0.4.7		0.4.7	https://index.crates.io/3/f/fst
+cargo	experiments/playwright-harness/Cargo.lock	futures	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures
+cargo	experiments/playwright-harness/Cargo.lock	futures-channel	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-channel
 cargo	experiments/playwright-harness/Cargo.lock	futures-core	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-core
+cargo	experiments/playwright-harness/Cargo.lock	futures-executor	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-executor
+cargo	experiments/playwright-harness/Cargo.lock	futures-io	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-io
+cargo	experiments/playwright-harness/Cargo.lock	futures-macro	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-macro
+cargo	experiments/playwright-harness/Cargo.lock	futures-sink	lock		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-sink
 cargo	experiments/playwright-harness/Cargo.lock	futures-task	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-task
 cargo	experiments/playwright-harness/Cargo.lock	futures-util	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-util
-cargo	experiments/playwright-harness/Cargo.lock	getrandom	lock	0.4.3	0.4.4	0.4.4	https://index.crates.io/ge/tr/getrandom
+cargo	experiments/playwright-harness/Cargo.lock	getrandom	lock	0.4.3		0.4.4	https://index.crates.io/ge/tr/getrandom
 cargo	experiments/playwright-harness/Cargo.lock	gif	lock	0.14.2	0.14.2	0.14.2	https://index.crates.io/3/g/gif
 cargo	experiments/playwright-harness/Cargo.lock	glob	lock	0.3.4	0.3.4	0.3.4	https://index.crates.io/gl/ob/glob
-cargo	experiments/playwright-harness/Cargo.lock	hashbrown	lock	0.14.5; 0.15.5; 0.17.2	0.14.5; 0.15.5; 0.17.2	0.17.2	https://index.crates.io/ha/sh/hashbrown
-cargo	experiments/playwright-harness/Cargo.lock	heck	lock	0.5.0	0.5.0	0.5.0	https://index.crates.io/he/ck/heck
-cargo	experiments/playwright-harness/Cargo.lock	hybrid-array	lock	0.4.15	0.4.15	0.4.15	https://index.crates.io/hy/br/hybrid-array
-cargo	experiments/playwright-harness/Cargo.lock	include_dir	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/in/cl/include_dir
-cargo	experiments/playwright-harness/Cargo.lock	include_dir_macros	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/in/cl/include_dir_macros
-cargo	experiments/playwright-harness/Cargo.lock	indexmap	lock	2.14.2	2.14.2	2.14.2	https://index.crates.io/in/de/indexmap
-cargo	experiments/playwright-harness/Cargo.lock	is_terminal_polyfill	lock	1.70.2	1.70.2	1.70.2	https://index.crates.io/is/_t/is_terminal_polyfill
-cargo	experiments/playwright-harness/Cargo.lock	itertools	lock	0.14.0	0.14.0	0.15.0	https://index.crates.io/it/er/itertools
+cargo	experiments/playwright-harness/Cargo.lock	hashbrown	lock	0.14.5; 0.15.5; 0.17.2		0.17.2	https://index.crates.io/ha/sh/hashbrown
+cargo	experiments/playwright-harness/Cargo.lock	heck	lock	0.5.0		0.5.0	https://index.crates.io/he/ck/heck
+cargo	experiments/playwright-harness/Cargo.lock	hybrid-array	lock	0.4.15		0.4.15	https://index.crates.io/hy/br/hybrid-array
+cargo	experiments/playwright-harness/Cargo.lock	icu_collections	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_collections
+cargo	experiments/playwright-harness/Cargo.lock	icu_locale_core	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_locale_core
+cargo	experiments/playwright-harness/Cargo.lock	icu_normalizer	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_normalizer
+cargo	experiments/playwright-harness/Cargo.lock	icu_normalizer_data	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_normalizer_data
+cargo	experiments/playwright-harness/Cargo.lock	icu_properties	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_properties
+cargo	experiments/playwright-harness/Cargo.lock	icu_properties_data	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_properties_data
+cargo	experiments/playwright-harness/Cargo.lock	icu_provider	lock		2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_provider
+cargo	experiments/playwright-harness/Cargo.lock	idna	lock		1.1.0	1.1.0	https://index.crates.io/id/na/idna
+cargo	experiments/playwright-harness/Cargo.lock	idna_adapter	lock		1.2.2	1.2.2	https://index.crates.io/id/na/idna_adapter
+cargo	experiments/playwright-harness/Cargo.lock	image	lock		0.25.10	0.25.10	https://index.crates.io/im/ag/image
+cargo	experiments/playwright-harness/Cargo.lock	image-webp	lock		0.2.5	0.2.5	https://index.crates.io/im/ag/image-webp
+cargo	experiments/playwright-harness/Cargo.lock	include_dir	lock	0.7.4		0.7.4	https://index.crates.io/in/cl/include_dir
+cargo	experiments/playwright-harness/Cargo.lock	include_dir_macros	lock	0.7.4		0.7.4	https://index.crates.io/in/cl/include_dir_macros
+cargo	experiments/playwright-harness/Cargo.lock	indexmap	lock	2.14.2		2.14.2	https://index.crates.io/in/de/indexmap
+cargo	experiments/playwright-harness/Cargo.lock	is_terminal_polyfill	lock	1.70.2		1.70.2	https://index.crates.io/is/_t/is_terminal_polyfill
+cargo	experiments/playwright-harness/Cargo.lock	itertools	lock	0.14.0		0.15.0	https://index.crates.io/it/er/itertools
 cargo	experiments/playwright-harness/Cargo.lock	itoa	lock	1.0.19	1.0.19	1.0.19	https://index.crates.io/it/oa/itoa
 cargo	experiments/playwright-harness/Cargo.lock	jiff	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff
 cargo	experiments/playwright-harness/Cargo.lock	jiff-core	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff-core
 cargo	experiments/playwright-harness/Cargo.lock	jiff-static	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff-static
-cargo	experiments/playwright-harness/Cargo.lock	js-sys	lock	0.3.107	0.3.107	0.3.107	https://index.crates.io/js/-s/js-sys
+cargo	experiments/playwright-harness/Cargo.lock	js-sys	lock	0.3.107		0.3.107	https://index.crates.io/js/-s/js-sys
 cargo	experiments/playwright-harness/Cargo.lock	lazy_static	lock	1.5.1	1.5.1	1.5.1	https://index.crates.io/la/zy/lazy_static
 cargo	experiments/playwright-harness/Cargo.lock	libc	lock	0.2.191	0.2.191	0.2.191	https://index.crates.io/li/bc/libc
-cargo	experiments/playwright-harness/Cargo.lock	lingua	lock	1.8.0	1.8.0	1.8.0	https://index.crates.io/li/ng/lingua
-cargo	experiments/playwright-harness/Cargo.lock	lingua-arabic-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-arabic-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-bengali-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-bengali-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-chinese-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-chinese-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-english-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-english-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-french-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-french-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-hindi-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-hindi-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-portuguese-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-portuguese-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-russian-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-spanish-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
-cargo	experiments/playwright-harness/Cargo.lock	lingua-urdu-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
-cargo	experiments/playwright-harness/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.33.0	https://index.crates.io/li/nk/links-notation
+cargo	experiments/playwright-harness/Cargo.lock	lingua	lock	1.8.0		1.8.0	https://index.crates.io/li/ng/lingua
+cargo	experiments/playwright-harness/Cargo.lock	lingua-arabic-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-arabic-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-bengali-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-bengali-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-chinese-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-chinese-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-english-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-english-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-french-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-french-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-hindi-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-hindi-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-portuguese-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-portuguese-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-russian-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-spanish-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
+cargo	experiments/playwright-harness/Cargo.lock	lingua-urdu-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
+cargo	experiments/playwright-harness/Cargo.lock	links-notation	lock	0.22.0		0.33.0	https://index.crates.io/li/nk/links-notation
+cargo	experiments/playwright-harness/Cargo.lock	litemap	lock		0.8.3	0.8.3	https://index.crates.io/li/te/litemap
 cargo	experiments/playwright-harness/Cargo.lock	lock_api	lock	0.4.14	0.4.14	0.5.0	https://index.crates.io/lo/ck/lock_api
 cargo	experiments/playwright-harness/Cargo.lock	log	lock	0.4.35	0.4.35	0.4.35	https://index.crates.io/3/l/log
-cargo	experiments/playwright-harness/Cargo.lock	maplit	lock	1.0.2	1.0.2	1.0.2	https://index.crates.io/ma/pl/maplit
+cargo	experiments/playwright-harness/Cargo.lock	maplit	lock	1.0.2		1.0.2	https://index.crates.io/ma/pl/maplit
 cargo	experiments/playwright-harness/Cargo.lock	memchr	lock	2.8.3	2.8.4	2.8.4	https://index.crates.io/me/mc/memchr
-cargo	experiments/playwright-harness/Cargo.lock	meta-language	lock	1.1.1	1.1.1	2.4.0	https://index.crates.io/me/ta/meta-language
+cargo	experiments/playwright-harness/Cargo.lock	meta-language	lock	1.1.1		2.4.0	https://index.crates.io/me/ta/meta-language
+cargo	experiments/playwright-harness/Cargo.lock	miniz_oxide	lock		0.8.9; 0.9.1	0.9.1	https://index.crates.io/mi/ni/miniz_oxide
 cargo	experiments/playwright-harness/Cargo.lock	mio	lock	1.2.5	1.2.5	1.2.5	https://index.crates.io/3/m/mio
+cargo	experiments/playwright-harness/Cargo.lock	moxcms	lock		0.8.1	0.9.2	https://index.crates.io/mo/xc/moxcms
 cargo	experiments/playwright-harness/Cargo.lock	nix	lock	0.28.0; 0.32.0	0.28.0; 0.32.0	0.32.0	https://index.crates.io/3/n/nix
-cargo	experiments/playwright-harness/Cargo.lock	nom	lock	8.0.0	8.0.0	8.0.0	https://index.crates.io/3/n/nom
+cargo	experiments/playwright-harness/Cargo.lock	nom	lock	8.0.0		8.0.0	https://index.crates.io/3/n/nom
 cargo	experiments/playwright-harness/Cargo.lock	num-traits	lock	0.2.19	0.2.19	0.2.19	https://index.crates.io/nu/m-/num-traits
 cargo	experiments/playwright-harness/Cargo.lock	once_cell	lock	1.21.4	1.21.4	1.21.4	https://index.crates.io/on/ce/once_cell
-cargo	experiments/playwright-harness/Cargo.lock	once_cell_polyfill	lock	1.70.2	1.70.2	1.70.2	https://index.crates.io/on/ce/once_cell_polyfill
+cargo	experiments/playwright-harness/Cargo.lock	once_cell_polyfill	lock	1.70.2		1.70.2	https://index.crates.io/on/ce/once_cell_polyfill
 cargo	experiments/playwright-harness/Cargo.lock	parking_lot	lock	0.12.5	0.12.5	0.13.0	https://index.crates.io/pa/rk/parking_lot
 cargo	experiments/playwright-harness/Cargo.lock	parking_lot_core	lock	0.9.12	0.9.12	0.10.0	https://index.crates.io/pa/rk/parking_lot_core
+cargo	experiments/playwright-harness/Cargo.lock	percent-encoding	lock		2.3.2	2.3.2	https://index.crates.io/pe/rc/percent-encoding
 cargo	experiments/playwright-harness/Cargo.lock	pin-project-lite	lock	0.2.19	0.2.19	0.2.19	https://index.crates.io/pi/n-/pin-project-lite
+cargo	experiments/playwright-harness/Cargo.lock	png	lock		0.18.1	0.18.1	https://index.crates.io/3/p/png
 cargo	experiments/playwright-harness/Cargo.lock	portable-atomic	lock	1.15.0	1.15.0	1.15.0	https://index.crates.io/po/rt/portable-atomic
 cargo	experiments/playwright-harness/Cargo.lock	portable-atomic-util	lock	0.2.8	0.2.8	0.2.8	https://index.crates.io/po/rt/portable-atomic-util
 cargo	experiments/playwright-harness/Cargo.lock	portable-pty	lock	0.9.0	0.9.0	0.9.0	https://index.crates.io/po/rt/portable-pty
+cargo	experiments/playwright-harness/Cargo.lock	potential_utf	lock		0.1.6	0.1.6	https://index.crates.io/po/te/potential_utf
 cargo	experiments/playwright-harness/Cargo.lock	proc-macro2	lock	1.0.107	1.0.107	1.0.107	https://index.crates.io/pr/oc/proc-macro2
+cargo	experiments/playwright-harness/Cargo.lock	pxfm	lock		0.1.30	0.1.30	https://index.crates.io/px/fm/pxfm
+cargo	experiments/playwright-harness/Cargo.lock	quick-error	lock		2.0.1	2.0.1	https://index.crates.io/qu/ic/quick-error
 cargo	experiments/playwright-harness/Cargo.lock	quote	lock	1.0.47	1.0.47	1.0.47	https://index.crates.io/qu/ot/quote
-cargo	experiments/playwright-harness/Cargo.lock	r-efi	lock	6.0.0	7.2.0	7.2.0	https://index.crates.io/r-/ef/r-efi
-cargo	experiments/playwright-harness/Cargo.lock	rayon	lock	1.12.0	1.12.0	1.12.0	https://index.crates.io/ra/yo/rayon
-cargo	experiments/playwright-harness/Cargo.lock	rayon-core	lock	1.13.0	1.13.0	1.13.0	https://index.crates.io/ra/yo/rayon-core
+cargo	experiments/playwright-harness/Cargo.lock	r-efi	lock	6.0.0		7.2.0	https://index.crates.io/r-/ef/r-efi
+cargo	experiments/playwright-harness/Cargo.lock	rayon	lock	1.12.0		1.12.0	https://index.crates.io/ra/yo/rayon
+cargo	experiments/playwright-harness/Cargo.lock	rayon-core	lock	1.13.0		1.13.0	https://index.crates.io/ra/yo/rayon-core
 cargo	experiments/playwright-harness/Cargo.lock	redox_syscall	lock	0.5.18	0.5.18	0.10.0	https://index.crates.io/re/do/redox_syscall
 cargo	experiments/playwright-harness/Cargo.lock	regex	lock	1.13.2	1.13.2	1.13.2	https://index.crates.io/re/ge/regex
 cargo	experiments/playwright-harness/Cargo.lock	regex-automata	lock	0.4.19	0.4.19	0.4.19	https://index.crates.io/re/ge/regex-automata
 cargo	experiments/playwright-harness/Cargo.lock	regex-syntax	lock	0.8.12	0.8.12	0.8.12	https://index.crates.io/re/ge/regex-syntax
-cargo	experiments/playwright-harness/Cargo.lock	rustversion	lock	1.0.23	1.0.23	1.0.23	https://index.crates.io/ru/st/rustversion
+cargo	experiments/playwright-harness/Cargo.lock	rustversion	lock	1.0.23		1.0.23	https://index.crates.io/ru/st/rustversion
 cargo	experiments/playwright-harness/Cargo.lock	scopeguard	lock	1.2.0	1.2.0	1.2.0	https://index.crates.io/sc/op/scopeguard
 cargo	experiments/playwright-harness/Cargo.lock	serde	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde
-cargo	experiments/playwright-harness/Cargo.lock	serde-wasm-bindgen	lock	0.6.5	0.6.5	0.6.5	https://index.crates.io/se/rd/serde-wasm-bindgen
+cargo	experiments/playwright-harness/Cargo.lock	serde-wasm-bindgen	lock	0.6.5		0.6.5	https://index.crates.io/se/rd/serde-wasm-bindgen
 cargo	experiments/playwright-harness/Cargo.lock	serde_core	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_core
 cargo	experiments/playwright-harness/Cargo.lock	serde_derive	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_derive
 cargo	experiments/playwright-harness/Cargo.lock	serde_json	lock	1.0.154	1.0.157	1.0.157	https://index.crates.io/se/rd/serde_json
 cargo	experiments/playwright-harness/Cargo.lock	serial2	lock	0.2.39	0.2.39	0.2.39	https://index.crates.io/se/ri/serial2
-cargo	experiments/playwright-harness/Cargo.lock	sha2	lock	0.11.3	0.11.3	0.11.3	https://index.crates.io/sh/a2/sha2
+cargo	experiments/playwright-harness/Cargo.lock	sha2	lock	0.11.3		0.11.3	https://index.crates.io/sh/a2/sha2
 cargo	experiments/playwright-harness/Cargo.lock	shared_library	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/sh/ar/shared_library
 cargo	experiments/playwright-harness/Cargo.lock	shell-words	lock	1.1.1	1.1.1	1.1.1	https://index.crates.io/sh/el/shell-words
-cargo	experiments/playwright-harness/Cargo.lock	shlex	lock	2.0.1	2.0.1	2.0.1	https://index.crates.io/sh/le/shlex
+cargo	experiments/playwright-harness/Cargo.lock	shlex	lock	2.0.1		2.0.1	https://index.crates.io/sh/le/shlex
 cargo	experiments/playwright-harness/Cargo.lock	signal-hook-registry	lock	1.4.8	1.4.9	1.4.9	https://index.crates.io/si/gn/signal-hook-registry
+cargo	experiments/playwright-harness/Cargo.lock	simd-adler32	lock		0.3.10	0.3.10	https://index.crates.io/si/md/simd-adler32
 cargo	experiments/playwright-harness/Cargo.lock	slab	lock	0.4.12	0.4.12	0.4.12	https://index.crates.io/sl/ab/slab
 cargo	experiments/playwright-harness/Cargo.lock	smallvec	lock	1.16.6	1.16.6	1.16.6	https://index.crates.io/sm/al/smallvec
 cargo	experiments/playwright-harness/Cargo.lock	socket2	lock	0.6.5	0.6.5	0.6.5	https://index.crates.io/so/ck/socket2
-cargo	experiments/playwright-harness/Cargo.lock	streaming-iterator	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/st/re/streaming-iterator
-cargo	experiments/playwright-harness/Cargo.lock	strsim	lock	0.11.1	0.11.1	0.11.1	https://index.crates.io/st/rs/strsim
-cargo	experiments/playwright-harness/Cargo.lock	strum	lock	0.27.2	0.27.2	0.28.0	https://index.crates.io/st/ru/strum
-cargo	experiments/playwright-harness/Cargo.lock	strum_macros	lock	0.27.2	0.27.2	0.28.0	https://index.crates.io/st/ru/strum_macros
+cargo	experiments/playwright-harness/Cargo.lock	stable_deref_trait	lock		1.2.1	1.2.1	https://index.crates.io/st/ab/stable_deref_trait
+cargo	experiments/playwright-harness/Cargo.lock	streaming-iterator	lock	0.1.9		0.1.9	https://index.crates.io/st/re/streaming-iterator
+cargo	experiments/playwright-harness/Cargo.lock	strsim	lock	0.11.1		0.11.1	https://index.crates.io/st/rs/strsim
+cargo	experiments/playwright-harness/Cargo.lock	strum	lock	0.27.2		0.28.0	https://index.crates.io/st/ru/strum
+cargo	experiments/playwright-harness/Cargo.lock	strum_macros	lock	0.27.2		0.28.0	https://index.crates.io/st/ru/strum_macros
 cargo	experiments/playwright-harness/Cargo.lock	syn	lock	2.0.119; 3.0.10	2.0.119; 3.0.10	3.0.10	https://index.crates.io/3/s/syn
+cargo	experiments/playwright-harness/Cargo.lock	synstructure	lock		0.14.0	0.14.0	https://index.crates.io/sy/ns/synstructure
 cargo	experiments/playwright-harness/Cargo.lock	thiserror	lock	1.0.69; 2.0.21	1.0.69; 2.0.21	2.0.21	https://index.crates.io/th/is/thiserror
 cargo	experiments/playwright-harness/Cargo.lock	thiserror-impl	lock	1.0.69; 2.0.21	1.0.69; 2.0.21	2.0.21	https://index.crates.io/th/is/thiserror-impl
-cargo	experiments/playwright-harness/Cargo.lock	tinyvec	lock	1.13.3	1.13.3	1.13.3	https://index.crates.io/ti/ny/tinyvec
+cargo	experiments/playwright-harness/Cargo.lock	tinystr	lock		0.8.5	0.8.5	https://index.crates.io/ti/ny/tinystr
+cargo	experiments/playwright-harness/Cargo.lock	tinyvec	lock	1.13.3		1.13.3	https://index.crates.io/ti/ny/tinyvec
 cargo	experiments/playwright-harness/Cargo.lock	tokio	lock	1.54.1	1.54.1	1.54.1	https://index.crates.io/to/ki/tokio
 cargo	experiments/playwright-harness/Cargo.lock	tokio-macros	lock	2.7.2	2.7.2	2.7.2	https://index.crates.io/to/ki/tokio-macros
 cargo	experiments/playwright-harness/Cargo.lock	tracing	lock	0.1.44	0.1.44	0.1.44	https://index.crates.io/tr/ac/tracing
 cargo	experiments/playwright-harness/Cargo.lock	tracing-attributes	lock	0.1.31	0.1.31	0.1.31	https://index.crates.io/tr/ac/tracing-attributes
 cargo	experiments/playwright-harness/Cargo.lock	tracing-core	lock	0.1.36	0.1.36	0.1.36	https://index.crates.io/tr/ac/tracing-core
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter	lock	0.27.0	0.27.0	0.27.2	https://index.crates.io/tr/ee/tree-sitter
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-bash	lock	0.25.1	0.25.1	0.25.1	https://index.crates.io/tr/ee/tree-sitter-bash
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-c-sharp	lock	0.23.5	0.23.5	0.24.0	https://index.crates.io/tr/ee/tree-sitter-c-sharp
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-elixir	lock	0.3.5	0.3.5	0.3.5	https://index.crates.io/tr/ee/tree-sitter-elixir
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-elm	lock	5.9.4	5.9.4	5.9.4	https://index.crates.io/tr/ee/tree-sitter-elm
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-haskell	lock	0.24.1	0.24.1	0.24.1	https://index.crates.io/tr/ee/tree-sitter-haskell
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-javascript	lock	0.25.0	0.25.0	0.25.0	https://index.crates.io/tr/ee/tree-sitter-javascript
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-kotlin-ng	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/tr/ee/tree-sitter-kotlin-ng
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-language	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/tr/ee/tree-sitter-language
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-matlab	lock	1.3.1	1.3.1	1.3.4	https://index.crates.io/tr/ee/tree-sitter-matlab
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-md-025	lock	0.5.6	0.5.6	0.5.6	https://index.crates.io/tr/ee/tree-sitter-md-025
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-ocaml	lock	0.26.0	0.26.0	0.26.0	https://index.crates.io/tr/ee/tree-sitter-ocaml
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-php	lock	0.24.2	0.24.2	0.25.2	https://index.crates.io/tr/ee/tree-sitter-php
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-ruby	lock	0.23.1	0.23.1	0.23.1	https://index.crates.io/tr/ee/tree-sitter-ruby
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-scala	lock	0.26.2	0.26.2	0.26.14	https://index.crates.io/tr/ee/tree-sitter-scala
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-swift	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/tr/ee/tree-sitter-swift
-cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-yaml	lock	0.7.2	0.7.2	0.7.2	https://index.crates.io/tr/ee/tree-sitter-yaml
-cargo	experiments/playwright-harness/Cargo.lock	ts-parser-perl	lock	2.0.0	2.0.0	2.1.2	https://index.crates.io/ts/-p/ts-parser-perl
-cargo	experiments/playwright-harness/Cargo.lock	typenum	lock	1.20.1	1.20.1	1.20.1	https://index.crates.io/ty/pe/typenum
-cargo	experiments/playwright-harness/Cargo.lock	unicode-bidi	lock	0.3.18	0.3.18	0.3.18	https://index.crates.io/un/ic/unicode-bidi
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter	lock	0.27.0		0.27.2	https://index.crates.io/tr/ee/tree-sitter
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-bash	lock	0.25.1		0.25.1	https://index.crates.io/tr/ee/tree-sitter-bash
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-c-sharp	lock	0.23.5		0.24.0	https://index.crates.io/tr/ee/tree-sitter-c-sharp
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-elixir	lock	0.3.5		0.3.5	https://index.crates.io/tr/ee/tree-sitter-elixir
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-elm	lock	5.9.4		5.9.4	https://index.crates.io/tr/ee/tree-sitter-elm
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-haskell	lock	0.24.1		0.24.1	https://index.crates.io/tr/ee/tree-sitter-haskell
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-javascript	lock	0.25.0		0.25.0	https://index.crates.io/tr/ee/tree-sitter-javascript
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-kotlin-ng	lock	1.1.0		1.1.0	https://index.crates.io/tr/ee/tree-sitter-kotlin-ng
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-language	lock	0.1.9		0.1.9	https://index.crates.io/tr/ee/tree-sitter-language
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-matlab	lock	1.3.1		1.3.4	https://index.crates.io/tr/ee/tree-sitter-matlab
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-md-025	lock	0.5.6		0.5.6	https://index.crates.io/tr/ee/tree-sitter-md-025
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-ocaml	lock	0.26.0		0.26.0	https://index.crates.io/tr/ee/tree-sitter-ocaml
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-php	lock	0.24.2		0.25.2	https://index.crates.io/tr/ee/tree-sitter-php
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-ruby	lock	0.23.1		0.23.1	https://index.crates.io/tr/ee/tree-sitter-ruby
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-scala	lock	0.26.2		0.26.14	https://index.crates.io/tr/ee/tree-sitter-scala
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-swift	lock	0.7.4		0.7.4	https://index.crates.io/tr/ee/tree-sitter-swift
+cargo	experiments/playwright-harness/Cargo.lock	tree-sitter-yaml	lock	0.7.2		0.7.2	https://index.crates.io/tr/ee/tree-sitter-yaml
+cargo	experiments/playwright-harness/Cargo.lock	ts-parser-perl	lock	2.0.0		2.1.2	https://index.crates.io/ts/-p/ts-parser-perl
+cargo	experiments/playwright-harness/Cargo.lock	typenum	lock	1.20.1		1.20.1	https://index.crates.io/ty/pe/typenum
+cargo	experiments/playwright-harness/Cargo.lock	unicode-bidi	lock	0.3.18		0.3.18	https://index.crates.io/un/ic/unicode-bidi
 cargo	experiments/playwright-harness/Cargo.lock	unicode-ident	lock	1.0.27	1.0.27	1.0.27	https://index.crates.io/un/ic/unicode-ident
-cargo	experiments/playwright-harness/Cargo.lock	unicode-normalization	lock	0.1.26	0.1.26	0.1.26	https://index.crates.io/un/ic/unicode-normalization
-cargo	experiments/playwright-harness/Cargo.lock	unicode-segmentation	lock	1.13.3	1.13.3	1.13.3	https://index.crates.io/un/ic/unicode-segmentation
+cargo	experiments/playwright-harness/Cargo.lock	unicode-normalization	lock	0.1.26		0.1.26	https://index.crates.io/un/ic/unicode-normalization
+cargo	experiments/playwright-harness/Cargo.lock	unicode-segmentation	lock	1.13.3		1.13.3	https://index.crates.io/un/ic/unicode-segmentation
 cargo	experiments/playwright-harness/Cargo.lock	unicode-width	lock	0.2.3	0.2.3	0.2.3	https://index.crates.io/un/ic/unicode-width
-cargo	experiments/playwright-harness/Cargo.lock	utf8parse	lock	0.2.2	0.2.2	0.2.2	https://index.crates.io/ut/f8/utf8parse
+cargo	experiments/playwright-harness/Cargo.lock	url	lock		2.5.9	2.5.9	https://index.crates.io/3/u/url
+cargo	experiments/playwright-harness/Cargo.lock	utf8_iter	lock		1.1.0	1.1.0	https://index.crates.io/ut/f8/utf8_iter
+cargo	experiments/playwright-harness/Cargo.lock	utf8parse	lock	0.2.2		0.2.2	https://index.crates.io/ut/f8/utf8parse
+cargo	experiments/playwright-harness/Cargo.lock	utf_types	lock		1.0.0	1.0.0	https://index.crates.io/ut/f_/utf_types
 cargo	experiments/playwright-harness/Cargo.lock	vt100	lock	0.18.1	0.18.1	0.18.1	https://index.crates.io/vt/10/vt100
 cargo	experiments/playwright-harness/Cargo.lock	vte	lock	0.15.0	0.15.0	0.15.0	https://index.crates.io/3/v/vte
 cargo	experiments/playwright-harness/Cargo.lock	wasi	lock	0.11.1+wasi-snapshot-preview1	0.11.1+wasi-snapshot-preview1	0.14.7+wasi-0.2.4	https://index.crates.io/wa/si/wasi
-cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen	lock	0.2.130	0.2.130	0.2.130	https://index.crates.io/wa/sm/wasm-bindgen
-cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-macro	lock	0.2.130	0.2.130	0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-macro
-cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-macro-support	lock	0.2.130	0.2.130	0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-macro-support
-cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-shared	lock	0.2.130	0.2.130	0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-shared
+cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen	lock	0.2.130		0.2.130	https://index.crates.io/wa/sm/wasm-bindgen
+cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-macro	lock	0.2.130		0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-macro
+cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-macro-support	lock	0.2.130		0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-macro-support
+cargo	experiments/playwright-harness/Cargo.lock	wasm-bindgen-shared	lock	0.2.130		0.2.130	https://index.crates.io/wa/sm/wasm-bindgen-shared
 cargo	experiments/playwright-harness/Cargo.lock	weezl	lock	0.1.12	0.1.12	0.2.1	https://index.crates.io/we/ez/weezl
-cargo	experiments/playwright-harness/Cargo.lock	whatlang	lock	0.18.0	0.18.0	0.18.0	https://index.crates.io/wh/at/whatlang
+cargo	experiments/playwright-harness/Cargo.lock	whatlang	lock	0.18.0		0.18.0	https://index.crates.io/wh/at/whatlang
 cargo	experiments/playwright-harness/Cargo.lock	which	lock	8.0.7	8.0.7	8.0.7	https://index.crates.io/wh/ic/which
 cargo	experiments/playwright-harness/Cargo.lock	winapi	lock	0.3.9	0.3.9	0.3.9	https://index.crates.io/wi/na/winapi
 cargo	experiments/playwright-harness/Cargo.lock	winapi-i686-pc-windows-gnu	lock	0.4.0	0.4.0	0.4.0	https://index.crates.io/wi/na/winapi-i686-pc-windows-gnu
@@ -199,25 +240,59 @@ cargo	experiments/playwright-harness/Cargo.lock	winapi-x86_64-pc-windows-gnu	loc
 cargo	experiments/playwright-harness/Cargo.lock	windows-link	lock	0.101.0; 0.2.1	0.101.0; 0.2.1	0.101.0	https://index.crates.io/wi/nd/windows-link
 cargo	experiments/playwright-harness/Cargo.lock	windows-sys	lock	0.101.0; 0.61.2	0.101.0; 0.61.2	0.101.0	https://index.crates.io/wi/nd/windows-sys
 cargo	experiments/playwright-harness/Cargo.lock	winreg	lock	0.10.1	0.10.1	0.56.0	https://index.crates.io/wi/nr/winreg
+cargo	experiments/playwright-harness/Cargo.lock	writeable	lock		0.6.4	0.6.4	https://index.crates.io/wr/it/writeable
+cargo	experiments/playwright-harness/Cargo.lock	yoke	lock		0.8.4	0.8.4	https://index.crates.io/yo/ke/yoke
+cargo	experiments/playwright-harness/Cargo.lock	yoke-derive	lock		0.8.4	0.8.4	https://index.crates.io/yo/ke/yoke-derive
+cargo	experiments/playwright-harness/Cargo.lock	zerofrom	lock		0.1.8	0.1.8	https://index.crates.io/ze/ro/zerofrom
+cargo	experiments/playwright-harness/Cargo.lock	zerofrom-derive	lock		0.1.8	0.1.8	https://index.crates.io/ze/ro/zerofrom-derive
+cargo	experiments/playwright-harness/Cargo.lock	zerotrie	lock		0.2.5	0.2.5	https://index.crates.io/ze/ro/zerotrie
+cargo	experiments/playwright-harness/Cargo.lock	zerovec	lock		0.11.9	0.11.9	https://index.crates.io/ze/ro/zerovec
+cargo	experiments/playwright-harness/Cargo.lock	zerovec-derive	lock		0.11.7	0.11.7	https://index.crates.io/ze/ro/zerovec-derive
+cargo	experiments/playwright-harness/Cargo.lock	zlib-rs	lock		0.6.9	0.6.9	https://index.crates.io/zl/ib/zlib-rs
 cargo	experiments/playwright-harness/Cargo.lock	zmij	lock	1.0.23	1.0.23	1.0.23	https://index.crates.io/zm/ij/zmij
+cargo	experiments/playwright-harness/Cargo.lock	zune-core	lock		0.5.4	0.5.4	https://index.crates.io/zu/ne/zune-core
+cargo	experiments/playwright-harness/Cargo.lock	zune-jpeg	lock		0.5.15	0.5.15	https://index.crates.io/zu/ne/zune-jpeg
 cargo	experiments/playwright-harness/Cargo.toml	anyhow	manifest	1.0.104	1.0.105	1.0.105	https://index.crates.io/an/yh/anyhow
 cargo	experiments/playwright-harness/Cargo.toml	async-trait	manifest	0.1.92	0.1.92	0.1.92	https://index.crates.io/as/yn/async-trait
 cargo	experiments/playwright-harness/Cargo.toml	base64	manifest	0.23.1	0.23.1	0.23.1	https://index.crates.io/ba/se/base64
-cargo	experiments/playwright-harness/Cargo.toml	command-stream	manifest	1.3.0	1.14.1	1.14.1	https://index.crates.io/co/mm/command-stream
+cargo	experiments/playwright-harness/Cargo.toml	command-stream	manifest	1.3.0	2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
+cargo	experiments/playwright-harness/Cargo.toml	flate2	manifest		1.1.11	1.1.11	https://index.crates.io/fl/at/flate2
+cargo	experiments/playwright-harness/Cargo.toml	futures	manifest		0.3.34	0.3.34	https://index.crates.io/fu/tu/futures
+cargo	experiments/playwright-harness/Cargo.toml	gif	manifest		0.14.2	0.14.2	https://index.crates.io/3/g/gif
+cargo	experiments/playwright-harness/Cargo.toml	image	manifest		0.25.10	0.25.10	https://index.crates.io/im/ag/image
 cargo	experiments/playwright-harness/Cargo.toml	libc	manifest	0.2.190	0.2.191	0.2.191	https://index.crates.io/li/bc/libc
+cargo	experiments/playwright-harness/Cargo.toml	png	manifest		0.18.1	0.18.1	https://index.crates.io/3/p/png
+cargo	experiments/playwright-harness/Cargo.toml	regex	manifest		1.13.2	1.13.2	https://index.crates.io/re/ge/regex
 cargo	experiments/playwright-harness/Cargo.toml	serde	manifest	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde
 cargo	experiments/playwright-harness/Cargo.toml	serde_json	manifest	1.0.151	1.0.157	1.0.157	https://index.crates.io/se/rd/serde_json
 cargo	experiments/playwright-harness/Cargo.toml	thiserror	manifest	2.0.21	2.0.21	2.0.21	https://index.crates.io/th/is/thiserror
 cargo	experiments/playwright-harness/Cargo.toml	tokio	manifest	1.53.2	1.54.1	1.54.1	https://index.crates.io/to/ki/tokio
 cargo	experiments/playwright-harness/Cargo.toml	tracing	manifest	0.1.44	0.1.44	0.1.44	https://index.crates.io/tr/ac/tracing
+cargo	experiments/playwright-harness/Cargo.toml	url	manifest		2.5.9	2.5.9	https://index.crates.io/3/u/url
+cargo	experiments/playwright-harness/Cargo.toml	windows-sys	manifest		0.101.0	0.101.0	https://index.crates.io/wi/nd/windows-sys
+cargo	experiments/trace-harness/Cargo.lock	adler2	lock		2.0.1	2.0.1	https://index.crates.io/ad/le/adler2
 cargo	experiments/trace-harness/Cargo.lock	aho-corasick	lock	1.1.5	1.1.5	1.1.5	https://index.crates.io/ah/o-/aho-corasick
 cargo	experiments/trace-harness/Cargo.lock	anyhow	lock	1.0.105	1.0.105	1.0.105	https://index.crates.io/an/yh/anyhow
+cargo	experiments/trace-harness/Cargo.lock	arrayvec	lock		0.7.9	0.7.9	https://index.crates.io/ar/ra/arrayvec
 cargo	experiments/trace-harness/Cargo.lock	async-trait	lock	0.1.92	0.1.92	0.1.92	https://index.crates.io/as/yn/async-trait
-cargo	experiments/trace-harness/Cargo.lock	bitflags	lock	2.13.2	2.13.2	2.13.2	https://index.crates.io/bi/tf/bitflags
+cargo	experiments/trace-harness/Cargo.lock	autocfg	lock		1.5.1	1.5.1	https://index.crates.io/au/to/autocfg
+cargo	experiments/trace-harness/Cargo.lock	base64	lock		0.23.1	0.23.1	https://index.crates.io/ba/se/base64
+cargo	experiments/trace-harness/Cargo.lock	bitflags	lock	2.13.2	1.3.2; 2.13.2	2.13.2	https://index.crates.io/bi/tf/bitflags
+cargo	experiments/trace-harness/Cargo.lock	bytemuck	lock		1.25.2	1.25.2	https://index.crates.io/by/te/bytemuck
+cargo	experiments/trace-harness/Cargo.lock	byteorder-lite	lock		0.1.0	0.1.0	https://index.crates.io/by/te/byteorder-lite
 cargo	experiments/trace-harness/Cargo.lock	bytes	lock	1.12.2	1.12.2	1.12.2	https://index.crates.io/by/te/bytes
 cargo	experiments/trace-harness/Cargo.lock	cfg-if	lock	1.0.5	1.0.5	1.0.5	https://index.crates.io/cf/g-/cfg-if
+cargo	experiments/trace-harness/Cargo.lock	cfg_aliases	lock		0.1.1; 0.2.2	0.2.2	https://index.crates.io/cf/g_/cfg_aliases
+cargo	experiments/trace-harness/Cargo.lock	color_quant	lock		1.1.0	2.0.0	https://index.crates.io/co/lo/color_quant
+cargo	experiments/trace-harness/Cargo.lock	command-stream	lock		2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
+cargo	experiments/trace-harness/Cargo.lock	crc32fast	lock		1.5.6	1.5.6	https://index.crates.io/cr/c3/crc32fast
 cargo	experiments/trace-harness/Cargo.lock	displaydoc	lock	0.2.7	0.2.7	0.2.7	https://index.crates.io/di/sp/displaydoc
+cargo	experiments/trace-harness/Cargo.lock	downcast-rs	lock		1.2.1	2.0.2	https://index.crates.io/do/wn/downcast-rs
 cargo	experiments/trace-harness/Cargo.lock	errno	lock	0.3.15	0.3.15	0.3.15	https://index.crates.io/er/rn/errno
+cargo	experiments/trace-harness/Cargo.lock	fdeflate	lock		0.3.7	0.3.7	https://index.crates.io/fd/ef/fdeflate
+cargo	experiments/trace-harness/Cargo.lock	filedescriptor	lock		0.8.3	0.8.3	https://index.crates.io/fi/le/filedescriptor
+cargo	experiments/trace-harness/Cargo.lock	flate2	lock		1.1.11	1.1.11	https://index.crates.io/fl/at/flate2
+cargo	experiments/trace-harness/Cargo.lock	font8x8	lock		0.3.1	0.3.1	https://index.crates.io/fo/nt/font8x8
 cargo	experiments/trace-harness/Cargo.lock	form_urlencoded	lock	1.2.3	1.2.3	1.2.3	https://index.crates.io/fo/rm/form_urlencoded
 cargo	experiments/trace-harness/Cargo.lock	futures	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures
 cargo	experiments/trace-harness/Cargo.lock	futures-channel	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-channel
@@ -228,6 +303,8 @@ cargo	experiments/trace-harness/Cargo.lock	futures-macro	lock	0.3.34	0.3.34	0.3.
 cargo	experiments/trace-harness/Cargo.lock	futures-sink	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-sink
 cargo	experiments/trace-harness/Cargo.lock	futures-task	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-task
 cargo	experiments/trace-harness/Cargo.lock	futures-util	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-util
+cargo	experiments/trace-harness/Cargo.lock	gif	lock		0.14.2	0.14.2	https://index.crates.io/3/g/gif
+cargo	experiments/trace-harness/Cargo.lock	glob	lock		0.3.4	0.3.4	https://index.crates.io/gl/ob/glob
 cargo	experiments/trace-harness/Cargo.lock	icu_collections	lock	2.4.0	2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_collections
 cargo	experiments/trace-harness/Cargo.lock	icu_locale_core	lock	2.4.0	2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_locale_core
 cargo	experiments/trace-harness/Cargo.lock	icu_normalizer	lock	2.4.0	2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_normalizer
@@ -237,18 +314,36 @@ cargo	experiments/trace-harness/Cargo.lock	icu_properties_data	lock	2.4.0	2.4.0	
 cargo	experiments/trace-harness/Cargo.lock	icu_provider	lock	2.4.0	2.4.0	2.4.0	https://index.crates.io/ic/u_/icu_provider
 cargo	experiments/trace-harness/Cargo.lock	idna	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/id/na/idna
 cargo	experiments/trace-harness/Cargo.lock	idna_adapter	lock	1.2.2	1.2.2	1.2.2	https://index.crates.io/id/na/idna_adapter
+cargo	experiments/trace-harness/Cargo.lock	image	lock		0.25.10	0.25.10	https://index.crates.io/im/ag/image
+cargo	experiments/trace-harness/Cargo.lock	image-webp	lock		0.2.5	0.2.5	https://index.crates.io/im/ag/image-webp
 cargo	experiments/trace-harness/Cargo.lock	itoa	lock	1.0.19	1.0.19	1.0.19	https://index.crates.io/it/oa/itoa
+cargo	experiments/trace-harness/Cargo.lock	jiff	lock		1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff
+cargo	experiments/trace-harness/Cargo.lock	jiff-core	lock		1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff-core
+cargo	experiments/trace-harness/Cargo.lock	jiff-static	lock		1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff-static
+cargo	experiments/trace-harness/Cargo.lock	lazy_static	lock		1.5.1	1.5.1	https://index.crates.io/la/zy/lazy_static
 cargo	experiments/trace-harness/Cargo.lock	libc	lock	0.2.191	0.2.191	0.2.191	https://index.crates.io/li/bc/libc
 cargo	experiments/trace-harness/Cargo.lock	litemap	lock	0.8.3	0.8.3	0.8.3	https://index.crates.io/li/te/litemap
 cargo	experiments/trace-harness/Cargo.lock	lock_api	lock	0.4.14	0.4.14	0.5.0	https://index.crates.io/lo/ck/lock_api
+cargo	experiments/trace-harness/Cargo.lock	log	lock		0.4.35	0.4.35	https://index.crates.io/3/l/log
 cargo	experiments/trace-harness/Cargo.lock	memchr	lock	2.8.3	2.8.4	2.8.4	https://index.crates.io/me/mc/memchr
+cargo	experiments/trace-harness/Cargo.lock	miniz_oxide	lock		0.8.9; 0.9.1	0.9.1	https://index.crates.io/mi/ni/miniz_oxide
 cargo	experiments/trace-harness/Cargo.lock	mio	lock	1.2.5	1.2.5	1.2.5	https://index.crates.io/3/m/mio
+cargo	experiments/trace-harness/Cargo.lock	moxcms	lock		0.8.1	0.9.2	https://index.crates.io/mo/xc/moxcms
+cargo	experiments/trace-harness/Cargo.lock	nix	lock		0.28.0; 0.32.0	0.32.0	https://index.crates.io/3/n/nix
+cargo	experiments/trace-harness/Cargo.lock	num-traits	lock		0.2.19	0.2.19	https://index.crates.io/nu/m-/num-traits
+cargo	experiments/trace-harness/Cargo.lock	once_cell	lock		1.21.4	1.21.4	https://index.crates.io/on/ce/once_cell
 cargo	experiments/trace-harness/Cargo.lock	parking_lot	lock	0.12.5	0.12.5	0.13.0	https://index.crates.io/pa/rk/parking_lot
 cargo	experiments/trace-harness/Cargo.lock	parking_lot_core	lock	0.9.12	0.9.12	0.10.0	https://index.crates.io/pa/rk/parking_lot_core
 cargo	experiments/trace-harness/Cargo.lock	percent-encoding	lock	2.3.2	2.3.2	2.3.2	https://index.crates.io/pe/rc/percent-encoding
 cargo	experiments/trace-harness/Cargo.lock	pin-project-lite	lock	0.2.19	0.2.19	0.2.19	https://index.crates.io/pi/n-/pin-project-lite
+cargo	experiments/trace-harness/Cargo.lock	png	lock		0.18.1	0.18.1	https://index.crates.io/3/p/png
+cargo	experiments/trace-harness/Cargo.lock	portable-atomic	lock		1.15.0	1.15.0	https://index.crates.io/po/rt/portable-atomic
+cargo	experiments/trace-harness/Cargo.lock	portable-atomic-util	lock		0.2.8	0.2.8	https://index.crates.io/po/rt/portable-atomic-util
+cargo	experiments/trace-harness/Cargo.lock	portable-pty	lock		0.9.0	0.9.0	https://index.crates.io/po/rt/portable-pty
 cargo	experiments/trace-harness/Cargo.lock	potential_utf	lock	0.1.6	0.1.6	0.1.6	https://index.crates.io/po/te/potential_utf
 cargo	experiments/trace-harness/Cargo.lock	proc-macro2	lock	1.0.107	1.0.107	1.0.107	https://index.crates.io/pr/oc/proc-macro2
+cargo	experiments/trace-harness/Cargo.lock	pxfm	lock		0.1.30	0.1.30	https://index.crates.io/px/fm/pxfm
+cargo	experiments/trace-harness/Cargo.lock	quick-error	lock		2.0.1	2.0.1	https://index.crates.io/qu/ic/quick-error
 cargo	experiments/trace-harness/Cargo.lock	quote	lock	1.0.47	1.0.47	1.0.47	https://index.crates.io/qu/ot/quote
 cargo	experiments/trace-harness/Cargo.lock	redox_syscall	lock	0.5.18	0.5.18	0.10.0	https://index.crates.io/re/do/redox_syscall
 cargo	experiments/trace-harness/Cargo.lock	regex	lock	1.13.2	1.13.2	1.13.2	https://index.crates.io/re/ge/regex
@@ -259,25 +354,38 @@ cargo	experiments/trace-harness/Cargo.lock	serde	lock	1.0.229	1.0.229	1.0.229	ht
 cargo	experiments/trace-harness/Cargo.lock	serde_core	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_core
 cargo	experiments/trace-harness/Cargo.lock	serde_derive	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_derive
 cargo	experiments/trace-harness/Cargo.lock	serde_json	lock	1.0.154	1.0.157	1.0.157	https://index.crates.io/se/rd/serde_json
+cargo	experiments/trace-harness/Cargo.lock	serial2	lock		0.2.39	0.2.39	https://index.crates.io/se/ri/serial2
+cargo	experiments/trace-harness/Cargo.lock	shared_library	lock		0.1.9	0.1.9	https://index.crates.io/sh/ar/shared_library
+cargo	experiments/trace-harness/Cargo.lock	shell-words	lock		1.1.1	1.1.1	https://index.crates.io/sh/el/shell-words
 cargo	experiments/trace-harness/Cargo.lock	signal-hook-registry	lock	1.4.8	1.4.9	1.4.9	https://index.crates.io/si/gn/signal-hook-registry
+cargo	experiments/trace-harness/Cargo.lock	simd-adler32	lock		0.3.10	0.3.10	https://index.crates.io/si/md/simd-adler32
 cargo	experiments/trace-harness/Cargo.lock	slab	lock	0.4.12	0.4.12	0.4.12	https://index.crates.io/sl/ab/slab
 cargo	experiments/trace-harness/Cargo.lock	smallvec	lock	1.16.6	1.16.6	1.16.6	https://index.crates.io/sm/al/smallvec
 cargo	experiments/trace-harness/Cargo.lock	socket2	lock	0.6.5	0.6.5	0.6.5	https://index.crates.io/so/ck/socket2
 cargo	experiments/trace-harness/Cargo.lock	stable_deref_trait	lock	1.2.1	1.2.1	1.2.1	https://index.crates.io/st/ab/stable_deref_trait
-cargo	experiments/trace-harness/Cargo.lock	syn	lock	3.0.10	3.0.10	3.0.10	https://index.crates.io/3/s/syn
+cargo	experiments/trace-harness/Cargo.lock	syn	lock	3.0.10	2.0.119; 3.0.10	3.0.10	https://index.crates.io/3/s/syn
 cargo	experiments/trace-harness/Cargo.lock	synstructure	lock	0.14.0	0.14.0	0.14.0	https://index.crates.io/sy/ns/synstructure
-cargo	experiments/trace-harness/Cargo.lock	thiserror	lock	2.0.21	2.0.21	2.0.21	https://index.crates.io/th/is/thiserror
-cargo	experiments/trace-harness/Cargo.lock	thiserror-impl	lock	2.0.21	2.0.21	2.0.21	https://index.crates.io/th/is/thiserror-impl
+cargo	experiments/trace-harness/Cargo.lock	thiserror	lock	2.0.21	1.0.69; 2.0.21	2.0.21	https://index.crates.io/th/is/thiserror
+cargo	experiments/trace-harness/Cargo.lock	thiserror-impl	lock	2.0.21	1.0.69; 2.0.21	2.0.21	https://index.crates.io/th/is/thiserror-impl
 cargo	experiments/trace-harness/Cargo.lock	tinystr	lock	0.8.5	0.8.5	0.8.5	https://index.crates.io/ti/ny/tinystr
 cargo	experiments/trace-harness/Cargo.lock	tokio	lock	1.54.1	1.54.1	1.54.1	https://index.crates.io/to/ki/tokio
 cargo	experiments/trace-harness/Cargo.lock	tokio-macros	lock	2.7.2	2.7.2	2.7.2	https://index.crates.io/to/ki/tokio-macros
 cargo	experiments/trace-harness/Cargo.lock	unicode-ident	lock	1.0.27	1.0.27	1.0.27	https://index.crates.io/un/ic/unicode-ident
+cargo	experiments/trace-harness/Cargo.lock	unicode-width	lock		0.2.3	0.2.3	https://index.crates.io/un/ic/unicode-width
 cargo	experiments/trace-harness/Cargo.lock	url	lock	2.5.9	2.5.9	2.5.9	https://index.crates.io/3/u/url
 cargo	experiments/trace-harness/Cargo.lock	utf8_iter	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ut/f8/utf8_iter
 cargo	experiments/trace-harness/Cargo.lock	utf_types	lock	1.0.0	1.0.0	1.0.0	https://index.crates.io/ut/f_/utf_types
+cargo	experiments/trace-harness/Cargo.lock	vt100	lock		0.18.1	0.18.1	https://index.crates.io/vt/10/vt100
+cargo	experiments/trace-harness/Cargo.lock	vte	lock		0.15.0	0.15.0	https://index.crates.io/3/v/vte
 cargo	experiments/trace-harness/Cargo.lock	wasi	lock	0.11.1+wasi-snapshot-preview1	0.11.1+wasi-snapshot-preview1	0.14.7+wasi-0.2.4	https://index.crates.io/wa/si/wasi
-cargo	experiments/trace-harness/Cargo.lock	windows-link	lock	0.2.1	0.2.1	0.101.0	https://index.crates.io/wi/nd/windows-link
-cargo	experiments/trace-harness/Cargo.lock	windows-sys	lock	0.61.2	0.61.2	0.101.0	https://index.crates.io/wi/nd/windows-sys
+cargo	experiments/trace-harness/Cargo.lock	weezl	lock		0.1.12	0.2.1	https://index.crates.io/we/ez/weezl
+cargo	experiments/trace-harness/Cargo.lock	which	lock		8.0.7	8.0.7	https://index.crates.io/wh/ic/which
+cargo	experiments/trace-harness/Cargo.lock	winapi	lock		0.3.9	0.3.9	https://index.crates.io/wi/na/winapi
+cargo	experiments/trace-harness/Cargo.lock	winapi-i686-pc-windows-gnu	lock		0.4.0	0.4.0	https://index.crates.io/wi/na/winapi-i686-pc-windows-gnu
+cargo	experiments/trace-harness/Cargo.lock	winapi-x86_64-pc-windows-gnu	lock		0.4.0	0.4.0	https://index.crates.io/wi/na/winapi-x86_64-pc-windows-gnu
+cargo	experiments/trace-harness/Cargo.lock	windows-link	lock	0.2.1	0.101.0; 0.2.1	0.101.0	https://index.crates.io/wi/nd/windows-link
+cargo	experiments/trace-harness/Cargo.lock	windows-sys	lock	0.61.2	0.101.0; 0.61.2	0.101.0	https://index.crates.io/wi/nd/windows-sys
+cargo	experiments/trace-harness/Cargo.lock	winreg	lock		0.10.1	0.56.0	https://index.crates.io/wi/nr/winreg
 cargo	experiments/trace-harness/Cargo.lock	writeable	lock	0.6.4	0.6.4	0.6.4	https://index.crates.io/wr/it/writeable
 cargo	experiments/trace-harness/Cargo.lock	yoke	lock	0.8.4	0.8.4	0.8.4	https://index.crates.io/yo/ke/yoke
 cargo	experiments/trace-harness/Cargo.lock	yoke-derive	lock	0.8.4	0.8.4	0.8.4	https://index.crates.io/yo/ke/yoke-derive
@@ -286,27 +394,38 @@ cargo	experiments/trace-harness/Cargo.lock	zerofrom-derive	lock	0.1.8	0.1.8	0.1.
 cargo	experiments/trace-harness/Cargo.lock	zerotrie	lock	0.2.5	0.2.5	0.2.5	https://index.crates.io/ze/ro/zerotrie
 cargo	experiments/trace-harness/Cargo.lock	zerovec	lock	0.11.9	0.11.9	0.11.9	https://index.crates.io/ze/ro/zerovec
 cargo	experiments/trace-harness/Cargo.lock	zerovec-derive	lock	0.11.7	0.11.7	0.11.7	https://index.crates.io/ze/ro/zerovec-derive
+cargo	experiments/trace-harness/Cargo.lock	zlib-rs	lock		0.6.9	0.6.9	https://index.crates.io/zl/ib/zlib-rs
 cargo	experiments/trace-harness/Cargo.lock	zmij	lock	1.0.23	1.0.23	1.0.23	https://index.crates.io/zm/ij/zmij
+cargo	experiments/trace-harness/Cargo.lock	zune-core	lock		0.5.4	0.5.4	https://index.crates.io/zu/ne/zune-core
+cargo	experiments/trace-harness/Cargo.lock	zune-jpeg	lock		0.5.15	0.5.15	https://index.crates.io/zu/ne/zune-jpeg
 cargo	experiments/trace-harness/Cargo.toml	anyhow	manifest	1.0.104	1.0.105	1.0.105	https://index.crates.io/an/yh/anyhow
 cargo	experiments/trace-harness/Cargo.toml	async-trait	manifest	0.1.92	0.1.92	0.1.92	https://index.crates.io/as/yn/async-trait
+cargo	experiments/trace-harness/Cargo.toml	base64	manifest		0.23.1	0.23.1	https://index.crates.io/ba/se/base64
+cargo	experiments/trace-harness/Cargo.toml	command-stream	manifest		2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
+cargo	experiments/trace-harness/Cargo.toml	flate2	manifest		1.1.11	1.1.11	https://index.crates.io/fl/at/flate2
 cargo	experiments/trace-harness/Cargo.toml	futures	manifest	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures
+cargo	experiments/trace-harness/Cargo.toml	gif	manifest		0.14.2	0.14.2	https://index.crates.io/3/g/gif
+cargo	experiments/trace-harness/Cargo.toml	image	manifest		0.25.10	0.25.10	https://index.crates.io/im/ag/image
+cargo	experiments/trace-harness/Cargo.toml	libc	manifest		0.2.191	0.2.191	https://index.crates.io/li/bc/libc
+cargo	experiments/trace-harness/Cargo.toml	png	manifest		0.18.1	0.18.1	https://index.crates.io/3/p/png
 cargo	experiments/trace-harness/Cargo.toml	regex	manifest	1.13.1	1.13.2	1.13.2	https://index.crates.io/re/ge/regex
 cargo	experiments/trace-harness/Cargo.toml	serde	manifest	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde
 cargo	experiments/trace-harness/Cargo.toml	serde_json	manifest	1.0.151	1.0.157	1.0.157	https://index.crates.io/se/rd/serde_json
 cargo	experiments/trace-harness/Cargo.toml	thiserror	manifest	2.0.21	2.0.21	2.0.21	https://index.crates.io/th/is/thiserror
 cargo	experiments/trace-harness/Cargo.toml	tokio	manifest	1.53.2	1.54.1	1.54.1	https://index.crates.io/to/ki/tokio
 cargo	experiments/trace-harness/Cargo.toml	url	manifest	2.5.8	2.5.9	2.5.9	https://index.crates.io/3/u/url
+cargo	experiments/trace-harness/Cargo.toml	windows-sys	manifest		0.101.0	0.101.0	https://index.crates.io/wi/nd/windows-sys
 cargo	rust/Cargo.lock	adler2	lock	2.0.1	2.0.1	2.0.1	https://index.crates.io/ad/le/adler2
 cargo	rust/Cargo.lock	aead	lock	0.6.1	0.6.1	0.6.1	https://index.crates.io/ae/ad/aead
 cargo	rust/Cargo.lock	aes	lock	0.9.4	0.9.4	0.9.4	https://index.crates.io/3/a/aes
 cargo	rust/Cargo.lock	aes-gcm	lock	0.11.1	0.11.1	0.11.1	https://index.crates.io/ae/s-/aes-gcm
 cargo	rust/Cargo.lock	aho-corasick	lock	1.1.5	1.1.5	1.1.5	https://index.crates.io/ah/o-/aho-corasick
-cargo	rust/Cargo.lock	allocator-api2	lock	0.2.22	0.2.22	0.4.0	https://index.crates.io/al/lo/allocator-api2
-cargo	rust/Cargo.lock	anstream	lock	1.0.1	1.0.1	1.0.1	https://index.crates.io/an/st/anstream
-cargo	rust/Cargo.lock	anstyle	lock	1.0.15	1.0.15	1.0.15	https://index.crates.io/an/st/anstyle
-cargo	rust/Cargo.lock	anstyle-parse	lock	1.0.1	1.0.1	1.0.1	https://index.crates.io/an/st/anstyle-parse
-cargo	rust/Cargo.lock	anstyle-query	lock	1.1.6	1.1.6	1.1.6	https://index.crates.io/an/st/anstyle-query
-cargo	rust/Cargo.lock	anstyle-wincon	lock	3.0.12	3.0.12	3.0.12	https://index.crates.io/an/st/anstyle-wincon
+cargo	rust/Cargo.lock	allocator-api2	lock	0.2.22		0.4.0	https://index.crates.io/al/lo/allocator-api2
+cargo	rust/Cargo.lock	anstream	lock	1.0.1		1.0.1	https://index.crates.io/an/st/anstream
+cargo	rust/Cargo.lock	anstyle	lock	1.0.15		1.0.15	https://index.crates.io/an/st/anstyle
+cargo	rust/Cargo.lock	anstyle-parse	lock	1.0.1		1.0.1	https://index.crates.io/an/st/anstyle-parse
+cargo	rust/Cargo.lock	anstyle-query	lock	1.1.6		1.1.6	https://index.crates.io/an/st/anstyle-query
+cargo	rust/Cargo.lock	anstyle-wincon	lock	3.0.12		3.0.12	https://index.crates.io/an/st/anstyle-wincon
 cargo	rust/Cargo.lock	anyhow	lock	1.0.105	1.0.105	1.0.105	https://index.crates.io/an/yh/anyhow
 cargo	rust/Cargo.lock	arrayvec	lock	0.7.8	0.7.9	0.7.9	https://index.crates.io/ar/ra/arrayvec
 cargo	rust/Cargo.lock	async-trait	lock	0.1.92	0.1.92	0.1.92	https://index.crates.io/as/yn/async-trait
@@ -333,33 +452,33 @@ cargo	rust/Cargo.lock	chromiumoxide_cdp	lock	0.9.1	0.9.1	0.9.1	https://index.cra
 cargo	rust/Cargo.lock	chromiumoxide_pdl	lock	0.9.1	0.9.1	0.9.1	https://index.crates.io/ch/ro/chromiumoxide_pdl
 cargo	rust/Cargo.lock	chromiumoxide_types	lock	0.9.1	0.9.1	0.9.1	https://index.crates.io/ch/ro/chromiumoxide_types
 cargo	rust/Cargo.lock	cipher	lock	0.5.2	0.5.2	0.5.2	https://index.crates.io/ci/ph/cipher
-cargo	rust/Cargo.lock	clap	lock	4.6.7	4.6.10	4.6.10	https://index.crates.io/cl/ap/clap
-cargo	rust/Cargo.lock	clap_builder	lock	4.6.7	4.6.10	4.6.10	https://index.crates.io/cl/ap/clap_builder
-cargo	rust/Cargo.lock	clap_derive	lock	4.6.7	4.6.9	4.6.9	https://index.crates.io/cl/ap/clap_derive
-cargo	rust/Cargo.lock	clap_lex	lock	1.1.2	1.1.2	1.1.2	https://index.crates.io/cl/ap/clap_lex
+cargo	rust/Cargo.lock	clap	lock	4.6.7		4.6.10	https://index.crates.io/cl/ap/clap
+cargo	rust/Cargo.lock	clap_builder	lock	4.6.7		4.6.10	https://index.crates.io/cl/ap/clap_builder
+cargo	rust/Cargo.lock	clap_derive	lock	4.6.7		4.6.9	https://index.crates.io/cl/ap/clap_derive
+cargo	rust/Cargo.lock	clap_lex	lock	1.1.2		1.1.2	https://index.crates.io/cl/ap/clap_lex
 cargo	rust/Cargo.lock	cmake	lock	0.1.58	0.1.58	0.1.58	https://index.crates.io/cm/ak/cmake
 cargo	rust/Cargo.lock	cmov	lock	0.5.4	0.5.4	0.5.4	https://index.crates.io/cm/ov/cmov
 cargo	rust/Cargo.lock	color_quant	lock	1.1.0	1.1.0	2.0.0	https://index.crates.io/co/lo/color_quant
-cargo	rust/Cargo.lock	colorchoice	lock	1.0.6	1.0.6	1.0.6	https://index.crates.io/co/lo/colorchoice
-cargo	rust/Cargo.lock	command-stream	lock	1.14.0	1.14.1	1.14.1	https://index.crates.io/co/mm/command-stream
+cargo	rust/Cargo.lock	colorchoice	lock	1.0.6		1.0.6	https://index.crates.io/co/lo/colorchoice
+cargo	rust/Cargo.lock	command-stream	lock	1.14.0	2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
 cargo	rust/Cargo.lock	const-oid	lock	0.10.2	0.10.3	0.10.3	https://index.crates.io/co/ns/const-oid
 cargo	rust/Cargo.lock	cookie	lock	0.16.2; 0.18.3	0.16.2; 0.18.3	0.18.3	https://index.crates.io/co/ok/cookie
 cargo	rust/Cargo.lock	core-foundation	lock	0.10.1	0.10.1	0.10.1	https://index.crates.io/co/re/core-foundation
 cargo	rust/Cargo.lock	core-foundation-sys	lock	0.8.7	0.8.7	0.8.7	https://index.crates.io/co/re/core-foundation-sys
 cargo	rust/Cargo.lock	core_maths	lock	0.1.1	0.1.1	0.1.1	https://index.crates.io/co/re/core_maths
-cargo	rust/Cargo.lock	counter	lock	0.7.1	0.7.1	0.7.1	https://index.crates.io/co/un/counter
+cargo	rust/Cargo.lock	counter	lock	0.7.1		0.7.1	https://index.crates.io/co/un/counter
 cargo	rust/Cargo.lock	cpubits	lock	0.1.1	0.1.1	0.1.1	https://index.crates.io/cp/ub/cpubits
 cargo	rust/Cargo.lock	cpufeatures	lock	0.2.17; 0.3.1	0.2.17; 0.3.1	0.3.1	https://index.crates.io/cp/uf/cpufeatures
 cargo	rust/Cargo.lock	crc32fast	lock	1.5.2	1.5.6	1.5.6	https://index.crates.io/cr/c3/crc32fast
-cargo	rust/Cargo.lock	crossbeam-deque	lock	0.8.8	0.8.8	0.8.8	https://index.crates.io/cr/os/crossbeam-deque
-cargo	rust/Cargo.lock	crossbeam-epoch	lock	0.9.21	0.9.21	0.9.21	https://index.crates.io/cr/os/crossbeam-epoch
-cargo	rust/Cargo.lock	crossbeam-utils	lock	0.8.23	0.8.23	0.8.23	https://index.crates.io/cr/os/crossbeam-utils
+cargo	rust/Cargo.lock	crossbeam-deque	lock	0.8.8		0.8.8	https://index.crates.io/cr/os/crossbeam-deque
+cargo	rust/Cargo.lock	crossbeam-epoch	lock	0.9.21		0.9.21	https://index.crates.io/cr/os/crossbeam-epoch
+cargo	rust/Cargo.lock	crossbeam-utils	lock	0.8.23		0.8.23	https://index.crates.io/cr/os/crossbeam-utils
 cargo	rust/Cargo.lock	crypto-common	lock	0.1.7; 0.2.2	0.1.7; 0.2.2	0.2.2	https://index.crates.io/cr/yp/crypto-common
 cargo	rust/Cargo.lock	csv	lock	1.4.0	1.4.0	1.4.0	https://index.crates.io/3/c/csv
 cargo	rust/Cargo.lock	csv-core	lock	0.1.13	0.1.13	0.1.13	https://index.crates.io/cs/v-/csv-core
 cargo	rust/Cargo.lock	ctr	lock	0.10.1	0.10.1	0.10.1	https://index.crates.io/3/c/ctr
 cargo	rust/Cargo.lock	ctutils	lock	0.4.4	0.4.9	0.4.9	https://index.crates.io/ct/ut/ctutils
-cargo	rust/Cargo.lock	dashmap	lock	6.2.1	6.2.1	6.2.1	https://index.crates.io/da/sh/dashmap
+cargo	rust/Cargo.lock	dashmap	lock	6.2.1		6.2.1	https://index.crates.io/da/sh/dashmap
 cargo	rust/Cargo.lock	data-encoding	lock	2.11.1	2.11.1	2.11.1	https://index.crates.io/da/ta/data-encoding
 cargo	rust/Cargo.lock	deranged	lock	0.5.8	0.5.9	0.5.9	https://index.crates.io/de/ra/deranged
 cargo	rust/Cargo.lock	des	lock	0.9.0	0.9.0	0.9.0	https://index.crates.io/3/d/des
@@ -382,13 +501,13 @@ cargo	rust/Cargo.lock	filedescriptor	lock	0.8.3	0.8.3	0.8.3	https://index.crates
 cargo	rust/Cargo.lock	find-msvc-tools	lock	0.1.14	0.1.17	0.1.17	https://index.crates.io/fi/nd/find-msvc-tools
 cargo	rust/Cargo.lock	flate2	lock	1.1.10	1.1.11	1.1.11	https://index.crates.io/fl/at/flate2
 cargo	rust/Cargo.lock	fnv	lock	1.0.7	1.0.7	1.0.7	https://index.crates.io/3/f/fnv
-cargo	rust/Cargo.lock	foldhash	lock	0.1.5; 0.2.0	0.1.5; 0.2.0	0.2.0	https://index.crates.io/fo/ld/foldhash
+cargo	rust/Cargo.lock	foldhash	lock	0.1.5; 0.2.0	0.2.0	0.2.0	https://index.crates.io/fo/ld/foldhash
 cargo	rust/Cargo.lock	font8x8	lock	0.3.1	0.3.1	0.3.1	https://index.crates.io/fo/nt/font8x8
 cargo	rust/Cargo.lock	foreign-types	lock	0.3.2	0.3.2	0.5.0	https://index.crates.io/fo/re/foreign-types
 cargo	rust/Cargo.lock	foreign-types-shared	lock	0.1.1	0.1.1	0.3.1	https://index.crates.io/fo/re/foreign-types-shared
 cargo	rust/Cargo.lock	form_urlencoded	lock	1.2.3	1.2.3	1.2.3	https://index.crates.io/fo/rm/form_urlencoded
 cargo	rust/Cargo.lock	fs_extra	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/fs/_e/fs_extra
-cargo	rust/Cargo.lock	fst	lock	0.4.7	0.4.7	0.4.7	https://index.crates.io/3/f/fst
+cargo	rust/Cargo.lock	fst	lock	0.4.7		0.4.7	https://index.crates.io/3/f/fst
 cargo	rust/Cargo.lock	futures	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures
 cargo	rust/Cargo.lock	futures-channel	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-channel
 cargo	rust/Cargo.lock	futures-core	lock	0.3.34	0.3.34	0.3.34	https://index.crates.io/fu/tu/futures-core
@@ -404,7 +523,7 @@ cargo	rust/Cargo.lock	getrandom	lock	0.2.17; 0.3.4; 0.4.3	0.2.17; 0.3.4; 0.4.4	0
 cargo	rust/Cargo.lock	ghash	lock	0.6.0	0.6.0	0.6.0	https://index.crates.io/gh/as/ghash
 cargo	rust/Cargo.lock	gif	lock	0.14.2	0.14.2	0.14.2	https://index.crates.io/3/g/gif
 cargo	rust/Cargo.lock	glob	lock	0.3.4	0.3.4	0.3.4	https://index.crates.io/gl/ob/glob
-cargo	rust/Cargo.lock	hashbrown	lock	0.14.5; 0.15.5; 0.16.1; 0.17.1	0.14.5; 0.15.5; 0.17.2	0.17.2	https://index.crates.io/ha/sh/hashbrown
+cargo	rust/Cargo.lock	hashbrown	lock	0.14.5; 0.15.5; 0.16.1; 0.17.1	0.17.2	0.17.2	https://index.crates.io/ha/sh/hashbrown
 cargo	rust/Cargo.lock	hashlink	lock	0.12.2	0.12.2	0.12.2	https://index.crates.io/ha/sh/hashlink
 cargo	rust/Cargo.lock	heck	lock	0.5.0	0.5.0	0.5.0	https://index.crates.io/he/ck/heck
 cargo	rust/Cargo.lock	hmac	lock	0.13.0	0.13.0	0.13.0	https://index.crates.io/hm/ac/hmac
@@ -432,13 +551,13 @@ cargo	rust/Cargo.lock	idna	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/id/na/
 cargo	rust/Cargo.lock	idna_adapter	lock	1.2.2	1.2.2	1.2.2	https://index.crates.io/id/na/idna_adapter
 cargo	rust/Cargo.lock	image	lock	0.25.10	0.25.10	0.25.10	https://index.crates.io/im/ag/image
 cargo	rust/Cargo.lock	image-webp	lock	0.2.4	0.2.5	0.2.5	https://index.crates.io/im/ag/image-webp
-cargo	rust/Cargo.lock	include_dir	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/in/cl/include_dir
-cargo	rust/Cargo.lock	include_dir_macros	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/in/cl/include_dir_macros
+cargo	rust/Cargo.lock	include_dir	lock	0.7.4		0.7.4	https://index.crates.io/in/cl/include_dir
+cargo	rust/Cargo.lock	include_dir_macros	lock	0.7.4		0.7.4	https://index.crates.io/in/cl/include_dir_macros
 cargo	rust/Cargo.lock	indexmap	lock	2.14.2	2.14.2	2.14.2	https://index.crates.io/in/de/indexmap
 cargo	rust/Cargo.lock	inout	lock	0.2.2	0.2.6	0.2.6	https://index.crates.io/in/ou/inout
 cargo	rust/Cargo.lock	ipnet	lock	2.12.2	2.12.3	2.12.3	https://index.crates.io/ip/ne/ipnet
-cargo	rust/Cargo.lock	is_terminal_polyfill	lock	1.70.2	1.70.2	1.70.2	https://index.crates.io/is/_t/is_terminal_polyfill
-cargo	rust/Cargo.lock	itertools	lock	0.14.0	0.14.0	0.15.0	https://index.crates.io/it/er/itertools
+cargo	rust/Cargo.lock	is_terminal_polyfill	lock	1.70.2		1.70.2	https://index.crates.io/is/_t/is_terminal_polyfill
+cargo	rust/Cargo.lock	itertools	lock	0.14.0		0.15.0	https://index.crates.io/it/er/itertools
 cargo	rust/Cargo.lock	itoa	lock	1.0.18	1.0.19	1.0.19	https://index.crates.io/it/oa/itoa
 cargo	rust/Cargo.lock	jiff	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff
 cargo	rust/Cargo.lock	jiff-core	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/ji/ff/jiff-core
@@ -450,38 +569,38 @@ cargo	rust/Cargo.lock	libc	lock	0.2.191	0.2.191	0.2.191	https://index.crates.io/
 cargo	rust/Cargo.lock	libm	lock	0.2.16	0.2.16	0.2.16	https://index.crates.io/li/bm/libm
 cargo	rust/Cargo.lock	libredox	lock	0.1.25	0.1.25	0.2.2	https://index.crates.io/li/br/libredox
 cargo	rust/Cargo.lock	libsqlite3-sys	lock	0.39.1	0.40.0	0.40.0	https://index.crates.io/li/bs/libsqlite3-sys
-cargo	rust/Cargo.lock	lingua	lock	1.8.0	1.8.0	1.8.0	https://index.crates.io/li/ng/lingua
-cargo	rust/Cargo.lock	lingua-arabic-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-arabic-language-model
-cargo	rust/Cargo.lock	lingua-bengali-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-bengali-language-model
-cargo	rust/Cargo.lock	lingua-chinese-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-chinese-language-model
-cargo	rust/Cargo.lock	lingua-english-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-english-language-model
-cargo	rust/Cargo.lock	lingua-french-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-french-language-model
-cargo	rust/Cargo.lock	lingua-hindi-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-hindi-language-model
-cargo	rust/Cargo.lock	lingua-portuguese-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-portuguese-language-model
-cargo	rust/Cargo.lock	lingua-russian-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
-cargo	rust/Cargo.lock	lingua-spanish-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
-cargo	rust/Cargo.lock	lingua-urdu-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
-cargo	rust/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.33.0	https://index.crates.io/li/nk/links-notation
+cargo	rust/Cargo.lock	lingua	lock	1.8.0		1.8.0	https://index.crates.io/li/ng/lingua
+cargo	rust/Cargo.lock	lingua-arabic-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-arabic-language-model
+cargo	rust/Cargo.lock	lingua-bengali-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-bengali-language-model
+cargo	rust/Cargo.lock	lingua-chinese-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-chinese-language-model
+cargo	rust/Cargo.lock	lingua-english-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-english-language-model
+cargo	rust/Cargo.lock	lingua-french-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-french-language-model
+cargo	rust/Cargo.lock	lingua-hindi-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-hindi-language-model
+cargo	rust/Cargo.lock	lingua-portuguese-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-portuguese-language-model
+cargo	rust/Cargo.lock	lingua-russian-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
+cargo	rust/Cargo.lock	lingua-spanish-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
+cargo	rust/Cargo.lock	lingua-urdu-language-model	lock	1.3.0		1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
+cargo	rust/Cargo.lock	links-notation	lock	0.22.0		0.33.0	https://index.crates.io/li/nk/links-notation
 cargo	rust/Cargo.lock	linux-raw-sys	lock	0.12.1	0.12.1	0.12.1	https://index.crates.io/li/nu/linux-raw-sys
 cargo	rust/Cargo.lock	litemap	lock	0.8.3	0.8.3	0.8.3	https://index.crates.io/li/te/litemap
 cargo	rust/Cargo.lock	lock_api	lock	0.4.14	0.4.14	0.5.0	https://index.crates.io/lo/ck/lock_api
 cargo	rust/Cargo.lock	log	lock	0.4.34	0.4.35	0.4.35	https://index.crates.io/3/l/log
-cargo	rust/Cargo.lock	maplit	lock	1.0.2	1.0.2	1.0.2	https://index.crates.io/ma/pl/maplit
+cargo	rust/Cargo.lock	maplit	lock	1.0.2		1.0.2	https://index.crates.io/ma/pl/maplit
 cargo	rust/Cargo.lock	matchers	lock	0.2.0	0.2.0	0.2.0	https://index.crates.io/ma/tc/matchers
 cargo	rust/Cargo.lock	memchr	lock	2.8.3	2.8.4	2.8.4	https://index.crates.io/me/mc/memchr
-cargo	rust/Cargo.lock	meta-language	lock	1.1.1	1.1.1	2.4.0	https://index.crates.io/me/ta/meta-language
+cargo	rust/Cargo.lock	meta-language	lock	1.1.1		2.4.0	https://index.crates.io/me/ta/meta-language
 cargo	rust/Cargo.lock	mime	lock	0.3.17	0.3.18	0.3.18	https://index.crates.io/mi/me/mime
 cargo	rust/Cargo.lock	miniz_oxide	lock	0.8.9; 0.9.1	0.8.9; 0.9.1	0.9.1	https://index.crates.io/mi/ni/miniz_oxide
 cargo	rust/Cargo.lock	mio	lock	1.2.4	1.2.5	1.2.5	https://index.crates.io/3/m/mio
 cargo	rust/Cargo.lock	moxcms	lock	0.8.1	0.8.1	0.9.2	https://index.crates.io/mo/xc/moxcms
 cargo	rust/Cargo.lock	native-tls	lock	0.2.18	0.2.18	0.2.18	https://index.crates.io/na/ti/native-tls
 cargo	rust/Cargo.lock	nix	lock	0.28.0; 0.32.0	0.28.0; 0.32.0	0.32.0	https://index.crates.io/3/n/nix
-cargo	rust/Cargo.lock	nom	lock	8.0.0	8.0.0	8.0.0	https://index.crates.io/3/n/nom
+cargo	rust/Cargo.lock	nom	lock	8.0.0		8.0.0	https://index.crates.io/3/n/nom
 cargo	rust/Cargo.lock	nu-ansi-term	lock	0.50.3	0.50.3	0.50.3	https://index.crates.io/nu/-a/nu-ansi-term
 cargo	rust/Cargo.lock	num-conv	lock	0.2.2	0.2.2	0.2.2	https://index.crates.io/nu/m-/num-conv
 cargo	rust/Cargo.lock	num-traits	lock	0.2.19	0.2.19	0.2.19	https://index.crates.io/nu/m-/num-traits
 cargo	rust/Cargo.lock	once_cell	lock	1.21.4	1.21.4	1.21.4	https://index.crates.io/on/ce/once_cell
-cargo	rust/Cargo.lock	once_cell_polyfill	lock	1.70.2	1.70.2	1.70.2	https://index.crates.io/on/ce/once_cell_polyfill
+cargo	rust/Cargo.lock	once_cell_polyfill	lock	1.70.2		1.70.2	https://index.crates.io/on/ce/once_cell_polyfill
 cargo	rust/Cargo.lock	openssl	lock	0.10.81	0.10.82	0.10.82	https://index.crates.io/op/en/openssl
 cargo	rust/Cargo.lock	openssl-macros	lock	0.1.1	0.1.1	0.1.1	https://index.crates.io/op/en/openssl-macros
 cargo	rust/Cargo.lock	openssl-probe	lock	0.2.1	0.2.2	0.2.2	https://index.crates.io/op/en/openssl-probe
@@ -512,8 +631,8 @@ cargo	rust/Cargo.lock	r-efi	lock	5.3.0; 6.0.0	5.3.0; 7.2.0	7.2.0	https://index.c
 cargo	rust/Cargo.lock	rand	lock	0.10.3; 0.9.5	0.10.4; 0.9.5	0.10.4	https://index.crates.io/ra/nd/rand
 cargo	rust/Cargo.lock	rand_chacha	lock	0.9.0	0.9.0	0.10.0	https://index.crates.io/ra/nd/rand_chacha
 cargo	rust/Cargo.lock	rand_core	lock	0.10.1; 0.9.5	0.10.1; 0.9.5	0.10.1	https://index.crates.io/ra/nd/rand_core
-cargo	rust/Cargo.lock	rayon	lock	1.12.0	1.12.0	1.12.0	https://index.crates.io/ra/yo/rayon
-cargo	rust/Cargo.lock	rayon-core	lock	1.13.0	1.13.0	1.13.0	https://index.crates.io/ra/yo/rayon-core
+cargo	rust/Cargo.lock	rayon	lock	1.12.0		1.12.0	https://index.crates.io/ra/yo/rayon
+cargo	rust/Cargo.lock	rayon-core	lock	1.13.0		1.13.0	https://index.crates.io/ra/yo/rayon-core
 cargo	rust/Cargo.lock	redox_syscall	lock	0.5.18	0.5.18	0.10.0	https://index.crates.io/re/do/redox_syscall
 cargo	rust/Cargo.lock	redox_users	lock	0.5.3	0.5.3	0.5.3	https://index.crates.io/re/do/redox_users
 cargo	rust/Cargo.lock	regex	lock	1.13.2	1.13.2	1.13.2	https://index.crates.io/re/ge/regex
@@ -535,7 +654,7 @@ cargo	rust/Cargo.lock	scopeguard	lock	1.2.0	1.2.0	1.2.0	https://index.crates.io/
 cargo	rust/Cargo.lock	security-framework	lock	3.7.0	3.7.0	3.7.0	https://index.crates.io/se/cu/security-framework
 cargo	rust/Cargo.lock	security-framework-sys	lock	2.17.0	2.17.0	2.17.0	https://index.crates.io/se/cu/security-framework-sys
 cargo	rust/Cargo.lock	serde	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde
-cargo	rust/Cargo.lock	serde-wasm-bindgen	lock	0.6.5	0.6.5	0.6.5	https://index.crates.io/se/rd/serde-wasm-bindgen
+cargo	rust/Cargo.lock	serde-wasm-bindgen	lock	0.6.5		0.6.5	https://index.crates.io/se/rd/serde-wasm-bindgen
 cargo	rust/Cargo.lock	serde_core	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_core
 cargo	rust/Cargo.lock	serde_derive	lock	1.0.229	1.0.229	1.0.229	https://index.crates.io/se/rd/serde_derive
 cargo	rust/Cargo.lock	serde_json	lock	1.0.154	1.0.157	1.0.157	https://index.crates.io/se/rd/serde_json
@@ -553,10 +672,10 @@ cargo	rust/Cargo.lock	smallvec	lock	1.16.2	1.16.6	1.16.6	https://index.crates.io
 cargo	rust/Cargo.lock	socket2	lock	0.6.5	0.6.5	0.6.5	https://index.crates.io/so/ck/socket2
 cargo	rust/Cargo.lock	sqlite-wasm-rs	lock	0.5.5	0.6.3	0.7.0	https://index.crates.io/sq/li/sqlite-wasm-rs
 cargo	rust/Cargo.lock	stable_deref_trait	lock	1.2.1	1.2.1	1.2.1	https://index.crates.io/st/ab/stable_deref_trait
-cargo	rust/Cargo.lock	streaming-iterator	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/st/re/streaming-iterator
-cargo	rust/Cargo.lock	strsim	lock	0.11.1	0.11.1	0.11.1	https://index.crates.io/st/rs/strsim
-cargo	rust/Cargo.lock	strum	lock	0.27.2	0.27.2	0.28.0	https://index.crates.io/st/ru/strum
-cargo	rust/Cargo.lock	strum_macros	lock	0.27.2	0.27.2	0.28.0	https://index.crates.io/st/ru/strum_macros
+cargo	rust/Cargo.lock	streaming-iterator	lock	0.1.9		0.1.9	https://index.crates.io/st/re/streaming-iterator
+cargo	rust/Cargo.lock	strsim	lock	0.11.1		0.11.1	https://index.crates.io/st/rs/strsim
+cargo	rust/Cargo.lock	strum	lock	0.27.2		0.28.0	https://index.crates.io/st/ru/strum
+cargo	rust/Cargo.lock	strum_macros	lock	0.27.2		0.28.0	https://index.crates.io/st/ru/strum_macros
 cargo	rust/Cargo.lock	subtle	lock	2.6.1	2.6.1	2.6.1	https://index.crates.io/su/bt/subtle
 cargo	rust/Cargo.lock	syn	lock	2.0.119; 3.0.6	2.0.119; 3.0.10	3.0.10	https://index.crates.io/3/s/syn
 cargo	rust/Cargo.lock	sync_wrapper	lock	1.0.2	1.0.3	1.0.3	https://index.crates.io/sy/nc/sync_wrapper
@@ -569,7 +688,7 @@ cargo	rust/Cargo.lock	time	lock	0.3.55	0.3.55	0.3.55	https://index.crates.io/ti/
 cargo	rust/Cargo.lock	time-core	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/ti/me/time-core
 cargo	rust/Cargo.lock	time-macros	lock	0.2.32	0.2.32	0.2.32	https://index.crates.io/ti/me/time-macros
 cargo	rust/Cargo.lock	tinystr	lock	0.8.4	0.8.5	0.8.5	https://index.crates.io/ti/ny/tinystr
-cargo	rust/Cargo.lock	tinyvec	lock	1.13.3	1.13.3	1.13.3	https://index.crates.io/ti/ny/tinyvec
+cargo	rust/Cargo.lock	tinyvec	lock	1.13.3		1.13.3	https://index.crates.io/ti/ny/tinyvec
 cargo	rust/Cargo.lock	tokio	lock	1.54.1	1.54.1	1.54.1	https://index.crates.io/to/ki/tokio
 cargo	rust/Cargo.lock	tokio-macros	lock	2.7.2	2.7.2	2.7.2	https://index.crates.io/to/ki/tokio-macros
 cargo	rust/Cargo.lock	tokio-native-tls	lock	0.3.1	0.3.1	0.3.1	https://index.crates.io/to/ki/tokio-native-tls
@@ -586,38 +705,38 @@ cargo	rust/Cargo.lock	tracing-attributes	lock	0.1.31	0.1.31	0.1.31	https://index
 cargo	rust/Cargo.lock	tracing-core	lock	0.1.36	0.1.36	0.1.36	https://index.crates.io/tr/ac/tracing-core
 cargo	rust/Cargo.lock	tracing-log	lock	0.2.0	0.2.0	0.2.0	https://index.crates.io/tr/ac/tracing-log
 cargo	rust/Cargo.lock	tracing-subscriber	lock	0.3.23	0.3.23	0.3.23	https://index.crates.io/tr/ac/tracing-subscriber
-cargo	rust/Cargo.lock	tree-sitter	lock	0.27.0	0.27.0	0.27.2	https://index.crates.io/tr/ee/tree-sitter
-cargo	rust/Cargo.lock	tree-sitter-bash	lock	0.25.1	0.25.1	0.25.1	https://index.crates.io/tr/ee/tree-sitter-bash
-cargo	rust/Cargo.lock	tree-sitter-c-sharp	lock	0.23.5	0.23.5	0.24.0	https://index.crates.io/tr/ee/tree-sitter-c-sharp
-cargo	rust/Cargo.lock	tree-sitter-elixir	lock	0.3.5	0.3.5	0.3.5	https://index.crates.io/tr/ee/tree-sitter-elixir
-cargo	rust/Cargo.lock	tree-sitter-elm	lock	5.9.4	5.9.4	5.9.4	https://index.crates.io/tr/ee/tree-sitter-elm
-cargo	rust/Cargo.lock	tree-sitter-haskell	lock	0.24.1	0.24.1	0.24.1	https://index.crates.io/tr/ee/tree-sitter-haskell
-cargo	rust/Cargo.lock	tree-sitter-javascript	lock	0.25.0	0.25.0	0.25.0	https://index.crates.io/tr/ee/tree-sitter-javascript
-cargo	rust/Cargo.lock	tree-sitter-kotlin-ng	lock	1.1.0	1.1.0	1.1.0	https://index.crates.io/tr/ee/tree-sitter-kotlin-ng
-cargo	rust/Cargo.lock	tree-sitter-language	lock	0.1.9	0.1.9	0.1.9	https://index.crates.io/tr/ee/tree-sitter-language
-cargo	rust/Cargo.lock	tree-sitter-matlab	lock	1.3.1	1.3.1	1.3.4	https://index.crates.io/tr/ee/tree-sitter-matlab
-cargo	rust/Cargo.lock	tree-sitter-md-025	lock	0.5.6	0.5.6	0.5.6	https://index.crates.io/tr/ee/tree-sitter-md-025
-cargo	rust/Cargo.lock	tree-sitter-ocaml	lock	0.26.0	0.26.0	0.26.0	https://index.crates.io/tr/ee/tree-sitter-ocaml
-cargo	rust/Cargo.lock	tree-sitter-php	lock	0.24.2	0.24.2	0.25.2	https://index.crates.io/tr/ee/tree-sitter-php
-cargo	rust/Cargo.lock	tree-sitter-ruby	lock	0.23.1	0.23.1	0.23.1	https://index.crates.io/tr/ee/tree-sitter-ruby
-cargo	rust/Cargo.lock	tree-sitter-scala	lock	0.26.2	0.26.2	0.26.14	https://index.crates.io/tr/ee/tree-sitter-scala
-cargo	rust/Cargo.lock	tree-sitter-swift	lock	0.7.4	0.7.4	0.7.4	https://index.crates.io/tr/ee/tree-sitter-swift
-cargo	rust/Cargo.lock	tree-sitter-yaml	lock	0.7.2	0.7.2	0.7.2	https://index.crates.io/tr/ee/tree-sitter-yaml
+cargo	rust/Cargo.lock	tree-sitter	lock	0.27.0		0.27.2	https://index.crates.io/tr/ee/tree-sitter
+cargo	rust/Cargo.lock	tree-sitter-bash	lock	0.25.1		0.25.1	https://index.crates.io/tr/ee/tree-sitter-bash
+cargo	rust/Cargo.lock	tree-sitter-c-sharp	lock	0.23.5		0.24.0	https://index.crates.io/tr/ee/tree-sitter-c-sharp
+cargo	rust/Cargo.lock	tree-sitter-elixir	lock	0.3.5		0.3.5	https://index.crates.io/tr/ee/tree-sitter-elixir
+cargo	rust/Cargo.lock	tree-sitter-elm	lock	5.9.4		5.9.4	https://index.crates.io/tr/ee/tree-sitter-elm
+cargo	rust/Cargo.lock	tree-sitter-haskell	lock	0.24.1		0.24.1	https://index.crates.io/tr/ee/tree-sitter-haskell
+cargo	rust/Cargo.lock	tree-sitter-javascript	lock	0.25.0		0.25.0	https://index.crates.io/tr/ee/tree-sitter-javascript
+cargo	rust/Cargo.lock	tree-sitter-kotlin-ng	lock	1.1.0		1.1.0	https://index.crates.io/tr/ee/tree-sitter-kotlin-ng
+cargo	rust/Cargo.lock	tree-sitter-language	lock	0.1.9		0.1.9	https://index.crates.io/tr/ee/tree-sitter-language
+cargo	rust/Cargo.lock	tree-sitter-matlab	lock	1.3.1		1.3.4	https://index.crates.io/tr/ee/tree-sitter-matlab
+cargo	rust/Cargo.lock	tree-sitter-md-025	lock	0.5.6		0.5.6	https://index.crates.io/tr/ee/tree-sitter-md-025
+cargo	rust/Cargo.lock	tree-sitter-ocaml	lock	0.26.0		0.26.0	https://index.crates.io/tr/ee/tree-sitter-ocaml
+cargo	rust/Cargo.lock	tree-sitter-php	lock	0.24.2		0.25.2	https://index.crates.io/tr/ee/tree-sitter-php
+cargo	rust/Cargo.lock	tree-sitter-ruby	lock	0.23.1		0.23.1	https://index.crates.io/tr/ee/tree-sitter-ruby
+cargo	rust/Cargo.lock	tree-sitter-scala	lock	0.26.2		0.26.14	https://index.crates.io/tr/ee/tree-sitter-scala
+cargo	rust/Cargo.lock	tree-sitter-swift	lock	0.7.4		0.7.4	https://index.crates.io/tr/ee/tree-sitter-swift
+cargo	rust/Cargo.lock	tree-sitter-yaml	lock	0.7.2		0.7.2	https://index.crates.io/tr/ee/tree-sitter-yaml
 cargo	rust/Cargo.lock	try-lock	lock	0.2.5	0.2.5	0.2.5	https://index.crates.io/tr/y-/try-lock
-cargo	rust/Cargo.lock	ts-parser-perl	lock	2.0.0	2.0.0	2.1.2	https://index.crates.io/ts/-p/ts-parser-perl
+cargo	rust/Cargo.lock	ts-parser-perl	lock	2.0.0		2.1.2	https://index.crates.io/ts/-p/ts-parser-perl
 cargo	rust/Cargo.lock	tungstenite	lock	0.28.0; 0.30.0	0.28.0; 0.30.0	0.30.0	https://index.crates.io/tu/ng/tungstenite
 cargo	rust/Cargo.lock	typenum	lock	1.20.1	1.20.1	1.20.1	https://index.crates.io/ty/pe/typenum
-cargo	rust/Cargo.lock	unicode-bidi	lock	0.3.18	0.3.18	0.3.18	https://index.crates.io/un/ic/unicode-bidi
+cargo	rust/Cargo.lock	unicode-bidi	lock	0.3.18		0.3.18	https://index.crates.io/un/ic/unicode-bidi
 cargo	rust/Cargo.lock	unicode-ident	lock	1.0.26	1.0.27	1.0.27	https://index.crates.io/un/ic/unicode-ident
-cargo	rust/Cargo.lock	unicode-normalization	lock	0.1.26	0.1.26	0.1.26	https://index.crates.io/un/ic/unicode-normalization
-cargo	rust/Cargo.lock	unicode-segmentation	lock	1.13.3	1.13.3	1.13.3	https://index.crates.io/un/ic/unicode-segmentation
+cargo	rust/Cargo.lock	unicode-normalization	lock	0.1.26		0.1.26	https://index.crates.io/un/ic/unicode-normalization
+cargo	rust/Cargo.lock	unicode-segmentation	lock	1.13.3		1.13.3	https://index.crates.io/un/ic/unicode-segmentation
 cargo	rust/Cargo.lock	unicode-width	lock	0.2.3	0.2.3	0.2.3	https://index.crates.io/un/ic/unicode-width
 cargo	rust/Cargo.lock	universal-hash	lock	0.6.1	0.6.1	0.6.1	https://index.crates.io/un/iv/universal-hash
 cargo	rust/Cargo.lock	untrusted	lock	0.9.0	0.9.0	0.9.0	https://index.crates.io/un/tr/untrusted
 cargo	rust/Cargo.lock	url	lock	2.5.9	2.5.9	2.5.9	https://index.crates.io/3/u/url
 cargo	rust/Cargo.lock	utf-8	lock	0.7.6	0.7.6	0.7.6	https://index.crates.io/ut/f-/utf-8
 cargo	rust/Cargo.lock	utf8_iter	lock	1.0.4	1.1.0	1.1.0	https://index.crates.io/ut/f8/utf8_iter
-cargo	rust/Cargo.lock	utf8parse	lock	0.2.2	0.2.2	0.2.2	https://index.crates.io/ut/f8/utf8parse
+cargo	rust/Cargo.lock	utf8parse	lock	0.2.2		0.2.2	https://index.crates.io/ut/f8/utf8parse
 cargo	rust/Cargo.lock	utf_types	lock		1.0.0	1.0.0	https://index.crates.io/ut/f_/utf_types
 cargo	rust/Cargo.lock	valuable	lock	0.1.1	0.1.1	0.1.1	https://index.crates.io/va/lu/valuable
 cargo	rust/Cargo.lock	vcpkg	lock	0.2.15	0.2.15	0.2.15	https://index.crates.io/vc/pk/vcpkg
@@ -635,7 +754,7 @@ cargo	rust/Cargo.lock	wasm-bindgen-shared	lock	0.2.129	0.2.130	0.2.130	https://i
 cargo	rust/Cargo.lock	web-sys	lock	0.3.106	0.3.107	0.3.107	https://index.crates.io/we/b-/web-sys
 cargo	rust/Cargo.lock	webdriver	lock	0.54.0	0.54.0	0.54.0	https://index.crates.io/we/bd/webdriver
 cargo	rust/Cargo.lock	weezl	lock	0.1.12	0.1.12	0.2.1	https://index.crates.io/we/ez/weezl
-cargo	rust/Cargo.lock	whatlang	lock	0.18.0	0.18.0	0.18.0	https://index.crates.io/wh/at/whatlang
+cargo	rust/Cargo.lock	whatlang	lock	0.18.0		0.18.0	https://index.crates.io/wh/at/whatlang
 cargo	rust/Cargo.lock	which	lock	8.0.6	8.0.7	8.0.7	https://index.crates.io/wh/ic/which
 cargo	rust/Cargo.lock	winapi	lock	0.3.9	0.3.9	0.3.9	https://index.crates.io/wi/na/winapi
 cargo	rust/Cargo.lock	winapi-i686-pc-windows-gnu	lock	0.4.0	0.4.0	0.4.0	https://index.crates.io/wi/na/winapi-i686-pc-windows-gnu
@@ -680,7 +799,7 @@ cargo	rust/Cargo.toml	async-tungstenite	manifest	0.35.0	0.35.0	0.35.0	https://in
 cargo	rust/Cargo.toml	base64	manifest	0.23.1	0.23.1	0.23.1	https://index.crates.io/ba/se/base64
 cargo	rust/Cargo.toml	cbc	manifest	0.2.1	0.2.1	0.2.1	https://index.crates.io/3/c/cbc
 cargo	rust/Cargo.toml	chromiumoxide	manifest	0.9.1	0.9.1	0.9.1	https://index.crates.io/ch/ro/chromiumoxide
-cargo	rust/Cargo.toml	command-stream	manifest	1.14.0	1.14.1	1.14.1	https://index.crates.io/co/mm/command-stream
+cargo	rust/Cargo.toml	command-stream	manifest	1.14.0	2.0.0	2.0.0	https://index.crates.io/co/mm/command-stream
 cargo	rust/Cargo.toml	cookie	manifest	0.18.3	0.18.3	0.18.3	https://index.crates.io/co/ok/cookie
 cargo	rust/Cargo.toml	csv	manifest	1.4.0	1.4.0	1.4.0	https://index.crates.io/3/c/csv
 cargo	rust/Cargo.toml	des	manifest	0.9.0	0.9.0	0.9.0	https://index.crates.io/3/d/des
@@ -863,9 +982,9 @@ npm	js/package-lock.json	brace-expansion	lock	5.1.2	5.1.4	5.1.4	https://registry
 npm	js/package-lock.json	cac	lock	7.0.0	7.1.1	7.1.1	https://registry.npmjs.org/cac/latest
 npm	js/package-lock.json	cacheable	lock	2.5.0	2.5.0	2.5.0	https://registry.npmjs.org/cacheable/latest
 npm	js/package-lock.json	catharsis	lock	0.9.0	0.9.0	0.11.0	https://registry.npmjs.org/catharsis/latest
-npm	js/package-lock.json	chromium-bidi	lock	157.0.8090-0	157.0.8090-0	161.0.8208-0	https://registry.npmjs.org/chromium-bidi/latest
+npm	js/package-lock.json	chromium-bidi	lock	157.0.8090-0	157.0.8090-0	161.0.8209-0	https://registry.npmjs.org/chromium-bidi/latest
 npm	js/package-lock.json	cliui	lock	9.0.1	9.0.1	9.0.1	https://registry.npmjs.org/cliui/latest
-npm	js/package-lock.json	command-stream	lock	3.0.1	3.0.1	3.0.1	https://registry.npmjs.org/command-stream/latest
+npm	js/package-lock.json	command-stream	lock	3.0.1	3.1.0	3.1.0	https://registry.npmjs.org/command-stream/latest
 npm	js/package-lock.json	commander	lock	14.0.3	14.0.3	15.1.0	https://registry.npmjs.org/commander/latest
 npm	js/package-lock.json	core-util-is	lock	1.0.3	1.0.3	1.0.3	https://registry.npmjs.org/core-util-is/latest
 npm	js/package-lock.json	cross-spawn	lock	7.1.2	7.1.2	8.0.0	https://registry.npmjs.org/cross-spawn/latest
@@ -958,7 +1077,7 @@ npm	js/package-lock.json	markdown-it-anchor	lock	8.6.7	8.6.7	10.1.0	https://regi
 npm	js/package-lock.json	marked	lock	4.3.0	4.3.0	18.4.1	https://registry.npmjs.org/marked/latest
 npm	js/package-lock.json	mdurl	lock	2.0.0	2.1.0	2.1.0	https://registry.npmjs.org/mdurl/latest
 npm	js/package-lock.json	meta-language	lock	0.46.0	0.46.0	0.46.0	https://registry.npmjs.org/meta-language/latest
-npm	js/package-lock.json	minimatch	lock	11.0.10	11.0.11	11.0.11	https://registry.npmjs.org/minimatch/latest
+npm	js/package-lock.json	minimatch	lock	11.0.10	11.0.12	11.0.12	https://registry.npmjs.org/minimatch/latest
 npm	js/package-lock.json	mitt	lock	3.0.1	3.0.1	3.0.1	https://registry.npmjs.org/mitt/latest
 npm	js/package-lock.json	mkdirp	lock	1.0.4	1.0.4	3.0.1	https://registry.npmjs.org/mkdirp/latest
 npm	js/package-lock.json	modern-tar	lock	0.8.7	0.8.7	0.8.7	https://registry.npmjs.org/modern-tar/latest
@@ -1042,7 +1161,7 @@ npm	js/package.json	@changesets/cli	manifest	^3.0.3	^3.1.0	3.1.0	https://registr
 npm	js/package.json	@eslint/js	manifest	^10.0.1	^10.0.1	10.0.1	https://registry.npmjs.org/@eslint%2Fjs/latest
 npm	js/package.json	better-sqlite3	manifest	^13.0.3	^13.2.0	13.2.0	https://registry.npmjs.org/better-sqlite3/latest
 npm	js/package.json	bplist-parser	manifest	^0.7.0	^0.7.0	0.7.0	https://registry.npmjs.org/bplist-parser/latest
-npm	js/package.json	command-stream	manifest	^3.0.1	^3.0.1	3.0.1	https://registry.npmjs.org/command-stream/latest
+npm	js/package.json	command-stream	manifest	^3.0.1	^3.1.0	3.1.0	https://registry.npmjs.org/command-stream/latest
 npm	js/package.json	csv-parse	manifest	^7.0.3	^7.0.3	7.0.3	https://registry.npmjs.org/csv-parse/latest
 npm	js/package.json	eslint	manifest	^10.12.0	^10.16.0	10.16.0	https://registry.npmjs.org/eslint/latest
 npm	js/package.json	eslint-config-prettier	manifest	^10.1.8	^10.2.0	10.2.0	https://registry.npmjs.org/eslint-config-prettier/latest

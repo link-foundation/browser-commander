@@ -41,7 +41,7 @@ env:
 jobs:
   link-checker:
     name: Check Links
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Typical run: <1min with the lychee cache. 10min stops a slow external host
     # or a Wayback Machine probe from hanging the workflow.
     timeout-minutes: 10
@@ -132,7 +132,7 @@ jobs:
   # unannounced. See scripts/check-pipeline-status.sh.
   pipeline-status:
     name: Pipeline Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status

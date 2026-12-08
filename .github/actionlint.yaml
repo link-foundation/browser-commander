@@ -1,0 +1,5 @@
+# Remove this entry when actionlint recognizes the hosted label.
+# https://github.com/rhysd/actionlint/issues/682
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

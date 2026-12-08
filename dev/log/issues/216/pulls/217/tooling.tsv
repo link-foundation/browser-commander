@@ -28,10 +28,10 @@ npm CLI	Node bundled	12.2.3	12.2.3	https://registry.npmjs.org/npm/latest	Bundled
 Python	3.13 (CI), >=3.9	3.15.2 (CI), >=3.11	3.15.2	https://www.python.org/downloads/	Oldest supported interpreter is also tested
 Rust	stable (floating), edition 2021	1.100.1, edition 2024	1.100.1	https://static.rust-lang.org/dist/channel-rust-stable.toml	Includes cargo, clippy and rustfmt
 uv	untracked	0.13.13	0.13.13	https://pypi.org/pypi/uv/json	—
-rust container	slim-bookworm (2c3a22f0)	1.100.1-slim-bookworm (e7e97f5b)	1.100.1-slim-bookworm	https://hub.docker.com/_/rust/tags	OpenSSL-free build against the Bookworm baseline
+rust container	slim-bookworm (2c3a22f0)	1.100.1-slim-trixie (391b75c3)	1.100.1-slim-trixie	https://hub.docker.com/_/rust/tags	OpenSSL-free build against the current stable Debian image
 cargo-llvm-cov	floating	0.9.4	0.9.4	https://index.crates.io/ca/rg/cargo-llvm-cov	—
 cargo-audit	0.22.2	0.23.0	0.23.0	https://index.crates.io/ca/rg/cargo-audit	—
 secretlint	14.1.0	14.1.0	14.1.0	https://registry.npmjs.org/secretlint/latest	—
-GitHub macOS runner	macos-15	macos-26 (Safari), macos-15 (matrix)	macos-26	https://github.com/actions/runner-images	Keep older matrix OS for coverage, use current ARM Safari runner
-GitHub Linux runner	ubuntu-24.04	ubuntu-24.04	ubuntu-24.04	https://github.com/actions/runner-images	Stable hosted runner label
+GitHub macOS runner	macos-15	macos-26	macos-26	https://github.com/actions/runner-images	ARM runner preserves the matrix architecture
+GitHub Linux runner	ubuntu-24.04	ubuntu-26.04	ubuntu-26.04	https://github.com/actions/runner-images	Stable hosted runner label
 GitHub Windows runner	windows-2025	windows-2025	windows-2025	https://github.com/actions/runner-images	Stable hosted runner label

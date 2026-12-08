@@ -57,8 +57,43 @@ test('all language dispatches and planners have usable defaults and full push ev
     const planner = workflow.jobs['detect-changes'];
     assert.equal(planner.permissions.actions, 'read');
     assert.ok(planner.steps.some((step) => step.env?.GH_TOKEN));
-    assert.ok(workflow.on.push.paths.includes('scripts/**'));
-    assert.ok(workflow.on.pull_request.paths.includes('scripts/**'));
+    assert.equal(workflow.on.push.paths, undefined);
+    assert.equal(workflow.on.pull_request.paths, undefined);
+    assert.equal(planner.steps[0].with['fetch-depth'], 0);
+    assert.ok(
+      planner.steps.some(
+        (step) => step.uses === './.github/actions/plan-checks'
+      )
+    );
+  }
+});
+
+test('all native Safari suites share one required macOS runner', () => {
+  const { jobs } = load('safari.yml');
+  const smoke = jobs.smoke;
+  assert.equal(smoke['runs-on'], 'macos-26');
+  assert.equal(smoke.strategy?.matrix, undefined);
+  assert.equal(smoke.env.RUN_SAFARI_E2E, 'true');
+  assert.deepEqual(jobs['pipeline-status'].needs, ['detect-changes', 'smoke']);
+
+  const suites = [
+    ['js', 'tests/e2e/safari.e2e.test.js'],
+    ['python', 'tests/e2e/test_safari.py'],
+    ['rust', 'safari_local_page_smoke'],
+  ];
+  const reset = 'bash scripts/reset-safari-ci.sh';
+  for (const [index, [directory, target]] of suites.entries()) {
+    const position = smoke.steps.findIndex((step) =>
+      step.run?.includes(target)
+    );
+    const step = smoke.steps[position];
+    assert.ok(step, target);
+    assert.equal(step['working-directory'], directory);
+    assert.match(step.if, new RegExp(`'safari-${directory}'`));
+    assert.equal(step['continue-on-error'], undefined);
+    if (index < suites.length - 1) {
+      assert.equal(smoke.steps[position + 1]?.run, reset);
+    }
   }
 });
 
@@ -88,9 +123,11 @@ test('security requires validated SARIF and raw verified artifact extraction', (
   assert.ok(
     gate.env.CODEQL_ANALYSIS_CATEGORY.includes('${{ matrix.language }}')
   );
+  assert.match(security.jobs['dependency-review'].if, /'dependency-review'/);
   assert.ok(
-    !security.jobs['dependency-review'].if,
-    'default branch must verify the dependency graph prerequisite'
+    security.jobs['dependency-review'].steps.some((step) =>
+      step.env?.REQUIRE_GRAPH.includes("github.event_name != 'pull_request'")
+    )
   );
   const python = load('python.yml');
   const downloads = Object.values(python.jobs)

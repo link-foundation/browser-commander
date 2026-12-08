@@ -41,11 +41,12 @@ export const FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES = Object.freeze({
 
 /**
  * The files a Chromium profile directory restores the last session's tabs
- * from: `Sessions/` in current releases, the four legacy files before it.
+ * from, including the encrypted session directory in current releases.
  * Cookies are kept in `Cookies`, so deleting these only drops the tabs.
  */
 export const SESSION_RESTORE_FILES = Object.freeze([
   'Sessions',
+  'Sessions_Encrypted',
   'Current Session',
   'Current Tabs',
   'Last Session',

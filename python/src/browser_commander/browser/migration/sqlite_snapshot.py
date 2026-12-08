@@ -36,9 +36,6 @@ T = TypeVar("T")
 #: Prefix of the temporary directory that holds a snapshot.
 SNAPSHOT_PREFIX = "browser-commander-snap-"
 
-# SQLite result codes; Python 3.9/3.10 do not export the named constants.
-_SQLITE_BUSY, _SQLITE_LOCKED = 5, 6
-
 
 def _read_only_uri(path: Path) -> str:
     return f"{path.resolve().as_uri()}?mode=ro"
@@ -49,7 +46,7 @@ def _backup(source_path: Path, snapshot_path: Path) -> None:
 
     def progress(status: int, remaining: int, total: int) -> None:
         nonlocal last_progress
-        if status in (_SQLITE_BUSY, _SQLITE_LOCKED):
+        if status in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
             if time.monotonic() - last_progress >= 1:
                 raise sqlite3.OperationalError("live SQLite backup remained busy")
         else:

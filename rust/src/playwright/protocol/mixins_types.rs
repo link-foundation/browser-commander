@@ -36,6 +36,16 @@ pub enum ShowActionsOptionsCursor {
     Pointer,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ShowActionsOptionsStyle {
+    #[serde(rename = "point", default, skip_serializing_if = "Option::is_none")]
+    pub point: Option<String>,
+    #[serde(rename = "highlight", default, skip_serializing_if = "Option::is_none")]
+    pub highlight: Option<String>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
 /// `ShowActionsOptions` mixin from `mixins.yml`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ShowActionsOptions {
@@ -47,6 +57,8 @@ pub struct ShowActionsOptions {
     pub font_size: Option<i64>,
     #[serde(rename = "cursor", default, skip_serializing_if = "Option::is_none")]
     pub cursor: Option<ShowActionsOptionsCursor>,
+    #[serde(rename = "style", default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<ShowActionsOptionsStyle>,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -294,6 +306,8 @@ pub struct ContextOptionsRecordVideo {
     pub dir: Option<String>,
     #[serde(rename = "size", default, skip_serializing_if = "Option::is_none")]
     pub size: Option<ContextOptionsRecordVideoSize>,
+    #[serde(rename = "fps", default, skip_serializing_if = "Option::is_none")]
+    pub fps: Option<i64>,
     #[serde(rename = "showActions", default, skip_serializing_if = "Option::is_none")]
     pub show_actions: Option<ContextOptionsRecordVideoShowActions>,
 }

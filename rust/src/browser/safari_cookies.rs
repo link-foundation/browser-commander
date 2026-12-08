@@ -6,7 +6,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 use super::browser_cookies::BrowserCookie;
 use super::browser_sources::Environment;
@@ -158,16 +158,17 @@ pub(crate) fn find_safari_cookie_file(profile_dir: &Path) -> Option<PathBuf> {
             .and_then(Path::parent)
             .and_then(Path::parent)
             .unwrap();
-        vec![root
-            .join("WebKit/WebsiteDataStore")
-            .join(
-                profile_dir
-                    .file_name()
-                    .unwrap()
-                    .to_string_lossy()
-                    .to_lowercase(),
-            )
-            .join("Cookies/Cookies.binarycookies")]
+        vec![
+            root.join("WebKit/WebsiteDataStore")
+                .join(
+                    profile_dir
+                        .file_name()
+                        .unwrap()
+                        .to_string_lossy()
+                        .to_lowercase(),
+                )
+                .join("Cookies/Cookies.binarycookies"),
+        ]
     } else {
         vec![
             profile_dir.join("WebKit/WebsiteData/Default/Cookies/Cookies.binarycookies"),
@@ -198,7 +199,12 @@ fn access_error(file_path: &Path, error: io::Error, environment: &Environment) -
         .or_else(|| environment.get("TERM_PROGRAM"))
         .cloned()
         .unwrap_or_else(|| executable.display().to_string());
-    anyhow!("Safari cookie access denied at {}. Grant Full Disk Access to {}, the app running Browser Commander, then retry: x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles ({})", file_path.display(), app, error)
+    anyhow!(
+        "Safari cookie access denied at {}. Grant Full Disk Access to {}, the app running Browser Commander, then retry: x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles ({})",
+        file_path.display(),
+        app,
+        error
+    )
 }
 
 pub(crate) fn read_safari_cookie_file(
@@ -216,10 +222,12 @@ mod tests {
     #[test]
     fn rejects_truncated_records_counts_offsets_strings_and_expiry() {
         for end in 0..DATA.len() - 8 {
-            assert!(parse_safari_cookies(&DATA[..end], None)
-                .unwrap_err()
-                .to_string()
-                .contains("Invalid Safari binarycookies"));
+            assert!(
+                parse_safari_cookies(&DATA[..end], None)
+                    .unwrap_err()
+                    .to_string()
+                    .contains("Invalid Safari binarycookies")
+            );
         }
         for (offset, value) in [
             (4, u32::MAX),
@@ -247,7 +255,10 @@ mod tests {
         )
         .to_string();
         assert!(error.contains("Full Disk Access to TestTerminal"));
-        assert!(error
-            .contains("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"));
+        assert!(
+            error.contains(
+                "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+            )
+        );
     }
 }

@@ -1,10 +1,10 @@
 //! Native parity uses the same probe, comparison rules and report schema as JS/Python.
 
 use browser_commander::parity::{
-    classify_differences, compare_command_lines, diff_reports, parse_switches, ParityContext,
-    PROBE_SOURCE,
+    PROBE_SOURCE, ParityContext, classify_differences, compare_command_lines, diff_reports,
+    parse_switches,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 // feature-parity: parity.measure@native-typed
 #[test]
@@ -100,12 +100,12 @@ fn reference_args_preserve_exact_boundaries_and_add_no_debugger_switch() {
 /// Real Chrome; no engine or debugger is attached to the environment reference.
 #[tokio::test]
 #[ignore]
-async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions(
-) -> anyhow::Result<()> {
-    use browser_commander::parity::{measure_parity, measure_session_parity, MeasureParityOptions};
-    use browser_commander::{launch_browser, EngineType, LaunchOptions};
+async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions()
+-> anyhow::Result<()> {
+    use browser_commander::parity::{MeasureParityOptions, measure_parity, measure_session_parity};
+    use browser_commander::{EngineType, LaunchOptions, launch_browser};
     use std::time::Duration;
-    let result = tokio::time::timeout(Duration::from_secs(150), async {
+    tokio::time::timeout(Duration::from_secs(150), async {
         for engine in [
             EngineType::Chromiumoxide,
             EngineType::Playwright,
@@ -128,19 +128,25 @@ async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions
             let json = serde_json::to_value(&report)?;
             assert_eq!(json["browser"]["engine"], engine.to_string());
             assert_eq!(json["browser"]["launch"], "real");
-            assert!(json["commandLine"]["launched"]
-                .as_str()
-                .unwrap()
-                .contains("--user-data-dir"));
-            assert!(json["commandLine"]["reference"]
-                .as_str()
-                .unwrap()
-                .contains("--user-data-dir"));
+            assert!(
+                json["commandLine"]["launched"]
+                    .as_str()
+                    .unwrap()
+                    .contains("--user-data-dir")
+            );
+            assert!(
+                json["commandLine"]["reference"]
+                    .as_str()
+                    .unwrap()
+                    .contains("--user-data-dir")
+            );
             assert_eq!(json["ok"], json["unlisted"].as_array().unwrap().is_empty());
-            assert!(!report
-                .differences
-                .iter()
-                .any(|d| d.path == "navigator.webdriver"));
+            assert!(
+                !report
+                    .differences
+                    .iter()
+                    .any(|d| d.path == "navigator.webdriver")
+            );
             eprintln!(
                 "{engine}: {} differences, {} unlisted",
                 report.differences.len(),
@@ -168,16 +174,17 @@ async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions
                 let alive = session.page.evaluate("document.title = 'still open'").await;
                 let path = session.browser.user_data_dir.clone();
                 session.close().await?;
-                assert!(measured?
-                    .unlisted
-                    .iter()
-                    .any(|difference| difference.path == "navigator.webdriver"));
+                assert!(
+                    measured?
+                        .unlisted
+                        .iter()
+                        .any(|difference| difference.path == "navigator.webdriver")
+                );
                 assert_eq!(alive?, Value::String("still open".into()));
                 assert!(!path.exists());
             }
         }
         Ok::<(), anyhow::Error>(())
     })
-    .await?;
-    result
+    .await?
 }

@@ -1,15 +1,15 @@
 // feature-parity: sources.safari-cookies@native-typed
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use browser_commander::browser::migration::{
-    migrate_profile, MigrateProfileOptions, MigrationSource,
+    MigrateProfileOptions, MigrationSource, migrate_profile,
 };
 use browser_commander::{
-    list_browser_profiles, list_cookie_sources, read_browser_cookies, resolve_import_source,
     BrowserCookie, BrowserCookieReadOptions, BrowserProfileOptions, Environment,
+    list_browser_profiles, list_cookie_sources, read_browser_cookies, resolve_import_source,
 };
 
 const DATA: &[u8] = include_bytes!("../../tests/fixtures/safari/Cookies.binarycookies");
@@ -113,9 +113,11 @@ fn listing_does_not_decode_cookie_values() {
     assert_eq!(sources.len(), 1);
     assert_eq!(sources[0].cookies, Some(4));
     assert_eq!(sources[0].by_domain.as_ref().unwrap()["GITHUB.COM"], 2);
-    assert!(!serde_json::to_string(&sources)
-        .unwrap()
-        .contains("fixture-token"));
+    assert!(
+        !serde_json::to_string(&sources)
+            .unwrap()
+            .contains("fixture-token")
+    );
 }
 
 #[test]
@@ -167,14 +169,16 @@ fn catalogue_error_preserves_readable_profiles() {
             .cookies,
         Some(4)
     );
-    assert!(sources
-        .iter()
-        .find(|s| s.browser == "safari" && s.error.is_some())
-        .unwrap()
-        .error
-        .as_ref()
-        .unwrap()
-        .contains("no such table"));
+    assert!(
+        sources
+            .iter()
+            .find(|s| s.browser == "safari" && s.error.is_some())
+            .unwrap()
+            .error
+            .as_ref()
+            .unwrap()
+            .contains("no such table")
+    );
     assert_eq!(fs::read(tabs).unwrap(), before);
 }
 
@@ -261,10 +265,12 @@ fn default_domain_migration_reports_unsupported_classes_without_keychain_access(
             .reason,
         "safari-password-export-required"
     );
-    assert!(report
-        .warnings
-        .iter()
-        .any(|item| item.reason == "safari-samesite-unavailable"));
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|item| item.reason == "safari-samesite-unavailable")
+    );
 }
 
 #[test]
@@ -295,11 +301,13 @@ fn unreadable_default_preserves_source_error() {
         &Environment::new(),
     )
     .unwrap();
-    assert!(sources[0]
-        .error
-        .as_ref()
-        .unwrap()
-        .contains("Invalid Safari binarycookies"));
+    assert!(
+        sources[0]
+            .error
+            .as_ref()
+            .unwrap()
+            .contains("Invalid Safari binarycookies")
+    );
     let runner: browser_commander::RunCommand = Arc::new(|_, _, _| {
         Ok(
             "( { LSHandlerURLScheme = https; LSHandlerRoleAll = \"com.apple.Safari\"; } )"

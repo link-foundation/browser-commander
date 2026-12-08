@@ -1,6 +1,6 @@
 //! Shared class names, consent guards and platform passkey reports.
 
-use super::super::{migrate_profile, MigrateProfileOptions, MigrationSource, ALL_DATA_CLASSES};
+use super::super::{ALL_DATA_CLASSES, MigrateProfileOptions, MigrationSource, migrate_profile};
 use super::fixtures::TempDir;
 
 #[test]
@@ -66,10 +66,12 @@ fn reports_each_additional_class_without_reading_card_data() {
         assert_eq!(counts.len(), classes.len());
         assert!(classes.iter().all(|name| counts[name] == 0));
         for class in &classes[6..] {
-            assert!(report
-                .skipped
-                .iter()
-                .any(|entry| &entry.data_class == class));
+            assert!(
+                report
+                    .skipped
+                    .iter()
+                    .any(|entry| &entry.data_class == class)
+            );
         }
         assert_eq!(
             report
@@ -96,14 +98,18 @@ fn reports_each_additional_class_without_reading_card_data() {
                 "Windows Hello"
             ]
         );
-        assert!(passkeys
-            .iter()
-            .all(|entry| entry.reason == "passkey-not-exportable"));
-        assert!(passkeys.iter().all(|entry| entry
-            .detail
-            .as_ref()
-            .unwrap()
-            .contains("persistent profile")));
+        assert!(
+            passkeys
+                .iter()
+                .all(|entry| entry.reason == "passkey-not-exportable")
+        );
+        assert!(passkeys.iter().all(|entry| {
+            entry
+                .detail
+                .as_ref()
+                .unwrap()
+                .contains("persistent profile")
+        }));
         assert!(!target.exists());
         assert_eq!(std::fs::read(profile.join("Web Data")).unwrap(), marker);
     }

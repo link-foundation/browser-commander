@@ -8,7 +8,7 @@ use crate::core::constants::TIMING;
 use crate::core::engine::{EngineAdapter, EngineError};
 use crate::core::navigation::is_navigation_error;
 use crate::core::readiness::{
-    run_within_deadline, CheckRecord, Deadline, DeadlineOutcome, ReadinessOutcome, ReadinessStatus,
+    CheckRecord, Deadline, DeadlineOutcome, ReadinessOutcome, ReadinessStatus, run_within_deadline,
 };
 use serde_json::json;
 use std::time::{Duration, Instant};
@@ -287,7 +287,7 @@ pub async fn url_stable_within(
             return Ok(CheckRecord::unsatisfied(
                 name,
                 json!({"reason": "deadline reached"}),
-            ))
+            ));
         }
     };
 
@@ -315,7 +315,7 @@ pub async fn url_stable_within(
                     name,
                     json!({"reason": "deadline reached", "url": last_url}),
                 )
-                .with_timing(started_at_ms, deadline.elapsed_ms() - started_at_ms))
+                .with_timing(started_at_ms, deadline.elapsed_ms() - started_at_ms));
             }
         };
 
@@ -399,7 +399,7 @@ async fn goto_within(
     let start_url = match run_within_deadline(deadline, adapter.url()).await {
         DeadlineOutcome::Completed(result) => result?,
         DeadlineOutcome::TimedOut => {
-            return Ok(stopped_navigation(deadline, ReadinessStatus::TimedOut))
+            return Ok(stopped_navigation(deadline, ReadinessStatus::TimedOut));
         }
     };
     // One monotonic budget covers stabilization before, stabilization after and
@@ -698,9 +698,11 @@ mod tests {
                 "verify_navigation".to_string()
             ]
         );
-        assert!(!readiness
-            .satisfied
-            .contains(&"verify_navigation".to_string()));
+        assert!(
+            !readiness
+                .satisfied
+                .contains(&"verify_navigation".to_string())
+        );
     }
 
     #[tokio::test]
@@ -753,11 +755,15 @@ mod tests {
         let unstable = StubEngine::never_stable();
         let options = quick_options(40);
 
-        assert!(wait_for_url_stabilization(&stable, &options, "after")
-            .await
-            .unwrap());
-        assert!(!wait_for_url_stabilization(&unstable, &options, "after")
-            .await
-            .unwrap());
+        assert!(
+            wait_for_url_stabilization(&stable, &options, "after")
+                .await
+                .unwrap()
+        );
+        assert!(
+            !wait_for_url_stabilization(&unstable, &options, "after")
+                .await
+                .unwrap()
+        );
     }
 }

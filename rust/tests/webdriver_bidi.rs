@@ -2,7 +2,7 @@
 use async_tungstenite::{tokio::accept_async, tungstenite::Message};
 use browser_commander::browser::webdriver::bidi::BidiClient;
 use futures::StreamExt;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{sync::Arc, time::Duration};
 use tokio::{net::TcpListener, time::timeout};
 

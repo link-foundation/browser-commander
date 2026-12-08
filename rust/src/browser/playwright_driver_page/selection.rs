@@ -1,7 +1,7 @@
 //! Tab selection for the native Playwright adapter.
-use super::{evaluate, PlaywrightConnect};
-use crate::playwright::{protocol::*, ChannelType, Connection, ProtocolError};
-use serde_json::{json, Value};
+use super::{PlaywrightConnect, evaluate};
+use crate::playwright::{ChannelType, Connection, ProtocolError, protocol::*};
+use serde_json::{Value, json};
 use std::collections::HashMap;
 
 /// A fresh profile can open a tab that takes the foreground after startup,

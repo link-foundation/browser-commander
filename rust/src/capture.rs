@@ -4,12 +4,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use base64::{engine::general_purpose::STANDARD, Engine};
+use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::core::engine::{EngineAdapter, EngineError, EngineType};
-use crate::utilities::subprocess::{run_command, RunCommandOptions};
+use crate::utilities::subprocess::{RunCommandOptions, run_command};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -461,10 +461,12 @@ mod tests {
     #[tokio::test]
     async fn default_captures_fall_back_without_a_view_capture() {
         let stub = StubEngine::fixed("about:blank").capturing_as(EngineType::Playwright, true);
-        assert!(screenshot(&stub, &ScreenshotOptions::default())
-            .await
-            .unwrap()
-            .is_empty());
+        assert!(
+            screenshot(&stub, &ScreenshotOptions::default())
+                .await
+                .unwrap()
+                .is_empty()
+        );
         let captures = stub.captures();
         assert_eq!(captures.len(), 2);
         assert!(captures[0].stable_viewport && !captures[1].stable_viewport);
@@ -511,10 +513,11 @@ mod tests {
         ] {
             let stub = StubEngine::fixed("about:blank").capturing_as(engine, false);
             screenshot(&stub, &options).await.unwrap();
-            assert!(stub
-                .captures()
-                .iter()
-                .all(|options| !options.stable_viewport));
+            assert!(
+                stub.captures()
+                    .iter()
+                    .all(|options| !options.stable_viewport)
+            );
         }
     }
     #[tokio::test]

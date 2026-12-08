@@ -5,9 +5,9 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use super::super::cookies::{
-    is_dbsc_bound_cookie, migrate_cookies, CookieReader, CookieSource, DBSC_BOUND_COOKIE_NAMES,
+    CookieReader, CookieSource, DBSC_BOUND_COOKIE_NAMES, is_dbsc_bound_cookie, migrate_cookies,
 };
-use super::fixtures::{cookie, TempDir};
+use super::fixtures::{TempDir, cookie};
 use crate::browser::browser_cookies::{BrowserCookie, BrowserCookieReadOptions};
 
 fn source<'a>(domains: &'a [String], source_profile_dir: Option<&'a Path>) -> CookieSource<'a> {

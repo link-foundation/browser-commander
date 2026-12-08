@@ -11,7 +11,7 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use browser_commander::{launch_real_browser, RealBrowserOptions};
+use browser_commander::{RealBrowserOptions, launch_real_browser};
 use serde_json::json;
 
 fn chrome() -> PathBuf {
@@ -49,10 +49,12 @@ async fn launch_system_chrome_and_attach() -> anyhow::Result<()> {
         .await?;
     assert_eq!(result.page.count("#connected").await?, 1);
     // Headless needs no off switch either (issue #103, measured).
-    assert!(!result
-        .args
-        .iter()
-        .any(|argument| argument.contains("AutomationControlled")));
+    assert!(
+        !result
+            .args
+            .iter()
+            .any(|argument| argument.contains("AutomationControlled"))
+    );
     assert_eq!(
         result.page.evaluate("navigator.webdriver").await?,
         json!(false)

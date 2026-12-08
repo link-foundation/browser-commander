@@ -16,10 +16,11 @@ import asyncio
 import contextlib
 import inspect
 import itertools
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from browser_commander.core.readiness import Deadline
 from browser_commander.downloads.destination import (
@@ -74,7 +75,7 @@ def _now() -> str:
     Returns:
         An ISO-8601 timestamp in UTC
     """
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 @dataclass
@@ -482,7 +483,7 @@ class DownloadManager:
                 asyncio.shield(waiter.future),
                 timeout=max(0.001, deadline.remaining_ms() / 1000),
             )
-        except asyncio.TimeoutError as error:
+        except TimeoutError as error:
             self._discard(waiter)
             msg = f"no download completed within {timeout}ms of the triggering action"
             raise TimeoutError(msg) from error

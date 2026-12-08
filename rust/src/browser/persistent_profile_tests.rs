@@ -20,9 +20,16 @@ impl Profile {
     /// Write the files a profile restores tabs from, plus its cookie store.
     fn with_session(self, profile_directory: &str) -> Self {
         let profile = self.0.join(profile_directory);
-        std::fs::create_dir_all(profile.join("Sessions")).unwrap();
-        std::fs::write(profile.join("Sessions").join("Session_1"), b"tabs").unwrap();
-        for name in &SESSION_RESTORE_FILES[1..] {
+        for directory in ["Sessions", "Sessions_Encrypted"] {
+            std::fs::create_dir_all(profile.join(directory)).unwrap();
+            std::fs::write(profile.join(directory).join("Session_1"), b"tabs").unwrap();
+        }
+        for name in [
+            "Current Session",
+            "Current Tabs",
+            "Last Session",
+            "Last Tabs",
+        ] {
             std::fs::write(profile.join(name), b"tabs").unwrap();
         }
         std::fs::write(profile.join("Cookies"), b"cookies").unwrap();
@@ -99,6 +106,7 @@ fn the_profile_directory_comes_from_the_last_switch() {
 fn clear_restored_tabs_keeps_the_cookie_store() {
     let profile = Profile::new().with_session("Default");
     clear_restored_tabs(&profile.0, "Default").unwrap();
+    assert!(!profile.has("Default", "Sessions_Encrypted"));
     for name in SESSION_RESTORE_FILES {
         assert!(!profile.has("Default", name), "{name} was not deleted");
     }

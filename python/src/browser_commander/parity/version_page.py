@@ -24,7 +24,8 @@ import json
 import os
 import struct
 import urllib.request
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 from urllib.parse import urlsplit
 
 from browser_commander.browser.debugging_port import reserve_loopback_port

@@ -36,6 +36,25 @@ pub struct VirtualCredential {
     pub private_key: String,
     #[serde(rename = "publicKey")]
     pub public_key: String,
+    #[serde(rename = "signCount")]
+    pub sign_count: i64,
+}
+
+/// `SetVirtualCredential` object from `structs.yml`.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct SetVirtualCredential {
+    #[serde(rename = "id")]
+    pub id: String,
+    #[serde(rename = "rpId")]
+    pub rp_id: String,
+    #[serde(rename = "userHandle")]
+    pub user_handle: String,
+    #[serde(rename = "privateKey")]
+    pub private_key: String,
+    #[serde(rename = "publicKey")]
+    pub public_key: String,
+    #[serde(rename = "signCount", default, skip_serializing_if = "Option::is_none")]
+    pub sign_count: Option<i64>,
 }
 
 /// `Point` object from `structs.yml`.

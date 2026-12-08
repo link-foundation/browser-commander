@@ -1,6 +1,6 @@
 //! Companion files differ for single-profile browsers such as Opera.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use std::path::{Path, PathBuf};
 
 /// Resolve existing ancestors when the target profile does not exist yet.
@@ -30,7 +30,7 @@ pub(crate) fn physical_path(path: &Path) -> Result<PathBuf> {
                 existing.pop();
             }
             Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
-                return Ok(original)
+                return Ok(original);
             }
             Err(error) => return Err(error.into()),
         }

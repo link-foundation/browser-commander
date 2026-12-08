@@ -3,9 +3,9 @@
 use serde_json::json;
 
 use super::super::preferences::{
-    merge_preference_subset, migrate_preferences, MIGRATED_PREFERENCE_PATHS,
+    MIGRATED_PREFERENCE_PATHS, merge_preference_subset, migrate_preferences,
 };
-use super::fixtures::{assert_nothing_migrated, read_profile_json, write_profile_json, TempDir};
+use super::fixtures::{TempDir, assert_nothing_migrated, read_profile_json, write_profile_json};
 
 #[test]
 fn copies_only_the_documented_subset_and_skips_missing_paths() {
@@ -21,9 +21,11 @@ fn copies_only_the_documented_subset_and_skips_missing_paths() {
     assert_eq!(target["intl"]["accept_languages"], "en-US,en");
     assert_eq!(target["homepage"], "https://start.example/");
     assert!(target.get("unrelated").is_none());
-    assert!(migrated_paths
-        .iter()
-        .any(|path| path == "intl.accept_languages"));
+    assert!(
+        migrated_paths
+            .iter()
+            .any(|path| path == "intl.accept_languages")
+    );
     assert!(migrated_paths.iter().any(|path| path == "homepage"));
 }
 

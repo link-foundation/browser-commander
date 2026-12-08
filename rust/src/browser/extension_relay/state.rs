@@ -1,8 +1,8 @@
 use std::{
     collections::HashMap,
     sync::{
-        atomic::{AtomicBool, AtomicU64, Ordering},
         Arc, Mutex, Weak,
+        atomic::{AtomicBool, AtomicU64, Ordering},
     },
 };
 
@@ -86,22 +86,22 @@ impl State {
             }
             return;
         }
-        if let Some(id) = message.get("id").and_then(Value::as_u64) {
-            if let Some(pending) = self.pending.lock().unwrap().remove(&id) {
-                let result =
-                    if let Some(error) = message.get("error").filter(|value| !value.is_null()) {
-                        Err(RelayError::Remote(
-                            error
-                                .get("message")
-                                .and_then(Value::as_str)
-                                .unwrap_or("unknown error")
-                                .to_owned(),
-                        ))
-                    } else {
-                        Ok(message.get("result").cloned().unwrap_or(Value::Null))
-                    };
-                let _ = pending.send(result);
-            }
+        if let Some(id) = message.get("id").and_then(Value::as_u64)
+            && let Some(pending) = self.pending.lock().unwrap().remove(&id)
+        {
+            let result = if let Some(error) = message.get("error").filter(|value| !value.is_null())
+            {
+                Err(RelayError::Remote(
+                    error
+                        .get("message")
+                        .and_then(Value::as_str)
+                        .unwrap_or("unknown error")
+                        .to_owned(),
+                ))
+            } else {
+                Ok(message.get("result").cloned().unwrap_or(Value::Null))
+            };
+            let _ = pending.send(result);
         }
     }
 }

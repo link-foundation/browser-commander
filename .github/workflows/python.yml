@@ -4,16 +4,8 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'python/**'
-      - 'scripts/**'
-      - '.github/workflows/python.yml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'python/**'
-      - 'scripts/**'
-      - '.github/workflows/python.yml'
   workflow_dispatch:
     inputs:
       bump_type:
@@ -45,73 +37,52 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
-  # === DETECT CHANGES - determines which jobs should run ===
   detect-changes:
     name: Detect Changes
     permissions:
       contents: read
       actions: read
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    if: github.event_name != 'workflow_dispatch'
     outputs:
-      py-changed: ${{ steps.changes.outputs.py-changed }}
-      tests-changed: ${{ steps.changes.outputs.tests-changed }}
-      package-changed: ${{ steps.changes.outputs.package-changed }}
-      docs-changed: ${{ steps.changes.outputs.docs-changed }}
-      workflow-changed: ${{ steps.changes.outputs.workflow-changed }}
-      any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
+      jobs: ${{ steps.changes.outputs.jobs }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24.x'
-
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-
-      - name: Detect changes
+      - uses: ./.github/actions/plan-checks
         id: changes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python scripts/detect_code_changes.py
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
 
   # === CHANGELOG CHECK - only runs on PRs with code changes ===
   # Docs-only PRs (./docs folder, markdown files) don't require changelog fragments
   changelog:
     name: Changelog Fragment Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-changelog
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true'
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'changelog')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.13"
-
-      - name: Install scriv
-        run: pip install "scriv[toml]"
+          python-version: '3.15.2'
 
       - name: Check for changelog fragments
         # GITHUB_BASE_REF is passed as an environment variable rather than
@@ -148,29 +119,15 @@ jobs:
   # === LINT AND FORMAT CHECK ===
   lint:
     name: Lint and Format Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    # !cancelled() is required because detect-changes is skipped on
-    # workflow_dispatch. Without it, a skipped dependency skips this job too,
-    # which in turn skipped manual-release (it needs lint), making the manual
-    # release path unreachable.
-    # See: https://github.com/actions/runner/issues/491
-    if: |
-      !cancelled() && (
-        github.event_name == 'push' ||
-        github.event_name == 'workflow_dispatch' ||
-        needs.detect-changes.outputs.py-changed == 'true' ||
-        needs.detect-changes.outputs.tests-changed == 'true' ||
-        needs.detect-changes.outputs.docs-changed == 'true' ||
-        needs.detect-changes.outputs.package-changed == 'true' ||
-        needs.detect-changes.outputs.workflow-changed == 'true'
-      )
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'lint')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -190,14 +147,11 @@ jobs:
         run: bash scripts/simulate-fresh-merge.sh
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run Ruff linting
         run: ruff check .
@@ -209,14 +163,13 @@ jobs:
         run: mypy src
 
       # `mypy src` leaves the CI helpers under python/scripts/ unchecked, the
-      # same blind spot ESLint had outside js/. They run on the job's Python
-      # rather than the package's `requires-python = ">=3.9"` floor, so they use
-      # tomllib and `X | None` and need their own target version.
+      # same blind spot ESLint had outside js/. Check the helpers against the
+      # release job's interpreter separately from the supported package floor.
       - name: Run mypy on the CI scripts
         # The Playwright/Selenium overrides are used by `src` but not by this
         # narrow helper pass. Keep useful unused-config checks in the primary
         # pass without printing a false-positive note here.
-        run: mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts
+        run: mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts
 
       - name: Check file size limit
         run: python scripts/check_file_size.py
@@ -230,25 +183,24 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.python-version }}-${{ matrix.os }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes, changelog, lint]
-    # Run if: push event, OR changelog succeeded, OR changelog was skipped (docs-only PR)
-    #
-    # `lint` gates the matrix rather than feeding it; see the same comment in
-    # js.yml. `!contains(needs.*.result, 'failure')` is required because
-    # `!cancelled()` overrides the implicit "all needs succeeded" rule.
+    # Keep the fast gates ahead of the test matrix even when release-note
+    # validation is inapplicable.
     if: >-
-      !cancelled() && !contains(needs.*.result, 'failure') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
+      !cancelled() && !contains(needs.*.result, 'failure') &&
+      needs.lint.result == 'success' && contains(fromJSON(needs.detect-changes.outputs.jobs), 'test') &&
+      (needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
     env:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
-        python-version: ['3.13']
+        os: [ubuntu-26.04, macos-26, windows-2025]
+        python-version: ['3.15.2']
         include:
-          - os: ubuntu-24.04
-            python-version: '3.9'
+          - os: ubuntu-26.04
+            python-version: '3.11'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -269,14 +221,11 @@ jobs:
         run: bash scripts/simulate-fresh-merge.sh
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run tests
         shell: bash
@@ -294,7 +243,7 @@ jobs:
       # the coverage report silently stopped updating and nothing said so.
       - name: Upload coverage to Codecov
         if: >-
-          matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.13' &&
+          matrix.os == 'ubuntu-26.04' && matrix.python-version == '3.15.2' &&
           env.CODECOV_TOKEN != ''
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -306,50 +255,42 @@ jobs:
 
       - name: Report skipped Codecov upload
         if: >-
-          matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.13' &&
+          matrix.os == 'ubuntu-26.04' && matrix.python-version == '3.15.2' &&
           env.CODECOV_TOKEN == ''
         run: echo "::notice::Skipping Codecov upload because CODECOV_TOKEN is not configured"
 
   # === BUILD PACKAGE ===
   build:
     name: Build Package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-build
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    needs: [detect-changes, lint, test]
-    # Build only after the quality gates pass. 'skipped' is accepted because a
-    # docs-only pull request legitimately skips lint/test; 'failure' never is.
-    # The previous condition short-circuited on `github.event_name == 'push'`,
-    # so a failing lint on main still produced a build artifact.
-    if: |
-      !cancelled() &&
-      (needs.lint.result == 'success' || needs.lint.result == 'skipped') &&
-      (needs.test.result == 'success' || needs.test.result == 'skipped')
+    needs: [lint, test]
+    if: needs.lint.result == 'success' && needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install build dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Build package
-        run: python -m build
+        run: python -m build --no-isolation
 
       - name: Check package
         run: twine check dist/*
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: python-dist
           path: python/dist/
@@ -369,11 +310,13 @@ jobs:
   # See scripts/preflight-credentials.sh and docs/CI-TIMEOUT-BUDGETS.md.
   release-preflight:
     name: Release Preflight
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-release-preflight
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'release-preflight')
     permissions:
       contents: read
       # The PyPI probe exchanges this job's OIDC token for a short-lived
@@ -381,7 +324,7 @@ jobs:
       # claims PyPI matches (repository, workflow file) are this workflow's.
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -433,26 +376,25 @@ jobs:
       needs.test.result == 'success' &&
       needs.build.result == 'success' &&
       needs.release-preflight.result == 'success'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           # The release pushes its version commit and tag with this token.
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine "scriv[toml]"
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Check if version changed
         id: version_check
@@ -504,7 +446,7 @@ jobs:
 
       - name: Download artifacts
         if: steps.version_check.outputs.should_release == 'true'
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: python-dist
           path: ${{ runner.temp }}/python-dist-raw
@@ -576,12 +518,12 @@ jobs:
       needs.test.result == 'success' &&
       needs.build.result == 'success' &&
       needs.release-preflight.result == 'success'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -589,14 +531,13 @@ jobs:
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine "scriv[toml]"
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Configure git
         run: |
@@ -624,7 +565,7 @@ jobs:
 
       - name: Build package
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'
-        run: python -m build
+        run: python -m build --no-isolation
 
       - name: Check package
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'
@@ -676,7 +617,7 @@ jobs:
   # unannounced. See scripts/check-pipeline-status.sh.
   pipeline-status:
     name: Pipeline Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
@@ -695,16 +636,16 @@ jobs:
     # it exists to report. `!cancelled()` keeps it out of a superseded run,
     # where every job is cancelled and there is nothing to report.
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         working-directory: .

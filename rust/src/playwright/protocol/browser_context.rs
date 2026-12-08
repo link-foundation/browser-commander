@@ -246,7 +246,7 @@ pub struct BrowserContextSetStorageStateParamsStorageState {
     #[serde(rename = "origins", default, skip_serializing_if = "Option::is_none")]
     pub origins: Option<Vec<SetOriginStorage>>,
     #[serde(rename = "credentials", default, skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Vec<VirtualCredential>>,
+    pub credentials: Option<Vec<SetVirtualCredential>>,
 }
 
 /// Parameters of `BrowserContext.setStorageState` (Set storage state).
@@ -257,7 +257,7 @@ pub struct BrowserContextSetStorageStateParams {
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum BrowserContextEnableRecorderParamsMode {
+pub enum BrowserContextShowRecorderParamsMode {
     #[default]
     #[serde(rename = "inspecting")]
     Inspecting,
@@ -265,24 +265,13 @@ pub enum BrowserContextEnableRecorderParamsMode {
     Recording,
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum BrowserContextEnableRecorderParamsRecorderMode {
-    #[default]
-    #[serde(rename = "default")]
-    Default,
-    #[serde(rename = "api")]
-    Api,
-}
-
-/// Parameters of `BrowserContext.enableRecorder`.
+/// Parameters of `BrowserContext.showRecorder`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct BrowserContextEnableRecorderParams {
+pub struct BrowserContextShowRecorderParams {
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
     #[serde(rename = "mode", default, skip_serializing_if = "Option::is_none")]
-    pub mode: Option<BrowserContextEnableRecorderParamsMode>,
-    #[serde(rename = "recorderMode", default, skip_serializing_if = "Option::is_none")]
-    pub recorder_mode: Option<BrowserContextEnableRecorderParamsRecorderMode>,
+    pub mode: Option<BrowserContextShowRecorderParamsMode>,
     #[serde(rename = "pauseOnNextStatement", default, skip_serializing_if = "Option::is_none")]
     pub pause_on_next_statement: Option<bool>,
     #[serde(rename = "testIdAttributeName", default, skip_serializing_if = "Option::is_none")]
@@ -301,6 +290,13 @@ pub struct BrowserContextEnableRecorderParams {
     pub handle_sigint: Option<bool>,
     #[serde(rename = "omitCallTracking", default, skip_serializing_if = "Option::is_none")]
     pub omit_call_tracking: Option<bool>,
+}
+
+/// Parameters of `BrowserContext.startRecording`.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BrowserContextStartRecordingParams {
+    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
 }
 
 /// Parameters of `BrowserContext.newCDPSession` (Create CDP session).
@@ -440,6 +436,8 @@ pub struct BrowserContextCredentialsCreateParams {
     pub private_key: Option<String>,
     #[serde(rename = "publicKey", default, skip_serializing_if = "Option::is_none")]
     pub public_key: Option<String>,
+    #[serde(rename = "signCount", default, skip_serializing_if = "Option::is_none")]
+    pub sign_count: Option<i64>,
 }
 
 /// Result of `BrowserContext.credentialsCreate` (Create virtual credential for "{rpId}").
@@ -812,14 +810,19 @@ impl BrowserContext {
         self.channel.send_no_result("pause", &serde_json::json!({})).await
     }
 
-    /// `BrowserContext.enableRecorder` (internal).
-    pub async fn enable_recorder(&self, params: BrowserContextEnableRecorderParams) -> Result<(), ProtocolError> {
-        self.channel.send_no_result("enableRecorder", &params).await
+    /// `BrowserContext.showRecorder` (internal).
+    pub async fn show_recorder(&self, params: BrowserContextShowRecorderParams) -> Result<(), ProtocolError> {
+        self.channel.send_no_result("showRecorder", &params).await
     }
 
-    /// `BrowserContext.disableRecorder` (internal).
-    pub async fn disable_recorder(&self) -> Result<(), ProtocolError> {
-        self.channel.send_no_result("disableRecorder", &serde_json::json!({})).await
+    /// `BrowserContext.startRecording` (internal).
+    pub async fn start_recording(&self, params: BrowserContextStartRecordingParams) -> Result<(), ProtocolError> {
+        self.channel.send_no_result("startRecording", &params).await
+    }
+
+    /// `BrowserContext.stopRecording` (internal).
+    pub async fn stop_recording(&self) -> Result<(), ProtocolError> {
+        self.channel.send_no_result("stopRecording", &serde_json::json!({})).await
     }
 
     /// `BrowserContext.exposeConsoleApi` (internal).

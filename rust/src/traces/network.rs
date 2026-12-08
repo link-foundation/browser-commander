@@ -1,6 +1,6 @@
 //! Opt-in bounded network metadata and HAR using the same recorded events.
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct NetworkTraceOptions {

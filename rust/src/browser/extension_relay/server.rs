@@ -1,14 +1,14 @@
 use std::sync::{
-    atomic::{AtomicBool, Ordering},
     Arc,
+    atomic::{AtomicBool, Ordering},
 };
 
 use async_tungstenite::{
     tokio::accept_hdr_async_with_config,
     tungstenite::{
+        Message,
         handshake::server::{Request, Response},
         protocol::WebSocketConfig,
-        Message,
     },
 };
 use futures::StreamExt;
@@ -17,13 +17,13 @@ use tokio::{
     net::{TcpListener, TcpStream},
     sync::{mpsc, watch},
     task::JoinSet,
-    time::{timeout, Duration},
+    time::{Duration, timeout},
 };
 
 use super::{
+    RelayExtension,
     protocol::authorize,
     state::{ConnectionGuard, State},
-    RelayExtension,
 };
 
 pub(super) async fn serve(listener: TcpListener, state: Arc<State>) {

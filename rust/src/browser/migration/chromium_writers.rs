@@ -3,8 +3,8 @@
 use std::{collections::HashMap, path::Path};
 
 use anyhow::Result;
-use rusqlite::{params, Connection};
-use serde_json::{json, Value};
+use rusqlite::{Connection, params};
+use serde_json::{Value, json};
 
 use super::safari::HistoryVisit;
 
@@ -17,12 +17,14 @@ pub(crate) fn write_chromium_bookmarks(target: &Path, entries: &[Value]) -> Resu
             result["url"] = node["url"].clone();
         } else {
             result["date_modified"] = result["date_added"].clone();
-            result["children"] = json!(node["children"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .map(|node| convert(node, id, count))
-                .collect::<Vec<_>>());
+            result["children"] = json!(
+                node["children"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|node| convert(node, id, count))
+                    .collect::<Vec<_>>()
+            );
         }
         result
     }

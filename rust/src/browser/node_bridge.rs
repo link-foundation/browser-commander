@@ -12,7 +12,7 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use base64::Engine as _;
 use serde::Deserialize;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::process::{Child, ChildStdin, ChildStdout, Command};
 use tokio::sync::Mutex;
@@ -320,10 +320,10 @@ impl Drop for NodeBridgePage {
         if let Ok(mut inner) = self.inner.try_lock() {
             let _ = inner.child.start_kill();
         }
-        if let Ok(mut task) = self.stderr_task.try_lock() {
-            if let Some(handle) = task.take() {
-                handle.abort();
-            }
+        if let Ok(mut task) = self.stderr_task.try_lock()
+            && let Some(handle) = task.take()
+        {
+            handle.abort();
         }
     }
 }
@@ -690,10 +690,12 @@ mod tests {
             "--enable-unsafe-swiftshader"
         );
         assert_eq!(params["ignoreDefaultArgs"][2], "--no-first-run");
-        assert!(!params["args"]
-            .as_array()
-            .unwrap()
-            .contains(&json!("--no-first-run")));
+        assert!(
+            !params["args"]
+                .as_array()
+                .unwrap()
+                .contains(&json!("--no-first-run"))
+        );
     }
 
     #[test]
@@ -725,10 +727,12 @@ mod tests {
 
         let params = params(&options);
 
-        assert!(params["args"]
-            .as_array()
-            .unwrap()
-            .contains(&json!("--password-store=basic")));
+        assert!(
+            params["args"]
+                .as_array()
+                .unwrap()
+                .contains(&json!("--password-store=basic"))
+        );
         assert_eq!(params["env"]["GOOGLE_API_KEY"], "no");
         assert_eq!(params["env"]["TZ"], "UTC");
     }

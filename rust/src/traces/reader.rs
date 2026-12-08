@@ -34,8 +34,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
 use super::schema::{
-    assert_readable_manifest, sequence_name, TraceEvent, TraceFiles, TraceManifest, TraceMode,
-    TraceOutcome, TRACE_SCHEMA_VERSION,
+    TRACE_SCHEMA_VERSION, TraceEvent, TraceFiles, TraceManifest, TraceMode, TraceOutcome,
+    assert_readable_manifest, sequence_name,
 };
 
 /// Everything that can stop a bundle from being read.
@@ -217,7 +217,7 @@ pub fn parse_ndjson(body: Option<&str>) -> ParsedNdjson {
                 return ParsedNdjson {
                     records,
                     truncated: true,
-                }
+                };
             }
         }
     }
@@ -378,16 +378,16 @@ fn read_rolling(root: &Path) -> Result<Trace, TraceError> {
         }
         for event in &mut opened.events {
             event["segment"] = Value::String(name.to_owned());
-            if event["kind"] == "checkpoint" {
-                if let Some(index) = event["index"].as_u64() {
-                    event["originalIndex"] = Value::from(index);
-                    event["index"] = Value::from(index + u64::from(offset));
-                }
+            if event["kind"] == "checkpoint"
+                && let Some(index) = event["index"].as_u64()
+            {
+                event["originalIndex"] = Value::from(index);
+                event["index"] = Value::from(index + u64::from(offset));
             }
-            if event["kind"] == "mutations" {
-                if let Some(index) = event["checkpoint"].as_u64() {
-                    event["checkpoint"] = Value::from(index + u64::from(offset));
-                }
+            if event["kind"] == "mutations"
+                && let Some(index) = event["checkpoint"].as_u64()
+            {
+                event["checkpoint"] = Value::from(index + u64::from(offset));
             }
         }
         if let Some(result) = &mut result {
@@ -724,11 +724,13 @@ mod tests {
             trace.checkpoints[0].members["html"],
             json!("checkpoints/0001.html")
         );
-        assert!(trace
-            .html(1)
-            .expect("html is readable")
-            .expect("html was written")
-            .contains("one"));
+        assert!(
+            trace
+                .html(1)
+                .expect("html is readable")
+                .expect("html was written")
+                .contains("one")
+        );
         assert_eq!(
             trace
                 .state(1)
@@ -747,22 +749,30 @@ mod tests {
 
         let trace = read_trace(&root).expect("bundle is readable");
 
-        assert!(trace
-            .html(2)
-            .expect("missing html is not an error")
-            .is_none());
-        assert!(trace
-            .state(2)
-            .expect("missing state is not an error")
-            .is_none());
-        assert!(trace
-            .screenshot(1)
-            .expect("missing screenshot is not an error")
-            .is_none());
-        assert!(trace
-            .mutations(2)
-            .expect("missing mutations are not an error")
-            .is_empty());
+        assert!(
+            trace
+                .html(2)
+                .expect("missing html is not an error")
+                .is_none()
+        );
+        assert!(
+            trace
+                .state(2)
+                .expect("missing state is not an error")
+                .is_none()
+        );
+        assert!(
+            trace
+                .screenshot(1)
+                .expect("missing screenshot is not an error")
+                .is_none()
+        );
+        assert!(
+            trace
+                .mutations(2)
+                .expect("missing mutations are not an error")
+                .is_empty()
+        );
     }
 
     #[test]
@@ -778,11 +788,13 @@ mod tests {
         assert_eq!(trace.manifest.counts.checkpoints, 1);
         assert_eq!(trace.manifest.events, vec!["console".to_string()]);
         assert!(trace.truncated);
-        assert!(trace
-            .html(1)
-            .expect("html is readable")
-            .expect("html was written")
-            .contains("one"));
+        assert!(
+            trace
+                .html(1)
+                .expect("html is readable")
+                .expect("html was written")
+                .contains("one")
+        );
     }
 
     #[test]

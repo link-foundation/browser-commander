@@ -7,14 +7,14 @@ use browser_commander::browser::profile_directory::{
 };
 use browser_commander::high_level::install_click_listener;
 use browser_commander::interactions::{
-    click::click_button, click::ClickOptions, scroll::scroll_into_view, scroll::ScrollOptions,
+    click::ClickOptions, click::click_button, scroll::ScrollOptions, scroll::scroll_into_view,
 };
+use browser_commander::{EngineType, RealBrowserOptions, SessionSource, find_site_sessions};
 use browser_commander::{
-    check, clear_cookies, find_first, has_text, is_checked, is_enabled_at, launch_browser,
-    read_flag, save_storage_state, set_cookies, uninstall_click_listener, FlagRead, LaunchMode,
-    LaunchOptions,
+    FlagRead, LaunchMode, LaunchOptions, check, clear_cookies, find_first, has_text, is_checked,
+    is_enabled_at, launch_browser, read_flag, save_storage_state, set_cookies,
+    uninstall_click_listener,
 };
-use browser_commander::{find_site_sessions, EngineType, RealBrowserOptions, SessionSource};
 use serde_json::json;
 use tokio::{io::AsyncWriteExt, net::TcpListener};
 
@@ -78,7 +78,10 @@ async fn reusable_helpers_and_session_cookies_across_three_engines() -> anyhow::
     let server = tokio::spawn(async move {
         while let Ok((mut socket, _)) = listener.accept().await {
             let html = "<p>Hello&nbsp;  world</p><button class='pick disabled'>No</button><button class='pick'>Yes</button><input type='checkbox' id='check'><input type='radio' id='radio'><div hidden id='hidden'>Hidden</div>";
-            let response = format!("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{html}", html.len());
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{html}",
+                html.len()
+            );
             let _ = tokio::time::timeout(
                 Duration::from_secs(2),
                 socket.write_all(response.as_bytes()),
@@ -178,10 +181,12 @@ async fn session_persistence_and_engine_profile_discovery() -> anyhow::Result<()
         let second = launch_browser(options).await?;
         let state = save_storage_state(second.page.as_ref(), None).await;
         let stopped = second.close().await;
-        assert!(state?
-            .cookies
-            .iter()
-            .any(|cookie| cookie["name"] == "session"));
+        assert!(
+            state?
+                .cookies
+                .iter()
+                .any(|cookie| cookie["name"] == "session")
+        );
         stopped?;
         let sessions = find_site_sessions(
             &["example.test".into()],
@@ -203,10 +208,12 @@ async fn session_persistence_and_engine_profile_discovery() -> anyhow::Result<()
         .await?;
         assert_eq!(sessions.len(), 1);
         assert!(sessions[0].error.is_none(), "{:?}", sessions[0].error);
-        assert!(sessions[0]
-            .cookies
-            .iter()
-            .any(|cookie| cookie["name"] == "persistent"));
+        assert!(
+            sessions[0]
+                .cookies
+                .iter()
+                .any(|cookie| cookie["name"] == "persistent")
+        );
         Ok::<_, anyhow::Error>(())
     };
     let observed = tokio::time::timeout(Duration::from_secs(60), work).await;

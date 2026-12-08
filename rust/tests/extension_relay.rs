@@ -1,13 +1,13 @@
 //! Native extension wire-protocol tests, using actual loopback WebSockets.
 
 use async_tungstenite::{
-    tokio::{connect_async, ConnectStream},
-    tungstenite::{client::IntoClientRequest, Message},
     WebSocketStream,
+    tokio::{ConnectStream, connect_async},
+    tungstenite::{Message, client::IntoClientRequest},
 };
 use browser_commander::browser::extension_relay::{ExtensionRelay, RelayOptions};
 use futures::StreamExt;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::time::Duration;
 
 const ORIGIN: &str = "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -129,12 +129,14 @@ async fn native_relay_authorization_and_single_extension() {
 #[tokio::test]
 async fn native_relay_failure_timeout_disconnect_and_drop() {
     tokio::time::timeout(Duration::from_secs(10), async {
-        assert!(ExtensionRelay::listen(RelayOptions {
-            host: "0.0.0.0".into(),
-            ..Default::default()
-        })
-        .await
-        .is_err());
+        assert!(
+            ExtensionRelay::listen(RelayOptions {
+                host: "0.0.0.0".into(),
+                ..Default::default()
+            })
+            .await
+            .is_err()
+        );
         let relay = ExtensionRelay::listen(RelayOptions {
             port: 0,
             request_timeout: Duration::from_millis(50),
@@ -162,10 +164,12 @@ async fn native_relay_failure_timeout_disconnect_and_drop() {
                 .await
                 .unwrap();
         });
-        assert!(result
-            .unwrap_err()
-            .to_string()
-            .contains("permission denied"));
+        assert!(
+            result
+                .unwrap_err()
+                .to_string()
+                .contains("permission denied")
+        );
         let (result, _) = tokio::join!(relay.tabs(), extension.next());
         assert!(result.unwrap_err().to_string().contains("timed out"));
         let (result, ()) = tokio::join!(relay.tabs(), async {

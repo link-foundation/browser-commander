@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `Browser` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `Browser` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     ///
     /// Extends [`EventEmitter`]; the inherited methods are repeated here.
@@ -20,7 +20,7 @@ impl Browser {
     /// `EventEmitter.on`
     ///
     /// ```text
-    /// on<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// on<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn on(&self, type_: Value, handler: impl Into<JsFunction>) -> Result<Browser, BridgeError> {
         self.remote.call("on", vec![Some(type_), Some(handler.into().to_wire())]).await
@@ -29,7 +29,7 @@ impl Browser {
     /// `EventEmitter.off`
     ///
     /// ```text
-    /// off<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler?: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// off<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler?: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn off(&self, type_: Value, handler: Option<JsFunction>) -> Result<Browser, BridgeError> {
         self.remote.call("off", vec![Some(type_), handler.map(|x| x.to_wire())]).await
@@ -47,7 +47,7 @@ impl Browser {
     /// `EventEmitter.once`
     ///
     /// ```text
-    /// once<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// once<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn once(&self, type_: Value, handler: impl Into<JsFunction>) -> Result<Browser, BridgeError> {
         self.remote.call("once", vec![Some(type_), Some(handler.into().to_wire())]).await
@@ -280,19 +280,19 @@ impl Browser {
     /// `Browser.installExtension`
     ///
     /// ```text
-    /// installExtension(path: string, options?: ExtensionInstallOptions): Promise<string>
+    /// installExtension(path: string, options?: ExtensionInstallOptions): Promise<Extension>
     /// ```
-    pub async fn install_extension(&self, path: &str, options: Option<Value>) -> Result<String, BridgeError> {
+    pub async fn install_extension(&self, path: &str, options: Option<Value>) -> Result<Extension, BridgeError> {
         self.remote.call("installExtension", vec![Some(Value::from(path)), options]).await
     }
 
     /// `Browser.uninstallExtension`
     ///
     /// ```text
-    /// uninstallExtension(id: string): Promise<void>
+    /// uninstallExtension(extensionOrId: Extension | string): Promise<void>
     /// ```
-    pub async fn uninstall_extension(&self, id: &str) -> Result<(), BridgeError> {
-        self.remote.call("uninstallExtension", vec![Some(Value::from(id))]).await
+    pub async fn uninstall_extension(&self, extension_or_id: Value) -> Result<(), BridgeError> {
+        self.remote.call("uninstallExtension", vec![Some(extension_or_id)]).await
     }
 
     /// `Browser.installPWA`

@@ -8,10 +8,10 @@ use std::sync::{Mutex, OnceLock};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use anyhow::{anyhow, Context, Result};
-use base64::engine::general_purpose::STANDARD as BASE64;
+use anyhow::{Context, Result, anyhow};
 use base64::Engine;
-use serde_json::{json, Map, Value};
+use base64::engine::general_purpose::STANDARD as BASE64;
+use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 
 const DEFAULT_TTL_MINUTES: f64 = 60.0;
@@ -104,7 +104,7 @@ fn restrict_owner_only(path: &Path, directory: bool) -> Result<()> {
 
 #[cfg(windows)]
 fn restrict_owner_only(path: &Path, directory: bool) -> Result<()> {
-    use crate::utilities::subprocess::{run_command_blocking, RunCommandOptions};
+    use crate::utilities::subprocess::{RunCommandOptions, run_command_blocking};
 
     let whoami = run_command_blocking("whoami", &[] as &[&str], RunCommandOptions::default())
         .map_err(|error| anyhow!("Could not identify the current Windows user: {error}"))?;
@@ -351,13 +351,12 @@ where
     let cached_path = cache_path(cache, "credential", identity);
     let lock_path = PathBuf::from(format!("{}.lock", cached_path.display()));
     let initial = read_fresh_json(&cached_path, cache.ttl_seconds);
-    if !refresh {
-        if let Some(value) = initial
+    if !refresh
+        && let Some(value) = initial
             .as_ref()
             .filter(|value| value.get("kind").and_then(Value::as_str) == Some("derived-key"))
-        {
-            return decode_cached_credential(value);
-        }
+    {
+        return decode_cached_credential(value);
     }
     let initial_saved_at = initial
         .as_ref()
@@ -446,7 +445,7 @@ mod tests {
         assert_eq!(cached.metadata()?.permissions().mode() & 0o777, 0o600);
         #[cfg(windows)]
         {
-            use crate::utilities::subprocess::{run_command_blocking, RunCommandOptions};
+            use crate::utilities::subprocess::{RunCommandOptions, run_command_blocking};
 
             let target = cached.path().to_string_lossy().into_owned();
             let acl = run_command_blocking("icacls", &[target], RunCommandOptions::default())?;

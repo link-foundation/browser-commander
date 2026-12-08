@@ -6,7 +6,7 @@
 //! (or `chromiumoxide`). Put an older `chromedriver` first on `PATH` to see
 //! that it is not used.
 
-use browser_commander::{is_chrome_for_testing, launch_browser, LaunchMode, LaunchOptions};
+use browser_commander::{LaunchMode, LaunchOptions, is_chrome_for_testing, launch_browser};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {

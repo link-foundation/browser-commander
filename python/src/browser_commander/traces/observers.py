@@ -22,8 +22,8 @@ from __future__ import annotations
 
 import functools
 import inspect
-from collections.abc import Mapping
-from typing import Any, Callable
+from collections.abc import Callable, Mapping
+from typing import Any
 
 from .engine import EngineDriver, error_message, read_first, read_property, settle
 from .identity import TraceIdentity

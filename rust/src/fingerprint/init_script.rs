@@ -13,7 +13,7 @@
 //! implementations send Chrome the same script rather than three hand-written
 //! translations of it.
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use super::profile::FingerprintProfile;
 
@@ -54,10 +54,10 @@ pub fn build_init_script_config(
     if let Some(do_not_track) = &profile.do_not_track {
         config.insert("doNotTrack".to_string(), json!(do_not_track));
     }
-    if options.patch_languages {
-        if let Some(languages) = &profile.languages {
-            config.insert("languages".to_string(), json!(languages));
-        }
+    if options.patch_languages
+        && let Some(languages) = &profile.languages
+    {
+        config.insert("languages".to_string(), json!(languages));
     }
     if let Some(webgl) = &profile.webgl {
         config.insert("webgl".to_string(), json!(webgl));

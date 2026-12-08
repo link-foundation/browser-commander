@@ -4,14 +4,14 @@
 //! activity is read from the CDP events chromiumoxide already enables (`Page`,
 //! `Runtime` and `Network`), translated by [`super::cdp_trace_events`].
 
+use chromiumoxide::Page as CdpPage;
 use chromiumoxide::cdp::browser_protocol::network::{EventLoadingFailed, EventRequestWillBeSent};
 use chromiumoxide::cdp::browser_protocol::page::{
     EventFrameNavigated, EventJavascriptDialogOpening, RemoveScriptToEvaluateOnNewDocumentParams,
 };
 use chromiumoxide::cdp::js_protocol::runtime::{EventConsoleApiCalled, EventExceptionThrown};
-use chromiumoxide::Page as CdpPage;
-use futures::stream::{self, BoxStream};
 use futures::StreamExt;
+use futures::stream::{self, BoxStream};
 
 use super::cdp_trace_events::{CdpTraceEvent, CdpTraceTranslator};
 use crate::core::engine::{EngineError, TraceEngineEvent};

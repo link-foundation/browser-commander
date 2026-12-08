@@ -1,0 +1,21 @@
+name: Set up locked Python dependencies
+description: Activate the Browser Commander virtual environment and sync the lockfile.
+inputs:
+  sync-args:
+    description: Dependency groups and extras to install
+    default: --extra dev
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        working-directory: python
+        version: '0.13.13'
+        activate-environment: true
+    - shell: bash
+      working-directory: ${{ github.workspace }}/python
+      env:
+        UV_SYNC_ARGS: ${{ inputs.sync-args }}
+      run: |
+        read -r -a sync_args <<< "$UV_SYNC_ARGS"
+        uv sync --locked "${sync_args[@]}"

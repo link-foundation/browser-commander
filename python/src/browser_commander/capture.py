@@ -380,7 +380,7 @@ class Recording:
             try:
                 await asyncio.wait_for(self._stop.wait(), 1 / self.options["fps"])
                 break
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 pass
             if (
                 len(self.frames) >= self.options["max_frames"]

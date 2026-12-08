@@ -7,7 +7,8 @@ live here instead of drifting apart in two files.
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 #: State of a plain, enabled button that nothing has changed.
 UNCHANGED_STATE: dict[str, Any] = {

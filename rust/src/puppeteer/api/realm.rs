@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `Realm` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `Realm` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     Realm
 );
@@ -27,7 +27,7 @@ impl Realm {
     /// `Realm.extension`
     ///
     /// ```text
-    /// extension(): Promise<Extension | null>
+    /// extension(): Extension | null
     /// ```
     pub async fn extension(&self) -> Result<Option<Extension>, BridgeError> {
         self.remote.call("extension", vec![]).await

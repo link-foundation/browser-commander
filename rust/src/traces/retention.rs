@@ -40,8 +40,8 @@ use std::sync::Arc;
 use super::bundle::{TraceProblem, TraceRecordError};
 use super::page::TracePage;
 use super::recorder::{
-    start_trace, TraceCheckpointOptions, TraceFailure, TraceOptions, TraceRecorder, TraceResult,
-    TraceScreenshots, TraceStopOptions,
+    TraceCheckpointOptions, TraceFailure, TraceOptions, TraceRecorder, TraceResult,
+    TraceScreenshots, TraceStopOptions, start_trace,
 };
 use super::schema::{TraceCheckpointReason, TraceMode};
 use super::viewer::write_trace_viewer;
@@ -193,12 +193,10 @@ pub async fn finish_scenario_trace(
             "could not capture the {reason} checkpoint: {checkpoint_error}"
         )));
     }
-    if !discard {
-        if let Err(viewer_error) = write_trace_viewer(&stopped.path) {
-            stopped.problems.push(problem(format!(
-                "could not write the viewer: {viewer_error}"
-            )));
-        }
+    if !discard && let Err(viewer_error) = write_trace_viewer(&stopped.path) {
+        stopped.problems.push(problem(format!(
+            "could not write the viewer: {viewer_error}"
+        )));
     }
     Ok(Some(stopped))
 }

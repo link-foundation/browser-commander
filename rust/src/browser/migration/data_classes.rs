@@ -51,7 +51,10 @@ pub(crate) fn report_additional_class(
         )];
     }
     vec![entry(
-        &item, "data-class-not-supported",
-        format!("A native source reader and compatible target writer for {type_} are not implemented; no data was copied."),
+        &item,
+        "data-class-not-supported",
+        format!(
+            "A native source reader and compatible target writer for {type_} are not implemented; no data was copied."
+        ),
     )]
 }

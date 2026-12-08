@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use anyhow::{anyhow, Context, Result};
-use serde_json::{json, Value};
+use anyhow::{Context, Result, anyhow};
+use serde_json::{Value, json};
 
 /// Chrome skips its first-run experience when this file exists in the user
 /// data directory; it is what Chrome itself writes after the first run.
@@ -81,7 +81,7 @@ pub fn prepare_user_data_dir_with_first_run(
             .with_context(|| format!("Could not write {LOCAL_STATE_FILE}"))?,
         Err(error) if error.kind() == ErrorKind::AlreadyExists => {}
         Err(error) => {
-            return Err(anyhow!(error).context(format!("Could not write {LOCAL_STATE_FILE}")))
+            return Err(anyhow!(error).context(format!("Could not write {LOCAL_STATE_FILE}")));
         }
     }
     configure_user_data_dir(user_data_dir, None, &json!({}), &json!({}))?;
@@ -167,13 +167,16 @@ pub fn configure_user_data_dir_for_profile(
     ] {
         let pointer = format!("/{}", key.replace('.', "/"));
         if preferences.pointer(&pointer).is_some() || preferences.get(key).is_some() {
-            tracing::warn!(preference = key, "Chrome protects this value in Secure Preferences and may reset it; use browser settings or managed policy");
+            tracing::warn!(
+                preference = key,
+                "Chrome protects this value in Secure Preferences and may reset it; use browser settings or managed policy"
+            );
         }
     }
-    if let Some(browser) = overrides.get("browser") {
-        if !browser.is_object() {
-            return Err(anyhow!("preferences.browser must be a JSON object"));
-        }
+    if let Some(browser) = overrides.get("browser")
+        && !browser.is_object()
+    {
+        return Err(anyhow!("preferences.browser must be a JSON object"));
     }
     if let Some(check) = default_browser_check {
         let browser = overrides
@@ -239,7 +242,7 @@ pub fn create_temporary_user_data_dir_with_first_run(
                 return Err(anyhow!(error).context(format!(
                     "Could not create a temporary profile in {}",
                     parent.display()
-                )))
+                )));
             }
         }
     }
@@ -376,10 +379,12 @@ mod tests {
             std::env::temp_dir().join(format!("profile-settings-test-{}", unique_suffix()));
         let result =
             configure_user_data_dir(&directory, None, &json!({"browser": false}), &json!({}));
-        assert!(result
-            .unwrap_err()
-            .to_string()
-            .contains("preferences.browser"));
+        assert!(
+            result
+                .unwrap_err()
+                .to_string()
+                .contains("preferences.browser")
+        );
         assert!(!directory.exists());
     }
 }

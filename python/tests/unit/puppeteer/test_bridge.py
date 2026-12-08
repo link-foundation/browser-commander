@@ -6,7 +6,7 @@ import asyncio
 import json
 import math
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -71,7 +71,7 @@ def test_values_are_encoded_with_the_bridge_tags() -> None:
     assert encode(JsFunction("() => 1")) == {"$function": "() => 1"}
     assert encode(math.nan) is None
     assert encode((1, {"a": [True, None]})) == [1, {"a": [True, None]}]
-    assert encode(datetime(2026, 1, 2, tzinfo=timezone.utc)) == {
+    assert encode(datetime(2026, 1, 2, tzinfo=UTC)) == {
         "$date": "2026-01-02T00:00:00+00:00"
     }
     with pytest.raises(TypeError):

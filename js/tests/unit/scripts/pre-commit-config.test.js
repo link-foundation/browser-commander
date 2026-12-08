@@ -49,7 +49,7 @@ const MIRRORED_COMMANDS = [
     id: 'python-mypy-scripts',
     workflow: 'python.yml',
     command:
-      'mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts',
+      'mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts',
   },
   {
     id: 'rust-fmt',
@@ -59,7 +59,7 @@ const MIRRORED_COMMANDS = [
   {
     id: 'rust-clippy',
     workflow: 'rust.yml',
-    command: 'cargo clippy --all-targets --all-features',
+    command: 'cargo clippy --all-targets --all-features --keep-going',
   },
   {
     id: 'file-line-limits',

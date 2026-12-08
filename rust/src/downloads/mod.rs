@@ -49,28 +49,29 @@ pub mod watcher;
 
 use std::path::PathBuf;
 
-pub use attach::{attach_downloads, normalize_download_options, supported_engine, DownloadSetting};
+pub use attach::{DownloadSetting, attach_downloads, normalize_download_options, supported_engine};
 pub use destination::{
-    prepare_download_directory, resolve_download_directory, DownloadDirectoryPreset,
-    ARTIFACT_DIRECTORY_MODE, ARTIFACT_FILE_MODE,
+    ARTIFACT_DIRECTORY_MODE, ARTIFACT_FILE_MODE, DownloadDirectoryPreset,
+    prepare_download_directory, resolve_download_directory,
 };
-pub use manager::{DownloadManager, DEFAULT_CAPTURE_TIMEOUT};
+pub use manager::{DEFAULT_CAPTURE_TIMEOUT, DownloadManager};
 pub use naming::{
     extension_from_content, is_inside_root, renamed_candidate, resolve_inside_root,
     sanitize_download_name, with_extension,
 };
 pub use options::{CaptureOptions, DownloadArtifact, DownloadEvent, DownloadOptions};
 pub use sources::{
-    classify_failure, prepare_staging_directory, set_download_behavior, DownloadFailure,
-    DownloadSink, DownloadStart, SourceHandle, STAGING_DIRECTORY,
+    DownloadFailure, DownloadSink, DownloadStart, STAGING_DIRECTORY, SourceHandle,
+    classify_failure, prepare_staging_directory, set_download_behavior,
 };
 pub use store::{
-    clean_partials, resolve_final_path, save_download, DownloadCandidate, DownloadConflict,
-    DownloadNamer, DownloadNaming, DownloadSource, DownloadValidator, SaveRequest, SavedDownload,
+    DownloadCandidate, DownloadConflict, DownloadNamer, DownloadNaming, DownloadSource,
+    DownloadValidator, SaveRequest, SavedDownload, clean_partials, resolve_final_path,
+    save_download,
 };
 pub use watcher::{
-    attach_filesystem_watcher, DirectoryWatcher, StagedDownload, DEFAULT_POLL_INTERVAL,
-    IN_PROGRESS_SUFFIXES,
+    DEFAULT_POLL_INTERVAL, DirectoryWatcher, IN_PROGRESS_SUFFIXES, StagedDownload,
+    attach_filesystem_watcher,
 };
 
 /// Everything that can stop a download from reaching the caller's directory.

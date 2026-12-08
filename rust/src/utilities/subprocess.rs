@@ -370,11 +370,10 @@ impl ManagedProcess {
     /// Wait for the process to exit and return its exit code.
     pub async fn wait(&self) -> i32 {
         let mut exit = self.exit.clone();
-        let code = match exit.wait_for(Option::is_some).await {
+        match exit.wait_for(Option::is_some).await {
             Ok(code) => code.unwrap_or(1),
             Err(_) => self.exit_code().unwrap_or(1),
-        };
-        code
+        }
     }
 
     /// Wait up to `timeout` for the process to exit; `None` if it is still

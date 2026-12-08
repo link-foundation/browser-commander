@@ -11,11 +11,33 @@ from browser_commander.browser.launcher import (
 from browser_commander.browser.safari_webdriver import (
     SafariSetupError,
     SafariUnsupportedError,
+    _create_safari,
     launch_safari,
     require_safari_feature,
 )
 from browser_commander.core.engine_adapter import SeleniumAdapter
 from browser_commander.traces.recorder import start_trace
+
+
+def test_safari_service_terminates_without_requesting_unsupported_shutdown(monkeypatch):
+    from selenium import webdriver
+    from selenium.webdriver.common import service as selenium_service
+
+    urlopen = MagicMock()
+    monkeypatch.setattr(selenium_service.request, "urlopen", urlopen)
+    process = MagicMock()
+    process.poll.side_effect = [None, None, 0, 0]
+
+    def create_driver(*, service, options):
+        service.process = process
+        service.stop()
+
+    monkeypatch.setattr(webdriver, "Safari", create_driver)
+    _create_safari(LaunchOptions(channel="safari"), "/usr/bin/safaridriver")
+
+    urlopen.assert_not_called()
+    process.terminate.assert_called_once()
+    process.wait.assert_called_once()
 
 
 @pytest.mark.parametrize("channel", ["safari", "safari-tp"])

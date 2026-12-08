@@ -27,6 +27,8 @@ pub struct TracingTracingStartParams {
     pub snapshot_screen: Option<bool>,
     #[serde(rename = "screencast", default, skip_serializing_if = "Option::is_none")]
     pub screencast: Option<bool>,
+    #[serde(rename = "coverage", default, skip_serializing_if = "Option::is_none")]
+    pub coverage: Option<bool>,
     #[serde(rename = "live", default, skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
 }

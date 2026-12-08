@@ -19,8 +19,8 @@ import contextlib
 import os
 import shutil
 import traceback
-from collections.abc import Mapping
-from typing import Any, Callable
+from collections.abc import Callable, Mapping
+from typing import Any
 
 from browser_commander.capture import Recording
 from browser_commander.core.logger import Logger

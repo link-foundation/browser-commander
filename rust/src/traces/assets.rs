@@ -68,14 +68,18 @@ mod tests {
         let assets = trace_assets();
         assert_eq!(assets.recorder_global, "__browserCommanderTrace__");
         assert_eq!(assets.redacted, super::super::redaction::REDACTED);
-        assert!(assets
-            .capture
-            .capture_snapshot
-            .starts_with("function captureSnapshotInPage(options)"));
-        assert!(assets
-            .capture
-            .drain_mutations
-            .starts_with("function drainMutationsInPage(globalName)"));
+        assert!(
+            assets
+                .capture
+                .capture_snapshot
+                .starts_with("function captureSnapshotInPage(options)")
+        );
+        assert!(
+            assets
+                .capture
+                .drain_mutations
+                .starts_with("function drainMutationsInPage(globalName)")
+        );
         assert!(!assets.viewer.script.is_empty());
     }
 }

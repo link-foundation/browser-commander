@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import asyncio
 import re
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from browser_commander.core.logger import Logger
 from browser_commander.core.navigation_manager import NavigationManager
@@ -165,7 +166,7 @@ class ActionContext:
             )
             # If we get here, abort was signaled
             raise ActionStoppedError(f"Action '{self.trigger_name}' was stopped")
-        except asyncio.TimeoutError:
+        except TimeoutError:
             # Timeout means wait completed normally
             pass
 

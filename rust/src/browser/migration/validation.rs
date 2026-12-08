@@ -2,9 +2,9 @@
 
 use std::path::Path;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
-use super::{MigrateProfileOptions, ALL_DATA_CLASSES};
+use super::{ALL_DATA_CLASSES, MigrateProfileOptions};
 use crate::browser::{
     browser_profile_files::physical_path, browser_sources::browser_family,
     system_browser::assert_dedicated_user_data_dir,
@@ -29,12 +29,12 @@ pub(crate) fn validate_options(options: &MigrateProfileOptions) -> Result<()> {
     }) {
         return Err(anyhow!("domains must be an array of host names"));
     }
-    if let Some(target) = &options.target_browser {
-        if browser_family(target)? != "chromium" {
-            return Err(anyhow!(
-                "Migration target {target} does not yet have a supported target file writer"
-            ));
-        }
+    if let Some(target) = &options.target_browser
+        && browser_family(target)? != "chromium"
+    {
+        return Err(anyhow!(
+            "Migration target {target} does not yet have a supported target file writer"
+        ));
     }
     assert_dedicated_user_data_dir(&options.to)
 }

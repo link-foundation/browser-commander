@@ -28,7 +28,7 @@ use anyhow::{Context, Result};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-use super::fs_utils::{copy_dir_recursive, path_exists, read_json_if_present, OrderedEntries};
+use super::fs_utils::{OrderedEntries, copy_dir_recursive, path_exists, read_json_if_present};
 use super::{ClassOutcome, MigrationEntry};
 
 /// Chrome's `Manifest::Location` values that are never migrated: COMPONENT (5),
@@ -208,10 +208,10 @@ pub(crate) fn migrate_extensions(
             continue;
         }
         copy_dir_recursive(&source_dir, &target_extensions_dir.join(id))?;
-        if let Some((_, entry)) = settings.iter().find(|(key, _)| key == id) {
-            if is_truthy(Some(entry)) {
-                migrated_settings.push((id.clone(), entry.clone()));
-            }
+        if let Some((_, entry)) = settings.iter().find(|(key, _)| key == id)
+            && is_truthy(Some(entry))
+        {
+            migrated_settings.push((id.clone(), entry.clone()));
         }
         outcome.migrated += 1;
     }

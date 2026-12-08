@@ -3,16 +3,16 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
 use super::super::chromium_crypto::{encrypt_chromium_value, random_bytes};
-use super::super::passwords::{migrate_passwords, migrate_passwords_filtered, PasswordKeys};
+use super::super::passwords::{PasswordKeys, migrate_passwords, migrate_passwords_filtered};
 use super::super::{
-    migrate_profile, ClassOutcome, MigrateProfileOptions, MigrationKeys, MigrationSource,
-    SourceKeyResolver,
+    ClassOutcome, MigrateProfileOptions, MigrationKeys, MigrationSource, SourceKeyResolver,
+    migrate_profile,
 };
 use super::fixtures::{
-    assert_nothing_migrated, assert_source_unchanged, read_migrated_logins, TempDir,
+    TempDir, assert_nothing_migrated, assert_source_unchanged, read_migrated_logins,
 };
 use crate::browser::browser_cookie_crypto::{decrypt_chromium_cookie, derive_chromium_cookie_key};
 
@@ -147,10 +147,12 @@ fn verify_login_metadata(domains: &[String]) {
             !preserved
         );
     }
-    assert!(report
-        .skipped
-        .iter()
-        .any(|entry| entry.item == "password_notes/73" && entry.reason == "app-bound-v20"));
+    assert!(
+        report
+            .skipped
+            .iter()
+            .any(|entry| entry.item == "password_notes/73" && entry.reason == "app-bound-v20")
+    );
     drop(database);
     let bytes = std::fs::read(target.path().join("Login Data")).unwrap();
     for marker in [b"unrelated-sync-marker".as_slice(), &note] {
@@ -260,9 +262,11 @@ fn filters_domains_and_removes_undecryptable_ciphertext_from_target() {
     assert_eq!(report.migrated, 1);
     assert_eq!(read_migrated_logins(target.path(), &key).len(), 1);
     let bytes = std::fs::read(target.path().join("Login Data")).unwrap();
-    assert!(!bytes
-        .windows(b"v20unreadable".len())
-        .any(|part| part == b"v20unreadable"));
+    assert!(
+        !bytes
+            .windows(b"v20unreadable".len())
+            .any(|part| part == b"v20unreadable")
+    );
 }
 
 fn write_login_data(dir: &Path, rows: &[LoginRow]) {

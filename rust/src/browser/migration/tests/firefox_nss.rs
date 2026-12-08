@@ -4,9 +4,9 @@ use rusqlite::{Connection, OpenFlags};
 
 use super::super::firefox_der::{decode_der_element, decode_der_sequence, oid_to_string};
 use super::super::firefox_nss::{
-    decrypt_firefox_field, recover_firefox_key_from_database, PrimaryPasswordError,
+    PrimaryPasswordError, decrypt_firefox_field, recover_firefox_key_from_database,
 };
-use super::fixtures::{build_key4_database, encode_login_field, Key4Fixture, TempDir};
+use super::fixtures::{Key4Fixture, TempDir, build_key4_database, encode_login_field};
 
 /// Build a key4.db, open it read-only as the migration does, and hand it to
 /// `check` together with the fixture.

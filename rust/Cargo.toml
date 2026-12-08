@@ -1,7 +1,8 @@
 [package]
 name = "browser-commander"
 version = "0.23.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.100"
 authors = ["Link Foundation"]
 description = "Universal browser automation library that supports multiple browser engines with a unified API"
 license = "Unlicense"
@@ -18,7 +19,7 @@ native-tls = ["webdriver", "fantoccini/native-tls"]
 
 [dependencies]
 # Async runtime
-tokio = { version = "1.53.3", features = ["full"] }
+tokio = { version = "1.54.1", features = ["full"] }
 
 # Browser automation
 # 0.9 dropped the runtime feature flags -- the crate is tokio-only now -- and
@@ -28,34 +29,34 @@ chromiumoxide = "0.9.1"
 # default-features = false drops fantoccini's `native-tls` default, which pulls
 # openssl-sys into every consumer's tree and breaks builds on images without
 # pkg-config/OpenSSL headers. rustls-tls is a pure-Rust replacement.
-fantoccini = { version = "0.22.1", optional = true, default-features = false, features = ["rustls-tls"] }
+fantoccini = { version = "0.22.2", optional = true, default-features = false, features = ["rustls-tls"] }
 cookie = "0.18.3"
 time = "0.3.55"
 
 # Serialization
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = "1.0.157"
 base64 = "0.23.1"
 image = {version="0.25.10",default-features=false,features=["png","webp","jpeg"]}
 png = "0.18.1"
 gif = "0.14.2"
-flate2 = "1.1.10"
+flate2 = "1.1.11"
 
 # Installed browser cookies
-aes = "0.9.3"
+aes = "0.9.4"
 aes-gcm = "0.11.1"
 cbc = { version = "0.2.1", features = ["alloc", "block-padding"] }
 pbkdf2 = "0.13.0"
-rusqlite = { version = "0.41.1", features = ["bundled", "backup"] }
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
 sha1 = "0.11.0"
-sha2 = "0.11.0"
+sha2 = "0.11.3"
 
 # Profile migration: Firefox NSS logins are 3DES under a key wrapped with
 # PBES2 or the legacy SHA-1/HMAC KDF, and re-encrypted Windows values need a
 # random AES-GCM nonce and profile key.
 des = "0.9.0"
 hmac = "0.13.0"
-getrandom = "0.4.3"
+getrandom = "0.4.4"
 
 # Logging
 tracing = "0.1.44"
@@ -63,10 +64,10 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
 # Error handling
 thiserror = "2.0.21"
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 
 # Regex for selector parsing
-regex = "1.13.1"
+regex = "1.13.2"
 
 # URL handling
 url = "2.5.9"
@@ -75,19 +76,19 @@ url = "2.5.9"
 futures = "0.3.34"
 async-tungstenite = { version = "0.35.0", features = ["tokio-runtime"] }
 async-trait = "0.1.92"
-tokio-util = "0.7.19"
+tokio-util = "0.7.20"
 
 # Directory utilities
 dirs = "7.0.0"
-command-stream = "1.14.0"
-plist = "1.10.1"
+command-stream = { version = "2.0.0", default-features = false }
+plist = "1.10.5"
 csv = "1.4.0"
 
 [target.'cfg(unix)'.dependencies]
-libc = "0.2.190"
+libc = "0.2.191"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp"] }
 
 [dev-dependencies]
 tokio-test = "0.4.6"

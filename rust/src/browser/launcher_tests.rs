@@ -1,7 +1,7 @@
 use super::*;
 use crate::fingerprint::{
-    create_default_fingerprint_preset, AUTOMATION_CONTROLLED_OFF_ARG,
-    PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
+    AUTOMATION_CONTROLLED_OFF_ARG, PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
+    create_default_fingerprint_preset,
 };
 
 #[test]
@@ -27,6 +27,12 @@ fn launch_options_default() {
     // A launch without a profile has to leave the machine as it is, so the
     // browser reports the real hardware rather than a half-set one.
     assert!(options.fingerprint.is_none());
+}
+
+#[test]
+fn selenium_alias_selects_engine_launch_mode() {
+    let options = LaunchOptions::default().engine("selenium".parse().unwrap());
+    assert_eq!(options.launch, LaunchMode::Engine);
 }
 
 #[test]
@@ -113,11 +119,13 @@ fn all_chrome_args_adds_no_defaults() {
         LaunchOptions::default().all_chrome_args().unwrap(),
         [AUTOMATION_CONTROLLED_OFF_ARG.to_string()]
     );
-    assert!(LaunchOptions::default()
-        .automation_parity(false)
-        .all_chrome_args()
-        .unwrap()
-        .is_empty());
+    assert!(
+        LaunchOptions::default()
+            .automation_parity(false)
+            .all_chrome_args()
+            .unwrap()
+            .is_empty()
+    );
 }
 
 #[test]
@@ -169,10 +177,12 @@ fn ignore_default_args_no_longer_filters_the_command_line() {
         .with_args(vec!["--no-first-run".to_string()])
         .ignore_default_args(vec!["--no-first-run".to_string()]);
 
-    assert!(options
-        .all_chrome_args()
-        .unwrap()
-        .contains(&"--no-first-run".to_string()));
+    assert!(
+        options
+            .all_chrome_args()
+            .unwrap()
+            .contains(&"--no-first-run".to_string())
+    );
 }
 
 #[test]
@@ -231,9 +241,11 @@ fn all_ignored_default_args_keeps_only_the_caller_list_when_parity_is_off() {
 
 #[test]
 fn chromiumoxide_excludes_nothing_by_default() {
-    assert!(LaunchOptions::chromiumoxide()
-        .all_ignored_default_args()
-        .is_empty());
+    assert!(
+        LaunchOptions::chromiumoxide()
+            .all_ignored_default_args()
+            .is_empty()
+    );
 }
 
 #[test]
@@ -412,9 +424,10 @@ async fn launch_playwright_refuses_a_fingerprint_it_cannot_apply() {
 
         let err = launch_browser(options).await.unwrap_err();
 
-        assert!(err
-            .to_string()
-            .contains("cannot apply a fingerprint profile"));
+        assert!(
+            err.to_string()
+                .contains("cannot apply a fingerprint profile")
+        );
     }
 }
 

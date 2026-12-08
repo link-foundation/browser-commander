@@ -33,7 +33,7 @@ import subprocess
 import sys
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Union
+from typing import Any
 
 __all__ = [
     "CommandError",
@@ -47,7 +47,7 @@ __all__ = [
 
 _READ_CHUNK_SIZE = 65_536
 
-CommandInput = Union[str, bytes, None]
+CommandInput = str | bytes | None
 
 
 @dataclass(frozen=True)
@@ -149,7 +149,7 @@ async def run_command(
                 process.terminate()
             try:
                 await asyncio.wait_for(process.wait(), timeout=2)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 with contextlib.suppress(ProcessLookupError):
                     process.kill()
                 await process.wait()

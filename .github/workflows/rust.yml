@@ -4,16 +4,8 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'rust/**'
-      - 'scripts/**'
-      - '.github/workflows/rust.yml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'rust/**'
-      - 'scripts/**'
-      - '.github/workflows/rust.yml'
   workflow_dispatch:
     inputs:
       bump_type:
@@ -47,60 +39,44 @@ defaults:
     working-directory: rust
 
 jobs:
-  # === DETECT CHANGES - determines which jobs should run ===
   detect-changes:
     name: Detect Changes
     permissions:
       contents: read
       actions: read
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    if: github.event_name != 'workflow_dispatch'
     outputs:
-      rs-changed: ${{ steps.changes.outputs.rs-changed }}
-      toml-changed: ${{ steps.changes.outputs.toml-changed }}
-      mjs-changed: ${{ steps.changes.outputs.mjs-changed }}
-      docs-changed: ${{ steps.changes.outputs.docs-changed }}
-      workflow-changed: ${{ steps.changes.outputs.workflow-changed }}
-      any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
-      rust-code-changed: ${{ steps.changes.outputs.rust-code-changed }}
+      jobs: ${{ steps.changes.outputs.jobs }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '24.x'
-
-      - name: Detect changes
+      - uses: ./.github/actions/plan-checks
         id: changes
-        working-directory: .
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/detect-code-changes.mjs
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
 
   # === CHANGELOG CHECK - only runs on PRs with code changes ===
   # Docs-only PRs (./docs folder, markdown files) don't require changelog fragments
   changelog:
     name: Changelog Fragment Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-changelog
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.rust-code-changed == 'true'
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'changelog')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -142,24 +118,15 @@ jobs:
   # See: https://github.com/actions/runner/issues/491
   lint:
     name: Lint and Format Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: |
-      !cancelled() && (
-        github.event_name == 'push' ||
-        github.event_name == 'workflow_dispatch' ||
-        needs.detect-changes.outputs.rs-changed == 'true' ||
-        needs.detect-changes.outputs.toml-changed == 'true' ||
-        needs.detect-changes.outputs.mjs-changed == 'true' ||
-        needs.detect-changes.outputs.docs-changed == 'true' ||
-        needs.detect-changes.outputs.workflow-changed == 'true'
-      )
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'lint')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -181,16 +148,16 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -204,7 +171,7 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Run Clippy
-        run: cargo clippy --all-targets --all-features
+        run: cargo clippy --all-targets --all-features --keep-going
 
       - name: Check file size limit
         working-directory: .
@@ -217,26 +184,25 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
-      # Full debug info makes cold MSVC linking expensive across the test binaries.
-      CARGO_PROFILE_TEST_DEBUG: ${{ matrix.os == 'windows-2025' && '0' || '2' }}
+      # Full debug info is expensive to link across the cold MSVC and macOS test binaries.
+      CARGO_PROFILE_TEST_DEBUG: >-
+        ${{ matrix.os == 'windows-2025' && '0' || matrix.os == 'macos-26' && 'line-tables-only' || '2' }}
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.os }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes, changelog, lint]
-    # Run if: push event, OR changelog succeeded, OR changelog was skipped (docs-only PR)
-    # Note: !cancelled() is required to evaluate the condition when dependencies are skipped.
-    #
-    # `lint` gates the matrix rather than feeding it; see the same comment in
-    # js.yml. A cargo build on three operating systems is the most expensive
-    # thing this workflow does, and `cargo fmt --check` is the cheapest.
+    # Keep the fast gates ahead of the test matrix even when release-note
+    # validation is inapplicable.
     if: >-
-      !cancelled() && !contains(needs.*.result, 'failure') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
+      !cancelled() && !contains(needs.*.result, 'failure') &&
+      needs.lint.result == 'success' && contains(fromJSON(needs.detect-changes.outputs.jobs), 'test') &&
+      (needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [ubuntu-26.04, macos-26, windows-2025]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -259,10 +225,10 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -272,12 +238,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
-      # Cold Windows builds can spend most of the test budget compiling.
-      - name: Compile Windows test binaries
-        if: runner.os == 'Windows'
+      # Cold builds can consume the whole test budget before the suite runs.
+      - name: Compile test binaries
         shell: bash
         run: >-
-          bash ../scripts/run-with-budget-warning.sh 480 "Rust Windows test compilation"
+          bash ../scripts/run-with-budget-warning.sh 480 "Rust test compilation"
           cargo test --locked --all-features --no-run
 
       # This step also runs the doc tests ("Doc-tests browser_commander" in its
@@ -303,29 +268,22 @@ jobs:
   # features pulled `openssl-sys` into every consumer's tree, so the crate
   # stopped building on any image that has a Rust toolchain but no pkg-config
   # and no OpenSSL headers. This job reproduces exactly that environment -- a
-  # stock rust:slim-bookworm with no `apt-get install` step -- and additionally
+  # stock rust:slim-trixie with no `apt-get install` step -- and additionally
   # asserts that `openssl-sys` is absent from the default-feature graph.
   no-openssl:
     name: OpenSSL-free Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-no-openssl
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: |
-      !cancelled() && (
-        github.event_name == 'push' ||
-        github.event_name == 'workflow_dispatch' ||
-        needs.detect-changes.outputs.rs-changed == 'true' ||
-        needs.detect-changes.outputs.toml-changed == 'true' ||
-        needs.detect-changes.outputs.workflow-changed == 'true'
-      )
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'no-openssl')
     container:
       # Pinned by digest: a tag would change the toolchain under the job.
-      image: rust:slim-bookworm@sha256:2c3a22f0a5533ea2dd5a16627bc841228151faa2d4de2644ac9987e4a2f1f2fa
+      image: rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -353,7 +311,7 @@ jobs:
   # implementation was the only one whose coverage could regress unobserved.
   coverage:
     name: Code Coverage
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-coverage
@@ -370,18 +328,18 @@ jobs:
     if: >-
       !cancelled() && needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
           components: llvm-tools-preview
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -392,9 +350,9 @@ jobs:
             ${{ runner.os }}-cargo-coverage-
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
-          tool: cargo-llvm-cov
+          tool: cargo-llvm-cov@0.9.4
 
       - name: Generate code coverage
         shell: bash
@@ -428,7 +386,7 @@ jobs:
   # Build package - only runs if lint and test pass
   build:
     name: Build Package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-build
@@ -438,17 +396,17 @@ jobs:
     if: >-
       !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -473,24 +431,26 @@ jobs:
   # See docs/PUBLISHING.md.
   release-preflight:
     name: Release Preflight
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-release-preflight
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'release-preflight')
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Cargo audit for release
         if: github.event_name != 'pull_request'
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
-          tool: cargo-audit@0.22.2
+          tool: cargo-audit@0.23.0
 
       - name: Require a strict audit before release
         if: github.event_name != 'pull_request'
@@ -531,12 +491,12 @@ jobs:
       github.ref == 'refs/heads/main' &&
       needs.build.result == 'success' &&
       needs.release-preflight.result == 'success'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -546,12 +506,18 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+
+      - uses: ./.github/actions/setup-npm
+
+      - name: Install release script dependencies
+        working-directory: js
+        run: npm ci --ignore-scripts
 
       - name: Configure git
         run: |
@@ -668,12 +634,12 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       needs.build.result == 'success' &&
       needs.release-preflight.result == 'success'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -683,12 +649,18 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+
+      - uses: ./.github/actions/setup-npm
+
+      - name: Install release script dependencies
+        working-directory: js
+        run: npm ci --ignore-scripts
 
       - name: Configure git
         run: |
@@ -755,7 +727,7 @@ jobs:
   # unannounced. See scripts/check-pipeline-status.sh.
   pipeline-status:
     name: Pipeline Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
@@ -776,16 +748,16 @@ jobs:
     # it exists to report. `!cancelled()` keeps it out of a superseded run,
     # where every job is cancelled and there is nothing to report.
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         working-directory: .

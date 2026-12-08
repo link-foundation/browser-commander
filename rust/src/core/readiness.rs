@@ -6,7 +6,7 @@
 //! types make the answer impossible to discard - a readiness wait carries the
 //! evidence for every check it ran, and one deadline bounds all of them.
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::fmt;
 use std::time::{Duration, Instant};
 

@@ -10,6 +10,15 @@ use crate::playwright::connection::{
     Binary, Channel, ChannelType, ObjectRef, ProtocolError, ProtocolEvent, Ref,
 };
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum FrameUncheckParamsScroll {
+    #[default]
+    #[serde(rename = "auto")]
+    Auto,
+    #[serde(rename = "none")]
+    None,
+}
+
 /// Parameters of `Frame.uncheck` (Uncheck).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct FrameUncheckParams {
@@ -121,6 +130,51 @@ pub struct FrameExpectParams {
     pub use_inner_text: Option<bool>,
     #[serde(rename = "isNot")]
     pub is_not: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameWebmcpToolsResultToolsAnnotations {
+    #[serde(rename = "readOnly", default, skip_serializing_if = "Option::is_none")]
+    pub read_only: Option<bool>,
+    #[serde(rename = "untrustedContent", default, skip_serializing_if = "Option::is_none")]
+    pub untrusted_content: Option<bool>,
+    #[serde(rename = "consequential", default, skip_serializing_if = "Option::is_none")]
+    pub consequential: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameWebmcpToolsResultTools {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "description")]
+    pub description: String,
+    #[serde(rename = "inputSchema", default, skip_serializing_if = "Option::is_none")]
+    pub input_schema: Option<serde_json::Value>,
+    #[serde(rename = "annotations", default, skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<FrameWebmcpToolsResultToolsAnnotations>,
+}
+
+/// Result of `Frame.webmcpTools` (List WebMCP tools).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameWebmcpToolsResult {
+    #[serde(rename = "tools")]
+    pub tools: Vec<FrameWebmcpToolsResultTools>,
+}
+
+/// Parameters of `Frame.webmcpCallTool` (Call WebMCP tool).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameWebmcpCallToolParams {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "input")]
+    pub input: SerializedArgument,
+}
+
+/// Result of `Frame.webmcpCallTool` (Call WebMCP tool).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameWebmcpCallToolResult {
+    #[serde(rename = "result")]
+    pub result: SerializedValue,
 }
 
 /// Payload of the `Frame.loadstate` event.
@@ -248,8 +302,8 @@ impl Frame {
     }
 
     /// `Frame.content` ("Get content").
-    pub async fn content(&self) -> Result<FrameContentResult, ProtocolError> {
-        self.channel.send("content", &serde_json::json!({})).await
+    pub async fn content(&self, params: FrameContentParams) -> Result<FrameContentResult, ProtocolError> {
+        self.channel.send("content", &params).await
     }
 
     /// `Frame.dragAndDrop` ("Drag and drop").
@@ -450,5 +504,15 @@ impl Frame {
     /// `Frame.expect` ("Expect "{expression}"").
     pub async fn expect(&self, params: FrameExpectParams) -> Result<(), ProtocolError> {
         self.channel.send_no_result("expect", &params).await
+    }
+
+    /// `Frame.webmcpTools` ("List WebMCP tools").
+    pub async fn webmcp_tools(&self) -> Result<FrameWebmcpToolsResult, ProtocolError> {
+        self.channel.send("webmcpTools", &serde_json::json!({})).await
+    }
+
+    /// `Frame.webmcpCallTool` ("Call WebMCP tool").
+    pub async fn webmcp_call_tool(&self, params: FrameWebmcpCallToolParams) -> Result<FrameWebmcpCallToolResult, ProtocolError> {
+        self.channel.send("webmcpCallTool", &params).await
     }
 }

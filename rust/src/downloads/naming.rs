@@ -80,10 +80,10 @@ fn is_reserved_name(stem: &str) -> bool {
     }
 
     for prefix in ["com", "lpt"] {
-        if let Some(digit) = lowered.strip_prefix(prefix) {
-            if matches!(digit, "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9") {
-                return true;
-            }
+        if let Some(digit) = lowered.strip_prefix(prefix)
+            && matches!(digit, "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9")
+        {
+            return true;
         }
     }
     false

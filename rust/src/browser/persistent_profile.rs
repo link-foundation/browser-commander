@@ -13,7 +13,7 @@
 
 use std::path::Path;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 
 /// The Chromium switch that keeps session cookies of a persistent profile.
@@ -34,10 +34,11 @@ pub const FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES: [(&str, i64); 1] =
     [("browser.startup.page", 3)];
 
 /// The files a Chromium profile directory restores the last session's tabs
-/// from: `Sessions/` in current releases, the four legacy files before it.
+/// from, including the encrypted session directory in current releases.
 /// Cookies are kept in `Cookies`, so deleting these only drops the tabs.
-pub const SESSION_RESTORE_FILES: [&str; 5] = [
+pub const SESSION_RESTORE_FILES: [&str; 6] = [
     "Sessions",
+    "Sessions_Encrypted",
     "Current Session",
     "Current Tabs",
     "Last Session",

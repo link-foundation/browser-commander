@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use super::browser_process::BrowserCloser;
-use super::storage_state::{save_storage_state, write_restricted_state, StorageStateInput};
+use super::storage_state::{StorageStateInput, save_storage_state, write_restricted_state};
 use crate::core::engine::EngineAdapter;
 
 pub(crate) fn validate(path: Option<&Path>, profile: Option<&Path>) -> anyhow::Result<()> {

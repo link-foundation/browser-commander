@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-import { runCommand as runSubprocess } from '../utilities/subprocess.js';
+import {
+  runCommand as runSubprocess,
+  runWindowsPowerShell,
+} from '../utilities/subprocess.js';
 import { safeStorageIdentity } from './browser-sources.js';
 
 /**
@@ -17,8 +20,8 @@ function safeStorageFor(browser) {
 }
 
 /**
- * Run a credential tool (`security`, `secret-tool`, `kwallet-query`,
- * `powershell.exe`) through command-stream and return its trimmed output.
+ * Run a credential tool (`security`, `secret-tool`, `kwallet-query`)
+ * through command-stream and return its trimmed output.
  */
 async function runCredentialCommand(command, args, environment) {
   const { stdout } = await runSubprocess(command, args, { env: environment });
@@ -91,32 +94,22 @@ export async function readSafeStoragePassword({
   throw new Error(`Safe Storage passwords are not used on ${platform}`);
 }
 
-const DPAPI_SCRIPT = [
-  '$inputBytes=[Convert]::FromBase64String($args[0])',
-  '$outputBytes=[Security.Cryptography.ProtectedData]::Unprotect(',
-  '  $inputBytes,$null,',
-  '  [Security.Cryptography.DataProtectionScope]::CurrentUser)',
-  '[Convert]::ToBase64String($outputBytes)',
-].join(';');
-
 /** Decrypt bytes with Windows DPAPI in the current user's security context. */
 export async function decryptWindowsDpapi(
   encryptedValue,
   { environment = process.env } = {}
 ) {
-  const output = await runCredentialCommand(
-    'powershell.exe',
+  const payload = Buffer.from(encryptedValue).toString('base64');
+  const { stdout } = await runWindowsPowerShell(
     [
-      '-NoLogo',
-      '-NoProfile',
-      '-NonInteractive',
-      '-Command',
-      DPAPI_SCRIPT,
-      Buffer.from(encryptedValue).toString('base64'),
-    ],
-    environment
+      'Add-Type -AssemblyName System.Security',
+      '$inputBytes = [Convert]::FromBase64String([Console]::In.ReadToEnd())',
+      '$outputBytes = [Security.Cryptography.ProtectedData]::Unprotect($inputBytes, $null, [Security.Cryptography.DataProtectionScope]::CurrentUser)',
+      '[Convert]::ToBase64String($outputBytes)',
+    ].join('\n'),
+    { env: environment, input: payload }
   );
-  return Buffer.from(output, 'base64');
+  return Buffer.from(stdout.trim(), 'base64');
 }
 
 /** Recover the legacy AES-GCM key from a Chromium Local State file. */

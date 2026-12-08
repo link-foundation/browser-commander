@@ -16,9 +16,9 @@ import inspect
 import json
 import os
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import urlsplit
 
 from browser_commander.browser.profile_directory import (
@@ -137,7 +137,7 @@ class ProbeServer:
             self._waiters[token] = future
         try:
             return await asyncio.wait_for(asyncio.shield(future), timeout_ms / 1000)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             msg = f"timed out waiting for report {token}"
             raise TimeoutError(msg) from None
 
@@ -322,7 +322,7 @@ async def _report_or_output(
 ) -> Any:
     try:
         return await _maybe_await(server.wait_for_report(token, timeout_ms))
-    except (TimeoutError, asyncio.TimeoutError) as error:
+    except TimeoutError as error:
         raise TimeoutError(_with_output(str(error), stderr())) from error
 
 

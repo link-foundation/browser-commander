@@ -58,7 +58,7 @@ pub mod reader;
 pub mod recorder;
 pub mod rolling;
 mod storage;
-pub use rolling::{start_rolling_trace, RollingTraceRecorder, RotationOptions};
+pub use rolling::{RollingTraceRecorder, RotationOptions, start_rolling_trace};
 mod recorder_options;
 pub mod redaction;
 pub mod retention;
@@ -66,32 +66,32 @@ pub mod schema;
 pub mod viewer;
 
 pub use reader::{
-    diff_control_state, parse_ndjson, read_trace, ControlChange, ControlChangeKind, ParsedNdjson,
-    Trace, TraceCheckpoint, TraceError,
+    ControlChange, ControlChangeKind, ParsedNdjson, Trace, TraceCheckpoint, TraceError,
+    diff_control_state, parse_ndjson, read_trace,
 };
 pub use schema::{
-    assert_readable_manifest, sequence_name, TraceCheckpointReason, TraceCounts, TraceDropReason,
-    TraceEvent, TraceFiles, TraceLiveState, TraceManifest, TraceMode, TraceMutationKind,
-    TraceOutcome, TraceReplaySupport, TRACE_EVENT_SOURCES, TRACE_FORMAT, TRACE_SCHEMA_VERSION,
+    TRACE_EVENT_SOURCES, TRACE_FORMAT, TRACE_SCHEMA_VERSION, TraceCheckpointReason, TraceCounts,
+    TraceDropReason, TraceEvent, TraceFiles, TraceLiveState, TraceManifest, TraceMode,
+    TraceMutationKind, TraceOutcome, TraceReplaySupport, assert_readable_manifest, sequence_name,
 };
 
-pub use bundle::{iso_timestamp, TraceClock, TraceLimits, TraceProblem, TraceRecordError};
+pub use bundle::{TraceClock, TraceLimits, TraceProblem, TraceRecordError, iso_timestamp};
 pub use identity::reset_trace_identity_counters;
 pub use jsonfmt::{Json, JsonObject};
-pub use links::{trace_links, write_trace_links, TraceExportError, TraceLinksOptions};
+pub use links::{TraceExportError, TraceLinksOptions, trace_links, write_trace_links};
 pub use page::{AdapterTracePage, TracePage};
 pub use recorder::{
-    start_trace, TraceCheckpointOptions, TraceDomOptions, TraceFailure, TraceInitialCheckpoint,
-    TraceOptions, TraceRecorder, TraceResult, TraceScreenshots, TraceStopOptions,
-    DEFAULT_CAPTURE_TIMEOUT_MS,
+    DEFAULT_CAPTURE_TIMEOUT_MS, TraceCheckpointOptions, TraceDomOptions, TraceFailure,
+    TraceInitialCheckpoint, TraceOptions, TraceRecorder, TraceResult, TraceScreenshots,
+    TraceStopOptions, start_trace,
 };
 pub use redaction::{
-    normalize_privacy_options, redact_url, redact_value, NormalizedPrivacy, RedactCallback,
-    RedactContext, TracePrivacyOptions, REDACTED,
+    NormalizedPrivacy, REDACTED, RedactCallback, RedactContext, TracePrivacyOptions,
+    normalize_privacy_options, redact_url, redact_value,
 };
 pub use retention::{
+    ScenarioRun, ScenarioTrace, TEST_TRACE_MODES, TRACE_BUNDLE_SUFFIX, TraceSetting,
     finish_scenario_trace, record_scenario, resolve_trace_setting, scenario_trace_options,
-    start_scenario_trace, trace_output_path, ScenarioRun, ScenarioTrace, TraceSetting,
-    TEST_TRACE_MODES, TRACE_BUNDLE_SUFFIX,
+    start_scenario_trace, trace_output_path,
 };
-pub use viewer::{render_trace_viewer, write_trace_viewer, DEFAULT_MAX_INLINE_BYTES};
+pub use viewer::{DEFAULT_MAX_INLINE_BYTES, render_trace_viewer, write_trace_viewer};

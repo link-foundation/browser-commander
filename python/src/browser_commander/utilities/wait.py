@@ -75,7 +75,7 @@ async def wait(
             # If we get here, abort was signaled
             log.debug(lambda: f"Wait aborted: {reason or 'no reason'}")
             return WaitResult(completed=False, aborted=True)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             # Timeout means wait completed normally
             if reason:
                 log.debug(lambda: f"Wait complete ({ms}ms)")

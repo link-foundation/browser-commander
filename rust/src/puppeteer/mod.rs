@@ -35,6 +35,6 @@ pub mod api;
 
 pub use api::*;
 pub use bridge::{
-    binary, decode_handle, js_cli_path, options, BridgeClient, BridgeError, BridgeOptions,
-    FromWire, JsFunction, PuppeteerBridge, Remote, RemoteHandle, Subscription, JS_CLI_ENV,
+    BridgeClient, BridgeError, BridgeOptions, FromWire, JS_CLI_ENV, JsFunction, PuppeteerBridge,
+    Remote, RemoteHandle, Subscription, binary, decode_handle, js_cli_path, options,
 };

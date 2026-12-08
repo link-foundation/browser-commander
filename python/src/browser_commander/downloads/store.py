@@ -12,9 +12,10 @@ import hashlib
 import inspect
 import os
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from browser_commander.downloads.destination import (
     ARTIFACT_DIRECTORY_MODE,

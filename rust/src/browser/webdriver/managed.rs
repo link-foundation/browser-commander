@@ -4,22 +4,22 @@ mod adapter;
 mod storage;
 
 use super::{
-    bidi::BidiClient, build_capabilities, capabilities, WebDriverBrowser, WebDriverClient,
-    WebDriverOptions,
+    WebDriverBrowser, WebDriverClient, WebDriverOptions, bidi::BidiClient, build_capabilities,
+    capabilities,
 };
 use crate::{
     browser::persistent_profile::{
-        prepare_session_restore, resolve_keep_session_cookies, safari_session_cookie_warnings,
-        session_cookie_args, SessionCookieWarning, FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES,
+        FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES, SessionCookieWarning, prepare_session_restore,
+        resolve_keep_session_cookies, safari_session_cookie_warnings, session_cookie_args,
     },
     browser::profile_directory::{
         create_temporary_user_data_dir_with_first_run, remove_user_data_dir,
     },
-    downloads::{normalize_download_options, DownloadManager},
-    utilities::{start_process, ManagedProcess, StartProcessOptions},
+    downloads::{DownloadManager, normalize_download_options},
+    utilities::{ManagedProcess, StartProcessOptions, start_process},
 };
-use anyhow::{anyhow, Context, Result};
-use serde_json::{json, Value};
+use anyhow::{Context, Result, anyhow};
+use serde_json::{Value, json};
 use std::{
     path::{Path, PathBuf},
     sync::Arc,
@@ -186,14 +186,13 @@ fn driver_executable(options: &WebDriverOptions) -> PathBuf {
     if let Some(driver) = &options.driver_executable {
         return driver.clone();
     }
-    if options.browser == WebDriverBrowser::Chrome {
-        if let Some(driver) = options
+    if options.browser == WebDriverBrowser::Chrome
+        && let Some(driver) = options
             .browser_executable
             .as_deref()
             .and_then(crate::browser::chrome_for_testing::chromedriver_for)
-        {
-            return driver;
-        }
+    {
+        return driver;
     }
     PathBuf::from(match options.browser {
         WebDriverBrowser::Chrome => "chromedriver",
@@ -275,11 +274,12 @@ pub(super) async fn launch_owned(
             options.args = crate::browser::restrictions::merge_feature_switches(&options.args);
         }
     }
-    if options.browser == WebDriverBrowser::Firefox && keep_session_cookies == Some(true) {
-        if let Some(preferences) = options.preferences.as_object_mut() {
-            for (name, value) in FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES {
-                preferences.insert(name.into(), json!(value));
-            }
+    if options.browser == WebDriverBrowser::Firefox
+        && keep_session_cookies == Some(true)
+        && let Some(preferences) = options.preferences.as_object_mut()
+    {
+        for (name, value) in FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES {
+            preferences.insert(name.into(), json!(value));
         }
     }
     let profile = if safari {
@@ -461,15 +461,14 @@ pub(super) async fn launch_owned(
         closed: OnceCell::new(),
     };
     let setup = async {
-        if options.bidi {
-            if let Some(url) = browser
+        if options.bidi
+            && let Some(url) = browser
                 .client
                 .capabilities()
                 .and_then(|caps| caps.get("webSocketUrl"))
                 .and_then(Value::as_str)
-            {
-                browser.bidi = Some(Arc::new(BidiClient::connect(url).await?));
-            }
+        {
+            browser.bidi = Some(Arc::new(BidiClient::connect(url).await?));
         }
         if let Some(manager) = &browser.downloads {
             manager.attach_filesystem().await?;

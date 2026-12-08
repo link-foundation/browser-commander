@@ -254,13 +254,15 @@ fn the_mac_binary_is_inside_the_app_bundle() {
 #[test]
 fn an_empty_cache_finds_nothing() {
     let home = Scratch::new("empty");
-    assert!(locations(CachePlatform::Linux64, &home.0, &[])
-        .find_all(&[
-            ChromeForTestingCache::Playwright,
-            ChromeForTestingCache::Puppeteer,
-            ChromeForTestingCache::Selenium,
-        ])
-        .is_empty());
+    assert!(
+        locations(CachePlatform::Linux64, &home.0, &[])
+            .find_all(&[
+                ChromeForTestingCache::Playwright,
+                ChromeForTestingCache::Puppeteer,
+                ChromeForTestingCache::Selenium,
+            ])
+            .is_empty()
+    );
 }
 
 #[test]

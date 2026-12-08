@@ -7,9 +7,24 @@ pub mod playwright;
 #[path = "../../../rust/src/puppeteer/mod.rs"]
 pub mod puppeteer;
 
+#[path = "../../../rust/src/capture.rs"]
+pub mod capture;
+#[path = "../../../rust/src/capture_encoding.rs"]
+mod capture_encoding;
+#[path = "../../../rust/src/browser/migration/domains.rs"]
+pub(crate) mod domains;
+#[path = "../../../rust/src/utilities/subprocess.rs"]
+pub mod subprocess;
+#[path = "../../../rust/src/traces/mod.rs"]
+pub mod traces;
+
 pub mod core {
     #[path = "../../../../rust/src/core/engine.rs"]
     pub mod engine;
+    pub use engine::{EngineAdapter, EngineError};
+    #[cfg(test)]
+    #[path = "../../../../rust/src/core/stub_engine.rs"]
+    pub(crate) mod stub_engine;
 }
 
 pub mod interactions {
@@ -18,19 +33,17 @@ pub mod interactions {
 }
 
 pub mod utilities {
-    pub mod subprocess {
-        pub(crate) fn kill_owned_process_tree(pid: u32) {
-            unsafe {
-                libc::kill(-(pid as i32), libc::SIGKILL);
-                libc::kill(pid as i32, libc::SIGKILL);
-            }
-        }
-    }
+    pub use super::subprocess;
 }
 
 pub mod browser {
     #[path = "../../../../rust/src/browser/playwright_driver_page.rs"]
     pub mod playwright_driver_page;
+    #[path = "../../../../rust/src/browser/session_cookies.rs"]
+    mod session_cookies;
+    mod migration {
+        pub(crate) use crate::domains;
+    }
 }
 
 pub mod parity {

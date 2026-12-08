@@ -18,9 +18,9 @@ use async_trait::async_trait;
 use browser_commander::core::engine::TraceEngineEvent;
 use browser_commander::traces::assets::trace_assets;
 use browser_commander::traces::{
-    normalize_privacy_options, redact_url, reset_trace_identity_counters, start_trace, trace_links,
-    write_trace_viewer, Json, JsonObject, TraceCheckpointOptions, TraceClock, TraceLimits,
-    TraceLinksOptions, TraceOptions, TracePage, TracePrivacyOptions,
+    Json, JsonObject, TraceCheckpointOptions, TraceClock, TraceLimits, TraceLinksOptions,
+    TraceOptions, TracePage, TracePrivacyOptions, normalize_privacy_options, redact_url,
+    reset_trace_identity_counters, start_trace, trace_links, write_trace_viewer,
 };
 use futures::stream::{BoxStream, StreamExt};
 use tokio::sync::mpsc;

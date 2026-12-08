@@ -70,7 +70,7 @@ fn webdriver_is_an_optional_dependency_enabled_by_default() {
 #[tokio::test]
 async fn webdriver_and_safari_launches_require_the_feature() {
     use browser_commander::{
-        launch_browser, launch_real_browser, LaunchOptions, RealBrowserOptions,
+        LaunchOptions, RealBrowserOptions, launch_browser, launch_real_browser,
     };
 
     for options in [

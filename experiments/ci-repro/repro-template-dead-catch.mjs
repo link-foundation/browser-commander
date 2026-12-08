@@ -34,7 +34,12 @@
  * Upstream report: dev/log/issues/83/pulls/84/templates/upstream-reports/
  */
 
-import { loadCommandStream, useModule } from '../../scripts/use-module.mjs';
+import { createRequire } from 'node:module';
+import { loadCommandStream } from '../../scripts/use-module.mjs';
+
+const require = createRequire(
+  new URL('../../js/package.json', import.meta.url)
+);
 
 /**
  * Run a command that exits non-zero inside the idiom the release scripts use,
@@ -47,14 +52,14 @@ async function runFailingCommand($) {
     const result = await $`exit 7`;
     return { branch: 'try', code: result?.code };
   } catch (error) {
-    return { branch: 'catch', code: error?.code };
+    return { branch: 'catch', code: error?.exitCode ?? error?.code };
   }
 }
 
-// The template's loader: command-stream straight from use-m, no shell settings.
+// The template's original behavior: command-stream with default shell settings.
 // Order matters: `shell.errexit` is process-global state on the one cached
 // module instance, so the unconfigured shape has to be measured first.
-const templateShape = await useModule('command-stream', '$');
+const templateShape = require('command-stream');
 const template = await runFailingCommand(templateShape.$);
 
 // This repository's loader after the fix in scripts/use-module.mjs.

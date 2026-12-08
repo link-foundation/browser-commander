@@ -6,9 +6,9 @@ use anyhow::Result;
 use rusqlite::Connection;
 
 use super::{
-    chromium_writers::write_chromium_history, domains::matches_domains,
-    fs_utils::profile_file_if_present, safari::HistoryVisit,
-    sqlite_snapshot::read_database_snapshot, ClassOutcome, MigrationEntry,
+    ClassOutcome, MigrationEntry, chromium_writers::write_chromium_history,
+    domains::matches_domains, fs_utils::profile_file_if_present, safari::HistoryVisit,
+    sqlite_snapshot::read_database_snapshot,
 };
 
 struct VisitRow {

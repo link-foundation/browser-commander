@@ -227,7 +227,7 @@ def iso_timestamp(milliseconds: float) -> str:
         A UTC timestamp such as ``2026-01-01T00:00:00.000Z``
     """
     whole = int(milliseconds)
-    epoch = _datetime.datetime(1970, 1, 1, tzinfo=_datetime.timezone.utc)
+    epoch = _datetime.datetime(1970, 1, 1, tzinfo=_datetime.UTC)
     moment = epoch + _datetime.timedelta(milliseconds=whole)
     return f"{moment.strftime('%Y-%m-%dT%H:%M:%S')}.{moment.microsecond // 1000:03d}Z"
 

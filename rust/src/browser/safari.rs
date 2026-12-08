@@ -4,7 +4,7 @@
 use super::{
     browser_process::BrowserCloser,
     launcher::Browser,
-    webdriver::{launch_webdriver, ManagedWebDriver, WebDriverBrowser, WebDriverOptions},
+    webdriver::{ManagedWebDriver, WebDriverBrowser, WebDriverOptions, launch_webdriver},
 };
 use super::{
     find_browser_source,
@@ -29,7 +29,9 @@ pub fn unsupported(feature: &str) -> EngineError {
 }
 
 #[derive(Debug, thiserror::Error)]
-#[error("Safari automation setup required: {cause}. In Safari → Settings → Advanced enable 'Show features for web developers', then Develop → 'Allow Remote Automation'. Run \"{driver}\" --enable once (an admin password may be required). Call open_safari_settings() to open Advanced settings.")]
+#[error(
+    "Safari automation setup required: {cause}. In Safari → Settings → Advanced enable 'Show features for web developers', then Develop → 'Allow Remote Automation'. Run \"{driver}\" --enable once (an admin password may be required). Call open_safari_settings() to open Advanced settings."
+)]
 pub struct SafariSetupError {
     #[source]
     pub cause: anyhow::Error,

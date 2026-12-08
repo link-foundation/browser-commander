@@ -26,9 +26,9 @@
 use std::sync::Arc;
 
 use crate::core::EngineType;
+use crate::downloads::DownloadError;
 use crate::downloads::manager::DownloadManager;
 use crate::downloads::options::DownloadOptions;
-use crate::downloads::DownloadError;
 use crate::fingerprint::CdpTransport;
 
 /// The caller's `downloads` option.
@@ -49,11 +49,7 @@ pub enum DownloadSetting {
 
 impl From<bool> for DownloadSetting {
     fn from(enabled: bool) -> Self {
-        if enabled {
-            Self::On
-        } else {
-            Self::Off
-        }
+        if enabled { Self::On } else { Self::Off }
     }
 }
 

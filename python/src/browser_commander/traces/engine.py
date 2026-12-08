@@ -22,9 +22,9 @@ import asyncio
 import functools
 import inspect
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from ..capture_viewport import capture_stable_viewport
 from .jsonfmt import dumps, js_number
@@ -99,7 +99,7 @@ async def with_deadline(work: Any, timeout_ms: float | None, what: str) -> Any:
         return await settle(work)
     try:
         return await asyncio.wait_for(settle(work), timeout_ms / 1000)
-    except asyncio.TimeoutError as error:
+    except TimeoutError as error:
         raise TimeoutError(
             f"{what} timed out after {js_number(timeout_ms)}ms"
         ) from error

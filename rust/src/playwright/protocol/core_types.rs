@@ -29,8 +29,6 @@ pub struct Metadata {
     pub title: Option<String>,
     #[serde(rename = "internal", default, skip_serializing_if = "Option::is_none")]
     pub internal: Option<bool>,
-    #[serde(rename = "stepId", default, skip_serializing_if = "Option::is_none")]
-    pub step_id: Option<String>,
     #[serde(rename = "timeout", default, skip_serializing_if = "Option::is_none")]
     pub timeout: Option<f64>,
 }
@@ -39,7 +37,7 @@ pub struct Metadata {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ClientSideCallMetadata {
     #[serde(rename = "id")]
-    pub id: i64,
+    pub id: String,
     #[serde(rename = "stack", default, skip_serializing_if = "Option::is_none")]
     pub stack: Option<Vec<StackFrame>>,
 }

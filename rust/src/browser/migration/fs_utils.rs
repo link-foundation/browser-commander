@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde_json::Value;
 
 /// Return true when a path exists (of any type).
@@ -46,7 +46,7 @@ pub(crate) fn make_temp_dir(prefix: &str) -> Result<PathBuf> {
                 return Err(anyhow!(error).context(format!(
                     "Could not create a temporary directory in {}",
                     parent.display()
-                )))
+                )));
             }
         }
     }

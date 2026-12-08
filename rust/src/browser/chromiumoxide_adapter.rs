@@ -18,7 +18,7 @@ use tokio::task::JoinHandle;
 
 use crate::browser::chromiumoxide_trace;
 use crate::browser::media::ColorScheme;
-use crate::browser::storage_state::{restore_script, StorageState};
+use crate::browser::storage_state::{StorageState, restore_script};
 use crate::core::engine::{
     ElementInfo, EngineAdapter, EngineError, EngineType, PdfOptions, TraceEngineEvent,
 };
@@ -115,10 +115,10 @@ impl Drop for ChromiumoxidePage {
         // Best-effort cleanup without blocking the current runtime. If the
         // user did not call `close()` explicitly, abort the background task
         // so the Tokio runtime can terminate cleanly.
-        if let Ok(mut guard) = self.handler_task.try_lock() {
-            if let Some(handle) = guard.take() {
-                handle.abort();
-            }
+        if let Ok(mut guard) = self.handler_task.try_lock()
+            && let Some(handle) = guard.take()
+        {
+            handle.abort();
         }
     }
 }
@@ -682,10 +682,10 @@ impl EngineAdapter for ChromiumoxidePage {
         if let Some(v) = css_length_to_inches(options.margin_right.as_deref()) {
             builder = builder.margin_right(v);
         }
-        if let Some(format) = options.format.as_deref() {
-            if let Some((w, h)) = paper_format_inches(format) {
-                builder = builder.paper_width(w).paper_height(h);
-            }
+        if let Some(format) = options.format.as_deref()
+            && let Some((w, h)) = paper_format_inches(format)
+        {
+            builder = builder.paper_width(w).paper_height(h);
         }
         let params = builder.build();
         let bytes = self.page.pdf(params).await.map_err(to_engine_error)?;

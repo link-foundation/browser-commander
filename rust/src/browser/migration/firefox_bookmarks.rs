@@ -9,7 +9,7 @@
 
 use std::collections::HashMap;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 /// Chrome stores timestamps as microseconds since 1601-01-01; a fixed, valid
 /// value is fine for imported bookmarks (Chrome only needs it to be parseable).
@@ -115,10 +115,10 @@ pub(crate) fn firefox_bookmarks_to_chrome(rows: &[FirefoxBookmarkRow]) -> (Value
     }
     let mut root_ids: HashMap<&str, i64> = HashMap::new();
     for row in rows {
-        if let Some(root) = row.root.as_deref() {
-            if let Some(name) = FIREFOX_ROOTS.iter().find(|name| **name == root) {
-                root_ids.insert(name, row.id);
-            }
+        if let Some(root) = row.root.as_deref()
+            && let Some(name) = FIREFOX_ROOTS.iter().find(|name| **name == root)
+        {
+            root_ids.insert(name, row.id);
         }
     }
 

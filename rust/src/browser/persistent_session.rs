@@ -1,10 +1,10 @@
 //! Owned persistent sessions sharing the npm package's detached idle watchdog.
-use super::{connect_browser, ConnectOptions, LaunchResult, SessionCookieWarning};
+use super::{ConnectOptions, LaunchResult, SessionCookieWarning, connect_browser};
 use crate::{
     core::EngineAdapter,
-    utilities::subprocess::{run_command, RunCommandOptions},
+    utilities::subprocess::{RunCommandOptions, run_command},
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{path::PathBuf, sync::Arc, time::Duration};
 
 #[derive(Debug, Clone)]

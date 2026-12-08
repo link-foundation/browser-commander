@@ -13,7 +13,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use base64::Engine as _;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::core::engine::{ElementInfo, EngineAdapter, EngineError, EngineType, PdfOptions};
 use crate::playwright::protocol::*;
@@ -25,7 +25,9 @@ pub const ACTION_TIMEOUT_MS: f64 = 30_000.0;
 pub const LAUNCH_TIMEOUT_MS: f64 = 180_000.0;
 const VERSION_PAGE_TIMEOUT_MS: f64 = 10_000.0;
 
+#[path = "playwright_driver_page/capture.rs"]
 mod capture;
+#[path = "playwright_driver_page/selection.rs"]
 mod selection;
 use selection::pick_foreground_page;
 
@@ -527,12 +529,10 @@ fn query_all() -> String {
 }
 
 const COUNT: &str = "(selector) => document.querySelectorAll(selector).length";
-const TEXT_CONTENT: &str =
-    "(selector) => { const el = document.querySelector(selector); return el ? el.textContent : null; }";
+const TEXT_CONTENT: &str = "(selector) => { const el = document.querySelector(selector); return el ? el.textContent : null; }";
 const INPUT_VALUE: &str = "(selector) => { const el = document.querySelector(selector); return el && \"value\" in el ? el.value : null; }";
 const GET_ATTRIBUTE: &str = "({ selector, attribute }) => { const el = document.querySelector(selector); return el ? el.getAttribute(attribute) : null; }";
-const IS_ENABLED: &str =
-    "(selector) => { const el = document.querySelector(selector); return el ? !el.disabled : false; }";
+const IS_ENABLED: &str = "(selector) => { const el = document.querySelector(selector); return el ? !el.disabled : false; }";
 const SCROLL_INTO_VIEW: &str = r#"(selector) => {
   const el = document.querySelector(selector);
   if (!el) throw new Error(`Element not found: ${selector}`);
@@ -852,10 +852,10 @@ impl EngineAdapter for PlaywrightDriverPage {
         if options.format == crate::capture::ScreenshotFormat::Webp {
             return Err(crate::capture::unsupported(self, "WebP screenshot"));
         }
-        if options.stable_viewport {
-            if let Some(bytes) = capture::stable_viewport(self, options).await? {
-                return Ok(bytes);
-            }
+        if options.stable_viewport
+            && let Some(bytes) = capture::stable_viewport(self, options).await?
+        {
+            return Ok(bytes);
         }
         let params = serde_json::from_value(options.native())
             .map_err(|e| EngineError::Browser(e.to_string()))?;

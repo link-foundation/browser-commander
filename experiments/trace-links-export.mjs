@@ -5,11 +5,10 @@
  * so they would pass even if the emitted text were only readable by the
  * implementation that wrote it. This records a real run with a real browser,
  * writes the export as the run happens, and then hands the file to the Python
- * implementation of the same notation - the version pinned in `js/package.json`
- * - which prints the timeline it parsed. Both printouts have to say the same
- * thing, otherwise "portable" is a claim rather than a fact.
+ * implementation of the same notation, which prints the timeline it parsed.
+ * Both printouts have to describe the same timeline.
  *
- * Needs `links-notation` for Python: pip install links-notation==0.20.0
+ * Needs `links-notation` for Python: pip install links-notation==0.33.0
  * A virtual environment works too - point `PYTHON` at its interpreter, since
  * the package has to be importable by whichever Python actually runs.
  *
@@ -40,7 +39,7 @@ except ModuleNotFoundError:
     # that the package sits in a virtual environment this Python is not in.
     sys.exit(
         f"links-notation is not importable by {sys.executable}.\\n"
-        "Install it there (pip install links-notation==0.20.0), or point "
+        "Install it there (pip install links-notation==0.33.0), or point "
         "PYTHON at the interpreter that has it."
     )
 

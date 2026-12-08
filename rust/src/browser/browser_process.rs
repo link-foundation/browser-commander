@@ -146,8 +146,8 @@ pub(crate) mod fake {
     //! A scripted process for launcher tests.
 
     use super::{BrowserProcess, ExitFuture, ProcessControl};
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
     use tokio::sync::watch;
 
     /// A process that exits when killed, or when the test says so.
@@ -212,7 +212,7 @@ pub(crate) mod fake {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::utilities::{start_process, StartProcessOptions};
+    use crate::utilities::{StartProcessOptions, start_process};
 
     #[tokio::test]
     async fn wraps_a_managed_process() {
@@ -222,10 +222,12 @@ mod tests {
         let browser = BrowserProcess::from_managed(process);
         assert!(browser.is_running());
         assert_ne!(browser.id(), 0);
-        assert!(browser
-            .wait_timeout(Duration::from_millis(50))
-            .await
-            .is_none());
+        assert!(
+            browser
+                .wait_timeout(Duration::from_millis(50))
+                .await
+                .is_none()
+        );
         assert!(browser.kill());
         let code = browser.wait_timeout(Duration::from_secs(5)).await;
         assert_eq!(code, Some(128 + 15));

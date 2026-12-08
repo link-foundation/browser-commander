@@ -1,5 +1,5 @@
 //! Compress closed NDJSON members; readers accept raw and gzip files.
-use flate2::{read::GzDecoder, write::GzEncoder, Compression};
+use flate2::{Compression, read::GzDecoder, write::GzEncoder};
 use std::{
     fs,
     io::{self, Read},

@@ -3,7 +3,7 @@
 
 use browser_commander::browser::find_browser_source;
 use browser_commander::browser::webdriver::{
-    build_capabilities, WebDriverBrowser, WebDriverOptions,
+    WebDriverBrowser, WebDriverOptions, build_capabilities,
 };
 use browser_commander::core::engine::EngineError;
 use serde_json::json;
@@ -117,7 +117,7 @@ async fn safari_local_page_smoke() -> anyhow::Result<()> {
     use browser_commander::browser::storage_state::{StorageOrigin, StorageState};
     use browser_commander::core::engine::EngineAdapter;
     use browser_commander::{
-        launch_browser, launch_real_browser, LaunchOptions, RealBrowserOptions,
+        LaunchOptions, RealBrowserOptions, launch_browser, launch_real_browser,
     };
     use fantoccini::Locator;
     let (url, stop, server) = fixture::start().await?;

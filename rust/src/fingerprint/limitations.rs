@@ -266,21 +266,25 @@ mod tests {
             device_memory: Some(8.0),
             ..Default::default()
         };
-        assert!(ids(&relevant_fingerprint_limitations(
-            &memory,
-            LimitationContext::default()
-        ))
-        .contains(&"no-cdp-device-memory-override".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &memory,
+                LimitationContext::default()
+            ))
+            .contains(&"no-cdp-device-memory-override".to_string())
+        );
 
         let dnt = FingerprintProfile {
             do_not_track: Some("1".to_string()),
             ..Default::default()
         };
-        assert!(ids(&relevant_fingerprint_limitations(
-            &dnt,
-            LimitationContext::default()
-        ))
-        .contains(&"no-cdp-vendor-or-dnt-override".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &dnt,
+                LimitationContext::default()
+            ))
+            .contains(&"no-cdp-vendor-or-dnt-override".to_string())
+        );
 
         let webgl = FingerprintProfile {
             webgl: Some(WebglProfile {
@@ -289,11 +293,13 @@ mod tests {
             }),
             ..Default::default()
         };
-        assert!(ids(&relevant_fingerprint_limitations(
-            &webgl,
-            LimitationContext::default()
-        ))
-        .contains(&"webgl-strings-only".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &webgl,
+                LimitationContext::default()
+            ))
+            .contains(&"webgl-strings-only".to_string())
+        );
     }
 
     #[test]
@@ -306,11 +312,13 @@ mod tests {
             }),
             ..Default::default()
         };
-        assert!(!ids(&relevant_fingerprint_limitations(
-            &emulated,
-            LimitationContext::default()
-        ))
-        .contains(&"screen-depth-and-avail-not-emulated".to_string()));
+        assert!(
+            !ids(&relevant_fingerprint_limitations(
+                &emulated,
+                LimitationContext::default()
+            ))
+            .contains(&"screen-depth-and-avail-not-emulated".to_string())
+        );
 
         let patched = FingerprintProfile {
             screen: Some(ScreenProfile {
@@ -321,11 +329,13 @@ mod tests {
             }),
             ..Default::default()
         };
-        assert!(ids(&relevant_fingerprint_limitations(
-            &patched,
-            LimitationContext::default()
-        ))
-        .contains(&"screen-depth-and-avail-not-emulated".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &patched,
+                LimitationContext::default()
+            ))
+            .contains(&"screen-depth-and-avail-not-emulated".to_string())
+        );
     }
 
     #[test]
@@ -334,21 +344,25 @@ mod tests {
             max_touch_points: Some(0),
             ..Default::default()
         };
-        assert!(!ids(&relevant_fingerprint_limitations(
-            &mouse,
-            LimitationContext::default()
-        ))
-        .contains(&"touch-emulation-changes-pointer-media".to_string()));
+        assert!(
+            !ids(&relevant_fingerprint_limitations(
+                &mouse,
+                LimitationContext::default()
+            ))
+            .contains(&"touch-emulation-changes-pointer-media".to_string())
+        );
 
         let touch = FingerprintProfile {
             max_touch_points: Some(5),
             ..Default::default()
         };
-        assert!(ids(&relevant_fingerprint_limitations(
-            &touch,
-            LimitationContext::default()
-        ))
-        .contains(&"touch-emulation-changes-pointer-media".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &touch,
+                LimitationContext::default()
+            ))
+            .contains(&"touch-emulation-changes-pointer-media".to_string())
+        );
     }
 
     #[test]
@@ -358,11 +372,13 @@ mod tests {
             ..Default::default()
         };
 
-        assert!(ids(&relevant_fingerprint_limitations(
-            &hints,
-            LimitationContext::default()
-        ))
-        .contains(&"grease-brand-not-reproduced".to_string()));
+        assert!(
+            ids(&relevant_fingerprint_limitations(
+                &hints,
+                LimitationContext::default()
+            ))
+            .contains(&"grease-brand-not-reproduced".to_string())
+        );
     }
 
     #[test]
@@ -403,11 +419,13 @@ mod tests {
             timezone_id: Some("UTC".to_string()),
             ..Default::default()
         };
-        assert!(!ids(&relevant_fingerprint_limitations(
-            &timezone,
-            LimitationContext::default()
-        ))
-        .contains(&"init-script-does-not-reach-workers".to_string()));
+        assert!(
+            !ids(&relevant_fingerprint_limitations(
+                &timezone,
+                LimitationContext::default()
+            ))
+            .contains(&"init-script-does-not-reach-workers".to_string())
+        );
     }
 
     #[test]

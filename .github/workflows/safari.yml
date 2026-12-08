@@ -3,18 +3,8 @@ name: Safari WebDriver
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'js/**'
-      - 'python/**'
-      - 'rust/**'
-      - '.github/workflows/safari.yml'
   push:
     branches: [main]
-    paths:
-      - 'js/**'
-      - 'python/**'
-      - 'rust/**'
-      - '.github/workflows/safari.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,83 +16,117 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
-  smoke:
-    name: Safari (${{ matrix.language }})
-    runs-on: macos-15
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript, python, rust]
+  detect-changes:
+    name: Detect Changes
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     concurrency:
-      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-${{ matrix.language }}
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    outputs:
+      jobs: ${{ steps.changes.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/plan-checks
+        id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
+
+  smoke:
+    name: Safari smoke tests
+    # SafariDriver runs one session at a time. Run the suites sequentially
+    # so the workflow only has to acquire one macOS ARM runner.
+    runs-on: macos-26
+    timeout-minutes: 30
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-smoke
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     env:
       RUN_SAFARI_E2E: 'true'
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
+    needs: [detect-changes]
+    if: needs.detect-changes.outputs.jobs != '[]'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Enable Safari automation on the disposable runner
         run: |
+          sw_vers -productVersion
+          /usr/bin/safaridriver --version
           sudo /usr/bin/safaridriver --enable &
           driver_setup=$!
           wait "$driver_setup"
-      - uses: actions/setup-node@v7
-        if: matrix.language == 'javascript'
+      - uses: actions/setup-node@v7.2.0
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
       - name: Install JavaScript dependencies
-        if: matrix.language == 'javascript'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         working-directory: js
         run: npm ci --ignore-scripts
       - name: Exercise JavaScript Safari commands
-        if: matrix.language == 'javascript'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         working-directory: js
         run: node scripts/run-tests.mjs tests/e2e/safari.e2e.test.js
-      - uses: actions/setup-python@v7
-        if: matrix.language == 'python'
+      - name: Restore fresh Safari before Python
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python') && contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
+        run: bash scripts/reset-safari-ci.sh
+      - uses: actions/setup-python@v7.1.0
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
         with:
-          python-version: '3.13'
-      - name: Install Python dependencies
-        if: matrix.language == 'python'
-        run: python -m pip install -e 'python[dev]'
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
       - name: Exercise Python Safari commands
-        if: matrix.language == 'python'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
         working-directory: python
         run: pytest tests/e2e/test_safari.py -v
+      - name: Restore fresh Safari before Rust
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust') && (contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js') || contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python'))
+        run: bash scripts/reset-safari-ci.sh
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
-        if: matrix.language == 'rust'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        if: matrix.language == 'rust'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         with:
           workspaces: rust
       - name: Exercise Rust Safari commands
-        if: matrix.language == 'rust'
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         working-directory: rust
         run: cargo test --locked --test safari_webdriver safari_local_page_smoke -- --ignored --nocapture
 
   pipeline-status:
     name: Pipeline Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    needs: [smoke]
+    needs: [detect-changes, smoke]
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
       - name: Report failed or cancelled jobs
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

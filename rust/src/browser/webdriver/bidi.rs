@@ -1,15 +1,15 @@
 //! Native WebDriver BiDi multiplexing with typed context and script operations.
 
-use anyhow::{anyhow, Result};
-use async_tungstenite::tungstenite::{protocol::WebSocketConfig, Message};
+use anyhow::{Result, anyhow};
+use async_tungstenite::tungstenite::{Message, protocol::WebSocketConfig};
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     collections::HashMap,
     sync::{
-        atomic::{AtomicBool, AtomicU64, Ordering},
         Arc, Mutex,
+        atomic::{AtomicBool, AtomicU64, Ordering},
     },
     time::Duration,
 };
@@ -236,11 +236,11 @@ impl BidiClient {
         let task = self.task.lock().unwrap().take();
         self.state.disconnect();
         let _ = self.shutdown.send(true);
-        if let Some(mut task) = task {
-            if timeout(Duration::from_secs(2), &mut task).await.is_err() {
-                task.abort();
-                let _ = task.await;
-            }
+        if let Some(mut task) = task
+            && timeout(Duration::from_secs(2), &mut task).await.is_err()
+        {
+            task.abort();
+            let _ = task.await;
         }
     }
 }

@@ -69,6 +69,8 @@ pub struct ElectronLaunchParamsRecordVideo {
     pub dir: Option<String>,
     #[serde(rename = "size", default, skip_serializing_if = "Option::is_none")]
     pub size: Option<ElectronLaunchParamsRecordVideoSize>,
+    #[serde(rename = "fps", default, skip_serializing_if = "Option::is_none")]
+    pub fps: Option<i64>,
     #[serde(rename = "showActions", default, skip_serializing_if = "Option::is_none")]
     pub show_actions: Option<ElectronLaunchParamsRecordVideoShowActions>,
 }

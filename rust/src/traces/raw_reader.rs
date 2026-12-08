@@ -8,12 +8,12 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use super::bundle::{create_manifest, resolve_path, ManifestParts};
-use super::jsonfmt::{js_strict_equal, Json, JsonObject};
+use super::bundle::{ManifestParts, create_manifest, resolve_path};
+use super::jsonfmt::{Json, JsonObject, js_strict_equal};
 use super::reader::TraceError;
 use super::schema::{
-    sequence_name, TraceEvent, TraceFiles, TraceMode, TraceOutcome, TRACE_FORMAT,
-    TRACE_SCHEMA_VERSION,
+    TRACE_FORMAT, TRACE_SCHEMA_VERSION, TraceEvent, TraceFiles, TraceMode, TraceOutcome,
+    sequence_name,
 };
 
 /// A bundle as JSON, in the order it was written.

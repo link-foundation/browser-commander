@@ -1,5 +1,5 @@
 //! Cookie-only snapshots and explicit live validation of installed/engine sessions.
-use super::snapshot::{launch_snapshot, SnapshotOptions};
+use super::snapshot::{SnapshotOptions, launch_snapshot};
 use super::storage_state::save_storage_state;
 use super::{BrowserCookie, BrowserCookieReadOptions, BrowserProfileOptions, RealBrowserOptions};
 use crate::core::engine::{EngineAdapter, EngineType};

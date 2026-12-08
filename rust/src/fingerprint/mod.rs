@@ -17,32 +17,32 @@ pub mod limitations;
 pub mod presets;
 pub mod profile;
 
-pub use apply::{apply_fingerprint, AppliedFingerprint, ApplyOptions, CdpTransport};
+pub use apply::{AppliedFingerprint, ApplyOptions, CdpTransport, apply_fingerprint};
 pub use automation_parity::{
+    AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS, AutomationTrigger,
+    DetectedTrigger, PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
     apply_automation_parity_args, detect_automation_controlled_triggers,
-    disables_automation_controlled, parity_ignored_default_args, AutomationTrigger,
-    DetectedTrigger, AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS,
-    PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
+    disables_automation_controlled, parity_ignored_default_args,
 };
-pub use cdp_overrides::{build_cdp_emulation_commands, CdpCommand};
+pub use cdp_overrides::{CdpCommand, build_cdp_emulation_commands};
 pub use derive::derive_user_agent_data;
 pub use field_mechanisms::{
-    fingerprint_field_mechanism, FieldMechanism, FINGERPRINT_FIELD_MECHANISMS,
+    FINGERPRINT_FIELD_MECHANISMS, FieldMechanism, fingerprint_field_mechanism,
 };
 pub use init_script::{
-    build_fingerprint_init_script, build_init_script_config, InitScriptOptions,
-    FINGERPRINT_PAYLOAD_SOURCE,
+    FINGERPRINT_PAYLOAD_SOURCE, InitScriptOptions, build_fingerprint_init_script,
+    build_init_script_config,
 };
 pub use limitations::{
-    find_fingerprint_limitation, relevant_fingerprint_limitations, FingerprintLimitation,
-    LimitationContext, LimitationEvidence, LimitationSeverity, FINGERPRINT_LIMITATIONS,
-    FINGERPRINT_LIMITATIONS_SOURCE,
+    FINGERPRINT_LIMITATIONS, FINGERPRINT_LIMITATIONS_SOURCE, FingerprintLimitation,
+    LimitationContext, LimitationEvidence, LimitationSeverity, find_fingerprint_limitation,
+    relevant_fingerprint_limitations,
 };
 pub use presets::{
-    create_default_fingerprint_preset, create_fingerprint_preset, DEFAULT_CHROME_VERSION,
-    FINGERPRINT_PRESET_NAMES,
+    DEFAULT_CHROME_VERSION, FINGERPRINT_PRESET_NAMES, create_default_fingerprint_preset,
+    create_fingerprint_preset,
 };
 pub use profile::{
-    resolve_fingerprint_profile, BrandVersion, ColorScheme, FingerprintProfile, ForcedColors,
-    GeolocationProfile, ReducedMotion, ScreenProfile, UserAgentData, ViewportProfile, WebglProfile,
+    BrandVersion, ColorScheme, FingerprintProfile, ForcedColors, GeolocationProfile, ReducedMotion,
+    ScreenProfile, UserAgentData, ViewportProfile, WebglProfile, resolve_fingerprint_profile,
 };

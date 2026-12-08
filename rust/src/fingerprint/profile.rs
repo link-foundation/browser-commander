@@ -20,7 +20,7 @@
 //! `python/src/browser_commander/fingerprint/profile.py`; the unit tests are
 //! translations of each other.
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use serde::{Deserialize, Serialize};
 
 use super::derive::derive_user_agent_data;
@@ -255,10 +255,10 @@ fn positive_integer(value: Option<u32>, name: &str) -> Result<Option<u32>> {
 }
 
 fn positive_number(value: Option<f64>, name: &str) -> Result<Option<f64>> {
-    if let Some(number) = value {
-        if !number.is_finite() || number <= 0.0 {
-            bail!("{name} must be a positive number");
-        }
+    if let Some(number) = value
+        && (!number.is_finite() || number <= 0.0)
+    {
+        bail!("{name} must be a positive number");
     }
     Ok(value)
 }
@@ -360,10 +360,10 @@ pub fn resolve_fingerprint_profile(profile: &FingerprintProfile) -> Result<Finge
     if let Some(accept_language) = &resolved.accept_language {
         validate_accept_language(accept_language)?;
     }
-    if resolved.user_agent_data.is_none() {
-        if let Some(user_agent) = &resolved.user_agent {
-            resolved.user_agent_data = derive_user_agent_data(user_agent);
-        }
+    if resolved.user_agent_data.is_none()
+        && let Some(user_agent) = &resolved.user_agent
+    {
+        resolved.user_agent_data = derive_user_agent_data(user_agent);
     }
     resolved.user_agent_data = resolved.user_agent_data.map(with_full_version);
 
@@ -637,11 +637,13 @@ mod tests {
         assert_eq!(hints.architecture.as_deref(), Some("x86"));
         assert_eq!(hints.bitness.as_deref(), Some("64"));
         assert_eq!(hints.mobile, Some(false));
-        assert!(hints
-            .brands
-            .expect("brands")
-            .iter()
-            .any(|entry| entry.brand == "Google Chrome" && entry.version == "140"));
+        assert!(
+            hints
+                .brands
+                .expect("brands")
+                .iter()
+                .any(|entry| entry.brand == "Google Chrome" && entry.version == "140")
+        );
     }
 
     #[test]

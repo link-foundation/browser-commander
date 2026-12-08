@@ -27,7 +27,7 @@ test(
       return result.stdout + result.stderr;
     };
     try {
-      const versions = { 'node-pty': '1.1.0', 'better-sqlite3': '13.0.3' };
+      const versions = { 'node-pty': '1.1.0', 'better-sqlite3': '13.2.0' };
       const tarballs = [];
       for (const [name, version] of Object.entries(versions)) {
         const fixture = join(directory, name);

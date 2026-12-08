@@ -6,8 +6,8 @@
 use super::browser_profile_files::physical_path;
 use super::browser_profiles::current_platform;
 use super::browser_sources::{
-    browser_sources, current_environment, find_browser_source, resolve_browser_executables,
-    resolve_browser_protection_roots, Environment,
+    Environment, browser_sources, current_environment, find_browser_source,
+    resolve_browser_executables, resolve_browser_protection_roots,
 };
 use std::path::{Path, PathBuf};
 

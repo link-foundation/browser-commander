@@ -14,11 +14,11 @@
 
 use anyhow::Result;
 use async_trait::async_trait;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
-use super::cdp_overrides::{build_cdp_emulation_commands, CdpCommand};
-use super::init_script::{build_fingerprint_init_script, InitScriptOptions};
-use super::profile::{resolve_fingerprint_profile, FingerprintProfile};
+use super::cdp_overrides::{CdpCommand, build_cdp_emulation_commands};
+use super::init_script::{InitScriptOptions, build_fingerprint_init_script};
+use super::profile::{FingerprintProfile, resolve_fingerprint_profile};
 
 /// Anything that can carry a CDP command to a page.
 ///
@@ -174,9 +174,11 @@ mod tests {
             .position(|method| method == "Page.enable")
             .expect("Page.enable was not sent");
         assert!(first_script_index > 0);
-        assert!(methods[..first_script_index]
-            .iter()
-            .all(|method| method.starts_with("Emulation.")));
+        assert!(
+            methods[..first_script_index]
+                .iter()
+                .all(|method| method.starts_with("Emulation."))
+        );
     }
 
     #[tokio::test]
@@ -238,10 +240,12 @@ mod tests {
             Some("Europe/Berlin")
         );
         assert_eq!(transport.methods()[0], "Emulation.setTimezoneOverride");
-        assert!(applied
-            .init_script
-            .expect("script")
-            .contains("deviceMemory"));
+        assert!(
+            applied
+                .init_script
+                .expect("script")
+                .contains("deviceMemory")
+        );
     }
 
     #[tokio::test]

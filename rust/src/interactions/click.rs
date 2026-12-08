@@ -13,15 +13,15 @@ use serde_json::json;
 use crate::core::constants::TIMING;
 use crate::core::engine::{ClickVerificationResult, EngineAdapter, EngineError, PreClickState};
 use crate::core::navigation::is_navigation_error;
-use crate::core::readiness::{run_within_deadline, Deadline, DeadlineOutcome};
+use crate::core::readiness::{Deadline, DeadlineOutcome, run_within_deadline};
 use crate::interactions::click_activation::{
-    dispatch_click, ActivationOptions, ClickActivation, ClickDispatchError, ClickScroll,
-    DispatchDetail,
+    ActivationOptions, ClickActivation, ClickDispatchError, ClickScroll, DispatchDetail,
+    dispatch_click,
 };
 use crate::interactions::click_result::{
-    next_action_id, ClickEffect, ClickResult, ClickStatus, Evidence,
+    ClickEffect, ClickResult, ClickStatus, Evidence, next_action_id,
 };
-use crate::interactions::scroll::{scroll_into_view_if_needed, ScrollBehavior, ScrollOptions};
+use crate::interactions::scroll::{ScrollBehavior, ScrollOptions, scroll_into_view_if_needed};
 use std::time::Duration;
 
 /// Options for click operations.
@@ -518,10 +518,10 @@ async fn watch_for_navigation(
 ) -> String {
     loop {
         deadline.sleep_at_most(NAVIGATION_POLL_INTERVAL).await;
-        if let Ok(now) = adapter.url().await {
-            if now != url_before {
-                return now;
-            }
+        if let Ok(now) = adapter.url().await
+            && now != url_before
+        {
+            return now;
         }
         if deadline.expired() {
             // Let the verification side of the race report the timeout, so a
@@ -751,13 +751,15 @@ mod tests {
     fn unchanged_element_is_not_evidence_of_an_effect() {
         // Regression test for issue #89: a no-op button left the element
         // connected and unchanged, and that was reported as success.
-        assert!(changed(
-            "checked",
-            "checked state changed",
-            json!(false),
-            json!(false)
-        )
-        .is_none());
+        assert!(
+            changed(
+                "checked",
+                "checked state changed",
+                json!(false),
+                json!(false)
+            )
+            .is_none()
+        );
     }
 
     #[test]
@@ -839,10 +841,12 @@ mod tests {
         assert!(result.dispatched);
         assert_eq!(result.effect, ClickEffect::NotObserved);
         assert!(!result.verified);
-        assert!(result
-            .evidence
-            .iter()
-            .any(|item| item.kind == "verification-timeout"));
+        assert!(
+            result
+                .evidence
+                .iter()
+                .any(|item| item.kind == "verification-timeout")
+        );
     }
 
     #[tokio::test]

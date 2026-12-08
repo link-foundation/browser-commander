@@ -76,6 +76,8 @@ def test_resolve_keeps_them_for_a_persistent_profile_only() -> None:
 def _last_session(profile: Path) -> None:
     (profile / "Sessions").mkdir(parents=True)
     (profile / "Sessions" / "Session_1").write_text("tabs")
+    (profile / "Sessions_Encrypted").mkdir()
+    (profile / "Sessions_Encrypted" / "Session_1").write_bytes(b"encrypted tabs")
     (profile / "Current Session").write_text("legacy")
     (profile / "Cookies").write_text("cookie store")
 
@@ -86,6 +88,7 @@ def test_clear_restored_tabs_deletes_the_last_session_and_keeps_cookies(
     _last_session(tmp_path / "Default")
     clear_restored_tabs(tmp_path)
     assert not (tmp_path / "Default" / "Sessions").exists()
+    assert not (tmp_path / "Default" / "Sessions_Encrypted").exists()
     assert not (tmp_path / "Default" / "Current Session").exists()
     assert (tmp_path / "Default" / "Cookies").read_text() == "cookie store"
     assert "Cookies" not in SESSION_RESTORE_FILES

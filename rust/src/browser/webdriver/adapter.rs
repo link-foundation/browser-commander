@@ -4,10 +4,10 @@ use super::ManagedWebDriver;
 use crate::core::engine::{ElementInfo, EngineAdapter, EngineError, EngineType, PdfOptions};
 use async_trait::async_trait;
 use fantoccini::{
-    actions::{InputSource, KeyAction, KeyActions, MouseActions, PointerAction},
     Locator,
+    actions::{InputSource, KeyAction, KeyActions, MouseActions, PointerAction},
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::time::Duration;
 
 fn error(error: impl std::fmt::Display) -> EngineError {
@@ -312,7 +312,7 @@ impl EngineAdapter for ManagedWebDriver {
             other => {
                 return Err(error(format!(
                     "Unsupported WebDriver paper format: {other}"
-                )))
+                )));
             }
         };
         fn cm(value: Option<&str>) -> Result<f64, EngineError> {

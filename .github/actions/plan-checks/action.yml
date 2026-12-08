@@ -1,0 +1,29 @@
+name: Plan CI checks
+
+description: Check only the jobs affected by a verified Git comparison
+
+outputs:
+  jobs:
+    description: JSON array of selected checks
+    value: ${{ steps.plan.outputs.jobs }}
+  codeql-languages:
+    description: JSON array of affected CodeQL languages
+    value: ${{ steps.plan.outputs.codeql-languages }}
+
+  pr-base:
+    description: Base revision used for the pull request plan
+    value: ${{ steps.plan.outputs.pr-base }}
+
+runs:
+  using: composite
+  steps:
+    - name: Select affected checks
+      id: plan
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        WORKFLOW_REF: ${{ github.workflow_ref }}
+      run: |
+        workflow_path=${WORKFLOW_REF%%@*}
+        workflow_file=${workflow_path##*/}
+        node scripts/plan-ci.mjs "${workflow_file%.yml}"

@@ -8,8 +8,8 @@ the queue at every checkpoint into ``mutations/NNNN.ndjson``.
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Mapping
-from typing import Any, Callable
+from collections.abc import Awaitable, Callable, Mapping
+from typing import Any
 
 from .bundle import TraceBundle
 from .engine import EngineDriver, error_message, load_assets, with_deadline

@@ -1,7 +1,7 @@
 //! DOM content in Links Notation, read from the authoritative bundle members.
 use super::{
     jsonfmt::{Json, JsonObject},
-    links::{field, Link},
+    links::{Link, field},
 };
 use std::{
     fs,
@@ -26,28 +26,28 @@ pub(crate) fn event_links(
         let member = members
             .and_then(|value| value.get(if dom == "text" { "state" } else { "html" }))
             .and_then(Json::as_str);
-        if let Some(member) = member {
-            if let Ok(body) = fs::read_to_string(root.join(member)) {
-                let value = if dom == "text" {
-                    Json::parse(&body)
-                        .ok()
-                        .and_then(|value| value.get("text").cloned())
-                        .unwrap_or(Json::Null)
+        if let Some(member) = member
+            && let Ok(body) = fs::read_to_string(root.join(member))
+        {
+            let value = if dom == "text" {
+                Json::parse(&body)
+                    .ok()
+                    .and_then(|value| value.get("text").cloned())
+                    .unwrap_or(Json::Null)
+            } else {
+                Json::from(body)
+            };
+            links.push(link(
+                if dom == "text" {
+                    "dom-text"
                 } else {
-                    Json::from(body)
-                };
-                links.push(link(
-                    if dom == "text" {
-                        "dom-text"
-                    } else {
-                        "dom-snapshot"
-                    },
-                    vec![
-                        field("checkpoint", event.get("index")),
-                        field(if dom == "text" { "text" } else { "html" }, Some(&value)),
-                    ],
-                ));
-            }
+                    "dom-snapshot"
+                },
+                vec![
+                    field("checkpoint", event.get("index")),
+                    field(if dom == "text" { "text" } else { "html" }, Some(&value)),
+                ],
+            ));
         }
     }
     if kind != "mutations" {

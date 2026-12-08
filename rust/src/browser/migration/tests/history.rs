@@ -3,7 +3,7 @@
 use super::super::history::migrate_history;
 use super::super::sqlite_snapshot::with_database_snapshot;
 use super::fixtures::{
-    assert_nothing_migrated, assert_source_unchanged, write_chromium_history, TempDir,
+    TempDir, assert_nothing_migrated, assert_source_unchanged, write_chromium_history,
 };
 
 #[test]
@@ -21,11 +21,13 @@ fn snapshots_history_into_the_target_and_reports_the_url_count() {
         .iter()
         .find(|warning| warning.reason == "snapshot-copied")
         .expect("snapshot warning");
-    assert!(warning
-        .detail
-        .as_deref()
-        .unwrap()
-        .contains("5 history URLs"));
+    assert!(
+        warning
+            .detail
+            .as_deref()
+            .unwrap()
+            .contains("5 history URLs")
+    );
 }
 
 #[test]

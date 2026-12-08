@@ -1,6 +1,6 @@
 use super::{WebDriverBrowser, WebDriverOptions};
-use anyhow::{anyhow, Result};
-use serde_json::{json, Value};
+use anyhow::{Result, anyhow};
+use serde_json::{Value, json};
 use std::path::Path;
 
 /// Build W3C capabilities while preserving caller extensions. Managed profile,

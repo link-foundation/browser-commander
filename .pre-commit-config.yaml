@@ -31,7 +31,7 @@ exclude: |
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         # A recorded experiment transcript is immutable evidence.
@@ -93,10 +93,10 @@ repos:
         files: ^python/.*\.py$
         pass_filenames: false
 
-      # The CI helpers run on the job's Python, not the package's 3.9 floor.
+      # The CI helpers run on the job's Python, not the package's 3.11 floor.
       - id: python-mypy-scripts
         name: mypy (python/scripts)
-        entry: bash -c 'cd python && mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts'
+        entry: bash -c 'cd python && mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts'
         language: system
         files: ^python/(scripts|tests/unit/scripts)/.*\.py$
         pass_filenames: false
@@ -113,7 +113,7 @@ repos:
         name: Clippy (rust/)
         # RUSTFLAGS matches the workflow-level env in rust.yml, which is what
         # turns a clippy warning into a failure there.
-        entry: bash -c 'cd rust && RUSTFLAGS=-Dwarnings cargo clippy --all-targets --all-features'
+        entry: bash -c 'cd rust && RUSTFLAGS=-Dwarnings cargo clippy --all-targets --all-features --keep-going'
         language: system
         files: ^rust/(src|tests|benches|examples)/.*\.rs$|^rust/Cargo\.toml$
         pass_filenames: false

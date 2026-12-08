@@ -8,11 +8,11 @@ use std::fs::{self, File};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use super::bundle::{open_private, resolve_path, TraceProblem};
+use super::bundle::{TraceProblem, open_private, resolve_path};
 use super::jsonfmt::{Json, JsonObject};
-use super::raw_reader::{diff_controls, index_of, read_raw_trace, RawTrace};
+use super::raw_reader::{RawTrace, diff_controls, index_of, read_raw_trace};
 use super::reader::TraceError;
-use super::schema::{TraceEvent, TraceOutcome, TRACE_FORMAT};
+use super::schema::{TRACE_FORMAT, TraceEvent, TraceOutcome};
 
 /// Version of this representation, independent of the bundle's schema.
 pub const TRACE_LINKS_VERSION: u64 = 1;

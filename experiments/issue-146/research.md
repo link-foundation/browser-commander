@@ -8,9 +8,9 @@ Playwright-emulated visibility is unsuitable for selecting a tab after attachmen
 
 ## Chrome panels and preferences
 
-[Chromium SessionRestoreInfobar model](https://chromium.googlesource.com/chromium/src/+/7e55b90cb06c5d388283411090cc4514fc2c7485/chrome/browser/ui/views/session_restore_infobar/session_restore_infobar_model.h) has its own startup decision, separate from crash restoration. Disable SessionRestoreInfobar in no-crash-restore. Seed translate.enabled=false in addition to the feature switch; keep custom switches combined with the existing mergeFeatureSwitches implementation.
+[Chromium SessionRestoreInfobar model](https://github.com/chromium/chromium/blob/7e55b90cb06c5d388283411090cc4514fc2c7485/chrome/browser/ui/views/session_restore_infobar/session_restore_infobar_model.h) has its own startup decision, separate from crash restoration. Disable SessionRestoreInfobar in no-crash-restore. Seed translate.enabled=false in addition to the feature switch; keep custom switches combined with the existing mergeFeatureSwitches implementation.
 
-[Chromium tracked preferences](https://chromium.googlesource.com/chromium/src/+/fb473a87fb9a0cb77a70811505929ba08c580e74/chrome/browser/prefs/chrome_pref_service_factory.cc) explicitly tracks restore-on-startup and other sensitive settings. Warn before writing known protected settings and explain that editing Preferences cannot create valid MACs in Secure Preferences. Supported alternatives are browser settings or managed policy; do not synthesize MACs.
+[Chromium tracked preferences](https://github.com/chromium/chromium/blob/fb473a87fb9a0cb77a70811505929ba08c580e74/chrome/browser/prefs/chrome_pref_service_factory.cc) explicitly tracks restore-on-startup and other sensitive settings. Warn before writing known protected settings and explain that editing Preferences cannot create valid MACs in Secure Preferences. Supported alternatives are browser settings or managed policy; do not synthesize MACs.
 
 ## Capture and encoding components
 

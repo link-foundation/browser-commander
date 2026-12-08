@@ -842,9 +842,9 @@ export async function launchAndConnectRealBrowserWithDependencies(
   if (temporaryProfile) {
     // The profile goes away with the browser, also when the user closes the
     // window instead of the caller calling close().
-    browserProcess.once?.('exit', () => {
-      removeUserDataDir(userDataDir).catch(() => {});
-    });
+    browserProcess.once?.('exit', () =>
+      removeUserDataDir(userDataDir).catch(() => {})
+    );
   }
 
   try {

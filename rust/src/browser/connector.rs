@@ -16,8 +16,8 @@ use crate::browser::node_bridge::NodeBridgePage;
 use crate::browser::playwright_driver_page::{PlaywrightConnect, PlaywrightDriverPage};
 use crate::browser::storage_state::{StorageState, StorageStateInput};
 use crate::core::engine::{EngineAdapter, EngineType};
-use crate::downloads::{attach_downloads, DownloadSetting};
-use crate::fingerprint::apply::{apply_fingerprint, ApplyOptions};
+use crate::downloads::{DownloadSetting, attach_downloads};
+use crate::fingerprint::apply::{ApplyOptions, apply_fingerprint};
 use crate::fingerprint::profile::FingerprintProfile;
 use crate::playwright::{DriverOptions, PlaywrightDriver};
 
@@ -451,12 +451,11 @@ async fn connect_chromiumoxide(
             tracing::info!("Fingerprint profile applied");
         }
     }
-    if let Some(color_scheme) = settings.color_scheme {
-        if let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await {
-            if options.verbose {
-                tracing::warn!(%error, "could not set color scheme");
-            }
-        }
+    if let Some(color_scheme) = settings.color_scheme
+        && let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await
+        && options.verbose
+    {
+        tracing::warn!(%error, "could not set color scheme");
     }
 
     // `Browser.setDownloadBehavior` is browser-wide, so an attached browser's
@@ -563,12 +562,12 @@ async fn pick_foreground_page(
         }
     }
     selected = selected.or_else(|| pages.first().cloned());
-    if options.single_tab {
-        if let Some(selected) = &selected {
-            for page in &pages {
-                if page.target_id() != selected.target_id() {
-                    page.clone().close().await?;
-                }
+    if options.single_tab
+        && let Some(selected) = &selected
+    {
+        for page in &pages {
+            if page.target_id() != selected.target_id() {
+                page.clone().close().await?;
             }
         }
     }
@@ -627,10 +626,12 @@ mod tests {
     #[test]
     fn connect_options_require_exactly_one_endpoint() {
         assert!(ConnectOptions::default().endpoint().is_err());
-        assert!(ConnectOptions::puppeteer()
-            .cdp_endpoint("http://127.0.0.1:9222")
-            .ws_endpoint("ws://127.0.0.1:9222/devtools/browser/id")
-            .endpoint()
-            .is_err());
+        assert!(
+            ConnectOptions::puppeteer()
+                .cdp_endpoint("http://127.0.0.1:9222")
+                .ws_endpoint("ws://127.0.0.1:9222/devtools/browser/id")
+                .endpoint()
+                .is_err()
+        );
     }
 }

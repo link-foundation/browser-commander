@@ -14,8 +14,9 @@ import contextlib
 import shutil
 import sqlite3
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import urlsplit
 
 from browser_commander.browser.browser_cookie_crypto import decrypt_chromium_cookie

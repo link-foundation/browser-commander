@@ -4,6 +4,16 @@
 #[path = "../../../rust/src/traces/mod.rs"]
 pub mod traces;
 
+#[path = "../../../rust/src/capture.rs"]
+pub mod capture;
+#[path = "../../../rust/src/capture_encoding.rs"]
+mod capture_encoding;
+#[cfg(test)]
+#[path = "../../../rust/src/core/stub_engine.rs"]
+pub(crate) mod stub_engine;
+#[path = "../../../rust/src/utilities/subprocess.rs"]
+pub mod subprocess;
+
 #[path = "../../../rust/src/core/engine.rs"]
 #[doc(hidden)]
 pub mod engine_source;
@@ -12,13 +22,23 @@ pub mod engine_source;
 #[doc(hidden)]
 pub mod click_result_source;
 
+#[path = "../../../rust/src/interactions/overlays.rs"]
+mod overlays;
+
 pub mod core {
     pub use super::engine_source as engine;
     pub use super::engine_source::{EngineAdapter, EngineError, TraceEngineEvent};
+    #[cfg(test)]
+    pub(crate) use super::stub_engine;
+}
+
+pub mod utilities {
+    pub use super::subprocess;
 }
 
 pub mod interactions {
     pub use super::click_result_source as click_result;
+    pub use super::overlays::dismiss_overlays;
 }
 
 /// The chromiumoxide adapter's CDP event translation, which holds no CDP types.
@@ -74,4 +94,4 @@ mod real_browser_stand_in {
     }
 }
 
-pub use real_browser_stand_in::{launch_real_browser, RealBrowserOptions};
+pub use real_browser_stand_in::{RealBrowserOptions, launch_real_browser};

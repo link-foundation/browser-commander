@@ -152,11 +152,13 @@ mod tests {
 
     #[test]
     fn returns_none_when_the_string_names_no_chrome_version() {
-        assert!(derive_user_agent_data(
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 \
+        assert!(
+            derive_user_agent_data(
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 \
              (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-        )
-        .is_none());
+            )
+            .is_none()
+        );
     }
 
     #[test]
@@ -244,11 +246,12 @@ mod tests {
         let brands = data.brands.as_ref().expect("brands");
         assert_eq!(brands.len(), 3);
         assert!(brands.iter().any(|entry| entry.brand == GREASE_BRAND));
-        assert!(data
-            .full_version_list
-            .as_ref()
-            .expect("fullVersionList")
-            .iter()
-            .all(|entry| entry.version.split('.').count() == 4));
+        assert!(
+            data.full_version_list
+                .as_ref()
+                .expect("fullVersionList")
+                .iter()
+                .all(|entry| entry.version.split('.').count() == 4)
+        );
     }
 }

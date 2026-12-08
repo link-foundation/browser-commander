@@ -1,10 +1,10 @@
 //! Filter Login Data associations and re-key notes after pruning logins.
 
 use anyhow::Result;
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
 use super::domains::matches_domains;
-use super::passwords::{reencrypt_secret, to_bytes, PasswordKeys, SecretRewrite};
+use super::passwords::{PasswordKeys, SecretRewrite, reencrypt_secret, to_bytes};
 use super::{ClassOutcome, MigrationEntry};
 
 pub(super) fn migrate_password_metadata(

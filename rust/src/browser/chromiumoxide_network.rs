@@ -1,21 +1,21 @@
 //! Native CDP network events, bounded opt-in payloads and default credential redaction.
 use crate::{
     core::{EngineError, TraceEngineEvent},
-    traces::network::{headers, NetworkTraceOptions},
+    traces::network::{NetworkTraceOptions, headers},
 };
-use base64::{engine::general_purpose::STANDARD, Engine};
+use base64::{Engine, engine::general_purpose::STANDARD};
 use chromiumoxide::{
+    Page,
     cdp::browser_protocol::network::{
         EventLoadingFailed, EventLoadingFinished, EventRequestWillBeSent, EventResponseReceived,
         GetResponseBodyParams,
     },
-    Page,
 };
 use futures::{
-    stream::{self, BoxStream},
     StreamExt,
+    stream::{self, BoxStream},
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::collections::{HashMap, VecDeque};
 async fn events<T>(
     page: &Page,
@@ -67,7 +67,13 @@ pub(crate) async fn observe(
                 if !state.2.allows(url,&resource) {state.3.remove(&id);continue;}
                 let timestamp=event["timestamp"].as_f64().unwrap_or(0.0);
                 let mut payload=json!({"requestId":format!("{id}:{timestamp}"),"url":url,"method":request["method"],"resourceType":resource,"headers":headers(&request["headers"]),"timing":{"startTime":event["wallTime"].as_f64().unwrap_or(0.0)*1000.0}});
-                if state.2.bodies && ["document","xhr","fetch"].contains(&resource.as_str()) {if let Some(body)=request["postData"].as_str() {payload["postData"]=json!(body);payload["postDataTruncated"]=json!(body.len()>state.2.max_body_bytes);}}
+                if state.2.bodies
+                    && ["document", "xhr", "fetch"].contains(&resource.as_str())
+                    && let Some(body) = request["postData"].as_str()
+                {
+                    payload["postData"] = json!(body);
+                    payload["postDataTruncated"] = json!(body.len() > state.2.max_body_bytes);
+                }
                 state.3.insert(id.clone(),(payload.clone(),timestamp));state.4.push_back(id);
                 while state.4.len()>1024 {if let Some(expired)=state.4.pop_front() {state.3.remove(&expired);}}
                 return Some((TraceEngineEvent::Network {kind:"network.request".into(),payload},state));

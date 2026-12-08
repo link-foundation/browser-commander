@@ -20,10 +20,10 @@ use std::sync::{Arc, Mutex as StdMutex};
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use thiserror::Error;
 use tokio::io::{AsyncRead, AsyncWrite};
-use tokio::sync::{broadcast, oneshot, Mutex};
+use tokio::sync::{Mutex, broadcast, oneshot};
 use tokio::task::JoinHandle;
 
 use super::protocol::{Playwright, Root, RootInitializeParams, SDKLanguage};
@@ -393,6 +393,8 @@ impl Connection {
         let result = root
             .initialize(RootInitializeParams {
                 sdk_language: SDKLanguage::Javascript,
+                // Rust strings cannot represent an unpaired UTF-16 surrogate.
+                supports_lone_surrogates: Some(false),
             })
             .await?;
         self.object(&result.playwright)
@@ -614,10 +616,10 @@ impl Connection {
                 self.lock_objects().insert(child, entry);
             }
             "__adopt__" => {
-                if let Some(child) = params["guid"].as_str() {
-                    if let Some(entry) = self.lock_objects().get_mut(child) {
-                        entry.parent = guid;
-                    }
+                if let Some(child) = params["guid"].as_str()
+                    && let Some(entry) = self.lock_objects().get_mut(child)
+                {
+                    entry.parent = guid;
                 }
             }
             "__dispose__" => self.dispose(&guid),
@@ -659,10 +661,10 @@ impl Connection {
                 let Some(states) = states.as_array_mut() else {
                     return;
                 };
-                if let Some(added) = params.get("add") {
-                    if !states.contains(added) {
-                        states.push(added.clone());
-                    }
+                if let Some(added) = params.get("add")
+                    && !states.contains(added)
+                {
+                    states.push(added.clone());
                 }
                 if let Some(removed) = params.get("remove") {
                     states.retain(|state| state != removed);

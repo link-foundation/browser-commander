@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import asyncio
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 from browser_commander.core.constants import TIMING
 from browser_commander.core.engine_adapter import create_engine_adapter

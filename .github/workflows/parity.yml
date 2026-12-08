@@ -21,38 +21,6 @@ on:
     - cron: '17 5 * * 1'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      # The engine-suites job drives the whole commander API through both
-      # Node engines, so any source change, or a Playwright or Puppeteer bump
-      # in the lockfile, is something it can catch.
-      - 'js/src/**'
-      - 'js/package.json'
-      - 'js/package-lock.json'
-      - 'js/tests/e2e/**'
-      - 'js/tests/helpers/**'
-      - 'js/examples/react-test-app/**'
-      - 'experiments/fingerprint-parity/**'
-      - 'experiments/issue-179/**'
-      - 'js/src/cli/**'
-      - 'js/bin/**'
-      - 'tests/cli-contract/**'
-      - 'python/src/**'
-      - 'python/tests/e2e/**'
-      - 'rust/src/**'
-      - 'rust/tests/storage_state_smoke.rs'
-      - 'rust/tests/persistent_profile.rs'
-      - 'rust/tests/snapshot.rs'
-      - 'rust/tests/reusable_session.rs'
-      - 'rust/tests/parity.rs'
-      - 'rust/tests/webdriver*.rs'
-      - 'rust/tests/playwright_driver.rs'
-      - 'rust/tests/puppeteer_bridge.rs'
-      - 'rust/tests/trace_record_real_browser.rs'
-      - 'rust/tests/launch_smoke.rs'
-      - 'rust/tests/connect_smoke.rs'
-      - 'rust/tests/real_browser_smoke.rs'
-      - 'rust/tests/support/**'
-      - '.github/workflows/parity.yml'
   workflow_dispatch:
 
 permissions:
@@ -67,9 +35,34 @@ env:
   CHROME_PATH: /usr/bin/google-chrome
 
 jobs:
+  detect-changes:
+    name: Detect Changes
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    outputs:
+      jobs: ${{ steps.changes.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/plan-checks
+        id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
+
   parity:
     name: Fingerprint Parity (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-parity
@@ -77,15 +70,18 @@ jobs:
     defaults:
       run:
         working-directory: js
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'parity')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         # --ignore-scripts skips Puppeteer's browser download on purpose: the
@@ -109,7 +105,7 @@ jobs:
 
       - name: Give the preinstalled browsers a usable sandbox
         # The measureParity suite also starts the runner's Chromium and Edge by
-        # hand. On ubuntu-24.04 both abort before opening a window: AppArmor
+        # hand. On hosted Ubuntu both abort before opening a window: AppArmor
         # blocks the unprivileged user namespaces Chromium's sandbox needs
         # ("No usable sandbox!"), and Edge's SUID helper ships without the
         # setuid bit ("msedge-sandbox is owned by root and has mode ...").
@@ -155,10 +151,16 @@ jobs:
           fi
           echo "parity suite passed $passed tests against a real Chrome"
 
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --group parity
+
       - name: Verify native browser window has no default-browser infobar
         working-directory: .
         run: |
-          python -m pip install mss pillow
           PYTHONPATH=python/src xvfb-run -a --server-args="-screen 0 1360x900x24" \
             python experiments/issue-110/capture-infobar.py
 
@@ -203,7 +205,7 @@ jobs:
         # ${{ }} wrapping is required: a plain YAML scalar cannot begin with the
         # tag indicator "!".
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: parity-log
           path: |
@@ -218,7 +220,7 @@ jobs:
   # so its budget does not eat into the parity suite's.
   cli:
     name: CLI and bridge (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-cli
@@ -226,35 +228,36 @@ jobs:
     defaults:
       run:
         working-directory: js
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'cli')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install Python package
-        working-directory: .
-        run: python -m pip install -e ./python
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -306,26 +309,29 @@ jobs:
   # cannot consume the CLI job's build and browser-test allowance.
   storage-state:
     name: Rust storage state (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-storage-state
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'storage-state')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -346,7 +352,7 @@ jobs:
 
   snapshots:
     name: Native snapshots (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 30 rather than 20 since the headful Python and Rust launch smokes joined
     # (issue #128): its four budgets sum to 1260s, above the 840s that 70% of
     # 20 minutes allows.
@@ -354,13 +360,16 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-snapshots
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'snapshots')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
@@ -373,11 +382,10 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npx puppeteer browsers install chrome
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
-      - name: Install Python test dependencies
-        run: python -m pip install -e './python[dev]'
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
       - name: Install Python Playwright's Chrome for Testing
         # Python's Playwright pins its own Chromium revision. Installed after
         # the JavaScript one so neither install collects the other's browser.
@@ -396,9 +404,9 @@ jobs:
           PY
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -459,7 +467,7 @@ jobs:
   # skip without RUN_E2E, and until issue #128 no workflow set it for them.
   engine-suites:
     name: Engine lifecycle suites (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-engine-suites
@@ -467,15 +475,18 @@ jobs:
     defaults:
       run:
         working-directory: js
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'engine-suites')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -502,7 +513,7 @@ jobs:
       - name: Give Chrome for Testing a usable sandbox
         # Google Chrome's package installs an AppArmor profile that lets it
         # create the user namespaces its sandbox needs; Chrome for Testing has
-        # none, so on ubuntu-24.04 it aborts with "No usable sandbox!". Fixing
+        # none, so on hosted Ubuntu it aborts with "No usable sandbox!". Fixing
         # the host keeps --no-sandbox off the command line under test.
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
@@ -532,7 +543,7 @@ jobs:
   # issue #128.
   fixture-suites:
     name: React fixture suites (real Chrome)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-fixture-suites
@@ -540,15 +551,18 @@ jobs:
     defaults:
       run:
         working-directory: js
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'fixture-suites')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -603,7 +617,7 @@ jobs:
   # preinstalled on the runner, so the selenium Firefox half runs too.
   persistent-profile:
     name: Persistent profile session cookies (real Chrome, Firefox)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-persistent-profile
@@ -611,15 +625,18 @@ jobs:
     defaults:
       run:
         working-directory: js
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'persistent-profile')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -665,13 +682,11 @@ jobs:
           fi
           echo "session cookie suite passed $passed tests"
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install Python test dependencies
-        working-directory: .
-        run: python -m pip install -e './python[dev]'
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run the Python session cookie suite
         # The same restarts through launch_browser (both engines, real and
@@ -695,18 +710,21 @@ jobs:
   # cannot eat the JavaScript and Python suites' allowance.
   rust-persistent-profile:
     name: Rust persistent profile session cookies (real Chrome, Firefox)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-rust-persistent-profile
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'rust-persistent-profile')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
@@ -717,9 +735,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -763,12 +781,13 @@ jobs:
   # unannounced. See scripts/check-pipeline-status.sh.
   pipeline-status:
     name: Pipeline Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs:
+      - detect-changes
       - parity
       - cli
       - storage-state
@@ -782,16 +801,16 @@ jobs:
     # it exists to report. `!cancelled()` keeps it out of a superseded run,
     # where every job is cancelled and there is nothing to report.
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         env:

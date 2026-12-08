@@ -66,18 +66,15 @@ const DISALLOWED_PATTERNS = [
     replacement: 'codecov/codecov-action@v7',
   },
   {
-    // A moving label: ubuntu-latest becomes Ubuntu 26.04 from 2026-10-19
-    // (actions/runner-images#14748), and until then every job on it carries
-    // the migration warning. Matrix values and `matrix.os ==` conditions are
-    // caught too, so a condition cannot keep naming a label the matrix dropped.
+    // Matrix values and `matrix.os ==` conditions also need stable labels.
     pattern: /^[^#]*\bubuntu-latest\b/,
-    replacement: 'ubuntu-24.04',
+    replacement: 'ubuntu-26.04',
     reason:
       'ubuntu-latest is a moving label that changes the OS under the job.',
   },
   {
     pattern: /^[^#]*\bmacos-latest\b/,
-    replacement: 'macos-15',
+    replacement: 'macos-26',
     reason: 'macos-latest changes the operating system under the job.',
   },
   {
@@ -103,7 +100,7 @@ const DISALLOWED_PATTERNS = [
   },
   {
     pattern: /node-version:\s*['"]?20\.x['"]?/,
-    replacement: "node-version: '24.x'",
+    replacement: 'node-version-file: .node-version',
   },
   {
     pattern: /^\s*-?\s*run:\s*npm install\s*$/,

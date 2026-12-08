@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `HTTPResponse` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `HTTPResponse` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     HTTPResponse
 );
@@ -87,6 +87,15 @@ impl HTTPResponse {
         self.remote.call("timing", vec![]).await
     }
 
+    /// `HTTPResponse.encodedDataLength`
+    ///
+    /// ```text
+    /// encodedDataLength(): number
+    /// ```
+    pub async fn encoded_data_length(&self) -> Result<f64, BridgeError> {
+        self.remote.call("encodedDataLength", vec![]).await
+    }
+
     /// `HTTPResponse.content`
     ///
     /// ```text
@@ -94,6 +103,15 @@ impl HTTPResponse {
     /// ```
     pub async fn content(&self) -> Result<Vec<u8>, BridgeError> {
         self.remote.call("content", vec![]).await
+    }
+
+    /// `HTTPResponse.stream`
+    ///
+    /// ```text
+    /// stream(): Promise<ReadableStream<Uint8Array>>
+    /// ```
+    pub async fn stream(&self) -> Result<Value, BridgeError> {
+        self.remote.call("stream", vec![]).await
     }
 
     /// `HTTPResponse.buffer`

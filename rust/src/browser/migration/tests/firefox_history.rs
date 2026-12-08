@@ -1,6 +1,6 @@
 //! Native Firefox history translation, using the same fixture as JS/Python.
 
-use super::super::{migrate_profile, MigrateProfileOptions, MigrationSource};
+use super::super::{MigrateProfileOptions, MigrationSource, migrate_profile};
 use super::fixtures::TempDir;
 use rusqlite::Connection;
 
@@ -141,11 +141,13 @@ fn reports_missing_visit_table_before_creating_target() {
     .unwrap();
     assert_eq!(report.migrated.history, 0);
     assert_eq!(report.skipped[0].reason, "source-format-unsupported");
-    assert!(report.skipped[0]
-        .detail
-        .as_ref()
-        .unwrap()
-        .contains("moz_historyvisits"));
+    assert!(
+        report.skipped[0]
+            .detail
+            .as_ref()
+            .unwrap()
+            .contains("moz_historyvisits")
+    );
     assert!(!target.exists());
 }
 

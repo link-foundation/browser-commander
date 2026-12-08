@@ -27,9 +27,9 @@
 //! - <https://github.com/unode/firefox_decrypt> (the reference algorithm)
 
 use aes::Aes256;
-use anyhow::{anyhow, Context, Result};
-use base64::engine::general_purpose::STANDARD as BASE64;
+use anyhow::{Context, Result, anyhow};
 use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use cbc::cipher::block_padding::{NoPadding, Pkcs7};
 use cbc::cipher::{BlockModeDecrypt, KeyIvInit};
 use des::TdesEde3;
@@ -39,7 +39,7 @@ use rusqlite::{Connection, OptionalExtension};
 use sha1::{Digest, Sha1};
 use sha2::Sha256;
 
-use super::firefox_der::{decode_der_element, der_children, oid_to_string, DerElement};
+use super::firefox_der::{DerElement, decode_der_element, der_children, oid_to_string};
 
 type Aes256CbcDecryptor = cbc::Decryptor<Aes256>;
 type TdesCbcDecryptor = cbc::Decryptor<TdesEde3>;

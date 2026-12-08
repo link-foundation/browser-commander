@@ -17,6 +17,7 @@ import {
   normalizeCookieBrowser,
 } from '../browser-profiles.js';
 import { withDatabaseSnapshot } from '../migration/sqlite-snapshot.js';
+import { SESSION_RESTORE_FILES } from '../persistent-profile.js';
 import {
   createTemporaryUserDataDir,
   LOCAL_STATE_FILE,
@@ -75,13 +76,7 @@ const CACHE_NAMES = new Set([
 ]);
 
 /** Open-tabs session state; the launch opens its own start page. */
-const SESSION_NAMES = new Set([
-  'Sessions',
-  'Current Session',
-  'Current Tabs',
-  'Last Session',
-  'Last Tabs',
-]);
+const SESSION_NAMES = new Set(SESSION_RESTORE_FILES);
 
 const SQLITE_SIDECAR_SUFFIXES = ['-journal', '-wal', '-shm'];
 

@@ -8,10 +8,10 @@ use std::time::Duration;
 use browser_commander::playwright::protocol::{
     BrowserContextCookiesParams, PageSetViewportSizeParams, PageSetViewportSizeParamsViewportSize,
 };
-use browser_commander::playwright::{DriverLocation, DriverOptions, PlaywrightDriver, DRIVER_ENV};
+use browser_commander::playwright::{DRIVER_ENV, DriverLocation, DriverOptions, PlaywrightDriver};
 use browser_commander::{
-    launch_browser, EngineAdapter, EngineType, LaunchOptions, PlaywrightDriverPage,
-    PlaywrightLaunch,
+    EngineAdapter, EngineType, LaunchOptions, PlaywrightDriverPage, PlaywrightLaunch,
+    launch_browser,
 };
 use serde_json::json;
 
@@ -120,35 +120,48 @@ async fn the_official_driver_runs_the_typed_playwright_api() -> anyhow::Result<(
 #[tokio::test]
 #[ignore]
 async fn launch_browser_prefers_the_driver_and_falls_back_to_the_bridge() -> anyhow::Result<()> {
-    let _serial = SERIAL.lock().await;
-    let launch = |name: &str| {
-        LaunchOptions::default()
-            .engine(EngineType::Playwright)
-            .headless(true)
-            .sandbox(false)
-            .channel("chrome")
-            .node_working_dir(js_dir())
-            .user_data_dir(profile(name))
-    };
-    for (name, driver) in [("driver", None), ("bridge", Some("/nonexistent/cli.js"))] {
-        match driver {
-            Some(path) => std::env::set_var(DRIVER_ENV, path),
-            None => std::env::remove_var(DRIVER_ENV),
+    const CASE: &str = "BROWSER_COMMANDER_TEST_PLAYWRIGHT_DRIVER_CASE";
+    let Ok(name) = std::env::var(CASE) else {
+        let _serial = SERIAL.lock().await;
+        for (name, driver) in [("driver", None), ("bridge", Some("/nonexistent/cli.js"))] {
+            let mut child = std::process::Command::new(std::env::current_exe()?);
+            child.args([
+                "--ignored",
+                "--exact",
+                "launch_browser_prefers_the_driver_and_falls_back_to_the_bridge",
+            ]);
+            child.env(CASE, name);
+            match driver {
+                Some(path) => child.env(DRIVER_ENV, path),
+                None => child.env_remove(DRIVER_ENV),
+            };
+            assert!(child.status()?.success(), "{name}: child test failed");
         }
-        let session =
-            tokio::time::timeout(Duration::from_secs(120), launch_browser(launch(name))).await??;
-        std::env::remove_var(DRIVER_ENV);
-        let page = &session.page;
-        page.goto("data:text/html,<title>launched</title>").await?;
-        assert_eq!(page.evaluate("document.title").await?, json!("launched"));
-        #[cfg(target_os = "linux")]
-        assert_eq!(
-            owns_process("run-driver"),
-            driver.is_none(),
-            "{name}: the driver runs only when it is available"
-        );
-        session.close().await?;
-        let _ = std::fs::remove_dir_all(profile(name));
-    }
+        return Ok(());
+    };
+    let session = tokio::time::timeout(
+        Duration::from_secs(120),
+        launch_browser(
+            LaunchOptions::default()
+                .engine(EngineType::Playwright)
+                .headless(true)
+                .sandbox(false)
+                .channel("chrome")
+                .node_working_dir(js_dir())
+                .user_data_dir(profile(&name)),
+        ),
+    )
+    .await??;
+    let page = &session.page;
+    page.goto("data:text/html,<title>launched</title>").await?;
+    assert_eq!(page.evaluate("document.title").await?, json!("launched"));
+    #[cfg(target_os = "linux")]
+    assert_eq!(
+        owns_process("run-driver"),
+        name == "driver",
+        "{name}: the driver runs only when it is available"
+    );
+    session.close().await?;
+    let _ = std::fs::remove_dir_all(profile(&name));
     Ok(())
 }

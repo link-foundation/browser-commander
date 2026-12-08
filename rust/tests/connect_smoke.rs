@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::Duration;
 
-use browser_commander::{connect_browser, ConnectOptions};
+use browser_commander::{ConnectOptions, connect_browser};
 
 #[tokio::test]
 #[ignore]
@@ -116,10 +116,10 @@ async fn wait_for_endpoint(profile: &Path, child: &mut ChildGuard) -> anyhow::Re
         if let Some(status) = child.0.try_wait()? {
             anyhow::bail!("Chrome exited before CDP was ready: {status}");
         }
-        if let Ok(contents) = std::fs::read_to_string(&active_port) {
-            if let Some(port) = contents.lines().next() {
-                return Ok(format!("http://127.0.0.1:{port}"));
-            }
+        if let Ok(contents) = std::fs::read_to_string(&active_port)
+            && let Some(port) = contents.lines().next()
+        {
+            return Ok(format!("http://127.0.0.1:{port}"));
         }
         tokio::time::sleep(Duration::from_millis(100)).await;
     }

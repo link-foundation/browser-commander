@@ -1,4 +1,7 @@
-import { runCommand } from '../../utilities/subprocess.js';
+import {
+  runCommand,
+  runWindowsPowerShell,
+} from '../../utilities/subprocess.js';
 import {
   lstat,
   mkdir,
@@ -109,18 +112,16 @@ export async function assertPasswordTargetClosed(targetProfileDir) {
   }
   let stdout;
   try {
-    ({ stdout } = await runCommand(
-      process.platform === 'win32' ? 'powershell.exe' : 'ps',
+    ({ stdout } =
       process.platform === 'win32'
-        ? [
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            'Get-CimInstance Win32_Process | Select-Object -ExpandProperty CommandLine',
-          ]
-        : ['-axww', '-o', 'args=']
-    ));
+        ? await runWindowsPowerShell(
+            'Get-CimInstance Win32_Process | Select-Object -ExpandProperty CommandLine'
+          )
+        : await runCommand('ps', ['-axww', '-o', 'args=']));
   } catch {
+    refuse('target-state-unavailable');
+  }
+  if (!stdout.trim()) {
     refuse('target-state-unavailable');
   }
   for (const line of stdout.split(/\r?\n/u)) {

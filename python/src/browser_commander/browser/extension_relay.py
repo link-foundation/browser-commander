@@ -13,10 +13,11 @@ import json
 import logging
 import math
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from http import HTTPStatus
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 if TYPE_CHECKING:
@@ -239,7 +240,7 @@ class ExtensionRelay:
                     continue
                 if isinstance(message, dict):
                     self._handle_message(message)
-        except (ConnectionClosed, asyncio.TimeoutError, ValueError):
+        except (TimeoutError, ConnectionClosed, ValueError):
             LOGGER.debug("Extension relay connection ended", exc_info=True)
         finally:
             self._disconnect("the extension disconnected")

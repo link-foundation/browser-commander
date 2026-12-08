@@ -53,6 +53,7 @@ def test_snapshot_live_wal_and_selected_profile(tmp_path: Path) -> None:
     (profile / "Cache").mkdir()
     (profile / "Cache" / "discard").write_text("cached")
     (profile / "Sessions").mkdir()
+    (profile / "Sessions_Encrypted").mkdir()
     (profile / "LOCK").write_text("lock")
     with contextlib.closing(sqlite3.connect(profile / "History")) as database:
         database.execute("pragma journal_mode=wal")
@@ -87,6 +88,7 @@ def test_snapshot_live_wal_and_selected_profile(tmp_path: Path) -> None:
     assert report["copied"]["databases"] == 1
     assert not (target / "Profile 1" / "History-wal").exists()
     assert not (target / "Profile 1" / "Cache").exists()
+    assert not (target / "Profile 1" / "Sessions_Encrypted").exists()
     assert {item["reason"] for item in report["skipped"]} >= {
         "cache",
         "lock",

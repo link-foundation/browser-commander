@@ -8,7 +8,7 @@ use crate::core::engine::{EngineAdapter, EngineError, FillVerificationResult};
 use crate::core::navigation::is_navigation_error;
 use crate::elements::content::is_element_empty;
 use crate::interactions::click::click_element;
-use crate::interactions::scroll::{scroll_into_view_if_needed, ScrollOptions};
+use crate::interactions::scroll::{ScrollOptions, scroll_into_view_if_needed};
 use std::time::{Duration, Instant};
 
 /// Options for fill operations.

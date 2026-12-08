@@ -8,12 +8,11 @@ use std::sync::Arc;
 use serde_json::json;
 
 use super::super::{
-    migrate_profile, MigrateProfileOptions, MigrationKeys, MigrationSource, ALL_DATA_CLASSES,
+    ALL_DATA_CLASSES, MigrateProfileOptions, MigrationKeys, MigrationSource, migrate_profile,
 };
 use super::fixtures::{
-    cookie, read_migrated_logins, write_firefox_cookies, write_firefox_logins,
-    write_firefox_places, write_firefox_profile, write_profile_json, FirefoxCookieRow, LoginEntry,
-    TempDir,
+    FirefoxCookieRow, LoginEntry, TempDir, cookie, read_migrated_logins, write_firefox_cookies,
+    write_firefox_logins, write_firefox_places, write_firefox_profile, write_profile_json,
 };
 use crate::browser::browser_cookie_crypto::derive_chromium_cookie_key;
 use crate::browser::browser_sources::Environment;
@@ -164,10 +163,11 @@ fn skips_passwords_with_a_warning_when_no_target_key_is_available_on_windows() {
     .unwrap();
 
     assert_eq!(report.migrated.passwords, 0);
-    assert!(report
-        .skipped
-        .iter()
-        .any(|entry| entry.data_class == "passwords" && entry.reason == "target-key-unavailable"));
+    assert!(
+        report.skipped.iter().any(
+            |entry| entry.data_class == "passwords" && entry.reason == "target-key-unavailable"
+        )
+    );
     assert_eq!(report.warnings[0].reason, "target-key-unavailable");
 }
 

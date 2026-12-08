@@ -10,11 +10,11 @@ pub mod url;
 pub mod wait;
 
 pub use subprocess::{
-    run_command, run_command_blocking, start_process, CommandError, CommandOutput, ManagedProcess,
-    OutputListener, RunCommandOptions, StartProcessOptions, DEFAULT_KILL_GRACE,
+    CommandError, CommandOutput, DEFAULT_KILL_GRACE, ManagedProcess, OutputListener,
+    RunCommandOptions, StartProcessOptions, run_command, run_command_blocking, start_process,
 };
 pub use url::{
     get_domain, get_url, is_about_url, is_blob_url, is_data_url, parse_url, same_origin,
     unfocus_address_bar,
 };
-pub use wait::{evaluate, safe_evaluate, wait, wait_with_cancel, SafeEvaluateResult, WaitResult};
+pub use wait::{SafeEvaluateResult, WaitResult, evaluate, safe_evaluate, wait, wait_with_cancel};

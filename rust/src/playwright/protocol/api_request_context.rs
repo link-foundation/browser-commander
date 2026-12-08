@@ -83,6 +83,50 @@ pub struct APIRequestContextFetchLogResult {
     pub log: Vec<String>,
 }
 
+/// Parameters of `APIRequestContext.addCookies` (Add cookies).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct APIRequestContextAddCookiesParams {
+    #[serde(rename = "cookies")]
+    pub cookies: Vec<SetNetworkCookie>,
+}
+
+/// Parameters of `APIRequestContext.clearCookies` (Clear cookies).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct APIRequestContextClearCookiesParams {
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "nameRegexSource", default, skip_serializing_if = "Option::is_none")]
+    pub name_regex_source: Option<String>,
+    #[serde(rename = "nameRegexFlags", default, skip_serializing_if = "Option::is_none")]
+    pub name_regex_flags: Option<String>,
+    #[serde(rename = "domain", default, skip_serializing_if = "Option::is_none")]
+    pub domain: Option<String>,
+    #[serde(rename = "domainRegexSource", default, skip_serializing_if = "Option::is_none")]
+    pub domain_regex_source: Option<String>,
+    #[serde(rename = "domainRegexFlags", default, skip_serializing_if = "Option::is_none")]
+    pub domain_regex_flags: Option<String>,
+    #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "pathRegexSource", default, skip_serializing_if = "Option::is_none")]
+    pub path_regex_source: Option<String>,
+    #[serde(rename = "pathRegexFlags", default, skip_serializing_if = "Option::is_none")]
+    pub path_regex_flags: Option<String>,
+}
+
+/// Parameters of `APIRequestContext.cookies` (Get cookies).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct APIRequestContextCookiesParams {
+    #[serde(rename = "urls")]
+    pub urls: Vec<String>,
+}
+
+/// Result of `APIRequestContext.cookies` (Get cookies).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct APIRequestContextCookiesResult {
+    #[serde(rename = "cookies")]
+    pub cookies: Vec<NetworkCookie>,
+}
+
 /// Parameters of `APIRequestContext.storageState` (Get storage state).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct APIRequestContextStorageStateParams {
@@ -173,6 +217,21 @@ impl APIRequestContext {
     /// `APIRequestContext.fetchLog` (internal).
     pub async fn fetch_log(&self, params: APIRequestContextFetchLogParams) -> Result<APIRequestContextFetchLogResult, ProtocolError> {
         self.channel.send("fetchLog", &params).await
+    }
+
+    /// `APIRequestContext.addCookies` ("Add cookies").
+    pub async fn add_cookies(&self, params: APIRequestContextAddCookiesParams) -> Result<(), ProtocolError> {
+        self.channel.send_no_result("addCookies", &params).await
+    }
+
+    /// `APIRequestContext.clearCookies` ("Clear cookies").
+    pub async fn clear_cookies(&self, params: APIRequestContextClearCookiesParams) -> Result<(), ProtocolError> {
+        self.channel.send_no_result("clearCookies", &params).await
+    }
+
+    /// `APIRequestContext.cookies` ("Get cookies").
+    pub async fn cookies(&self, params: APIRequestContextCookiesParams) -> Result<APIRequestContextCookiesResult, ProtocolError> {
+        self.channel.send("cookies", &params).await
     }
 
     /// `APIRequestContext.storageState` ("Get storage state").

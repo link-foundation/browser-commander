@@ -1,6 +1,6 @@
 //! Bounded independently readable trace segments.
 use super::{
-    start_trace, JsonObject, TraceOptions, TracePage, TraceRecordError, TraceRecorder, TraceResult,
+    JsonObject, TraceOptions, TracePage, TraceRecordError, TraceRecorder, TraceResult, start_trace,
 };
 use std::{
     path::{Path, PathBuf},

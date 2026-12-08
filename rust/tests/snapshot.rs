@@ -5,7 +5,7 @@ use std::fs;
 use browser_commander::browser::profile_directory::{
     create_temporary_user_data_dir, remove_user_data_dir,
 };
-use browser_commander::{snapshot_user_data_dir, SnapshotOptions};
+use browser_commander::{SnapshotOptions, snapshot_user_data_dir};
 use rusqlite::{Connection, OpenFlags};
 use serde_json::json;
 
@@ -58,6 +58,7 @@ async fn live_wal_snapshot_preserves_source_and_selected_profile() -> anyhow::Re
         json!({"browser":{"check_default_browser":true},"profile":{"exit_type":"Crashed"}});
     fs::write(profile.join("Preferences"), serde_json::to_vec(&original)?)?;
     fs::create_dir(profile.join("Cache"))?;
+    fs::create_dir(profile.join("Sessions_Encrypted"))?;
     fs::write(profile.join("LOCK"), "locked")?;
     let database = Connection::open(profile.join("History"))?;
     database.execute_batch(
@@ -98,6 +99,7 @@ async fn live_wal_snapshot_preserves_source_and_selected_profile() -> anyhow::Re
     );
     assert_eq!(report.copied.databases, 1);
     assert!(!report.target.join("Profile 1/Cache").exists());
+    assert!(!report.target.join("Profile 1/Sessions_Encrypted").exists());
     assert!(!report.target.join("Profile 1/History-wal").exists());
     assert!(report.skipped.iter().any(|item| item.reason == "lock"));
     drop(database);
@@ -110,24 +112,28 @@ async fn live_wal_snapshot_preserves_source_and_selected_profile() -> anyhow::Re
 async fn snapshot_rejects_traversal_and_target_in_source() -> anyhow::Result<()> {
     let source = create_temporary_user_data_dir(None)?;
     for profile in ["..", "../Default", "Profile/1", "Profile\\1", ".", ""] {
-        assert!(snapshot_user_data_dir(
+        assert!(
+            snapshot_user_data_dir(
+                &SnapshotOptions {
+                    user_data_dir: Some(source.clone()),
+                    profile: profile.into(),
+                    ..Default::default()
+                },
+                None
+            )
+            .is_err()
+        );
+    }
+    assert!(
+        snapshot_user_data_dir(
             &SnapshotOptions {
                 user_data_dir: Some(source.clone()),
-                profile: profile.into(),
                 ..Default::default()
             },
-            None
+            Some(&source.join("copy"))
         )
-        .is_err());
-    }
-    assert!(snapshot_user_data_dir(
-        &SnapshotOptions {
-            user_data_dir: Some(source.clone()),
-            ..Default::default()
-        },
-        Some(&source.join("copy"))
-    )
-    .is_err());
+        .is_err()
+    );
     remove_user_data_dir(&source).await?;
     Ok(())
 }
@@ -165,14 +171,16 @@ async fn locked_database_snapshot_does_not_wait_for_browser_exit() -> anyhow::Re
     lock.join().unwrap();
     assert_eq!(report.copied.databases, 0);
     assert!(!report.target.join("Default/History").exists());
-    assert!(report
-        .skipped
-        .iter()
-        .any(|entry| entry.item == "Default/History"
-            && entry.reason == "unreadable"
-            && entry.detail.as_deref().is_some_and(|detail| detail
-                .contains("Consistent SQLite snapshot unavailable")
-                && detail.contains("close the source browser"))));
+    assert!(
+        report
+            .skipped
+            .iter()
+            .any(|entry| entry.item == "Default/History"
+                && entry.reason == "unreadable"
+                && entry.detail.as_deref().is_some_and(|detail| detail
+                    .contains("Consistent SQLite snapshot unavailable")
+                    && detail.contains("close the source browser")))
+    );
     remove_user_data_dir(&report.target).await?;
     remove_user_data_dir(&source).await?;
     assert!(
@@ -186,7 +194,7 @@ async fn locked_database_snapshot_does_not_wait_for_browser_exit() -> anyhow::Re
 #[tokio::test]
 #[ignore]
 async fn native_snapshot_launches_selected_profile_in_all_cdp_engines() -> anyhow::Result<()> {
-    use browser_commander::{launch_real_browser, launch_snapshot, EngineType, RealBrowserOptions};
+    use browser_commander::{EngineType, RealBrowserOptions, launch_real_browser, launch_snapshot};
     let source_path = create_temporary_user_data_dir(None)?;
     let source_options = RealBrowserOptions {
         channel: Some("chrome".into()),
@@ -229,10 +237,11 @@ async fn native_snapshot_launches_selected_profile_in_all_cdp_engines() -> anyho
             let target = copy.user_data_dir.clone();
             let verify = async {
                 assert!(copy.temporary_profile);
-                assert!(copy
-                    .args
-                    .iter()
-                    .any(|a| a == "--profile-directory=Profile 1"));
+                assert!(
+                    copy.args
+                        .iter()
+                        .any(|a| a == "--profile-directory=Profile 1")
+                );
                 copy.page.evaluate("document.title = 'copy'").await?;
                 assert_eq!(copy.page.evaluate("document.title").await?, json!("copy"));
                 Ok::<_, anyhow::Error>(())

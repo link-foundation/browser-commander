@@ -6,8 +6,8 @@ use anyhow::Result;
 use serde_json::Value;
 
 use super::{
-    chromium_writers, firefox, safari, ClassOutcome, MigrateProfileOptions, MigrationEntry,
-    MigrationKeys,
+    ClassOutcome, MigrateProfileOptions, MigrationEntry, MigrationKeys, chromium_writers, firefox,
+    safari,
 };
 
 fn find_store(profile: &Path, name: &str, legacy: Option<&Path>) -> Result<Option<PathBuf>> {

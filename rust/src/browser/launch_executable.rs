@@ -13,14 +13,14 @@
 
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 use crate::browser::chrome_for_testing::{
-    is_executable_file, CacheLocations, ChromeForTestingCache,
+    CacheLocations, ChromeForTestingCache, is_executable_file,
 };
-use crate::browser::real_browser::{resolve_system_browser_executable, RealBrowserOptions};
+use crate::browser::real_browser::{RealBrowserOptions, resolve_system_browser_executable};
 use crate::core::engine::EngineType;
-use crate::utilities::{run_command_blocking, RunCommandOptions};
+use crate::utilities::{RunCommandOptions, run_command_blocking};
 
 /// Prints the path of the Chromium the Node engine downloaded.
 const NODE_BUNDLED_EXECUTABLE_SCRIPT: &str = r#"

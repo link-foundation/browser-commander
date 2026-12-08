@@ -10,8 +10,8 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use browser_commander::utilities::subprocess::{run_command, RunCommandOptions};
-use command_stream::{quote::quote, ProcessRunner, RunOptions, StdinOption};
+use browser_commander::utilities::subprocess::{RunCommandOptions, run_command};
+use command_stream::{ProcessRunner, RunOptions, StdinOption, quote::quote};
 use serde_json::json;
 
 fn js_cli_path() -> anyhow::Result<PathBuf> {

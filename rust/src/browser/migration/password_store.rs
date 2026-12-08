@@ -4,12 +4,12 @@ use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
-use rusqlite::{params_from_iter, types::Value, Connection};
+use anyhow::{Result, anyhow};
+use rusqlite::{Connection, params_from_iter, types::Value};
 
 use super::{ClassOutcome, MigrationEntry};
 use crate::browser::browser_cookie_crypto::decrypt_chromium_cookie;
-use crate::utilities::subprocess::{run_command_blocking, RunCommandOptions};
+use crate::utilities::subprocess::{RunCommandOptions, run_command_blocking};
 
 const IDENTITY: &[&str] = &[
     "origin_url",
@@ -32,7 +32,9 @@ const TABLES: &[&str] = &[
 const LOGIN_COLUMNS: &str = "id origin_url action_url username_element username_value password_element password_value submit_element signon_realm date_created blacklisted_by_user scheme password_type times_used form_data display_name icon_url federation_url skip_zero_click generation_upload_status possible_username_pairs date_last_used moving_blocked_for date_password_modified date_synced preferred ssl_valid possible_usernames use_additional_auth sender_email sender_name date_received sharing_notification_displayed sender_profile_image_url keychain_identifier date_last_filled actor_login_approved";
 
 fn refusal(reason: &str) -> anyhow::Error {
-    anyhow!("Password refresh refused ({reason}). Close the target browser and retry. For unsupported stores use a fresh dedicated profile; refresh cookies through the running browser cookie API.")
+    anyhow!(
+        "Password refresh refused ({reason}). Close the target browser and retry. For unsupported stores use a fresh dedicated profile; refresh cookies through the running browser cookie API."
+    )
 }
 
 fn active_sidecar(path: &Path, suffix: &str) -> Result<bool> {

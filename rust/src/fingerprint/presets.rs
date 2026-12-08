@@ -18,12 +18,12 @@
 
 use std::sync::LazyLock;
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use regex::Regex;
 
 use super::profile::{
-    resolve_fingerprint_profile, BrandVersion, FingerprintProfile, ScreenProfile, UserAgentData,
-    ViewportProfile, WebglProfile,
+    BrandVersion, FingerprintProfile, ScreenProfile, UserAgentData, ViewportProfile, WebglProfile,
+    resolve_fingerprint_profile,
 };
 
 /// The Chrome version a preset claims when the caller does not pass one.
@@ -407,10 +407,12 @@ mod tests {
         let hints = profile.user_agent_data.expect("hints");
 
         // The user agent carries only the major version, as Chrome freezes it.
-        assert!(profile
-            .user_agent
-            .expect("user agent")
-            .contains("Chrome/141.0.0.0"));
+        assert!(
+            profile
+                .user_agent
+                .expect("user agent")
+                .contains("Chrome/141.0.0.0")
+        );
         for entry in hints.brands.expect("brands") {
             assert!(
                 entry.version == "141" || entry.version == "24",
@@ -418,11 +420,13 @@ mod tests {
                 entry.brand
             );
         }
-        assert!(hints
-            .full_version_list
-            .expect("fullVersionList")
-            .iter()
-            .any(|entry| entry.version == "141.0.7390.55"));
+        assert!(
+            hints
+                .full_version_list
+                .expect("fullVersionList")
+                .iter()
+                .any(|entry| entry.version == "141.0.7390.55")
+        );
     }
 
     #[test]

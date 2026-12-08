@@ -95,6 +95,7 @@ async function makeUserDataDir() {
     'Service Worker/CacheStorage/abc/index',
     'Service Worker/Database/000003.log',
     'Sessions/Session_1',
+    'Sessions_Encrypted/Session_1',
     'Current Session',
     'Local Storage/leveldb/000003.log',
     'Local Storage/leveldb/LOCK',
@@ -150,6 +151,7 @@ describe('snapshotSkipReason', () => {
       'Default/Service Worker/CacheStorage': 'cache',
       Crashpad: 'crash-reports',
       'Default/Sessions': 'session',
+      'Default/Sessions_Encrypted': 'session',
       'Default/Current Tabs': 'session',
       'Default/Last Session': 'session',
       'Default/History-journal': 'sqlite-sidecar',
@@ -221,12 +223,14 @@ describe('snapshotUserDataDir', () => {
       'Default/Local Storage/leveldb/LOCK': 'lock',
       'Default/Service Worker/CacheStorage': 'cache',
       'Default/Sessions': 'session',
+      'Default/Sessions_Encrypted': 'session',
     });
     for (const absent of [
       'SingletonLock',
       'Profile 1',
       'Default/Cache',
       'Default/Sessions',
+      'Default/Sessions_Encrypted',
       'Default/LOCK',
       'Default/Cookies-journal',
     ]) {

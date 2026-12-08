@@ -1086,7 +1086,8 @@ Dropped and partial records are written as such rather than left out, no binary
 content is ever copied into the export, and redaction is whatever the bundle
 already decided - the export only reads what was written there. The
 representation is pinned by a cross-language golden test and parsed with
-[`links-notation`](https://www.npmjs.com/package/links-notation) 0.31.8 and 0.32.
+[`links-notation`](https://www.npmjs.com/package/links-notation) 0.31.8, 0.32, and
+0.33.
 `experiments/trace-links-export.mjs` records a real run and parses its export
 from Python.
 

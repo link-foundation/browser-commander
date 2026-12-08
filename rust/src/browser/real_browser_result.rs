@@ -4,13 +4,13 @@ use std::future::Future;
 use std::sync::Arc;
 
 use super::{
-    launch_real_browser_with_owned, LaunchHooks, LaunchedRealBrowser, RealBrowserLaunchResult,
-    RealBrowserOptions, SystemLaunchHooks, FANTOCCINI_OVER_CDP,
+    FANTOCCINI_OVER_CDP, LaunchHooks, LaunchedRealBrowser, RealBrowserLaunchResult,
+    RealBrowserOptions, SystemLaunchHooks, launch_real_browser_with_owned,
 };
-use crate::browser::connector::{connect_browser, ConnectOptions};
+use crate::browser::connector::{ConnectOptions, connect_browser};
 use crate::browser::launcher::LaunchResult;
 use crate::core::engine::EngineType;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// Start the browser and attach with `connect`, returning the connection and
 /// the launch. Generic over the connection so the launcher can apply a

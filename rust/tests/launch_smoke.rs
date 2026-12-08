@@ -9,7 +9,7 @@
 
 use std::time::Duration;
 
-use browser_commander::{launch_browser, ColorScheme, EngineAdapter, LaunchMode, LaunchOptions};
+use browser_commander::{ColorScheme, EngineAdapter, LaunchMode, LaunchOptions, launch_browser};
 
 /// The browser is named explicitly: without a channel or executable a launch
 /// starts Chrome for Testing (issue #179). `CHROME_PATH` picks the binary,

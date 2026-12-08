@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `Target` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `Target` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     Target
 );
@@ -94,5 +94,41 @@ impl Target {
     /// ```
     pub async fn opener(&self) -> Result<Option<Target>, BridgeError> {
         self.remote.call("opener", vec![]).await
+    }
+
+    /// `Target.close`
+    ///
+    /// ```text
+    /// close(): Promise<void>
+    /// ```
+    pub async fn close(&self) -> Result<(), BridgeError> {
+        self.remote.call("close", vec![]).await
+    }
+
+    /// `Target.subtype`
+    ///
+    /// ```text
+    /// subtype(): string | undefined
+    /// ```
+    pub async fn subtype(&self) -> Result<Option<String>, BridgeError> {
+        self.remote.call("subtype", vec![]).await
+    }
+
+    /// `Target.isUnloaded`
+    ///
+    /// ```text
+    /// isUnloaded(): boolean
+    /// ```
+    pub async fn is_unloaded(&self) -> Result<bool, BridgeError> {
+        self.remote.call("isUnloaded", vec![]).await
+    }
+
+    /// `Target.parent`
+    ///
+    /// ```text
+    /// parent(): Target | undefined
+    /// ```
+    pub async fn parent(&self) -> Result<Option<Target>, BridgeError> {
+        self.remote.call("parent", vec![]).await
     }
 }

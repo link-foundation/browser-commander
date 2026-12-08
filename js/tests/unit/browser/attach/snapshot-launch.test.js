@@ -47,12 +47,14 @@ function fakeLaunchDependencies(calls) {
   const browserProcess = {
     exitCode: null,
     kill() {
-      this.exit(143);
+      return this.exit(143);
     },
     once: (event, listener) => exitListeners.push(listener),
     exit(code) {
       browserProcess.exitCode = code;
-      exitListeners.splice(0).forEach((listener) => listener(code));
+      return Promise.all(
+        exitListeners.splice(0).map((listener) => listener(code))
+      );
     },
   };
   return {
@@ -201,8 +203,7 @@ describe('snapshot attach launch option', () => {
       ).browser.check_default_browser,
       false
     );
-    browserProcess.exit(0);
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await browserProcess.exit(0);
     await assert.rejects(access(result.userDataDir), { code: 'ENOENT' });
   });
 

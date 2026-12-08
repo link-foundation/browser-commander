@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use rusqlite::{Connection, OpenFlags};
 
 use super::super::sqlite_snapshot::{read_database_snapshot, with_database_snapshot};
-use super::fixtures::{assert_source_unchanged, write_chromium_history, TempDir};
+use super::fixtures::{TempDir, assert_source_unchanged, write_chromium_history};
 
 fn count_urls(database: &Connection) -> rusqlite::Result<i64> {
     database.query_row("SELECT COUNT(*) FROM urls", [], |row| row.get(0))

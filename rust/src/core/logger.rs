@@ -4,7 +4,7 @@
 //! with configurable verbosity levels.
 
 use tracing::Level;
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
+use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
 /// Check if verbose logging is enabled via environment or CLI args.
 ///
@@ -137,14 +137,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn logger_default_is_not_verbose() {
-        // Note: This test may fail if VERBOSE env var is set
-        // In a clean environment, default should be non-verbose
-        std::env::remove_var("VERBOSE");
-        let logger = Logger::default();
-        // We can't assert on is_verbose since it also checks CLI args
-        // Just verify the logger can be created
-        assert!(!logger.is_verbose() || is_verbose_enabled());
+    fn logger_default_respects_verbose_settings() {
+        assert_eq!(Logger::default().is_verbose(), is_verbose_enabled());
     }
 
     #[test]

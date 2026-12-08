@@ -24,29 +24,29 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use async_trait::async_trait;
 use chromiumoxide::Browser as CdpBrowser;
 use futures::StreamExt;
 use serde_json::Value;
 
 use crate::browser::browser_process::{BrowserCloser, BrowserProcess};
-use crate::browser::cdp_endpoint::{wait_for_cdp_endpoint, CdpEndpointRequest};
+use crate::browser::cdp_endpoint::{CdpEndpointRequest, wait_for_cdp_endpoint};
 use crate::browser::connector::ConnectOptions;
 use crate::browser::debugging_port::{
-    assert_fixed_debugging_port, reserve_loopback_port, DevToolsOutputWatcher, PortRaceError,
+    DevToolsOutputWatcher, PortRaceError, assert_fixed_debugging_port, reserve_loopback_port,
 };
 use crate::browser::launch_diagnostics::{
-    launch_failure, redact_launch_evidence, DiagnosticRedactor,
+    DiagnosticRedactor, launch_failure, redact_launch_evidence,
 };
 use crate::browser::launcher::Browser;
 use crate::browser::migration::{
-    migrate_profile, target_keystore_for, MigrateProfileOptions, MigrationSource, MigrationSummary,
-    TargetKeystore,
+    MigrateProfileOptions, MigrationSource, MigrationSummary, TargetKeystore, migrate_profile,
+    target_keystore_for,
 };
 use crate::browser::persistent_profile::{
-    prepare_session_restore, resolve_keep_session_cookies, session_cookie_args,
-    SessionCookieWarning,
+    SessionCookieWarning, prepare_session_restore, resolve_keep_session_cookies,
+    session_cookie_args,
 };
 use crate::browser::profile_directory::{
     configure_user_data_dir_for_profile, create_temporary_user_data_dir_with_first_run,
@@ -59,7 +59,7 @@ use crate::downloads::{DownloadManager, DownloadSetting};
 use crate::fingerprint::automation_parity::{
     apply_automation_parity_args, detect_automation_controlled_triggers,
 };
-use crate::utilities::{start_process, StartProcessOptions};
+use crate::utilities::{StartProcessOptions, start_process};
 
 use crate::browser::system_browser::{assert_cdp_browser, resolve_browser_executable};
 pub use crate::browser::system_browser::{
@@ -642,7 +642,7 @@ async fn spawn_on_free_port(
                     cdp_endpoint,
                     port,
                     args,
-                })
+                });
             }
             Err(error) => {
                 let retry = error.downcast_ref::<PortRaceError>().is_some() && attempt < attempts;

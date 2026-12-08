@@ -20,9 +20,9 @@ use std::time::Duration;
 use browser_commander::browser::profile_directory::{
     create_temporary_user_data_dir, remove_user_data_dir,
 };
-use browser_commander::browser::{connect_or_launch, PersistentOptions};
+use browser_commander::browser::{PersistentOptions, connect_or_launch};
 use browser_commander::{
-    launch_browser, EngineType, LaunchMode, LaunchOptions, LaunchResult, WebDriverBrowser,
+    EngineType, LaunchMode, LaunchOptions, LaunchResult, WebDriverBrowser, launch_browser,
 };
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};

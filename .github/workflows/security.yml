@@ -33,6 +33,32 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  detect-changes:
+    name: Detect Changes
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    outputs:
+      jobs: ${{ steps.changes.outputs.jobs }}
+      codeql-languages: ${{ steps.changes.outputs.codeql-languages }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/plan-checks
+        id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
+
   codeql:
     name: CodeQL (${{ matrix.language }})
     env:
@@ -51,7 +77,9 @@ jobs:
       matrix:
         # `actions` covers the workflows themselves, which is where this
         # repository's CI/CD defects actually lived.
-        language: [javascript-typescript, python, rust, actions]
+        language: ${{ fromJSON(needs.detect-changes.outputs.codeql-languages || '[]') }}
+    needs: [detect-changes]
+    if: needs.detect-changes.outputs.codeql-languages != '[]'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -103,6 +131,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'dependency-review')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -135,6 +165,8 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-npm-audit
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'npm-audit')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -169,6 +201,8 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-cargo-audit
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'cargo-audit')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -202,6 +236,8 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-python-audit
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'python-audit')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -239,6 +275,7 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs:
+      - detect-changes
       - codeql
       - dependency-review
       - npm-audit
@@ -249,7 +286,7 @@ jobs:
     # it exists to report. `!cancelled()` keeps it out of a superseded run,
     # where every job is cancelled and there is nothing to report.
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
       - uses: actions/checkout@v7.0.1
         with:

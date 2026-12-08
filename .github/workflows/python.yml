@@ -4,20 +4,8 @@ on:
   push:
     branches:
       - main
-    paths:
-      - '.github/actions/**'
-      - '.node-version'
-      - 'python/**'
-      - 'scripts/**'
-      - '.github/workflows/python.yml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '.github/actions/**'
-      - '.node-version'
-      - 'python/**'
-      - 'scripts/**'
-      - '.github/workflows/python.yml'
   workflow_dispatch:
     inputs:
       bump_type:
@@ -49,7 +37,6 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
-  # === DETECT CHANGES - determines which jobs should run ===
   detect-changes:
     name: Detect Changes
     permissions:
@@ -60,37 +47,20 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    if: github.event_name != 'workflow_dispatch'
     outputs:
-      py-changed: ${{ steps.changes.outputs.py-changed }}
-      tests-changed: ${{ steps.changes.outputs.tests-changed }}
-      package-changed: ${{ steps.changes.outputs.package-changed }}
-      docs-changed: ${{ steps.changes.outputs.docs-changed }}
-      workflow-changed: ${{ steps.changes.outputs.workflow-changed }}
-      any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
+      jobs: ${{ steps.changes.outputs.jobs }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .node-version
-
-      - name: Setup Python
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.15.2'
-
-      - name: Detect changes
+      - uses: ./.github/actions/plan-checks
         id: changes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python scripts/detect_code_changes.py
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
 
   # === CHANGELOG CHECK - only runs on PRs with code changes ===
   # Docs-only PRs (./docs folder, markdown files) don't require changelog fragments
@@ -102,7 +72,7 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-changelog
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true'
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'changelog')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -155,21 +125,7 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    # !cancelled() is required because detect-changes is skipped on
-    # workflow_dispatch. Without it, a skipped dependency skips this job too,
-    # which in turn skipped manual-release (it needs lint), making the manual
-    # release path unreachable.
-    # See: https://github.com/actions/runner/issues/491
-    if: |
-      !cancelled() && (
-        github.event_name == 'push' ||
-        github.event_name == 'workflow_dispatch' ||
-        needs.detect-changes.outputs.py-changed == 'true' ||
-        needs.detect-changes.outputs.tests-changed == 'true' ||
-        needs.detect-changes.outputs.docs-changed == 'true' ||
-        needs.detect-changes.outputs.package-changed == 'true' ||
-        needs.detect-changes.outputs.workflow-changed == 'true'
-      )
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'lint')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -227,13 +183,12 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.python-version }}-${{ matrix.os }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes, changelog, lint]
-    # Run if: push event, OR changelog succeeded, OR changelog was skipped (docs-only PR)
-    #
-    # `lint` gates the matrix rather than feeding it; see the same comment in
-    # js.yml. `!contains(needs.*.result, 'failure')` is required because
-    # `!cancelled()` overrides the implicit "all needs succeeded" rule.
+    # Keep the fast gates ahead of the test matrix even when release-note
+    # validation is inapplicable.
     if: >-
-      !cancelled() && !contains(needs.*.result, 'failure') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
+      !cancelled() && !contains(needs.*.result, 'failure') &&
+      needs.lint.result == 'success' && contains(fromJSON(needs.detect-changes.outputs.jobs), 'test') &&
+      (needs.changelog.result == 'success' || needs.changelog.result == 'skipped')
     env:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     strategy:
@@ -312,15 +267,8 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-build
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    needs: [detect-changes, lint, test]
-    # Build only after the quality gates pass. 'skipped' is accepted because a
-    # docs-only pull request legitimately skips lint/test; 'failure' never is.
-    # The previous condition short-circuited on `github.event_name == 'push'`,
-    # so a failing lint on main still produced a build artifact.
-    if: |
-      !cancelled() &&
-      (needs.lint.result == 'success' || needs.lint.result == 'skipped') &&
-      (needs.test.result == 'success' || needs.test.result == 'skipped')
+    needs: [lint, test]
+    if: needs.lint.result == 'success' && needs.test.result == 'success'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -367,6 +315,8 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-release-preflight
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'release-preflight')
     permissions:
       contents: read
       # The PyPI probe exchanges this job's OIDC token for a short-lived
@@ -686,7 +636,7 @@ jobs:
     # it exists to report. `!cancelled()` keeps it out of a superseded run,
     # where every job is cancelled and there is nothing to report.
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
       - uses: actions/checkout@v7.0.1
         with:

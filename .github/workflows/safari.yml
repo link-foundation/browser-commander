@@ -3,24 +3,8 @@ name: Safari WebDriver
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '.github/actions/**'
-      - '.node-version'
-      - 'js/**'
-      - 'python/**'
-      - 'rust/**'
-      - 'scripts/reset-safari-ci.sh'
-      - '.github/workflows/safari.yml'
   push:
     branches: [main]
-    paths:
-      - '.github/actions/**'
-      - '.node-version'
-      - 'js/**'
-      - 'python/**'
-      - 'rust/**'
-      - 'scripts/reset-safari-ci.sh'
-      - '.github/workflows/safari.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +16,31 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  detect-changes:
+    name: Detect Changes
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-detect-changes
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    outputs:
+      jobs: ${{ steps.changes.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/plan-checks
+        id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record PR base ${{ steps.changes.outputs.pr-base }}
+        if: steps.changes.outputs.pr-base != ''
+        run: 'true'
+
   smoke:
     name: Safari smoke tests
     # SafariDriver runs one session at a time. Run the suites sequentially
@@ -45,6 +54,8 @@ jobs:
       RUN_SAFARI_E2E: 'true'
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
+    needs: [detect-changes]
+    if: needs.detect-changes.outputs.jobs != '[]'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -57,33 +68,45 @@ jobs:
           driver_setup=$!
           wait "$driver_setup"
       - uses: actions/setup-node@v7.2.0
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         with:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-npm
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
       - name: Install JavaScript dependencies
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         working-directory: js
         run: npm ci --ignore-scripts
       - name: Exercise JavaScript Safari commands
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         working-directory: js
         run: node scripts/run-tests.mjs tests/e2e/safari.e2e.test.js
       - name: Restore fresh Safari before Python
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python') && contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js')
         run: bash scripts/reset-safari-ci.sh
       - uses: actions/setup-python@v7.1.0
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
         with:
           python-version: '3.15.2'
       - uses: ./.github/actions/setup-locked-python
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
       - name: Exercise Python Safari commands
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python')
         working-directory: python
         run: pytest tests/e2e/test_safari.py -v
       - name: Restore fresh Safari before Rust
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust') && (contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-js') || contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-python'))
         run: bash scripts/reset-safari-ci.sh
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         with:
           toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         with:
           workspaces: rust
       - name: Exercise Rust Safari commands
+        if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'safari-rust')
         working-directory: rust
         run: cargo test --locked --test safari_webdriver safari_local_page_smoke -- --ignored --nocapture
 
@@ -94,9 +117,9 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-    needs: [smoke]
+    needs: [detect-changes, smoke]
     if: >-
-      !cancelled()
+      !cancelled() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.jobs != '[]')
     steps:
       - uses: actions/checkout@v7.0.1
         with:

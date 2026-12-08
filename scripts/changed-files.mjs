@@ -8,10 +8,10 @@ import { pathToFileURL } from 'node:url';
 import { debugWith } from './debug-print.mjs';
 const debug = (...parts) => debugWith({ log: console.error }, ...parts);
 
-const git = (args) =>
+export const git = (args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 const records = (output) => output.split('\0').filter(Boolean);
-const isSha = (value) => /^[a-f0-9]{40,64}$/i.test(value ?? '');
+export const isSha = (value) => /^[a-f0-9]{40,64}$/i.test(value ?? '');
 
 function pushBase(before, env) {
   if (!env.GH_TOKEN || !env.GITHUB_REPOSITORY || !env.GITHUB_WORKFLOW_REF) {
@@ -53,7 +53,18 @@ function pushBase(before, env) {
   );
 }
 
-export function getChangedFiles(env = process.env) {
+export function diffFiles(base, head) {
+  // Include both paths of a rename so a source moved into an excluded
+  // directory still triggers checks for the deleted source path.
+  return records(
+    git(['diff', '--no-renames', '--name-only', '-z', base, head, '--'])
+  );
+}
+
+export function getChangedFiles(
+  env = process.env,
+  { fallbackToTree = true } = {}
+) {
   try {
     const event = env.GITHUB_EVENT_PATH
       ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
@@ -79,12 +90,14 @@ export function getChangedFiles(env = process.env) {
       head = 'HEAD';
     }
     debug('CI comparison', { base, head });
-    // Rename detection otherwise reports only the destination, which can hide
-    // a source deletion when that destination is an excluded docs path.
-    return records(
-      git(['diff', '--no-renames', '--name-only', '-z', base, head, '--'])
-    );
+    return diffFiles(base, head);
   } catch (error) {
+    if (!fallbackToTree) {
+      console.error(
+        `::notice::CI diff unavailable; selecting all applicable jobs (${JSON.stringify(error.message)}).`
+      );
+      return null;
+    }
     // Unknown comparisons schedule all applicable checks, including on an
     // initial commit or a shallow checkout. An unreadable tree still fails.
     console.error(

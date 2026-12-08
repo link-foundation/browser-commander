@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.36.0
+
+### Minor Changes
+
+- 1e6f49e: Add CLI commands and options to export finished traces, stream live traces, and
+  capture a text checkpoint after navigation as Links Notation.
+
 ## 0.35.3
 
 ### Patch Changes

@@ -25,6 +25,7 @@ zizmorcore/zizmor	v1.33.1	v1.33.1	v1.33.1	https://github.com/zizmorcore/zizmor/r
 astral-sh/setup-uv	untracked	v10.4.2	v10.4.2	https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2	—
 Node.js	24.x	26.14.0	26.14.0	https://nodejs.org/dist/index.json	Shared .node-version
 npm CLI	Node bundled	12.2.3	12.2.3	https://registry.npmjs.org/npm/latest	Bundled dependencies hold older versions, see README
+Links Notation (Python trace reader experiment)	0.20.0	0.33.0	0.33.0	https://pypi.org/pypi/links-notation/json	Optional external reader exercised against a real Playwright trace
 Python	3.13 (CI), >=3.9	3.15.2 (CI), >=3.11	3.15.2	https://www.python.org/downloads/	Oldest supported interpreter is also tested
 Rust	stable (floating), edition 2021	1.100.1, edition 2024	1.100.1	https://static.rust-lang.org/dist/channel-rust-stable.toml	Includes cargo, clippy and rustfmt
 uv	untracked	0.13.13	0.13.13	https://pypi.org/pypi/uv/json	—

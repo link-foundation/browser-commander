@@ -102,7 +102,7 @@ cargo	experiments/playwright-harness/Cargo.lock	lingua-portuguese-language-model
 cargo	experiments/playwright-harness/Cargo.lock	lingua-russian-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
 cargo	experiments/playwright-harness/Cargo.lock	lingua-spanish-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
 cargo	experiments/playwright-harness/Cargo.lock	lingua-urdu-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
-cargo	experiments/playwright-harness/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.32.0	https://index.crates.io/li/nk/links-notation
+cargo	experiments/playwright-harness/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.33.0	https://index.crates.io/li/nk/links-notation
 cargo	experiments/playwright-harness/Cargo.lock	lock_api	lock	0.4.14	0.4.14	0.5.0	https://index.crates.io/lo/ck/lock_api
 cargo	experiments/playwright-harness/Cargo.lock	log	lock	0.4.35	0.4.35	0.4.35	https://index.crates.io/3/l/log
 cargo	experiments/playwright-harness/Cargo.lock	maplit	lock	1.0.2	1.0.2	1.0.2	https://index.crates.io/ma/pl/maplit
@@ -461,7 +461,7 @@ cargo	rust/Cargo.lock	lingua-portuguese-language-model	lock	1.3.0	1.3.0	1.3.0	ht
 cargo	rust/Cargo.lock	lingua-russian-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-russian-language-model
 cargo	rust/Cargo.lock	lingua-spanish-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-spanish-language-model
 cargo	rust/Cargo.lock	lingua-urdu-language-model	lock	1.3.0	1.3.0	1.3.0	https://index.crates.io/li/ng/lingua-urdu-language-model
-cargo	rust/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.32.0	https://index.crates.io/li/nk/links-notation
+cargo	rust/Cargo.lock	links-notation	lock	0.22.0	0.22.0	0.33.0	https://index.crates.io/li/nk/links-notation
 cargo	rust/Cargo.lock	linux-raw-sys	lock	0.12.1	0.12.1	0.12.1	https://index.crates.io/li/nu/linux-raw-sys
 cargo	rust/Cargo.lock	litemap	lock	0.8.3	0.8.3	0.8.3	https://index.crates.io/li/te/litemap
 cargo	rust/Cargo.lock	lock_api	lock	0.4.14	0.4.14	0.5.0	https://index.crates.io/lo/ck/lock_api
@@ -530,7 +530,7 @@ cargo	rust/Cargo.lock	rustls-pki-types	lock	1.15.1	1.16.0	1.16.0	https://index.c
 cargo	rust/Cargo.lock	rustls-webpki	lock	0.103.16	0.103.17	0.103.17	https://index.crates.io/ru/st/rustls-webpki
 cargo	rust/Cargo.lock	rustversion	lock	1.0.23	1.0.23	1.0.23	https://index.crates.io/ru/st/rustversion
 cargo	rust/Cargo.lock	ryu	lock	1.0.23	1.0.23	1.0.23	https://index.crates.io/3/r/ryu
-cargo	rust/Cargo.lock	schannel	lock	0.1.29	0.1.30	0.1.30	https://index.crates.io/sc/ha/schannel
+cargo	rust/Cargo.lock	schannel	lock	0.1.29	0.1.31	0.1.31	https://index.crates.io/sc/ha/schannel
 cargo	rust/Cargo.lock	scopeguard	lock	1.2.0	1.2.0	1.2.0	https://index.crates.io/sc/op/scopeguard
 cargo	rust/Cargo.lock	security-framework	lock	3.7.0	3.7.0	3.7.0	https://index.crates.io/se/cu/security-framework
 cargo	rust/Cargo.lock	security-framework-sys	lock	2.17.0	2.17.0	2.17.0	https://index.crates.io/se/cu/security-framework-sys
@@ -947,7 +947,7 @@ npm	js/package-lock.json	levn	lock	0.4.1	0.4.1	0.4.1	https://registry.npmjs.org/
 npm	js/package-lock.json	lie	lock	3.3.0	3.3.0	3.3.0	https://registry.npmjs.org/lie/latest
 npm	js/package-lock.json	lilconfig	lock	3.1.5	3.1.5	3.1.5	https://registry.npmjs.org/lilconfig/latest
 npm	js/package-lock.json	linkify-it	lock	5.0.2	5.0.2	6.1.0	https://registry.npmjs.org/linkify-it/latest
-npm	js/package-lock.json	links-notation	lock	0.13.0; 0.32.0	0.13.0; 0.32.0	0.32.0	https://registry.npmjs.org/links-notation/latest
+npm	js/package-lock.json	links-notation	lock	0.13.0; 0.32.0	0.13.0; 0.33.0	0.33.0	https://registry.npmjs.org/links-notation/latest
 npm	js/package-lock.json	lino-arguments	lock		0.4.1	0.4.1	https://registry.npmjs.org/lino-arguments/latest
 npm	js/package-lock.json	lino-env	lock		0.2.8	0.2.8	https://registry.npmjs.org/lino-env/latest
 npm	js/package-lock.json	locate-path	lock	6.0.0	6.0.0	8.0.0	https://registry.npmjs.org/locate-path/latest
@@ -1050,7 +1050,7 @@ npm	js/package.json	eslint-plugin-prettier	manifest	^5.5.6	^5.5.7	5.5.7	https://
 npm	js/package.json	gifenc	manifest	^1.0.3	^1.0.3	1.0.3	https://registry.npmjs.org/gifenc/latest
 npm	js/package.json	jscpd	manifest	^5.4.0	^5.4.3	5.4.3	https://registry.npmjs.org/jscpd/latest
 npm	js/package.json	jsdoc	manifest	^4.0.5	^4.0.5	4.0.5	https://registry.npmjs.org/jsdoc/latest
-npm	js/package.json	links-notation	manifest	^0.32.0	^0.31.8 || ^0.32.0	0.32.0	https://registry.npmjs.org/links-notation/latest
+npm	js/package.json	links-notation	manifest	^0.32.0	^0.31.8 || ^0.32.0 || ^0.33.0	0.33.0	https://registry.npmjs.org/links-notation/latest
 npm	js/package.json	lino-arguments	manifest		^0.4.1	0.4.1	https://registry.npmjs.org/lino-arguments/latest
 npm	js/package.json	log-lazy	manifest	^1.0.4	^1.0.4	1.0.4	https://registry.npmjs.org/log-lazy/latest
 npm	js/package.json	playwright	manifest	>=1.63.0; ^1.63.0	1.65.2; >=1.65.2	1.65.2	https://registry.npmjs.org/playwright/latest

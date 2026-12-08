@@ -12,7 +12,7 @@ bash experiments/issue-168/check-consumer.sh
 ```
 
 The check now follows issue #193. It installs the packed Browser Commander
-beside Command Stream 3.0.1 and tests Links Notation 0.31.8, 0.32.0, and 0.33.0.
+beside Command Stream 3.1.0 and tests Links Notation 0.31.8, 0.32.0, and 0.33.0.
 It checks their shared resolution and exercises the CLI, release-style
 configuration and trace parsing. It then installs the opt-in capture peers, builds `node-pty` where
 needed, and records the packaged CLI to asciicast and GIF. A native build

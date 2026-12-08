@@ -18,7 +18,7 @@ cd "$consumer_dir"
 printf '%s\n' '{"name":"browser-commander-consumer","version":"1.0.0","private":true,"type":"module","allowScripts":{"node-pty":true,"better-sqlite3":false},"overrides":{"lino-arguments":{"links-notation":"$links-notation"},"lino-env":{"links-notation":"$links-notation"}}}' > package.json
 cp "$repo_root/experiments/issue-168/consumer.mjs" ./consumer.mjs
 for links_version in 0.31.8 0.32.0 0.33.0; do
-  npm install --save-exact --ignore-scripts --no-audit --no-fund "$consumer_dir/$tarball" command-stream@3.0.1 "links-notation@$links_version" lino-arguments@0.4.1
+  npm install --save-exact --ignore-scripts --no-audit --no-fund "$consumer_dir/$tarball" command-stream@3.1.0 "links-notation@$links_version" lino-arguments@0.4.1
   node --max-old-space-size=256 consumer.mjs "$repo_root/js/tests/fixtures/traces/conformance/expected"
 done
 

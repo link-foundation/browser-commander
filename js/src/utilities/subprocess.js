@@ -1,4 +1,3 @@
-import { constants as osConstants } from 'node:os';
 import { ProcessRunner } from 'command-stream/process-runner';
 
 /** Start a background command that needs no streams or exit notification. */
@@ -8,14 +7,18 @@ export function startBackgroundProcess(file, args = [], options = {}) {
 
 /** Start an explicitly persistent process, with no parent-owned pipes or signal forwarding. */
 export async function startDetachedProcess(file, args = [], options = {}) {
-  const runner = runnerFor(file, args, { ...options, capture: false });
-  runner.start();
-  await new Promise((resolve, reject) => {
-    runner.child.once('spawn', resolve);
-    runner.child.once('error', reject);
+  const runner = runnerFor(file, args, {
+    ...options,
+    capture: false,
+    interruption: 'caller',
   });
-  const child = releaseRunner(runner);
+  runner.start();
   Promise.resolve(runner).catch(() => {});
+  const child = runner.child;
+  await new Promise((resolve, reject) => {
+    child.once('spawn', resolve);
+    child.once('error', reject);
+  });
   child.stderrTail = '';
   child.stderr?.on('data', (chunk) => {
     child.stderrTail = (child.stderrTail + String(chunk)).slice(-8192);
@@ -23,32 +26,8 @@ export async function startDetachedProcess(file, args = [], options = {}) {
   child.on('error', (error) => {
     child.spawnError = error;
   });
-  unrefChild(child);
+  runner.detach();
   return child;
-}
-
-/**
- * Release a started runner from command-stream's process-wide cancellation
- * registry and return its raw child. command-stream has no public per-run
- * opt-out: every runner joins a global set whose SIGINT handler forwards the
- * signal to the child's process group. command-stream starts noninteractive
- * children in their own process group, so once released nothing but the caller
- * signals the child. Its exit listeners are retained.
- */
-function releaseRunner(runner) {
-  const child = runner.child;
-  runner._child = null;
-  runner._abortController = null;
-  runner.finished = true;
-  runner._cleanup();
-  return child;
-}
-
-function unrefChild(child) {
-  child.unref?.();
-  child.stdout?.unref?.();
-  child.stderr?.unref?.();
-  child.stdin?.unref?.();
 }
 
 /** Who answers a terminal interrupt (SIGINT) for a started process. */
@@ -62,10 +41,6 @@ export function interruptionMode(value = 'managed') {
     );
   }
   return value;
-}
-
-function signalExitCode(signal) {
-  return 128 + (osConstants.signals[signal] ?? 1);
 }
 
 /** Signal a process and its process group, ignoring an already-gone one. */
@@ -101,7 +76,7 @@ export function signalProcessTree(pid, signal) {
 function runnerFor(
   file,
   args,
-  { env, cwd, stdin = 'ignore', killGrace, capture = true }
+  { env, cwd, stdin = 'ignore', killGrace, capture = true, interruption }
 ) {
   return new ProcessRunner(
     { mode: 'exec', file, args },
@@ -109,6 +84,7 @@ function runnerFor(
       mirror: false,
       capture,
       stdin,
+      interruption,
       ...(env ? { env } : {}),
       ...(cwd ? { cwd } : {}),
       ...(killGrace === undefined ? {} : { killGrace }),
@@ -182,8 +158,8 @@ export async function runCommand(file, args = [], options = {}) {
  *
  * By default (`interruption: 'managed'`) command-stream owns interruption: its
  * process-wide SIGINT handler forwards Ctrl+C to the child's process group.
- * With `interruption: 'caller'` the child is released from that registry right
- * after it starts, so the embedding program's own SIGINT handler decides
+ * With `interruption: 'caller'` the child is never registered for forwarding,
+ * so the embedding program's own SIGINT handler decides
  * whether to stop, detach or keep the child (issue #174). Output streaming,
  * `exited`, and `kill()` (which still awaits the actual exit) keep working.
  *
@@ -199,8 +175,14 @@ export async function runCommand(file, args = [], options = {}) {
 export function startProcess(file, args = [], options = {}) {
   const { env, cwd, forwardOutput = false, killGrace = 2000 } = options;
   const interruption = interruptionMode(options.interruption);
-  const runner = runnerFor(file, args, { env, cwd, killGrace, capture: false });
-  return new ManagedProcess(runner, { forwardOutput, killGrace, interruption });
+  const runner = runnerFor(file, args, {
+    env,
+    cwd,
+    killGrace,
+    capture: false,
+    interruption,
+  });
+  return new ManagedProcess(runner, { forwardOutput, interruption });
 }
 
 class OutputChannel {
@@ -229,10 +211,7 @@ class OutputChannel {
 
 /** Handle for a process started by {@link startProcess}. */
 export class ManagedProcess {
-  constructor(
-    runner,
-    { forwardOutput, killGrace = 2000, interruption = 'managed' }
-  ) {
+  constructor(runner, { forwardOutput, interruption = 'managed' }) {
     this.runner = runner;
     this.exitCode = null;
     this.signalCode = null;
@@ -242,31 +221,16 @@ export class ManagedProcess {
     this.stderr = new OutputChannel();
     this.exitListeners = new Set();
     this.termination = null;
-    this.killGrace = killGrace;
     this.interruption = interruption;
     this.detached = false;
-    this.child = null;
     this.forwardOutput = forwardOutput;
     runner.on('stdout', (chunk) => this.receiveStdout(chunk));
     runner.on('stderr', (chunk) => this.receiveStderr(chunk));
-    let settle;
-    const settled = new Promise((resolve) => {
-      settle = resolve;
-    });
-    this.settle = settle;
     runner.start();
-    Promise.resolve(runner).then(
-      (result) => {
-        // A released runner resolves without a result; its raw child reports.
-        if (!this.child) {
-          settle(result);
-        }
-      },
-      (error) => {
-        this.spawnError = error;
-        settle({ code: error?.code ?? 1 });
-      }
-    );
+    const settled = Promise.resolve(runner).catch((error) => {
+      this.spawnError = error;
+      return { code: error?.code ?? 1 };
+    });
     this.exited = settled.then(async (result) => {
       const actualExit = await this.termination;
       if (actualExit) {
@@ -283,9 +247,6 @@ export class ManagedProcess {
       }
       return this.exitCode;
     });
-    if (interruption === 'caller') {
-      this.release();
-    }
   }
 
   receiveStdout(chunk) {
@@ -304,39 +265,6 @@ export class ManagedProcess {
   }
 
   /**
-   * Take the child out of command-stream's SIGINT forwarding while this handle
-   * keeps observing its output and exit.
-   */
-  release() {
-    if (this.exitCode !== null || this.termination) {
-      return false;
-    }
-    if (this.child) {
-      return true;
-    }
-    const child = this.runner.child;
-    if (!child?.pid) {
-      return false;
-    }
-    releaseRunner(this.runner);
-    this.child = child;
-    this.interruption = 'caller';
-    child.stdout?.on('data', (chunk) => this.receiveStdout(chunk));
-    child.stderr?.on('data', (chunk) => this.receiveStderr(chunk));
-    const report = (code, signal) =>
-      this.settle({
-        code: Number.isInteger(code) ? code : signalExitCode(signal),
-        signal: signal ?? null,
-      });
-    if (Number.isInteger(child.exitCode) || child.signalCode) {
-      report(child.exitCode, child.signalCode);
-    } else {
-      child.once('exit', report);
-    }
-    return true;
-  }
-
-  /**
    * Leave the process running independently of this program: release it from
    * command-stream's SIGINT forwarding and stop its handle and pipes from
    * keeping the event loop alive. Exit observation keeps working while this
@@ -345,17 +273,17 @@ export class ManagedProcess {
    * @returns {boolean} Whether a running process is now detached
    */
   detach() {
-    if (!this.release()) {
+    if (this.termination || !this.runner.detach()) {
       return false;
     }
     this.detached = true;
-    unrefChild(this.child);
+    this.interruption = 'caller';
     return true;
   }
 
   /** Operating system process id, once spawned. */
   get pid() {
-    return this.child?.pid ?? this.runner.pid;
+    return this.runner.pid;
   }
 
   on(event, listener) {
@@ -383,13 +311,17 @@ export class ManagedProcess {
     if (this.exitCode !== null || this.termination) {
       return false;
     }
-    if (this.child) {
-      return this.killReleased(signal ?? 'SIGTERM');
+    const child = this.runner.child;
+    if (this.interruption === 'caller' && child?.pid) {
+      if (Number.isInteger(child.exitCode) || child.signalCode) {
+        return false;
+      }
+      this.runner.kill(signal);
+      return true;
     }
     // command-stream resolves cancellation immediately and removes the child's
     // listeners. Retain its handle and observe the real exit after signalling,
     // so launchers cannot delete profiles while Chrome still writes to them.
-    const child = this.runner.child;
     let resolveExit;
     if (child?.pid) {
       this.termination = new Promise((resolve) => {
@@ -412,24 +344,6 @@ export class ManagedProcess {
           resolveExit({ code, signal: exitSignal })
         );
       }
-    }
-    return true;
-  }
-
-  /** Stop a released child directly; command-stream no longer tracks it. */
-  killReleased(signal) {
-    const { child } = this;
-    if (!signalProcessTree(child.pid, signal)) {
-      return false;
-    }
-    if (signal !== 'SIGKILL') {
-      const escalation = setTimeout(() => {
-        if (this.exitCode === null) {
-          signalProcessTree(child.pid, 'SIGKILL');
-        }
-      }, this.killGrace);
-      escalation.unref?.();
-      this.exited.then(() => clearTimeout(escalation));
     }
     return true;
   }

@@ -105,7 +105,7 @@ async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions
     use browser_commander::parity::{MeasureParityOptions, measure_parity, measure_session_parity};
     use browser_commander::{EngineType, LaunchOptions, launch_browser};
     use std::time::Duration;
-    let result = tokio::time::timeout(Duration::from_secs(150), async {
+    tokio::time::timeout(Duration::from_secs(150), async {
         for engine in [
             EngineType::Chromiumoxide,
             EngineType::Playwright,
@@ -186,6 +186,5 @@ async fn native_measurement_runs_all_cdp_engines_and_preserves_borrowed_sessions
         }
         Ok::<(), anyhow::Error>(())
     })
-    .await?;
-    result
+    .await?
 }

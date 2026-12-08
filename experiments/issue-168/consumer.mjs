@@ -94,6 +94,14 @@ const file = await writeTraceLinks(
   path.resolve('export.lino')
 );
 assert.equal(await fs.readFile(file, 'utf8'), text);
+
+const cliFile = path.resolve('cli-export.lino');
+const exported = await $({
+  mirror: false,
+})`${process.execPath} ${bin} trace links --trace ${path.join(fixture, 'bundle')} --out ${cliFile}`;
+assert.equal(exported.code, 0);
+assert.deepEqual(JSON.parse(exported.stdout), { path: cliFile });
+assert.equal(await fs.readFile(cliFile, 'utf8'), golden);
 console.log(
-  'Shared dependencies, shell CLI, Links Notation config and trace round trips pass.'
+  'Shared dependencies, shell CLI, Links Notation config, and trace exports pass.'
 );

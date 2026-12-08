@@ -12,11 +12,12 @@ bash experiments/issue-168/check-consumer.sh
 ```
 
 The check now follows issue #193. It installs the packed Browser Commander
-beside Command Stream 3.0.0 and Links Notation 0.31.8, checks their shared
+beside Command Stream 3.0.1 and Links Notation 0.31.8, checks their shared
 resolution and exercises the CLI, release-style configuration and trace
 parsing. It then installs the opt-in capture peers, builds `node-pty` where
 needed, and records the packaged CLI to asciicast and GIF. A native build
-toolchain is required on Linux.
+toolchain is required on Linux. The packed consumer uses 0.31.8 alongside
+`lino-arguments`, and the repository unit suite uses 0.32.
 
 ## Original issue #168 reproduction
 

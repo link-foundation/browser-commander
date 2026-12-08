@@ -533,7 +533,7 @@ describe('trace links export (issue #94)', () => {
     ]);
   });
 
-  it('should pin the Links Notation version it was written against', async () => {
+  it('should support the Links Notation versions verified by the export tests', async () => {
     const read = async (file) =>
       JSON.parse(await fs.readFile(new URL(file, import.meta.url), 'utf8'));
     const manifest = await read('../../../package.json');
@@ -541,11 +541,12 @@ describe('trace links export (issue #94)', () => {
       '../../../node_modules/links-notation/package.json'
     );
 
-    // The notation's formatter and parser decide whether an export can be read
-    // back, so the range this package depends on and the version the tests
-    // proved are the same range.
-    assert.strictEqual(manifest.dependencies['links-notation'], '^0.31.8');
-    assert.match(installed.version, /^0\.31\./);
+    // The packed consumer also checks 0.31.8 alongside lino-arguments.
+    assert.strictEqual(
+      manifest.dependencies['links-notation'],
+      '^0.31.8 || ^0.32.0'
+    );
+    assert.match(installed.version, /^0\.32\./);
   });
 
   it('should export a bundle named by path as readily as an open one', async () => {

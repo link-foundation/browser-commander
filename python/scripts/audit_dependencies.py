@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Resolve and audit every Python dependency surface this package ships.
 
-`pip-audit` can only report on packages it can see. Auditing the environment
-that runs the audit would report pip-audit's own dependency tree, so this
-script resolves the project into one throwaway virtual environment and runs
-pip-audit from a second one, pointed at the first one's site-packages.
+Run with `uv run --locked --group audit python scripts/audit_dependencies.py`.
+The locked auditor inspects a throwaway virtual environment where pip has
+independently resolved the package and its extras.
 
 Every declared extra is installed, because a vulnerability in an optional
 driver (playwright, selenium) reaches users who ask for that extra.
@@ -18,7 +17,6 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-PIP_AUDIT_VERSION = "2.10.1"
 DEPENDENCY_SURFACES = ("pyproject.toml",)
 
 
@@ -75,7 +73,6 @@ def audit_dependencies(project_root: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="dependency-audit-") as temporary:
         temporary_root = Path(temporary)
         target_venv = temporary_root / "target"
-        audit_venv = temporary_root / "audit"
         # `--without-pip`: pip and setuptools are the installer, not something
         # this package declares or ships. Leaving them in the target
         # environment makes every advisory against pip itself fail the audit -
@@ -85,10 +82,7 @@ def audit_dependencies(project_root: Path) -> None:
             [sys.executable, "-m", "venv", "--without-pip", str(target_venv)],
             cwd=project_root,
         )
-        run([sys.executable, "-m", "venv", str(audit_venv)], cwd=project_root)
-
         target_python = python_executable(target_venv)
-        audit_python = python_executable(audit_venv)
         run(
             [
                 sys.executable,
@@ -98,16 +92,6 @@ def audit_dependencies(project_root: Path) -> None:
                 str(target_python),
                 "install",
                 project_install_target(project_root),
-            ],
-            cwd=project_root,
-        )
-        run(
-            [
-                str(audit_python),
-                "-m",
-                "pip",
-                "install",
-                f"pip-audit=={PIP_AUDIT_VERSION}",
             ],
             cwd=project_root,
         )
@@ -122,7 +106,7 @@ def audit_dependencies(project_root: Path) -> None:
         )
         run(
             [
-                str(audit_python),
+                sys.executable,
                 "-m",
                 "pip_audit",
                 "--path",

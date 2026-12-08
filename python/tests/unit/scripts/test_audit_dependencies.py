@@ -64,12 +64,12 @@ def test_installer_is_not_part_of_the_audited_surface(monkeypatch) -> None:
     audit_dependencies.audit_dependencies(PROJECT_ROOT)
 
     venv_commands = [c for c in commands if "venv" in c]
-    target_venv = venv_commands[0]
+    (target_venv,) = venv_commands
     assert "--without-pip" in target_venv
     assert target_venv[-1].endswith("target")
 
     installs = [c for c in commands if "install" in c]
-    project_install = installs[0]
+    (project_install,) = installs
     assert project_install[0] == sys.executable
     assert "--python" in project_install
     assert project_install[project_install.index("--python") + 1].endswith(
@@ -100,5 +100,6 @@ def test_audit_output_is_streamed_not_captured(monkeypatch) -> None:
         if "pip_audit" in command
     ]
     assert audit_calls, "the audit never ran pip_audit"
-    for capture, _ in audit_calls:
+    for capture, command in audit_calls:
         assert capture is False
+        assert command[:3] == [sys.executable, "-m", "pip_audit"]

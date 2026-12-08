@@ -336,7 +336,7 @@ jobs:
           sync-args: --extra dev --group release
 
       - name: Build package
-        run: python -m build
+        run: python -m build --no-isolation
 
       - name: Check package
         run: twine check dist/*
@@ -615,7 +615,7 @@ jobs:
 
       - name: Build package
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'
-        run: python -m build
+        run: python -m build --no-isolation
 
       - name: Check package
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'

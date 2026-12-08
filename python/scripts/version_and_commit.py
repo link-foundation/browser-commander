@@ -231,7 +231,7 @@ def main() -> int:
 
         # Update version in file
         update_version_in_file(pyproject_path, new_version)
-        run_command(["uv", "lock"])
+        run_command(["uv", "lock", "--project", str(project_root)])
         set_github_output("new_version", new_version)
 
         # Collect changelog fragments under the version being released. This

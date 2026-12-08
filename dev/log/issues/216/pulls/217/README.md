@@ -34,6 +34,8 @@
 
 The active Python manifest and lock are managed via Dependabot's `uv` ecosystem. The older uv 0.11.33 also accepted the lock, so the current lock format can be consumed by Dependabot's documented uv release series. The pre-commit entry covers the hook registry. The React fixture groups its runtime pair so the two packages advance in a single update. [Dependabot options](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
 
+Python's release environment locks the build frontend, Hatchling and its dependencies, and Twine. CI builds the sdist and wheel using that environment. The locked pip-audit audits both the exported lock and the dependencies independently resolved for published extras.
+
 ## Regression evidence
 
 | Check | Evidence | Resolution and test |

@@ -5,17 +5,18 @@ use std::io::Read;
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use super::browser_profiles::{browser_profile_root, current_platform, normalize_cookie_browser};
 use super::browser_sources::browser_family;
 use super::migration::sqlite_snapshot::with_database_snapshot;
+use super::persistent_profile::SESSION_RESTORE_FILES;
 use super::profile_directory::{
     configure_user_data_dir_for_profile, create_temporary_user_data_dir, prepare_user_data_dir,
 };
-use super::real_browser::{launch_real_browser_owned, RealBrowserLaunchResult, RealBrowserOptions};
+use super::real_browser::{RealBrowserLaunchResult, RealBrowserOptions, launch_real_browser_owned};
 
 /// Source of a snapshot. The source browser may remain open throughout.
 #[derive(Debug, Clone)]
@@ -109,10 +110,7 @@ pub fn snapshot_skip_reason(relative: &str) -> Option<&'static str> {
         Some("cache")
     } else if name == "Crashpad" {
         Some("crash-reports")
-    } else if matches!(
-        name,
-        "Sessions" | "Current Session" | "Current Tabs" | "Last Session" | "Last Tabs"
-    ) {
+    } else if SESSION_RESTORE_FILES.contains(&name) {
         Some("session")
     } else if ["-journal", "-wal", "-shm"]
         .iter()

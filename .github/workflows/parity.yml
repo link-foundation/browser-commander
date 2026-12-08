@@ -22,6 +22,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       # The engine-suites job drives the whole commander API through both
       # Node engines, so any source change, or a Playwright or Puppeteer bump
       # in the lockfile, is something it can catch.
@@ -78,14 +80,15 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         # --ignore-scripts skips Puppeteer's browser download on purpose: the
@@ -155,10 +158,16 @@ jobs:
           fi
           echo "parity suite passed $passed tests against a real Chrome"
 
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --group parity
+
       - name: Verify native browser window has no default-browser infobar
         working-directory: .
         run: |
-          python -m pip install mss pillow
           PYTHONPATH=python/src xvfb-run -a --server-args="-screen 0 1360x900x24" \
             python experiments/issue-110/capture-infobar.py
 
@@ -203,7 +212,7 @@ jobs:
         # ${{ }} wrapping is required: a plain YAML scalar cannot begin with the
         # tag indicator "!".
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: parity-log
           path: |
@@ -227,34 +236,33 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install Python package
-        working-directory: .
-        run: python -m pip install -e ./python
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -312,20 +320,21 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-storage-state
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -355,12 +364,13 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-snapshots
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
@@ -373,11 +383,10 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npx puppeteer browsers install chrome
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
-      - name: Install Python test dependencies
-        run: python -m pip install -e './python[dev]'
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
       - name: Install Python Playwright's Chrome for Testing
         # Python's Playwright pins its own Chromium revision. Installed after
         # the JavaScript one so neither install collects the other's browser.
@@ -396,9 +405,9 @@ jobs:
           PY
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -468,14 +477,15 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -541,14 +551,15 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -612,14 +623,15 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -665,13 +677,11 @@ jobs:
           fi
           echo "session cookie suite passed $passed tests"
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install Python test dependencies
-        working-directory: .
-        run: python -m pip install -e './python[dev]'
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run the Python session cookie suite
         # The same restarts through launch_browser (both engines, real and
@@ -701,12 +711,13 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-rust-persistent-profile
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
       - name: Install browser engines
         working-directory: js
         run: npm ci --ignore-scripts
@@ -717,9 +728,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - name: Cache Cargo build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -784,14 +795,14 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         env:

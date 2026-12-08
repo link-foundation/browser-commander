@@ -4,10 +4,10 @@
 use std::time::Duration;
 
 use browser_commander::puppeteer::{
-    decode_handle, BridgeOptions, ConsoleMessage, ElementHandle, FromWire, JsFunction,
-    PuppeteerBridge, Remote,
+    BridgeOptions, ConsoleMessage, ElementHandle, FromWire, JsFunction, PuppeteerBridge, Remote,
+    decode_handle,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 fn launch_options() -> Value {
     let mut options = json!({ "headless": true });

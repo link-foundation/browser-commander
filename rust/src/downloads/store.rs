@@ -29,11 +29,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use sha2::{Digest, Sha256};
 
-use crate::downloads::destination::{restrict, ARTIFACT_DIRECTORY_MODE, ARTIFACT_FILE_MODE};
+use crate::downloads::DownloadError;
+use crate::downloads::destination::{ARTIFACT_DIRECTORY_MODE, ARTIFACT_FILE_MODE, restrict};
 use crate::downloads::naming::{
     renamed_candidate, resolve_inside_root, sanitize_download_name, with_extension,
 };
-use crate::downloads::DownloadError;
 
 /// How many bytes are kept to sniff a format from.
 const MAGIC_BYTES: usize = 8;
@@ -358,13 +358,13 @@ fn place(
             Ok(false) => {
                 return Err(DownloadError::Rejected {
                     name: safe_name.to_string(),
-                })
+                });
             }
             Err(error) => {
                 return Err(DownloadError::ValidationFailed {
                     name: safe_name.to_string(),
                     reason: error.to_string(),
-                })
+                });
             }
         }
     }

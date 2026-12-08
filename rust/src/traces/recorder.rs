@@ -15,30 +15,30 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 
-use futures::stream::BoxStream;
 use futures::StreamExt;
+use futures::stream::BoxStream;
 use tokio::sync::{mpsc, oneshot};
 use tokio::task::JoinHandle;
 
 use super::assets::trace_assets;
-use super::bundle::{create_manifest, Bundle, ManifestParts, TraceLimits, TraceRecordError};
+use super::bundle::{Bundle, ManifestParts, TraceLimits, TraceRecordError, create_manifest};
 use super::identity::TraceIdentity;
-use super::jsonfmt::{js_number, Json, JsonObject};
+use super::jsonfmt::{Json, JsonObject, js_number};
 use super::links::{LinksHeader, LinksSink};
-use super::mutation_stream::{collect_batches, MutationStream};
-use super::page::{with_deadline, TracePage};
+use super::mutation_stream::{MutationStream, collect_batches};
+use super::page::{TracePage, with_deadline};
 use super::redaction::{
-    normalize_privacy_options, redact_object, redact_url, NormalizedPrivacy, REDACTED,
+    NormalizedPrivacy, REDACTED, normalize_privacy_options, redact_object, redact_url,
 };
 use super::schema::{
-    TraceCheckpointReason, TraceDropReason, TraceEvent, TraceMode, TraceOutcome,
-    TRACE_EVENT_SOURCES, TRACE_SCHEMA_VERSION,
+    TRACE_EVENT_SOURCES, TRACE_SCHEMA_VERSION, TraceCheckpointReason, TraceDropReason, TraceEvent,
+    TraceMode, TraceOutcome,
 };
 use crate::core::engine::TraceEngineEvent;
 
 pub use super::recorder_options::{
-    TraceCheckpointOptions, TraceDomOptions, TraceFailure, TraceInitialCheckpoint, TraceOptions,
-    TraceResult, TraceScreenshots, TraceStopOptions, DEFAULT_CAPTURE_TIMEOUT_MS,
+    DEFAULT_CAPTURE_TIMEOUT_MS, TraceCheckpointOptions, TraceDomOptions, TraceFailure,
+    TraceInitialCheckpoint, TraceOptions, TraceResult, TraceScreenshots, TraceStopOptions,
 };
 
 mod api;
@@ -621,7 +621,7 @@ impl Inner {
             Ok(None) => return Ok(()),
             Ok(Some(frames)) => frames,
             Err(message) => {
-                return self.drop_problem(TraceDropReason::CAPTURE_FAILED, "mutations", &message)
+                return self.drop_problem(TraceDropReason::CAPTURE_FAILED, "mutations", &message);
             }
         };
         let mut state = self.lock();

@@ -87,7 +87,7 @@ pub struct BrowserNewContextParamsStorageState {
     #[serde(rename = "origins", default, skip_serializing_if = "Option::is_none")]
     pub origins: Option<Vec<SetOriginStorage>>,
     #[serde(rename = "credentials", default, skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Vec<VirtualCredential>>,
+    pub credentials: Option<Vec<SetVirtualCredential>>,
 }
 
 /// Parameters of `Browser.newContext` (Create context).
@@ -128,7 +128,7 @@ pub struct BrowserNewContextForReuseParamsStorageState {
     #[serde(rename = "origins", default, skip_serializing_if = "Option::is_none")]
     pub origins: Option<Vec<SetOriginStorage>>,
     #[serde(rename = "credentials", default, skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Vec<VirtualCredential>>,
+    pub credentials: Option<Vec<SetVirtualCredential>>,
 }
 
 /// Parameters of `Browser.newContextForReuse`.

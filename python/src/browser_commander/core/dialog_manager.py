@@ -12,7 +12,8 @@ Selenium requires the Alert API (driver.switch_to.alert).
 from __future__ import annotations
 
 import asyncio
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from browser_commander.core.engine_detection import EngineType
 from browser_commander.core.logger import Logger

@@ -5,12 +5,16 @@ on:
     branches:
       - main
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'rust/**'
       - 'scripts/**'
       - '.github/workflows/rust.yml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'rust/**'
       - 'scripts/**'
       - '.github/workflows/rust.yml'
@@ -68,15 +72,15 @@ jobs:
       any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
       rust-code-changed: ${{ steps.changes.outputs.rust-code-changed }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Detect changes
         id: changes
@@ -100,7 +104,7 @@ jobs:
     needs: [detect-changes]
     if: github.event_name == 'pull_request' && needs.detect-changes.outputs.rust-code-changed == 'true'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -159,7 +163,7 @@ jobs:
         needs.detect-changes.outputs.workflow-changed == 'true'
       )
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -181,16 +185,16 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -236,7 +240,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -259,10 +263,10 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -323,9 +327,9 @@ jobs:
       )
     container:
       # Pinned by digest: a tag would change the toolchain under the job.
-      image: rust:slim-bookworm@sha256:2c3a22f0a5533ea2dd5a16627bc841228151faa2d4de2644ac9987e4a2f1f2fa
+      image: rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -370,18 +374,18 @@ jobs:
     if: >-
       !cancelled() && needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
           components: llvm-tools-preview
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -392,9 +396,9 @@ jobs:
             ${{ runner.os }}-cargo-coverage-
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
-          tool: cargo-llvm-cov
+          tool: cargo-llvm-cov@0.9.4
 
       - name: Generate code coverage
         shell: bash
@@ -438,17 +442,17 @@ jobs:
     if: >-
       !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Cache cargo registry
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -482,15 +486,15 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Cargo audit for release
         if: github.event_name != 'pull_request'
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
-          tool: cargo-audit@0.22.2
+          tool: cargo-audit@0.23.0
 
       - name: Require a strict audit before release
         if: github.event_name != 'pull_request'
@@ -536,7 +540,7 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -546,12 +550,18 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+
+      - uses: ./.github/actions/setup-npm
+
+      - name: Install release script dependencies
+        working-directory: js
+        run: npm ci --ignore-scripts
 
       - name: Configure git
         run: |
@@ -673,7 +683,7 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -683,12 +693,18 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+
+      - uses: ./.github/actions/setup-npm
+
+      - name: Install release script dependencies
+        working-directory: js
+        run: npm ci --ignore-scripts
 
       - name: Configure git
         run: |
@@ -778,14 +794,14 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         working-directory: .

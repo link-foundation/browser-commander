@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from browser_commander.core.navigation_manager import create_navigation_manager
 from browser_commander.core.readiness import ReadinessStatus

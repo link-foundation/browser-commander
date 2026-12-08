@@ -17,8 +17,7 @@ the extension.
 
 Install the optional dependency with `pip install 'browser-commander[extension]'`
 once the package is published, or use the source installation documented in
-the Python README with the `extension` extra. The supported WebSocket package
-range retains Python 3.9 compatibility.
+the Python README with the `extension` extra. The WebSocket relay supports Python 3.11 or later.
 
 ```python
 import asyncio

@@ -236,8 +236,10 @@ mod tests {
             call_expression("function f(o) {}", &argument),
             r#"(function f(o) {})({"b":1,"a":"x"})"#
         );
-        assert!(json_text_expression("function f() {}", &Json::Null)
-            .contains("await (function f() {})(null);"));
+        assert!(
+            json_text_expression("function f() {}", &Json::Null)
+                .contains("await (function f() {})(null);")
+        );
     }
 
     #[tokio::test]
@@ -255,9 +257,11 @@ mod tests {
             let page = AdapterTracePage::new(stub.clone());
             assert_eq!(page.screenshot().await, Ok(Some(expected)));
             let captures = stub.captures();
-            assert!(captures
-                .iter()
-                .all(|o| o.stable_viewport && o.clip.is_none()));
+            assert!(
+                captures
+                    .iter()
+                    .all(|o| o.stable_viewport && o.clip.is_none())
+            );
             assert_eq!(
                 captures.len(),
                 usize::from(engine != EngineType::Fantoccini)

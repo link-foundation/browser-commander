@@ -25,10 +25,10 @@ import asyncio
 import contextlib
 import inspect
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
 from browser_commander.browser.launch_executable import (
     chrome_for_testing_driver,

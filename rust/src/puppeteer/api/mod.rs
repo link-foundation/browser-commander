@@ -4,11 +4,11 @@
 //! Typed wrappers of Puppeteer's API, generated from the declaration file
 //! that puppeteer-core ships.
 //!
-//! 47 types and 498 methods and getters, each a typed
+//! 48 types and 511 methods and getters, each a typed
 //! `handle.call` or `handle.get` over [`crate::puppeteer::bridge`].
 
 /// puppeteer-core release the wrappers were generated from.
-pub const PUPPETEER_VERSION: &str = "25.16.0";
+pub const PUPPETEER_VERSION: &str = "26.0.0";
 
 mod accessibility;
 mod bluetooth_emulation;
@@ -46,6 +46,7 @@ mod puppeteer;
 mod puppeteer_error;
 mod puppeteer_node;
 mod realm;
+mod remote_exception;
 mod screen_recorder;
 mod screen_recording;
 mod security_details;
@@ -94,6 +95,7 @@ pub use puppeteer::*;
 pub use puppeteer_error::*;
 pub use puppeteer_node::*;
 pub use realm::*;
+pub use remote_exception::*;
 pub use screen_recorder::*;
 pub use screen_recording::*;
 pub use security_details::*;

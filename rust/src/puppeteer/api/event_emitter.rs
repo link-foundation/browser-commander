@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `EventEmitter` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `EventEmitter` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     EventEmitter
 );
@@ -18,7 +18,7 @@ impl EventEmitter {
     /// `EventEmitter.on`
     ///
     /// ```text
-    /// on<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// on<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn on(&self, type_: Value, handler: impl Into<JsFunction>) -> Result<EventEmitter, BridgeError> {
         self.remote.call("on", vec![Some(type_), Some(handler.into().to_wire())]).await
@@ -27,7 +27,7 @@ impl EventEmitter {
     /// `EventEmitter.off`
     ///
     /// ```text
-    /// off<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler?: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// off<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler?: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn off(&self, type_: Value, handler: Option<JsFunction>) -> Result<EventEmitter, BridgeError> {
         self.remote.call("off", vec![Some(type_), handler.map(|x| x.to_wire())]).await
@@ -45,7 +45,7 @@ impl EventEmitter {
     /// `EventEmitter.once`
     ///
     /// ```text
-    /// once<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: Handler<EventsWithWildcard<Events>[Key]>): this
+    /// once<Key extends keyof EventsWithWildcard<Events>>(type: Key, handler: (event: EventsWithWildcard<Events>[Key], eventData: Key extends '*' ? Events[keyof Events] : never) => void): this
     /// ```
     pub async fn once(&self, type_: Value, handler: impl Into<JsFunction>) -> Result<EventEmitter, BridgeError> {
         self.remote.call("once", vec![Some(type_), Some(handler.into().to_wire())]).await

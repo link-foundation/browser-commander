@@ -14,11 +14,11 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use browser_commander::traces::{
-    read_trace, TraceCheckpointReason, TraceEvent, TraceFiles, TraceLiveState, TraceMode,
-    TraceMutationKind, TraceOutcome, TRACE_FORMAT, TRACE_SCHEMA_VERSION,
+    TRACE_FORMAT, TRACE_SCHEMA_VERSION, TraceCheckpointReason, TraceEvent, TraceFiles,
+    TraceLiveState, TraceMode, TraceMutationKind, TraceOutcome, read_trace,
 };
 
 /// A directory that removes itself, so a failing test leaves no litter.

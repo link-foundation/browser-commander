@@ -5,9 +5,9 @@ use std::path::Path;
 
 use serde_json::json;
 
-use super::super::extensions::{migrate_extensions, select_migratable_extensions};
 use super::super::ClassOutcome;
-use super::fixtures::{read_profile_json, write_profile_json, TempDir};
+use super::super::extensions::{migrate_extensions, select_migratable_extensions};
+use super::fixtures::{TempDir, read_profile_json, write_profile_json};
 
 const USER_EXTENSION: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const COMPONENT_EXTENSION: &str = "cccccccccccccccccccccccccccccccc";
@@ -30,10 +30,12 @@ fn excludes_policy_installed_and_component_extensions() {
     let selection = select_migratable_extensions(&settings);
     assert_eq!(selection.eligible, vec!["user".to_string()]);
     assert_eq!(selection.excluded.len(), 3);
-    assert!(selection
-        .excluded
-        .iter()
-        .all(|(_, reason)| reason == "policy-or-component-extension"));
+    assert!(
+        selection
+            .excluded
+            .iter()
+            .all(|(_, reason)| reason == "policy-or-component-extension")
+    );
 }
 
 #[test]
@@ -58,11 +60,13 @@ fn copies_eligible_extension_files_and_warns_about_the_mac() {
     let report = migrate_extensions(source.path(), target.path()).unwrap();
 
     assert_eq!(report.migrated, 1);
-    assert!(report
-        .skipped
-        .iter()
-        .any(|entry| entry.item == COMPONENT_EXTENSION
-            && entry.reason == "policy-or-component-extension"));
+    assert!(
+        report
+            .skipped
+            .iter()
+            .any(|entry| entry.item == COMPONENT_EXTENSION
+                && entry.reason == "policy-or-component-extension")
+    );
     assert_eq!(report.warnings[0].reason, "mac-will-not-validate");
     let copied = fs::read_to_string(
         target

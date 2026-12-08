@@ -18,7 +18,7 @@ use tokio::task::JoinHandle;
 
 use crate::browser::chromiumoxide_trace;
 use crate::browser::media::ColorScheme;
-use crate::browser::storage_state::{restore_script, StorageState};
+use crate::browser::storage_state::{StorageState, restore_script};
 use crate::core::engine::{
     ElementInfo, EngineAdapter, EngineError, EngineType, PdfOptions, TraceEngineEvent,
 };

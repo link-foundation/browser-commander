@@ -103,7 +103,7 @@ const DISALLOWED_PATTERNS = [
   },
   {
     pattern: /node-version:\s*['"]?20\.x['"]?/,
-    replacement: "node-version: '24.x'",
+    replacement: 'node-version-file: .node-version',
   },
   {
     pattern: /^\s*-?\s*run:\s*npm install\s*$/,

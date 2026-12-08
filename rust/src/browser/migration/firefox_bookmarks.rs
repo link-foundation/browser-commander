@@ -9,7 +9,7 @@
 
 use std::collections::HashMap;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 /// Chrome stores timestamps as microseconds since 1601-01-01; a fixed, valid
 /// value is fine for imported bookmarks (Chrome only needs it to be parseable).

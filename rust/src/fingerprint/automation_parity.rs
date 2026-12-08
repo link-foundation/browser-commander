@@ -98,8 +98,7 @@ pub const AUTOMATION_CONTROLLED_TRIGGERS: &[AutomationTrigger] = &[
 /// `hover: hover` and `pointer: fine`, a four-media-query giveaway no page
 /// script can explain away. Measured in
 /// `docs/case-studies/issue-79/analysis-artifacts/parity-headless.json`.
-pub const PLAYWRIGHT_HEADLESS_POINTER_ARG: &str =
-    "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4";
+pub const PLAYWRIGHT_HEADLESS_POINTER_ARG: &str = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4";
 
 /// A default switch Playwright adds to every launch, headless or headful:
 ///
@@ -279,12 +278,14 @@ mod tests {
     fn does_not_treat_headless_as_a_trigger() {
         // Measured: a hand-started headless Chrome reports navigator.webdriver
         // false, because the renderer never sees the --headless switch.
-        assert!(detect_automation_controlled_triggers(&args(&[
-            "--headless",
-            "--headless=new",
-            "--headless=old",
-        ]))
-        .is_empty());
+        assert!(
+            detect_automation_controlled_triggers(&args(&[
+                "--headless",
+                "--headless=new",
+                "--headless=old",
+            ]))
+            .is_empty()
+        );
     }
 
     #[test]

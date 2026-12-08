@@ -17,19 +17,19 @@ use serde_json::Value;
 
 use crate::browser::browser_process::{BrowserCloser, BrowserProcess};
 use crate::browser::connector::{
-    connect_browser_with, refuse_unappliable_fingerprint, AttachSettings,
+    AttachSettings, connect_browser_with, refuse_unappliable_fingerprint,
 };
 use crate::browser::engine_launch::launch_with_engine;
 use crate::browser::media::ColorScheme;
 use crate::browser::persistent_profile::SessionCookieWarning;
 use crate::browser::real_browser::{
-    launch_real_browser_with, RealBrowserOptions, SystemLaunchHooks,
+    RealBrowserOptions, SystemLaunchHooks, launch_real_browser_with,
 };
 use crate::browser::restrictions::{merge_feature_switches, resolve_restrictions};
 use crate::browser::storage_state::StorageStateInput;
 use crate::core::engine::{EngineAdapter, EngineType};
-use crate::downloads::{normalize_download_options, supported_engine};
 use crate::downloads::{DownloadManager, DownloadSetting};
+use crate::downloads::{normalize_download_options, supported_engine};
 use crate::fingerprint::automation_parity::{
     apply_automation_parity_args, parity_ignored_default_args,
 };

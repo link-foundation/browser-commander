@@ -6,7 +6,7 @@
 //! without a full ASN.1 dependency. Unlike the JavaScript reader, truncated
 //! input is an error instead of reading past the end of the buffer.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// One decoded DER element.
 #[derive(Debug, Clone, PartialEq, Eq)]

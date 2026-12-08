@@ -3,8 +3,8 @@
 use aes::Aes128;
 use aes_gcm::aead::{Aead, KeyInit};
 use aes_gcm::{Aes256Gcm, Nonce};
-use anyhow::{anyhow, Context, Result};
-use cbc::cipher::{block_padding::Pkcs7, BlockModeDecrypt, KeyIvInit};
+use anyhow::{Context, Result, anyhow};
+use cbc::cipher::{BlockModeDecrypt, KeyIvInit, block_padding::Pkcs7};
 use pbkdf2::pbkdf2_hmac;
 use sha1::Sha1;
 use sha2::{Digest, Sha256};
@@ -94,7 +94,7 @@ pub(crate) fn decrypt_chromium_cookie(
         _ => {
             return Err(anyhow!(
                 "cookie has an unsupported Chromium encryption prefix"
-            ))
+            ));
         }
     }
     let plaintext = if platform == "win32" {
@@ -156,9 +156,11 @@ mod tests {
             decode_chromium_plaintext(&plaintext, host, 24).unwrap(),
             "legacy-session"
         );
-        assert!(decode_chromium_plaintext(&plaintext, ".wrong.example", 24)
-            .unwrap_err()
-            .to_string()
-            .contains("domain hash does not match"));
+        assert!(
+            decode_chromium_plaintext(&plaintext, ".wrong.example", 24)
+                .unwrap_err()
+                .to_string()
+                .contains("domain hash does not match")
+        );
     }
 }

@@ -3,8 +3,8 @@
 use std::path::Path;
 
 use super::super::chromium_crypto::random_bytes;
-use super::super::{migrate_profile, MigrateProfileOptions, MigrationKeys, MigrationSource};
-use super::fixtures::{read_migrated_logins, TempDir};
+use super::super::{MigrateProfileOptions, MigrationKeys, MigrationSource, migrate_profile};
+use super::fixtures::{TempDir, read_migrated_logins};
 
 #[test]
 fn translates_safari_classes_and_encrypts_exported_passwords() {
@@ -35,10 +35,12 @@ fn translates_safari_classes_and_encrypts_exported_passwords() {
     )
     .unwrap();
     assert_eq!(report.migrated.bookmarks, 2);
-    assert!(report
-        .warnings
-        .iter()
-        .any(|entry| entry.reason == "safari-reading-list-translated"));
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|entry| entry.reason == "safari-reading-list-translated")
+    );
     assert_eq!(report.migrated.history, 2);
     assert_eq!(report.migrated.passwords, 1);
     assert!(report.skipped.is_empty());

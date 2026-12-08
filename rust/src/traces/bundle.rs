@@ -15,8 +15,8 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use super::jsonfmt::{Json, JsonObject};
 use super::links::LinksSink;
 use super::schema::{
-    sequence_name, TraceDropReason, TraceEvent, TraceFiles, TraceOutcome, TRACE_FORMAT,
-    TRACE_SCHEMA_VERSION,
+    TRACE_FORMAT, TRACE_SCHEMA_VERSION, TraceDropReason, TraceEvent, TraceFiles, TraceOutcome,
+    sequence_name,
 };
 
 /// Owner-only file mode: a trace may hold form values and page content.
@@ -874,10 +874,12 @@ mod tests {
             )
             .unwrap();
         assert!(bundle.mutation_truncated);
-        assert!(bundle
-            .write_mutations(1, &[Json::String("ignored".into())])
-            .unwrap()
-            .is_none());
+        assert!(
+            bundle
+                .write_mutations(1, &[Json::String("ignored".into())])
+                .unwrap()
+                .is_none()
+        );
         let first = fs::read_to_string(dir.join("mutations/0001.ndjson")).unwrap();
         assert!(first.len() <= 512);
         assert!(first.contains("truncated"));
@@ -885,9 +887,11 @@ mod tests {
             .write_mutations(2, &[Json::String("next".into())])
             .unwrap();
         assert!(!bundle.mutation_truncated);
-        assert!(fs::read_to_string(dir.join("mutations/0002.ndjson"))
-            .unwrap()
-            .contains("next"));
+        assert!(
+            fs::read_to_string(dir.join("mutations/0002.ndjson"))
+                .unwrap()
+                .contains("next")
+        );
         bundle.abort();
         fs::remove_dir_all(dir).unwrap();
     }

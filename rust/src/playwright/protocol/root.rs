@@ -19,6 +19,8 @@ pub struct RootInitializer {}
 pub struct RootInitializeParams {
     #[serde(rename = "sdkLanguage")]
     pub sdk_language: SDKLanguage,
+    #[serde(rename = "supportsLoneSurrogates", default, skip_serializing_if = "Option::is_none")]
+    pub supports_lone_surrogates: Option<bool>,
 }
 
 /// Result of `Root.initialize`.

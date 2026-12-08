@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 
 use super::*;
 use crate::browser::browser_process::fake::FakeProcess;
-use crate::browser::profile_directory::{create_temporary_user_data_dir, FIRST_RUN_SENTINEL};
+use crate::browser::profile_directory::{FIRST_RUN_SENTINEL, create_temporary_user_data_dir};
 use crate::fingerprint::automation_parity::disables_automation_controlled;
 
 const DEDICATED: &str = "/tmp/browser-commander-dedicated";
@@ -229,9 +229,11 @@ fn adds_the_off_switch_when_a_custom_argument_is_a_trigger() {
             .automation_parity(false),
     )
     .unwrap();
-    assert!(!without_parity
-        .iter()
-        .any(|arg| arg == "--disable-blink-features=AutomationControlled"));
+    assert!(
+        !without_parity
+            .iter()
+            .any(|arg| arg == "--disable-blink-features=AutomationControlled")
+    );
 }
 
 #[test]
@@ -790,9 +792,11 @@ fn the_session_cookie_opt_out_merges_with_restriction_features() {
         ..dedicated(9333).keep_session_cookies(false)
     };
     let args = build_real_browser_args(&options).unwrap();
-    assert!(!args
-        .iter()
-        .any(|argument| argument == "--restore-last-session"));
+    assert!(
+        !args
+            .iter()
+            .any(|argument| argument == "--restore-last-session")
+    );
     assert_eq!(
         args.iter()
             .filter(|argument| argument.starts_with("--disable-features="))
@@ -841,9 +845,10 @@ async fn a_persistent_profile_keeps_session_cookies_and_starts_with_one_tab() {
     let user_data_dir = used_profile();
     let (launched, args) =
         session_launch(RealBrowserOptions::default().user_data_dir(&user_data_dir)).await;
-    assert!(args
-        .iter()
-        .any(|argument| argument == "--restore-last-session"));
+    assert!(
+        args.iter()
+            .any(|argument| argument == "--restore-last-session")
+    );
     assert!(launched.keep_session_cookies);
     assert!(!user_data_dir.join("Default").join("Sessions").exists());
     assert!(user_data_dir.join("Default").join("Cookies").exists());
@@ -860,9 +865,10 @@ async fn restore_tabs_keeps_the_last_session_tabs() {
             .restore_tabs(true),
     )
     .await;
-    assert!(args
-        .iter()
-        .any(|argument| argument == "--restore-last-session"));
+    assert!(
+        args.iter()
+            .any(|argument| argument == "--restore-last-session")
+    );
     assert!(user_data_dir.join("Default").join("Sessions").exists());
     launched.closer.close().await.unwrap();
     remove_user_data_dir(&user_data_dir).await.unwrap();
@@ -877,12 +883,15 @@ async fn keep_session_cookies_false_lets_chromium_delete_them() {
             .keep_session_cookies(false),
     )
     .await;
-    assert!(!args
-        .iter()
-        .any(|argument| argument == "--restore-last-session"));
-    assert!(args
-        .iter()
-        .any(|argument| argument == "--disable-features=SessionRestoreInfobar"));
+    assert!(
+        !args
+            .iter()
+            .any(|argument| argument == "--restore-last-session")
+    );
+    assert!(
+        args.iter()
+            .any(|argument| argument == "--disable-features=SessionRestoreInfobar")
+    );
     assert!(!launched.keep_session_cookies);
     assert!(user_data_dir.join("Default").join("Sessions").exists());
     launched.closer.close().await.unwrap();

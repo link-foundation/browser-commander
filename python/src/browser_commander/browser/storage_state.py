@@ -6,10 +6,10 @@ import json
 import tempfile
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Union
+from typing import Any
 from urllib.parse import urlsplit
 
-StorageStateInput = Union[str, Path, Mapping[str, Any], None]
+StorageStateInput = str | Path | Mapping[str, Any] | None
 
 
 def load_storage_state(value: StorageStateInput) -> dict[str, Any] | None:

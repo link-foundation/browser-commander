@@ -1,11 +1,11 @@
 use std::fs;
 use std::sync::Arc;
 
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
-use super::super::chromium_crypto::{encrypt_chromium_value, random_bytes};
-use super::super::passwords::{migrate_passwords_filtered, PasswordKeys};
 use super::super::SourceKeyResolver;
+use super::super::chromium_crypto::{encrypt_chromium_value, random_bytes};
+use super::super::passwords::{PasswordKeys, migrate_passwords_filtered};
 use super::fixtures::TempDir;
 use crate::browser::browser_cookie_crypto::decrypt_chromium_cookie;
 
@@ -121,10 +121,12 @@ fn scoped_refresh_preserves_credentials_metadata_and_is_idempotent() {
     let original = fs::read(source.path().join("Login Data")).unwrap();
     let report = run().unwrap();
     assert_eq!(report.migrated, 1);
-    assert!(report
-        .skipped
-        .iter()
-        .any(|entry| entry.reason == "target-existing"));
+    assert!(
+        report
+            .skipped
+            .iter()
+            .any(|entry| entry.reason == "target-existing")
+    );
     let db = Connection::open(target.path().join("Login Data")).unwrap();
     let records: Vec<(Vec<u8>, i64)> = db
         .prepare("SELECT password_value,date_created FROM logins ORDER BY origin_url")
@@ -318,7 +320,7 @@ fn empty_account_store_and_persistent_journal_are_preserved() {
 
 #[test]
 fn repeated_translated_password_writes_preserve_target() {
-    use super::super::firefox::{write_chromium_passwords, DecryptedLogin, FirefoxPasswordKeys};
+    use super::super::firefox::{DecryptedLogin, FirefoxPasswordKeys, write_chromium_passwords};
     let target = TempDir::new("bc-translated-refresh-");
     let key = random_bytes(16).unwrap();
     let keys = FirefoxPasswordKeys {

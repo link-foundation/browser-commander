@@ -10,8 +10,8 @@ use std::path::{Path, PathBuf};
 
 use super::assets::trace_assets;
 use super::bundle::open_private;
-use super::jsonfmt::{js_string, utf16_len, Json, JsonObject};
-use super::raw_reader::{diff_controls, index_of, read_raw_trace, RawTrace};
+use super::jsonfmt::{Json, JsonObject, js_string, utf16_len};
+use super::raw_reader::{RawTrace, diff_controls, index_of, read_raw_trace};
 use super::reader::TraceError;
 use super::schema::TraceFiles;
 

@@ -2,9 +2,9 @@
 
 use std::path::Path;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
-use super::{MigrateProfileOptions, ALL_DATA_CLASSES};
+use super::{ALL_DATA_CLASSES, MigrateProfileOptions};
 use crate::browser::{
     browser_profile_files::physical_path, browser_sources::browser_family,
     system_browser::assert_dedicated_user_data_dir,

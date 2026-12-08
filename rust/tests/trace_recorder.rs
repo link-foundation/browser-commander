@@ -16,9 +16,10 @@ use async_trait::async_trait;
 use browser_commander::core::engine::TraceEngineEvent;
 use browser_commander::traces::assets::trace_assets;
 use browser_commander::traces::{
-    parse_ndjson, read_trace, record_scenario, scenario_trace_options, start_trace, Json,
-    JsonObject, TraceCheckpointOptions, TraceFailure, TraceInitialCheckpoint, TraceLinksOptions,
-    TraceOptions, TracePage, TraceRecordError, TraceScreenshots, TraceStopOptions,
+    Json, JsonObject, TraceCheckpointOptions, TraceFailure, TraceInitialCheckpoint,
+    TraceLinksOptions, TraceOptions, TracePage, TraceRecordError, TraceScreenshots,
+    TraceStopOptions, parse_ndjson, read_trace, record_scenario, scenario_trace_options,
+    start_trace,
 };
 use futures::stream::{BoxStream, StreamExt};
 use tokio::sync::mpsc;
@@ -218,7 +219,9 @@ async fn a_continuous_trace_installs_drains_and_stops_the_page_recorder() {
     assert_eq!(result.checkpoints.len(), 2);
     assert_eq!(
         *page.evaluated.lock().unwrap(),
-        ["install", "drain", "install", "drain", "install", "drain", "stop"]
+        [
+            "install", "drain", "install", "drain", "install", "drain", "stop"
+        ]
     );
     fs::remove_dir_all(dir).ok();
 }
@@ -496,7 +499,7 @@ async fn trace_settings_that_do_not_record_still_run_the_work() {
 
 #[tokio::test]
 async fn bounded_rotation_and_gzip_are_readable() {
-    use browser_commander::traces::{start_rolling_trace, RotationOptions};
+    use browser_commander::traces::{RotationOptions, start_rolling_trace};
     let dir = scratch("rotation");
     let mut options = TraceOptions::new(dir.join("rolling"));
     options.gzip = true;
@@ -527,11 +530,13 @@ async fn bounded_rotation_and_gzip_are_readable() {
     let opened = read_trace(&first.path).unwrap();
     assert!(opened.events.iter().any(|e| e["action"] == "large"));
     for segment in index["segments"].as_array().unwrap() {
-        assert!(first
-            .path
-            .join(segment.as_str().unwrap())
-            .join("events.ndjson.gz")
-            .is_file());
+        assert!(
+            first
+                .path
+                .join(segment.as_str().unwrap())
+                .join("events.ndjson.gz")
+                .is_file()
+        );
     }
     fs::remove_dir_all(dir).unwrap();
 }
@@ -567,19 +572,25 @@ async fn network_records_are_exported_to_har_and_links() {
         "b2s="
     );
     let opened = read_trace(trace.path()).unwrap();
-    assert!(opened
-        .events
-        .iter()
-        .any(|e| e["kind"] == "network.response"));
-    assert!(fs::read_to_string(dir.join("trace.lino"))
-        .unwrap()
-        .contains("network.response"));
-    assert!(NetworkTraceOptions {
-        resource_types: vec!["fetch".into()],
-        url_pattern: Some("/api".into()),
-        ..Default::default()
-    }
-    .allows("https://example.test/api", "fetch"));
+    assert!(
+        opened
+            .events
+            .iter()
+            .any(|e| e["kind"] == "network.response")
+    );
+    assert!(
+        fs::read_to_string(dir.join("trace.lino"))
+            .unwrap()
+            .contains("network.response")
+    );
+    assert!(
+        NetworkTraceOptions {
+            resource_types: vec!["fetch".into()],
+            url_pattern: Some("/api".into()),
+            ..Default::default()
+        }
+        .allows("https://example.test/api", "fetch")
+    );
     fs::remove_dir_all(dir).unwrap();
 }
 

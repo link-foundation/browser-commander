@@ -47,12 +47,12 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-matrix
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
       - name: Reject missing or stale parity claims
         run: node scripts/generate-feature-parity.mjs --check
       - name: Reject a stale importable-browser matrix
@@ -69,12 +69,12 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
       - name: Report failed or cancelled jobs
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

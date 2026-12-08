@@ -13,7 +13,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use base64::Engine as _;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::core::engine::{ElementInfo, EngineAdapter, EngineError, EngineType, PdfOptions};
 use crate::playwright::protocol::*;
@@ -527,12 +527,10 @@ fn query_all() -> String {
 }
 
 const COUNT: &str = "(selector) => document.querySelectorAll(selector).length";
-const TEXT_CONTENT: &str =
-    "(selector) => { const el = document.querySelector(selector); return el ? el.textContent : null; }";
+const TEXT_CONTENT: &str = "(selector) => { const el = document.querySelector(selector); return el ? el.textContent : null; }";
 const INPUT_VALUE: &str = "(selector) => { const el = document.querySelector(selector); return el && \"value\" in el ? el.value : null; }";
 const GET_ATTRIBUTE: &str = "({ selector, attribute }) => { const el = document.querySelector(selector); return el ? el.getAttribute(attribute) : null; }";
-const IS_ENABLED: &str =
-    "(selector) => { const el = document.querySelector(selector); return el ? !el.disabled : false; }";
+const IS_ENABLED: &str = "(selector) => { const el = document.querySelector(selector); return el ? !el.disabled : false; }";
 const SCROLL_INTO_VIEW: &str = r#"(selector) => {
   const el = document.querySelector(selector);
   if (!el) throw new Error(`Element not found: ${selector}`);

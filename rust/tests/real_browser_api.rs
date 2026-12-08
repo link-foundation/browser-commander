@@ -1,6 +1,6 @@
 use browser_commander::{
-    build_real_browser_args, launch_and_connect_real_browser, launch_real_browser,
-    RealBrowserOptions,
+    RealBrowserOptions, build_real_browser_args, launch_and_connect_real_browser,
+    launch_real_browser,
 };
 
 #[test]

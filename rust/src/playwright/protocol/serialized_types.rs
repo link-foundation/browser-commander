@@ -142,6 +142,8 @@ pub struct SerializedErrorError {
     pub name: String,
     #[serde(rename = "stack", default, skip_serializing_if = "Option::is_none")]
     pub stack: Option<String>,
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
 }
 
 /// `SerializedError` object from `serialized.yml`.

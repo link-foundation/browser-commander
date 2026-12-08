@@ -274,7 +274,7 @@ continues to return `null`/`None`.
 require its native build. Node's built-in SQLite handles supported reads; online
 backup requires Node 22.16 or later. Older runtimes need the optional addon for
 SQLite workflows and receive an installation hint when it is unavailable.
-`command-stream` uses `^3.0.1` and `links-notation` uses `^0.31.8`. A consumer
+`command-stream` uses `^3.0.1` and `links-notation` uses `^0.32.0`. A consumer
 with compatible direct dependencies can share Browser Commander's copies after
 refreshing its lockfile. Run `npm dedupe` if the installation retains a nested
 copy.
@@ -313,7 +313,7 @@ encryption provenance.
 | [Node SQLite](https://nodejs.org/api/sqlite.html), [SQLite backup](https://www.sqlite.org/backup.html)                                            | Reuse online backup rather than copying a live WAL independently; make the native addon optional.                                                                                                         |
 | [Apple active URL application](https://developer.apple.com/documentation/appkit/nsworkspace/urlforapplication%28toopen%3A%29-7qkzf?language=objc) | Query the OS's active handler rather than assuming legacy plist entries are present; AppKit supplies the current URL application.                                                                         |
 | [Chromium macOS OS crypt](https://chromium.googlesource.com/chromium/chromium/%2B/trunk/components/os_crypt/os_crypt_mac.mm)                      | macOS mock keychain uses `mock_password`, salt `saltysalt`, PBKDF2-SHA1 with 1,003 iterations. Linux basic-store derivation differs.                                                                      |
-| [Chromium Linux OS crypt](https://chromium.googlesource.com/chromium/src/%2B/refs/tags/99.0.4761.0/components/os_crypt/os_crypt_linux.cc)         | The basic-store v10 format uses the public `peanuts` derivation value. Reading existing mock profiles must preserve it.                                                                                   |
+| [Chromium Linux OS crypt](https://github.com/chromium/chromium/blob/99.0.4761.0/components/os_crypt/os_crypt_linux.cc)         | The basic-store v10 format uses the public `peanuts` derivation value. Reading existing mock profiles must preserve it.                                                                                   |
 | [browser-cookie3](https://github.com/borisbabic/browser_cookie3)                                                                                  | Existing direct-decryption library still requires OS credential access. Adding it would not solve the prompt requirement; reuse protected browser snapshots.                                              |
 | [Bun CDP issue](https://github.com/oven-sh/bun/issues/9911), [Bun releases](https://bun.sh/)                                                      | Document the consumer-confirmed runtime minimum and Node fallback; retain explicit launch selection.                                                                                                      |
 | [command-stream](https://www.npmjs.com/package/command-stream)                                                                                    | JavaScript requires `^3.0.1`; both the repository lock and fresh packed-consumer graph are audited in CI. The earlier 1.4.0 investigation is historical evidence, not the current dependency requirement. |

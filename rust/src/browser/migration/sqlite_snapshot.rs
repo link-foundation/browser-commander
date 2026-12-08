@@ -8,7 +8,7 @@
 
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use rusqlite::{Connection, OpenFlags};
 
 use super::fs_utils::{make_temp_dir, path_exists, remove_dir_quietly};

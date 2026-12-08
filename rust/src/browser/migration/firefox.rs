@@ -21,19 +21,19 @@
 use std::fs;
 use std::path::Path;
 
-use anyhow::{anyhow, Context, Result};
-use rusqlite::{params, Connection};
+use anyhow::{Context, Result, anyhow};
+use rusqlite::{Connection, params};
 use serde_json::Value;
 
 use super::chromium_crypto::encrypt_chromium_value;
-use super::firefox_bookmarks::{firefox_bookmarks_to_chrome, FirefoxBookmarkRow};
+use super::firefox_bookmarks::{FirefoxBookmarkRow, firefox_bookmarks_to_chrome};
 use super::firefox_nss::{
-    decrypt_firefox_field, recover_firefox_key_from_database, PrimaryPasswordError,
+    PrimaryPasswordError, decrypt_firefox_field, recover_firefox_key_from_database,
 };
 use super::fs_utils::profile_file_if_present;
 use super::sqlite_snapshot::read_database_snapshot;
 use super::{ClassOutcome, MigrationEntry};
-use crate::browser::browser_cookies::{read_firefox_cookies, BrowserCookie};
+use crate::browser::browser_cookies::{BrowserCookie, read_firefox_cookies};
 
 fn firefox_root(guid: Option<&str>) -> Option<String> {
     match guid? {

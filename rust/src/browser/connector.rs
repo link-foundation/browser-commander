@@ -16,8 +16,8 @@ use crate::browser::node_bridge::NodeBridgePage;
 use crate::browser::playwright_driver_page::{PlaywrightConnect, PlaywrightDriverPage};
 use crate::browser::storage_state::{StorageState, StorageStateInput};
 use crate::core::engine::{EngineAdapter, EngineType};
-use crate::downloads::{attach_downloads, DownloadSetting};
-use crate::fingerprint::apply::{apply_fingerprint, ApplyOptions};
+use crate::downloads::{DownloadSetting, attach_downloads};
+use crate::fingerprint::apply::{ApplyOptions, apply_fingerprint};
 use crate::fingerprint::profile::FingerprintProfile;
 use crate::playwright::{DriverOptions, PlaywrightDriver};
 
@@ -627,10 +627,12 @@ mod tests {
     #[test]
     fn connect_options_require_exactly_one_endpoint() {
         assert!(ConnectOptions::default().endpoint().is_err());
-        assert!(ConnectOptions::puppeteer()
-            .cdp_endpoint("http://127.0.0.1:9222")
-            .ws_endpoint("ws://127.0.0.1:9222/devtools/browser/id")
-            .endpoint()
-            .is_err());
+        assert!(
+            ConnectOptions::puppeteer()
+                .cdp_endpoint("http://127.0.0.1:9222")
+                .ws_endpoint("ws://127.0.0.1:9222/devtools/browser/id")
+                .endpoint()
+                .is_err()
+        );
     }
 }

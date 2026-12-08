@@ -8,14 +8,14 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::Deserialize;
 
 use super::browser_sources::{
-    browser_family, browser_ids, current_environment, is_single_profile_browser,
-    normalize_browser_id, resolve_browser_roots, Environment,
+    Environment, browser_family, browser_ids, current_environment, is_single_profile_browser,
+    normalize_browser_id, resolve_browser_roots,
 };
-use super::default_browser::{default_run_command, resolve_default_browser, RunCommand};
+use super::default_browser::{RunCommand, default_run_command, resolve_default_browser};
 
 /// Browsers whose on-disk cookie stores can be imported, driven by the shared
 /// catalogue. Re-exported here so the name callers already use keeps working.

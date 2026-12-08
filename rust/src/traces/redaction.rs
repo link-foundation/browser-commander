@@ -9,7 +9,7 @@ use std::fmt;
 use std::sync::Arc;
 
 use regex::{NoExpand, Regex};
-use url::{form_urlencoded, Url};
+use url::{Url, form_urlencoded};
 
 use super::jsonfmt::{Json, JsonObject};
 

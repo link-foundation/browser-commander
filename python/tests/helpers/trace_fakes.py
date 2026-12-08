@@ -14,8 +14,9 @@ import copy
 import json
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from browser_commander.traces.identity import _reset_identity_counters
 from browser_commander.traces.recorder import start_trace

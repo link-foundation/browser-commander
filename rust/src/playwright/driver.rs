@@ -11,12 +11,12 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex as StdMutex};
 use std::time::Duration;
 
-use command_stream::{quote::quote, ProcessRunner, RunOptions, StdinOption};
+use command_stream::{ProcessRunner, RunOptions, StdinOption, quote::quote};
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::sync::Mutex;
 
 use super::connection::{Connection, ProtocolError};
-use super::protocol::{Playwright, PROTOCOL_VERSION};
+use super::protocol::{PROTOCOL_VERSION, Playwright};
 use crate::utilities::subprocess::kill_owned_process_tree;
 
 /// Environment variable naming the driver: `playwright-core`'s `cli.js`, or

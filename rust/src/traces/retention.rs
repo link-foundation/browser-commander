@@ -40,8 +40,8 @@ use std::sync::Arc;
 use super::bundle::{TraceProblem, TraceRecordError};
 use super::page::TracePage;
 use super::recorder::{
-    start_trace, TraceCheckpointOptions, TraceFailure, TraceOptions, TraceRecorder, TraceResult,
-    TraceScreenshots, TraceStopOptions,
+    TraceCheckpointOptions, TraceFailure, TraceOptions, TraceRecorder, TraceResult,
+    TraceScreenshots, TraceStopOptions, start_trace,
 };
 use super::schema::{TraceCheckpointReason, TraceMode};
 use super::viewer::write_trace_viewer;

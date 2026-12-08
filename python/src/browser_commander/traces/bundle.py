@@ -20,9 +20,9 @@ import contextlib
 import hashlib
 import os
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .jsonfmt import dumps, dumps_pretty, iso_timestamp, js_round, js_string
 from .schema import TraceDropReason, TraceEvent, TraceFiles, TraceOutcome, sequence_name

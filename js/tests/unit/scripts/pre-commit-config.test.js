@@ -49,7 +49,7 @@ const MIRRORED_COMMANDS = [
     id: 'python-mypy-scripts',
     workflow: 'python.yml',
     command:
-      'mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts',
+      'mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts',
   },
   {
     id: 'rust-fmt',

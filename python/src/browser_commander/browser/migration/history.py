@@ -123,7 +123,7 @@ def _filter_downloads(db, tables, domains):
     cursor = db.execute("SELECT * FROM downloads")
     columns = [column[0] for column in cursor.description]
     for values in cursor.fetchall():
-        row = dict(zip(columns, values))
+        row = dict(zip(columns, values, strict=True))
         urls = [
             row.get(column)
             for column in ["url", "site_url", "tab_url", "referrer", "tab_referrer_url"]

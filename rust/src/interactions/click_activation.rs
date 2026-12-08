@@ -11,7 +11,7 @@
 
 use std::fmt;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::core::engine::{EngineAdapter, EngineError};
 
@@ -92,8 +92,7 @@ pub struct ActivationOptions {
 }
 
 /// The deprecation notice raised for `no_auto_scroll`.
-pub const NO_AUTO_SCROLL_DEPRECATION: &str =
-    "no_auto_scroll is deprecated; use scroll = ClickScroll::None (no scrolling at all) \
+pub const NO_AUTO_SCROLL_DEPRECATION: &str = "no_auto_scroll is deprecated; use scroll = ClickScroll::None (no scrolling at all) \
      or actionability = ClickActionability::Force (skip engine pre-checks, scrolling still allowed)";
 
 impl ActivationOptions {

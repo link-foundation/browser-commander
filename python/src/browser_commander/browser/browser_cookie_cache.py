@@ -9,10 +9,10 @@ import os
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 
 from browser_commander.utilities.subprocess import run_command_sync
 

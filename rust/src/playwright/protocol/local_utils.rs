@@ -251,6 +251,22 @@ pub struct LocalUtilsGlobToRegexResult {
     pub regex: String,
 }
 
+/// Parameters of `LocalUtils.asLocatorDescription`.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct LocalUtilsAsLocatorDescriptionParams {
+    #[serde(rename = "selector")]
+    pub selector: String,
+    #[serde(rename = "sdkLanguage")]
+    pub sdk_language: SDKLanguage,
+}
+
+/// Result of `LocalUtils.asLocatorDescription`.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct LocalUtilsAsLocatorDescriptionResult {
+    #[serde(rename = "description")]
+    pub description: String,
+}
+
 /// Events a `LocalUtils` channel can emit.
 #[derive(Debug, Clone, PartialEq)]
 pub enum LocalUtilsEvent {
@@ -344,5 +360,10 @@ impl LocalUtils {
     /// `LocalUtils.globToRegex` (internal).
     pub async fn glob_to_regex(&self, params: LocalUtilsGlobToRegexParams) -> Result<LocalUtilsGlobToRegexResult, ProtocolError> {
         self.channel.send("globToRegex", &params).await
+    }
+
+    /// `LocalUtils.asLocatorDescription` (internal).
+    pub async fn as_locator_description(&self, params: LocalUtilsAsLocatorDescriptionParams) -> Result<LocalUtilsAsLocatorDescriptionResult, ProtocolError> {
+        self.channel.send("asLocatorDescription", &params).await
     }
 }

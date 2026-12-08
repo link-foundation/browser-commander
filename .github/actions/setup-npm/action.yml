@@ -1,0 +1,8 @@
+name: Set up npm
+description: Install the npm version declared by Browser Commander.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ github.workspace }}
+      run: npm install --global --ignore-scripts "$(node -p "require('./js/package.json').packageManager")"

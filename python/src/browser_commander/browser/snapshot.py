@@ -20,6 +20,7 @@ from browser_commander.browser.browser_profiles import (
 )
 from browser_commander.browser.browser_sources import browser_family
 from browser_commander.browser.migration.sqlite_snapshot import with_database_snapshot
+from browser_commander.browser.persistent_profile import SESSION_RESTORE_FILES
 from browser_commander.browser.profile_directory import (
     configure_user_data_dir,
     prepare_user_data_dir,
@@ -42,7 +43,6 @@ _CACHES = {
     "GrShaderCache",
     "ShaderCache",
 }
-_SESSIONS = {"Sessions", "Current Session", "Current Tabs", "Last Session", "Last Tabs"}
 _LOG = logging.getLogger(__name__)
 
 
@@ -55,7 +55,7 @@ def snapshot_skip_reason(relative_path: str) -> str | None:
         return "cache"
     if name == "Crashpad":
         return "crash-reports"
-    if name in _SESSIONS:
+    if name in SESSION_RESTORE_FILES:
         return "session"
     if name.endswith(("-journal", "-wal", "-shm")):
         return "sqlite-sidecar"

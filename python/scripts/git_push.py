@@ -42,8 +42,8 @@ import argparse
 import os
 import subprocess
 import sys
-from collections.abc import Iterable, Sequence
-from typing import Callable, Protocol
+from collections.abc import Callable, Iterable, Sequence
+from typing import Protocol
 
 #: Server-side refusals to accept a direct push: legacy branch protection
 #: (GH006) and repository rulesets (GH013). No client-side history rewrite can

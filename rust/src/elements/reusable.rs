@@ -1,6 +1,6 @@
 //! Ordered fallbacks, text matching, and indexed form controls.
 use crate::core::engine::{EngineAdapter, EngineError};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 /// Resolve a zero-based CSS match to its actual DOM path without changing the DOM.
 pub async fn indexed_selector(

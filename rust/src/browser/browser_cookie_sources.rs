@@ -6,19 +6,19 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 
 use super::browser_cookies::open_cookie_database;
 use super::browser_profiles::{
-    find_cookie_database, is_default_browser_keyword, list_browser_profiles, normalize_platform,
-    resolve_source_browser, BrowserProfileOptions,
+    BrowserProfileOptions, find_cookie_database, is_default_browser_keyword, list_browser_profiles,
+    normalize_platform, resolve_source_browser,
 };
-use super::browser_sources::{browser_family, Environment};
-use super::default_browser::{default_run_command, resolve_default_browser, RunCommand};
-use super::migration::domains::matches_domains;
+use super::browser_sources::{Environment, browser_family};
+use super::default_browser::{RunCommand, default_run_command, resolve_default_browser};
 use super::migration::MigrationEntry;
+use super::migration::domains::matches_domains;
 
 /// One installed browser profile that holds cookies, with per-domain counts
 /// when a domain filter is supplied. Cookie values are never read, so this is
@@ -499,7 +499,7 @@ pub(crate) mod tests {
 
     #[test]
     fn import_source_ignores_lookalike_domain_in_default_browser() {
-        use super::super::migration::{migrate_profile, MigrateProfileOptions, MigrationSource};
+        use super::super::migration::{MigrateProfileOptions, MigrationSource, migrate_profile};
 
         let temp = TempDir::new("bc-imp-lookalike-");
         make_firefox_profile(
@@ -610,7 +610,9 @@ pub(crate) mod tests {
         assert_eq!(warning.reason, "default-browser-fallback");
         assert_eq!(
             warning.detail.as_deref(),
-            Some("The default browser (firefox) holds no cookies for github.com; imported from librewolf instead.")
+            Some(
+                "The default browser (firefox) holds no cookies for github.com; imported from librewolf instead."
+            )
         );
     }
 

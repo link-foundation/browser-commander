@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'js/**'
       - 'python/**'
       - 'rust/**'
@@ -11,6 +13,8 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'js/**'
       - 'python/**'
       - 'rust/**'
@@ -28,7 +32,7 @@ env:
 jobs:
   smoke:
     name: Safari (${{ matrix.language }})
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -42,18 +46,22 @@ jobs:
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Enable Safari automation on the disposable runner
         run: |
+          sw_vers -productVersion
+          /usr/bin/safaridriver --version
           sudo /usr/bin/safaridriver --enable &
           driver_setup=$!
           wait "$driver_setup"
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         if: matrix.language == 'javascript'
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-npm
+        if: matrix.language == 'javascript'
       - name: Install JavaScript dependencies
         if: matrix.language == 'javascript'
         working-directory: js
@@ -62,13 +70,12 @@ jobs:
         if: matrix.language == 'javascript'
         working-directory: js
         run: node scripts/run-tests.mjs tests/e2e/safari.e2e.test.js
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         if: matrix.language == 'python'
         with:
-          python-version: '3.13'
-      - name: Install Python dependencies
+          python-version: '3.15.2'
+      - uses: ./.github/actions/setup-locked-python
         if: matrix.language == 'python'
-        run: python -m pip install -e 'python[dev]'
       - name: Exercise Python Safari commands
         if: matrix.language == 'python'
         working-directory: python
@@ -76,7 +83,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         if: matrix.language == 'rust'
         with:
-          toolchain: stable
+          toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: matrix.language == 'rust'
         with:
@@ -97,12 +104,12 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
       - name: Report failed or cancelled jobs
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

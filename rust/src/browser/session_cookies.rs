@@ -1,6 +1,6 @@
 //! Runtime cookies share normalization across startup and portable state.
 use crate::core::engine::{EngineAdapter, EngineError, EngineType};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 pub fn normalize_session_cookies(cookies: Vec<Value>, engine: EngineType) -> Vec<Value> {
     cookies

@@ -22,9 +22,8 @@ from __future__ import annotations
 import os
 import re
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import suppress
-from typing import Callable
 
 from browser_commander.browser.browser_sources import BROWSER_SOURCES
 from browser_commander.utilities.subprocess import run_command_sync

@@ -13,7 +13,7 @@
 //! implementations send Chrome the same script rather than three hand-written
 //! translations of it.
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use super::profile::FingerprintProfile;
 

@@ -2,14 +2,14 @@
 
 use std::path::Path;
 
-use super::super::firefox::{
-    migrate_firefox_bookmarks, migrate_firefox_passwords, read_firefox_profile_cookies,
-    report_firefox_history, FirefoxPasswordKeys,
-};
 use super::super::ClassOutcome;
+use super::super::firefox::{
+    FirefoxPasswordKeys, migrate_firefox_bookmarks, migrate_firefox_passwords,
+    read_firefox_profile_cookies, report_firefox_history,
+};
 use super::fixtures::{
-    assert_nothing_migrated, read_migrated_logins, read_profile_json, write_firefox_cookies,
-    write_firefox_logins, write_firefox_places, FirefoxCookieRow, LoginEntry, TempDir,
+    FirefoxCookieRow, LoginEntry, TempDir, assert_nothing_migrated, read_migrated_logins,
+    read_profile_json, write_firefox_cookies, write_firefox_logins, write_firefox_places,
 };
 use crate::browser::browser_cookie_crypto::derive_chromium_cookie_key;
 
@@ -60,9 +60,11 @@ fn reads_and_maps_cookies_applying_the_domain_filter() {
 #[test]
 fn returns_an_empty_list_when_there_is_no_cookies_sqlite() {
     let dir = TempDir::new("bc-ff-");
-    assert!(read_firefox_profile_cookies(dir.path(), &[])
-        .unwrap()
-        .is_empty());
+    assert!(
+        read_firefox_profile_cookies(dir.path(), &[])
+            .unwrap()
+            .is_empty()
+    );
 }
 
 #[test]
@@ -93,11 +95,13 @@ fn counts_places_history_and_reports_it_as_not_migrated() {
     let report = report_firefox_history(source.path()).unwrap();
 
     assert_nothing_migrated(&report, "firefox-history-schema-incompatible");
-    assert!(report.warnings[0]
-        .detail
-        .as_deref()
-        .unwrap()
-        .contains("2 history entries"));
+    assert!(
+        report.warnings[0]
+            .detail
+            .as_deref()
+            .unwrap()
+            .contains("2 history entries")
+    );
 }
 
 #[test]

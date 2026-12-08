@@ -10,12 +10,12 @@ mod protocol;
 mod server;
 mod state;
 
-pub use protocol::{extension_id_from_origin, DEFAULT_RELAY_PORT, RELAY_PATH};
+pub use protocol::{DEFAULT_RELAY_PORT, RELAY_PATH, extension_id_from_origin};
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use state::{PendingGuard, SessionState, State};
 use std::{
-    sync::{atomic::Ordering, Arc},
+    sync::{Arc, atomic::Ordering},
     time::Duration,
 };
 use tokio::{

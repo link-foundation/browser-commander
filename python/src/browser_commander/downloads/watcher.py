@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from browser_commander.downloads.destination import ARTIFACT_DIRECTORY_MODE
 from browser_commander.downloads.sources import STAGING_DIRECTORY, SourceHandle

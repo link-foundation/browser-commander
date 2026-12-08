@@ -11,10 +11,10 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use browser_commander::traces::{
-    read_trace, start_trace, write_trace_viewer, AdapterTracePage, TraceEvent, TraceFiles,
-    TraceLinksOptions, TraceMode, TraceOptions, TraceScreenshots,
+    AdapterTracePage, TraceEvent, TraceFiles, TraceLinksOptions, TraceMode, TraceOptions,
+    TraceScreenshots, read_trace, start_trace, write_trace_viewer,
 };
-use browser_commander::{launch_real_browser, RealBrowserOptions};
+use browser_commander::{RealBrowserOptions, launch_real_browser};
 
 const FIRST_PAGE: &str = "data:text/html,<title>first</title><h1>first page</h1>";
 
@@ -28,7 +28,7 @@ const TYPED: &str = "typed in the browser";
 #[ignore]
 async fn native_capture_and_recording_decode_in_a_real_browser() -> anyhow::Result<()> {
     use browser_commander::capture::{
-        screenshot, start_recording, RecordingOptions, ScreenshotFormat, ScreenshotOptions,
+        RecordingOptions, ScreenshotFormat, ScreenshotOptions, screenshot, start_recording,
     };
     use image::GenericImageView;
     let result = launch_real_browser(

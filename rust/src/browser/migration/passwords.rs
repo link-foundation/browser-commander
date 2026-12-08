@@ -16,7 +16,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use rusqlite::types::Value as SqlValue;
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
 use super::chromium_crypto::encrypt_chromium_value;
 use super::fs_utils::path_exists;
@@ -96,7 +96,7 @@ pub(super) fn reencrypt_secret(
                 "passwords",
                 item,
                 "decrypt-failed",
-            )))
+            )));
         }
     };
     let target_prefix = keys.target_prefix.unwrap_or(if keys.platform == "linux" {

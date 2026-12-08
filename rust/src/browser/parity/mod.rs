@@ -17,14 +17,14 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use super::launch_executable::resolve_default_launch_executable;
-use super::{launch_browser, LaunchOptions, LaunchResult};
+use super::{LaunchOptions, LaunchResult, launch_browser};
 use crate::core::{EngineAdapter, EngineType};
 
 use comparison::command_line_differences;
 pub use comparison::{
-    classify_differences, compare_command_lines, diff_reports, parse_switch_args, parse_switches,
     ChangedSwitch, CommandLineComparison, FeatureComparison, ParityContext, ParityDifference,
-    ProbeDifference,
+    ProbeDifference, classify_differences, compare_command_lines, diff_reports, parse_switch_args,
+    parse_switches,
 };
 pub use reference::build_reference_args;
 use server::ProbeServer;

@@ -3,9 +3,9 @@
 use std::fs;
 
 use browser_commander::browser::migration::{
-    migrate_profile, MigrateProfileOptions, MigrationSource,
+    MigrateProfileOptions, MigrationSource, migrate_profile,
 };
-use browser_commander::{read_browser_cookies, BrowserCookieReadOptions, Environment};
+use browser_commander::{BrowserCookieReadOptions, Environment, read_browser_cookies};
 use rusqlite::Connection;
 
 #[test]

@@ -49,14 +49,14 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-link-checker
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       # `--cache` below reads and writes .lycheecache in the workspace, which
       # a fresh checkout does not have; without this step the flag did nothing
@@ -64,7 +64,7 @@ jobs:
       # saves a new entry each run, and the prefix restores the newest one;
       # `--max-cache-age` still expires individual results.
       - name: Restore lychee cache
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: .lycheecache
           key: lychee-${{ github.sha }}
@@ -72,7 +72,7 @@ jobs:
 
       - name: Check links with lychee
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           # dev/log holds downloaded CI logs and analysis notes that cite run
           # URLs and issues from other repositories; they are evidence of what
@@ -146,14 +146,14 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         env:

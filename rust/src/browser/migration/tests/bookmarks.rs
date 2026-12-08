@@ -1,9 +1,9 @@
 //! Mirrors `js/tests/unit/browser/migration/bookmarks.test.js`.
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use super::super::bookmarks::{count_bookmarks, migrate_bookmarks};
-use super::fixtures::{assert_nothing_migrated, read_profile_json, write_profile_json, TempDir};
+use super::fixtures::{TempDir, assert_nothing_migrated, read_profile_json, write_profile_json};
 
 fn sample_bookmarks() -> Value {
     json!({

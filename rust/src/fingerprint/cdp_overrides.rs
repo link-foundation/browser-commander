@@ -11,7 +11,7 @@
 //! list is asserted field by field in every language so the three cannot drift.
 
 use serde::Serialize;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use super::profile::{FingerprintProfile, UserAgentData};
 

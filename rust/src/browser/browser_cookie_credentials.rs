@@ -3,13 +3,13 @@
 use std::fs;
 use std::path::Path;
 
-use anyhow::{anyhow, Context, Result};
-use base64::engine::general_purpose::STANDARD as BASE64;
+use anyhow::{Context, Result, anyhow};
 use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use serde_json::Value;
 
-use super::browser_sources::{safe_storage_identity as catalogue_identity, SafeStorageIdentity};
-use crate::utilities::subprocess::{run_command_blocking, CommandError, RunCommandOptions};
+use super::browser_sources::{SafeStorageIdentity, safe_storage_identity as catalogue_identity};
+use crate::utilities::subprocess::{CommandError, RunCommandOptions, run_command_blocking};
 
 fn safe_storage_identity(browser: &str) -> Result<&'static SafeStorageIdentity> {
     catalogue_identity(browser)?

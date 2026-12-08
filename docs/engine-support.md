@@ -60,16 +60,14 @@ See [the bridge contract](cli-and-bridge.md) for value encoding and errors.
 All direct npm, Python, and Cargo dependencies were audited against the current
 stable registry releases. The reproducible registry snapshot and audit scripts
 are in `experiments/issue-124/`. CLI subprocesses use
-`command-stream` for their language: JavaScript `^3.0.1` and Rust `1.14.0`. Upstream
+`command-stream` for their language: JavaScript `^3.0.1` and Rust `1.14.1`. Upstream
 does not publish a Python package; Python retains its native subprocess helper.
 Puppeteer bindings and the vendored Playwright protocol are regenerated from
 the upgraded engines. The declaration generator uses TypeScript 7's native API.
 
-Python 3.9 remains supported with interpreter markers selecting the latest
-compatible release where upstream dropped 3.9. Current interpreters install
-the latest versions. Mypy 2 checks the source using its supported 3.10 target;
-Ruff and the Python 3.9 CI job continue checking the package's 3.9 compatibility.
-Node.js 22.12 or later is required by the upgraded engine packages.
+Python 3.11 or later is supported. CI checks the minimum and runs the full
+platform matrix on Python 3.15. Node.js 26.14.0 or later is required for the
+JavaScript package. Rust uses edition 2024 with a minimum compiler of 1.100.
 
 ## Verification
 

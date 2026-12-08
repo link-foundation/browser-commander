@@ -741,6 +741,8 @@ pub struct PageScreencastStartParams {
     pub size: Option<PageScreencastStartParamsSize>,
     #[serde(rename = "quality", default, skip_serializing_if = "Option::is_none")]
     pub quality: Option<i64>,
+    #[serde(rename = "fps", default, skip_serializing_if = "Option::is_none")]
+    pub fps: Option<i64>,
     #[serde(rename = "sendFrames", default, skip_serializing_if = "Option::is_none")]
     pub send_frames: Option<bool>,
     #[serde(rename = "record", default, skip_serializing_if = "Option::is_none")]

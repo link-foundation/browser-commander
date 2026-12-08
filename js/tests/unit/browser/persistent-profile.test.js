@@ -48,6 +48,11 @@ async function usedProfile(profileDirectory = 'Default') {
   const profile = path.join(userDataDir, profileDirectory);
   await mkdir(path.join(profile, 'Sessions'), { recursive: true });
   await writeFile(path.join(profile, 'Sessions', 'Session_1'), 'tabs');
+  await mkdir(path.join(profile, 'Sessions_Encrypted'));
+  await writeFile(
+    path.join(profile, 'Sessions_Encrypted', 'Session_1'),
+    'encrypted tabs'
+  );
   await writeFile(path.join(profile, 'Current Tabs'), 'tabs');
   await writeFile(path.join(profile, 'Cookies'), 'cookies');
   return { userDataDir, profile };
@@ -111,6 +116,7 @@ describe('clearRestoredTabs', () => {
     for (const name of SESSION_RESTORE_FILES) {
       assert.equal(await exists(path.join(profile, name)), false, name);
     }
+    assert.equal(await exists(path.join(profile, 'Sessions_Encrypted')), false);
     assert.equal(await exists(path.join(profile, 'Cookies')), true);
   });
 

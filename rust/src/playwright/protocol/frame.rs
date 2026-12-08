@@ -256,6 +256,13 @@ pub struct FrameClickParams {
     pub steps: Option<i64>,
 }
 
+/// Parameters of `Frame.content` (Get content).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FrameContentParams {
+    #[serde(rename = "includeShadow", default, skip_serializing_if = "Option::is_none")]
+    pub include_shadow: Option<bool>,
+}
+
 /// Result of `Frame.content` (Get content).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct FrameContentResult {
@@ -475,6 +482,8 @@ pub struct FrameFrameElementResult {
 pub struct FrameResolveSelectorParams {
     #[serde(rename = "selector")]
     pub selector: String,
+    #[serde(rename = "sdkLanguage", default, skip_serializing_if = "Option::is_none")]
+    pub sdk_language: Option<SDKLanguage>,
 }
 
 /// Result of `Frame.resolveSelector`.
@@ -482,6 +491,8 @@ pub struct FrameResolveSelectorParams {
 pub struct FrameResolveSelectorResult {
     #[serde(rename = "resolvedSelector")]
     pub resolved_selector: String,
+    #[serde(rename = "locatorCode", default, skip_serializing_if = "Option::is_none")]
+    pub locator_code: Option<String>,
 }
 
 /// Parameters of `Frame.highlight`.
@@ -931,14 +942,5 @@ pub struct FrameTypeParams {
     pub text: String,
     #[serde(rename = "delay", default, skip_serializing_if = "Option::is_none")]
     pub delay: Option<f64>,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum FrameUncheckParamsScroll {
-    #[default]
-    #[serde(rename = "auto")]
-    Auto,
-    #[serde(rename = "none")]
-    None,
 }
 

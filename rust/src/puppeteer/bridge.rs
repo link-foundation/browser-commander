@@ -15,11 +15,11 @@ use std::sync::{Arc, Mutex as StdMutex};
 use std::time::Duration;
 
 use base64::Engine as _;
-use command_stream::{quote::quote, ProcessRunner, RunOptions, StdinOption};
-use serde_json::{json, Map, Value};
+use command_stream::{ProcessRunner, RunOptions, StdinOption, quote::quote};
+use serde_json::{Map, Value, json};
 use thiserror::Error;
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncWrite, AsyncWriteExt, BufReader};
-use tokio::sync::{mpsc, oneshot, Mutex};
+use tokio::sync::{Mutex, mpsc, oneshot};
 
 use crate::utilities::subprocess::kill_owned_process_tree;
 

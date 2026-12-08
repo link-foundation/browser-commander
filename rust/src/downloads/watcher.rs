@@ -29,11 +29,11 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
+use crate::downloads::DownloadError;
 use crate::downloads::sources::{
-    prepare_staging_directory, DownloadSink, DownloadStart, SourceHandle,
+    DownloadSink, DownloadStart, SourceHandle, prepare_staging_directory,
 };
 use crate::downloads::store::DownloadSource;
-use crate::downloads::DownloadError;
 
 /// How often the staging directory is listed.
 pub const DEFAULT_POLL_INTERVAL: Duration = Duration::from_millis(250);

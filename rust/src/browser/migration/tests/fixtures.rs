@@ -11,20 +11,20 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use aes::Aes256;
-use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use cbc::cipher::block_padding::{NoPadding, Pkcs7};
 use cbc::cipher::{BlockModeEncrypt, KeyIvInit};
 use des::TdesEde3;
 use pbkdf2::pbkdf2_hmac;
-use rusqlite::{params, Connection};
-use serde_json::{json, Value};
+use rusqlite::{Connection, params};
+use serde_json::{Value, json};
 use sha1::{Digest, Sha1};
 use sha2::Sha256;
 
+use super::super::ClassOutcome;
 use super::super::chromium_crypto::random_bytes;
 use super::super::fs_utils::{make_temp_dir, remove_dir_quietly};
-use super::super::ClassOutcome;
 use crate::browser::browser_cookie_crypto::decrypt_chromium_cookie;
 
 /// A temporary directory removed on drop.

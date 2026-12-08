@@ -30,8 +30,8 @@ use std::pin::Pin;
 use async_trait::async_trait;
 use serde_json::json;
 
-use crate::downloads::store::DownloadSource;
 use crate::downloads::DownloadError;
+use crate::downloads::store::DownloadSource;
 use crate::fingerprint::apply::CdpTransport;
 
 /// Directory the engine writes into before we place the file.

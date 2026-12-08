@@ -3,7 +3,7 @@
 #![cfg(feature = "webdriver")]
 
 use browser_commander::browser::webdriver::{
-    build_capabilities, launch_webdriver, WebDriverBrowser, WebDriverOptions,
+    WebDriverBrowser, WebDriverOptions, build_capabilities, launch_webdriver,
 };
 use browser_commander::downloads::{CaptureOptions, DownloadOptions};
 use fantoccini::Locator;
@@ -32,10 +32,12 @@ fn capabilities_preserve_preferences_and_enable_bidi() {
         caps["goog:chromeOptions"]["prefs"]["download.default_directory"],
         staging.to_string_lossy().as_ref()
     );
-    assert!(caps["goog:chromeOptions"]["args"]
-        .as_array()
-        .unwrap()
-        .contains(&json!("--no-sandbox")));
+    assert!(
+        caps["goog:chromeOptions"]["args"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("--no-sandbox"))
+    );
     let firefox = WebDriverOptions {
         browser: WebDriverBrowser::Firefox,
         ..options
@@ -46,10 +48,12 @@ fn capabilities_preserve_preferences_and_enable_bidi() {
         caps["moz:firefoxOptions"]["prefs"]["browser.download.dir"],
         staging.to_string_lossy().as_ref()
     );
-    assert!(caps["moz:firefoxOptions"]["args"]
-        .as_array()
-        .unwrap()
-        .contains(&json!("-profile")));
+    assert!(
+        caps["moz:firefoxOptions"]["args"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("-profile"))
+    );
 }
 
 #[test]

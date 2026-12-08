@@ -104,17 +104,20 @@ it('caller abort promptly interrupts and unregisters its listener', async () => 
   assert.equal(manager.isNavigating(), false);
 });
 
-it('an idle network wait respects a shorter timeout than its quiet period', async () => {
+it('an idle network wait respects a shorter timeout than its quiet period', async (t) => {
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   const page = createMockPlaywrightPage();
   const tracker = createNetworkTracker({
     page,
     engine: 'playwright',
     log: createMockLogger(),
   });
-  const started = performance.now();
-  assert.equal(
-    await tracker.waitForNetworkIdle({ timeout: 30, idleTime: 100 }),
-    false
-  );
-  assert.ok(performance.now() - started < 80);
+  const idle = tracker.waitForNetworkIdle({ timeout: 30, idleTime: 100 });
+  now = 25;
+  t.mock.timers.tick(25);
+  now = 30;
+  t.mock.timers.tick(5);
+  assert.equal(await idle, false);
 });

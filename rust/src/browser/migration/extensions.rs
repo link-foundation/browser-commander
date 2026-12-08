@@ -28,7 +28,7 @@ use anyhow::{Context, Result};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-use super::fs_utils::{copy_dir_recursive, path_exists, read_json_if_present, OrderedEntries};
+use super::fs_utils::{OrderedEntries, copy_dir_recursive, path_exists, read_json_if_present};
 use super::{ClassOutcome, MigrationEntry};
 
 /// Chrome's `Manifest::Location` values that are never migrated: COMPONENT (5),

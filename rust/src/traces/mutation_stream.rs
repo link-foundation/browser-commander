@@ -9,7 +9,7 @@ use std::cmp::Ordering;
 
 use super::assets::trace_assets;
 use super::jsonfmt::{Json, JsonObject};
-use super::page::{with_deadline, TracePage};
+use super::page::{TracePage, with_deadline};
 
 /// In-page records kept before the recorder starts counting drops instead.
 pub const DEFAULT_MAX_QUEUED_MUTATIONS: u64 = 5000;

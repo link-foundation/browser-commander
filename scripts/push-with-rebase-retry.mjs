@@ -62,11 +62,8 @@ export const DEFAULT_ATTEMPTS = 3;
 
 /**
  * Build the production git runner: a thin wrapper over `command-stream`'s `$`,
- * which is configured with `errexit`, so a non-zero exit rejects with an error
- * carrying `stdout` and `stderr` for the classifier to read.
- *
- * Loaded lazily so that importing this module — as the unit tests do, with an
- * injected runner — never reaches the network for `use-m`.
+ * which rejects a non-zero exit with `stdout` and `stderr` for the classifier
+ * to read. Load it only when the caller uses the real Git runner.
  *
  * @returns {Promise<(args: string[]) => Promise<unknown>>}
  */

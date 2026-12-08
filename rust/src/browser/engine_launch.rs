@@ -38,10 +38,10 @@ use crate::browser::profile_directory::{
 };
 use crate::browser::webdriver::WebDriverBrowser;
 #[cfg(feature = "webdriver")]
-use crate::browser::webdriver::{launch_webdriver_in_profile, ManagedWebDriver};
+use crate::browser::webdriver::{ManagedWebDriver, launch_webdriver_in_profile};
 use crate::core::engine::{EngineAdapter, EngineType};
 use crate::downloads::attach_downloads;
-use crate::fingerprint::apply::{apply_fingerprint, ApplyOptions};
+use crate::fingerprint::apply::{ApplyOptions, apply_fingerprint};
 use crate::playwright::{DriverOptions, PlaywrightDriver};
 
 /// What an engine launch has to close.

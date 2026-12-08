@@ -5,7 +5,8 @@ These are pure functions that work with any browser automation engine.
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from browser_commander.core.navigation_safety import is_navigation_error
 

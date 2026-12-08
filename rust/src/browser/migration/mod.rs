@@ -37,25 +37,25 @@ mod validation;
 
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 
 use crate::browser::browser_cookie_sources::resolve_import_source;
 use crate::browser::browser_cookies::BrowserCookie;
 use crate::browser::browser_profiles::{
-    browser_profile_root_in, current_platform, normalize_platform, resolve_browser_profile,
-    BrowserProfileOptions,
+    BrowserProfileOptions, browser_profile_root_in, current_platform, normalize_platform,
+    resolve_browser_profile,
 };
 use crate::browser::browser_sources::{
-    browser_family, current_environment, is_single_profile_browser, Environment,
+    Environment, browser_family, current_environment, is_single_profile_browser,
 };
 use crate::browser::default_browser::RunCommand;
 
 pub use cookies::{CookieReader, DBSC_BOUND_COOKIE_NAMES};
 pub use firefox_nss::PrimaryPasswordError;
 pub use os_crypt_keys::{
-    target_keystore_for, KeystoreHooks, SafeStoragePasswordReader, SourceKeyResolver, TargetKey,
-    TargetKeystore, WindowsKeyReader,
+    KeystoreHooks, SafeStoragePasswordReader, SourceKeyResolver, TargetKey, TargetKeystore,
+    WindowsKeyReader, target_keystore_for,
 };
 pub use preferences::MIGRATED_PREFERENCE_PATHS;
 
@@ -690,7 +690,9 @@ pub fn migrate_profile(options: MigrateProfileOptions) -> Result<MigrationReport
     )?;
     let browser = source.browser;
     if !matches!(browser_family(&browser)?, "chromium" | "firefox" | "safari") {
-        return Err(anyhow!("Browser {browser} supports detection only; its profile format is not supported for migration"));
+        return Err(anyhow!(
+            "Browser {browser} supports detection only; its profile format is not supported for migration"
+        ));
     }
     let profile = options
         .from

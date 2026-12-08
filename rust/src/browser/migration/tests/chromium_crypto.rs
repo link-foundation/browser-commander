@@ -1,7 +1,7 @@
 //! Mirrors `js/tests/unit/browser/migration/chromium-crypto.test.js`.
 
-use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
 
 use super::super::chromium_crypto::{
     create_windows_profile_key, encrypt_chromium_value, random_bytes,

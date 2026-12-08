@@ -9,7 +9,7 @@ use super::*;
 use crate::puppeteer::bridge::{binary, remote_type, BridgeError, JsFunction, Remote};
 
 remote_type!(
-    /// Puppeteer's `HTTPRequest` (puppeteer-core 25.16.0), a remote object
+    /// Puppeteer's `HTTPRequest` (puppeteer-core 26.0.0), a remote object
     /// served by `browser-commander serve --stdio`.
     HTTPRequest
 );
@@ -175,6 +175,24 @@ impl HTTPRequest {
     /// ```
     pub async fn response(&self) -> Result<Option<HTTPResponse>, BridgeError> {
         self.remote.call("response", vec![]).await
+    }
+
+    /// `HTTPRequest.page`
+    ///
+    /// ```text
+    /// page(): Page | null
+    /// ```
+    pub async fn page(&self) -> Result<Option<Page>, BridgeError> {
+        self.remote.call("page", vec![]).await
+    }
+
+    /// `HTTPRequest.worker`
+    ///
+    /// ```text
+    /// worker(): WebWorker | null
+    /// ```
+    pub async fn worker(&self) -> Result<Option<WebWorker>, BridgeError> {
+        self.remote.call("worker", vec![]).await
     }
 
     /// `HTTPRequest.frame`

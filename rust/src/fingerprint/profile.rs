@@ -20,7 +20,7 @@
 //! `python/src/browser_commander/fingerprint/profile.py`; the unit tests are
 //! translations of each other.
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use serde::{Deserialize, Serialize};
 
 use super::derive::derive_user_agent_data;
@@ -637,11 +637,13 @@ mod tests {
         assert_eq!(hints.architecture.as_deref(), Some("x86"));
         assert_eq!(hints.bitness.as_deref(), Some("64"));
         assert_eq!(hints.mobile, Some(false));
-        assert!(hints
-            .brands
-            .expect("brands")
-            .iter()
-            .any(|entry| entry.brand == "Google Chrome" && entry.version == "140"));
+        assert!(
+            hints
+                .brands
+                .expect("brands")
+                .iter()
+                .any(|entry| entry.brand == "Google Chrome" && entry.version == "140")
+        );
     }
 
     #[test]

@@ -23,8 +23,8 @@ import inspect
 import json
 import re
 import sys
-from collections.abc import Mapping
-from typing import Any, Callable
+from collections.abc import Callable, Mapping
+from typing import Any
 from urllib.parse import urlsplit
 
 from browser_commander.utilities.subprocess import run_command

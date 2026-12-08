@@ -21,11 +21,9 @@ import { describe, it } from 'node:test';
 
 import { repoPath } from '../../helpers/repo.js';
 
-// support/versions of each zizmor-action release, newest entry only.
+// Newest analyzer named in each zizmor-action release.
 const ACTION_NEWEST_ZIZMOR = {
-  'v0.6.2': '1.29.0',
-  'v0.6.3': '1.30.0',
-  'v0.6.4': '1.30.1',
+  'v0.9.2': '1.33.1',
 };
 
 function compareVersions(a, b) {
@@ -72,7 +70,7 @@ describe('zizmor version in ci-policy.yml', () => {
     const newest = ACTION_NEWEST_ZIZMOR[actionTag];
     assert.ok(
       newest,
-      `record the newest zizmor in ${actionTag}'s support/versions here`
+      `record the newest zizmor in ${actionTag}'s release here`
     );
     assert.ok(
       compareVersions(actionVersion, newest) <= 0,

@@ -1,15 +1,15 @@
 //! Native WebDriver BiDi multiplexing with typed context and script operations.
 
-use anyhow::{anyhow, Result};
-use async_tungstenite::tungstenite::{protocol::WebSocketConfig, Message};
+use anyhow::{Result, anyhow};
+use async_tungstenite::tungstenite::{Message, protocol::WebSocketConfig};
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     collections::HashMap,
     sync::{
-        atomic::{AtomicBool, AtomicU64, Ordering},
         Arc, Mutex,
+        atomic::{AtomicBool, AtomicU64, Ordering},
     },
     time::Duration,
 };

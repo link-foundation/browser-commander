@@ -1,6 +1,6 @@
 //! Native WebDriver owns a copied live Chromium profile, never its source.
-use super::{managed::launch_owned, ManagedWebDriver, WebDriverBrowser, WebDriverOptions};
-use crate::browser::snapshot::{copy_owned_snapshot, SnapshotOptions, SnapshotReport};
+use super::{ManagedWebDriver, WebDriverBrowser, WebDriverOptions, managed::launch_owned};
+use crate::browser::snapshot::{SnapshotOptions, SnapshotReport, copy_owned_snapshot};
 use std::ops::Deref;
 
 pub struct WebDriverSnapshotResult {

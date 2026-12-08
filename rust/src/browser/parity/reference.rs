@@ -4,12 +4,12 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use serde_json::Value;
 
-use super::{server::ProbeServer, MeasureParityOptions};
+use super::{MeasureParityOptions, server::ProbeServer};
 use crate::browser::profile_directory::{create_temporary_user_data_dir, remove_user_data_dir};
-use crate::utilities::{start_process, ManagedProcess, StartProcessOptions};
+use crate::utilities::{ManagedProcess, StartProcessOptions, start_process};
 
 struct Reference {
     directory: PathBuf,

@@ -40,7 +40,7 @@ use regex::Regex;
 use super::fs_utils::path_exists;
 use super::{ClassOutcome, MigrationEntry};
 use crate::browser::browser_cookies::{
-    read_browser_cookies, BrowserCookie, BrowserCookieReadOptions,
+    BrowserCookie, BrowserCookieReadOptions, read_browser_cookies,
 };
 
 /// Rotating Google session-token cookies that DBSC binds to the device key.

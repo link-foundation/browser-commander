@@ -235,7 +235,7 @@ def _validate_key(db, key, platform):
 def _rows(db, sql, params=()):
     cursor = db.execute(sql, params)
     names = [column[0] for column in cursor.description]
-    return [dict(zip(names, row)) for row in cursor.fetchall()]
+    return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
 
 
 def _insert(db, table, row, omit=()):

@@ -26,8 +26,8 @@ import contextlib
 import inspect
 import re
 import uuid
-from collections.abc import Mapping, Sequence
-from typing import Any, Callable
+from collections.abc import Callable, Mapping, Sequence
+from typing import Any
 
 from browser_commander.fingerprint.limitations import find_fingerprint_limitation
 from browser_commander.parity.harness import (

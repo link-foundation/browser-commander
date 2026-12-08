@@ -15,7 +15,7 @@ use std::net::TcpListener;
 use std::process::ExitCode;
 use std::time::Duration;
 
-use browser_commander::browser::{launch_browser, LaunchOptions};
+use browser_commander::browser::{LaunchOptions, launch_browser};
 use browser_commander::downloads::{CaptureOptions, DownloadOptions};
 use browser_commander::interactions::click_element;
 

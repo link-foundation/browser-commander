@@ -4,22 +4,22 @@ mod adapter;
 mod storage;
 
 use super::{
-    bidi::BidiClient, build_capabilities, capabilities, WebDriverBrowser, WebDriverClient,
-    WebDriverOptions,
+    WebDriverBrowser, WebDriverClient, WebDriverOptions, bidi::BidiClient, build_capabilities,
+    capabilities,
 };
 use crate::{
     browser::persistent_profile::{
-        prepare_session_restore, resolve_keep_session_cookies, safari_session_cookie_warnings,
-        session_cookie_args, SessionCookieWarning, FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES,
+        FIREFOX_KEEP_SESSION_COOKIES_PREFERENCES, SessionCookieWarning, prepare_session_restore,
+        resolve_keep_session_cookies, safari_session_cookie_warnings, session_cookie_args,
     },
     browser::profile_directory::{
         create_temporary_user_data_dir_with_first_run, remove_user_data_dir,
     },
-    downloads::{normalize_download_options, DownloadManager},
-    utilities::{start_process, ManagedProcess, StartProcessOptions},
+    downloads::{DownloadManager, normalize_download_options},
+    utilities::{ManagedProcess, StartProcessOptions, start_process},
 };
-use anyhow::{anyhow, Context, Result};
-use serde_json::{json, Value};
+use anyhow::{Context, Result, anyhow};
+use serde_json::{Value, json};
 use std::{
     path::{Path, PathBuf},
     sync::Arc,

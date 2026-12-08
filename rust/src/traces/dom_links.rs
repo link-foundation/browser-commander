@@ -1,7 +1,7 @@
 //! DOM content in Links Notation, read from the authoritative bundle members.
 use super::{
     jsonfmt::{Json, JsonObject},
-    links::{field, Link},
+    links::{Link, field},
 };
 use std::{
     fs,

@@ -2,8 +2,8 @@
 use super::PlaywrightDriverPage;
 use crate::capture::{ScreenshotOptions, ScreenshotScale};
 use crate::core::engine::EngineError;
-use crate::playwright::protocol::*;
 use crate::playwright::ChannelType;
+use crate::playwright::protocol::*;
 use serde_json::json;
 
 pub(super) async fn stable_viewport(

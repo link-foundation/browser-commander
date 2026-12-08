@@ -3,17 +3,17 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, Context, Result};
-use rusqlite::{params, Connection, OpenFlags};
+use anyhow::{Context, Result, anyhow};
+use rusqlite::{Connection, OpenFlags, params};
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
-use super::browser_sources::{browser_family, Environment};
+use super::browser_sources::{Environment, browser_family};
 use super::default_browser::RunCommand;
 
 use super::browser_cookie_cache::{
-    get_cached_credential, normalize_cookie_cache, read_cookie_result_cache,
-    write_cookie_result_cache, NormalizedCookieCache,
+    NormalizedCookieCache, get_cached_credential, normalize_cookie_cache, read_cookie_result_cache,
+    write_cookie_result_cache,
 };
 use super::browser_cookie_credentials::{
     decrypt_windows_dpapi, read_safe_storage_password, read_windows_encryption_key,
@@ -23,7 +23,7 @@ use super::browser_cookie_crypto::{
     derive_chromium_cookie_key, firefox_same_site,
 };
 use super::browser_profiles::{
-    find_cookie_database, resolve_browser_profile, resolve_source_browser, BrowserProfileOptions,
+    BrowserProfileOptions, find_cookie_database, resolve_browser_profile, resolve_source_browser,
 };
 
 const CHROME_EPOCH_OFFSET_SECONDS: i64 = 11_644_473_600;
@@ -510,7 +510,7 @@ fn read_chromium_cookies(
             Err(error) => {
                 return Err(anyhow!(
                     "Could not decrypt cookie {name} for {host}: {error}"
-                ))
+                ));
             }
         }
     }
@@ -638,7 +638,7 @@ pub(crate) fn chromium_mock_keystore_key(platform: &str) -> Result<Vec<u8>> {
 mod tests {
     use super::*;
     use crate::browser::browser_cookie_sources::tests::{
-        write_firefox_cookies, FirefoxCookie, TempDir,
+        FirefoxCookie, TempDir, write_firefox_cookies,
     };
     use std::fs;
 

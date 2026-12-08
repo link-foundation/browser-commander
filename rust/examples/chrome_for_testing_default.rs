@@ -7,7 +7,7 @@
 //!
 //! Run with: `xvfb-run -a cargo run --example chrome_for_testing_default`
 
-use browser_commander::{is_chrome_for_testing, launch_browser, LaunchOptions};
+use browser_commander::{LaunchOptions, is_chrome_for_testing, launch_browser};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {

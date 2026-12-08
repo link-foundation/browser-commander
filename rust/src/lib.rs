@@ -65,90 +65,90 @@ pub mod traces;
 pub mod utilities;
 
 pub use browser::extension_relay::{
-    attach_via_extension, write_extension_directory, ExtensionRelay, RelayError, RelayEvent,
-    RelayExtension, RelayOptions, RelaySession, RelayTab,
+    ExtensionRelay, RelayError, RelayEvent, RelayExtension, RelayOptions, RelaySession, RelayTab,
+    attach_via_extension, write_extension_directory,
 };
 pub use browser::parity;
 #[cfg(feature = "webdriver")]
 pub use browser::webdriver::{
-    launch_webdriver, launch_webdriver_snapshot, ManagedWebDriver, WebDriverClient,
-    WebDriverSnapshotResult,
+    ManagedWebDriver, WebDriverClient, WebDriverSnapshotResult, launch_webdriver,
+    launch_webdriver_snapshot,
 };
 pub use browser::webdriver::{WebDriverBrowser, WebDriverOptions};
 pub use browser::{
-    clear_cookies, find_site_sessions, read_browser_cookie_session, set_cookies, SessionSource,
-    SessionValidator, SiteSession,
+    SessionSource, SessionValidator, SiteSession, clear_cookies, find_site_sessions,
+    read_browser_cookie_session, set_cookies,
 };
 pub use elements::{check, find_first, has_text, is_checked};
 pub use high_level::{
-    find_toggle_button_with_texts, read_flag, uninstall_click_listener, FlagRead,
+    FlagRead, find_toggle_button_with_texts, read_flag, uninstall_click_listener,
 };
-pub use parity::{measure_parity, measure_session_parity, MeasureParityOptions, ParityReport};
+pub use parity::{MeasureParityOptions, ParityReport, measure_parity, measure_session_parity};
 
 // Re-export commonly used items at crate root
 pub use browser::snapshot::{
-    launch_snapshot, snapshot_user_data_dir, SnapshotLaunchResult, SnapshotOptions, SnapshotReport,
+    SnapshotLaunchResult, SnapshotOptions, SnapshotReport, launch_snapshot, snapshot_user_data_dir,
 };
 pub use browser::{
-    browser_family, browser_for_identifier, browser_ids, browser_sources, build_real_browser_args,
-    chrome_for_testing_restrictions, clear_browser_cookie_memory_cache, clear_restored_tabs,
-    connect_browser, default_browser_identifiers, default_restrictions_for, default_run_command,
-    emulate_media, find_browser_source, is_chrome_for_testing, is_default_browser_keyword,
-    is_single_profile_browser, launch_and_connect_real_browser, launch_browser,
-    launch_real_browser, launch_restrictions, list_browser_profiles, list_cookie_sources,
-    normalize_browser_id, parse_mac_launch_services_handler, parse_windows_prog_id,
-    persistent_profile_args, prepare_session_restore, read_browser_cookies, resolve_browser_roots,
-    resolve_default_browser, resolve_import_source, resolve_restrictions, resolve_source_browser,
-    safe_storage_identity, save_storage_state, Browser, BrowserCookie, BrowserCookieReadOptions,
-    BrowserProcess, BrowserProfile, BrowserProfileOptions, BrowserSource, ChromiumoxidePage,
-    ColorScheme, ConnectOptions, CookieSourceListing, EmulateMediaOptions, Environment,
-    ImportSource, LaunchMode, LaunchOptions, LaunchRestriction, LaunchResult, NodeBridgePage,
-    PlaywrightConnect, PlaywrightDriverPage, PlaywrightLaunch, RealBrowserLaunchResult,
-    RealBrowserOptions, RunCommand, SafeStorageIdentity, SessionCookieWarning, StorageEntry,
-    StorageOrigin, StorageState, StorageStateInput, KEEP_SESSION_COOKIES_SWITCH, LAUNCH_MODES,
-    SUPPORTED_COOKIE_BROWSERS,
+    Browser, BrowserCookie, BrowserCookieReadOptions, BrowserProcess, BrowserProfile,
+    BrowserProfileOptions, BrowserSource, ChromiumoxidePage, ColorScheme, ConnectOptions,
+    CookieSourceListing, EmulateMediaOptions, Environment, ImportSource,
+    KEEP_SESSION_COOKIES_SWITCH, LAUNCH_MODES, LaunchMode, LaunchOptions, LaunchRestriction,
+    LaunchResult, NodeBridgePage, PlaywrightConnect, PlaywrightDriverPage, PlaywrightLaunch,
+    RealBrowserLaunchResult, RealBrowserOptions, RunCommand, SUPPORTED_COOKIE_BROWSERS,
+    SafeStorageIdentity, SessionCookieWarning, StorageEntry, StorageOrigin, StorageState,
+    StorageStateInput, browser_family, browser_for_identifier, browser_ids, browser_sources,
+    build_real_browser_args, chrome_for_testing_restrictions, clear_browser_cookie_memory_cache,
+    clear_restored_tabs, connect_browser, default_browser_identifiers, default_restrictions_for,
+    default_run_command, emulate_media, find_browser_source, is_chrome_for_testing,
+    is_default_browser_keyword, is_single_profile_browser, launch_and_connect_real_browser,
+    launch_browser, launch_real_browser, launch_restrictions, list_browser_profiles,
+    list_cookie_sources, normalize_browser_id, parse_mac_launch_services_handler,
+    parse_windows_prog_id, persistent_profile_args, prepare_session_restore, read_browser_cookies,
+    resolve_browser_roots, resolve_default_browser, resolve_import_source, resolve_restrictions,
+    resolve_source_browser, safe_storage_identity, save_storage_state,
 };
 pub use core::{
-    DialogEvent, DialogManager, DialogType, EngineAdapter, EngineError, EngineType, Logger,
-    LoggerOptions, PdfOptions, Timing, CHROME_ARGS, TIMING,
+    CHROME_ARGS, DialogEvent, DialogManager, DialogType, EngineAdapter, EngineError, EngineType,
+    Logger, LoggerOptions, PdfOptions, TIMING, Timing,
 };
 pub use downloads::{
-    attach_downloads, normalize_download_options, supported_engine, CaptureOptions,
-    DownloadArtifact, DownloadConflict, DownloadError, DownloadEvent, DownloadManager,
-    DownloadNamer, DownloadNaming, DownloadOptions, DownloadSetting, DownloadValidator,
-    DEFAULT_CAPTURE_TIMEOUT,
+    CaptureOptions, DEFAULT_CAPTURE_TIMEOUT, DownloadArtifact, DownloadConflict, DownloadError,
+    DownloadEvent, DownloadManager, DownloadNamer, DownloadNaming, DownloadOptions,
+    DownloadSetting, DownloadValidator, attach_downloads, normalize_download_options,
+    supported_engine,
 };
 // `fingerprint::ColorScheme` is the CSS preference a page reads, while
 // `browser::ColorScheme` is the one `emulate_media` writes, so the fingerprint
 // one is re-exported under a qualified name instead of shadowing it.
 pub use fingerprint::{
-    apply_automation_parity_args, apply_fingerprint, build_cdp_emulation_commands,
+    AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS, AppliedFingerprint,
+    ApplyOptions, AutomationTrigger, BrandVersion, CdpCommand, CdpTransport,
+    ColorScheme as FingerprintColorScheme, DEFAULT_CHROME_VERSION, DetectedTrigger,
+    FINGERPRINT_FIELD_MECHANISMS, FINGERPRINT_LIMITATIONS, FINGERPRINT_LIMITATIONS_SOURCE,
+    FINGERPRINT_PAYLOAD_SOURCE, FINGERPRINT_PRESET_NAMES, FieldMechanism, FingerprintLimitation,
+    FingerprintProfile, ForcedColors, GeolocationProfile, InitScriptOptions, LimitationContext,
+    LimitationEvidence, LimitationSeverity, PLAYWRIGHT_HEADLESS_POINTER_ARG,
+    PLAYWRIGHT_SOFTWARE_WEBGL_ARG, ReducedMotion, ScreenProfile, UserAgentData, ViewportProfile,
+    WebglProfile, apply_automation_parity_args, apply_fingerprint, build_cdp_emulation_commands,
     build_fingerprint_init_script, build_init_script_config, create_default_fingerprint_preset,
     create_fingerprint_preset, derive_user_agent_data, detect_automation_controlled_triggers,
     disables_automation_controlled, find_fingerprint_limitation, fingerprint_field_mechanism,
     parity_ignored_default_args, relevant_fingerprint_limitations, resolve_fingerprint_profile,
-    AppliedFingerprint, ApplyOptions, AutomationTrigger, BrandVersion, CdpCommand, CdpTransport,
-    ColorScheme as FingerprintColorScheme, DetectedTrigger, FieldMechanism, FingerprintLimitation,
-    FingerprintProfile, ForcedColors, GeolocationProfile, InitScriptOptions, LimitationContext,
-    LimitationEvidence, LimitationSeverity, ReducedMotion, ScreenProfile, UserAgentData,
-    ViewportProfile, WebglProfile, AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS,
-    DEFAULT_CHROME_VERSION, FINGERPRINT_FIELD_MECHANISMS, FINGERPRINT_LIMITATIONS,
-    FINGERPRINT_LIMITATIONS_SOURCE, FINGERPRINT_PAYLOAD_SOURCE, FINGERPRINT_PRESET_NAMES,
-    PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
 };
 
 // Reading trace bundles needs no engine, so the reader is available at the
 // crate root like any other pure helper; recording sits beside it.
 pub use traces::{
-    diff_control_state, parse_ndjson, read_trace, ControlChange, ControlChangeKind, ParsedNdjson,
-    Trace, TraceCheckpoint, TraceCheckpointReason, TraceError, TraceEvent, TraceFiles,
-    TraceLiveState, TraceManifest, TraceMode, TraceMutationKind, TraceOutcome, TraceReplaySupport,
-    TRACE_EVENT_SOURCES, TRACE_FORMAT, TRACE_SCHEMA_VERSION,
+    AdapterTracePage, TraceCheckpointOptions, TraceLinksOptions, TraceOptions, TraceRecordError,
+    TraceRecorder, TraceResult, TraceStopOptions, start_trace, trace_links, write_trace_links,
+    write_trace_viewer,
 };
 pub use traces::{
-    start_trace, trace_links, write_trace_links, write_trace_viewer, AdapterTracePage,
-    TraceCheckpointOptions, TraceLinksOptions, TraceOptions, TraceRecordError, TraceRecorder,
-    TraceResult, TraceStopOptions,
+    ControlChange, ControlChangeKind, ParsedNdjson, TRACE_EVENT_SOURCES, TRACE_FORMAT,
+    TRACE_SCHEMA_VERSION, Trace, TraceCheckpoint, TraceCheckpointReason, TraceError, TraceEvent,
+    TraceFiles, TraceLiveState, TraceManifest, TraceMode, TraceMutationKind, TraceOutcome,
+    TraceReplaySupport, diff_control_state, parse_ndjson, read_trace,
 };
 
 /// Prelude module for convenient imports.
@@ -159,64 +159,64 @@ pub use traces::{
 /// ```
 pub mod prelude {
     pub use crate::browser::{
-        clear_browser_cookie_memory_cache, connect_browser, emulate_media, goto,
-        launch_and_connect_real_browser, launch_browser, launch_real_browser,
+        Browser, BrowserCookie, BrowserCookieReadOptions, BrowserProcess, BrowserProfile,
+        BrowserProfileOptions, ColorScheme, ConnectOptions, EmulateMediaOptions, LaunchMode,
+        LaunchOptions, LaunchResult, NavigationOptions, NavigationResult, RealBrowserLaunchResult,
+        RealBrowserOptions, WaitUntil, clear_browser_cookie_memory_cache, connect_browser,
+        emulate_media, goto, launch_and_connect_real_browser, launch_browser, launch_real_browser,
         list_browser_profiles, read_browser_cookies, verify_navigation, wait_for_navigation,
-        wait_for_url_stabilization, Browser, BrowserCookie, BrowserCookieReadOptions,
-        BrowserProcess, BrowserProfile, BrowserProfileOptions, ColorScheme, ConnectOptions,
-        EmulateMediaOptions, LaunchMode, LaunchOptions, LaunchResult, NavigationOptions,
-        NavigationResult, RealBrowserLaunchResult, RealBrowserOptions, WaitUntil,
+        wait_for_url_stabilization,
     };
     pub use crate::core::{
-        is_navigation_error, is_timeout_error, DialogEvent, DialogManager, DialogType,
-        EngineAdapter, EngineError, EngineType, Logger, LoggerOptions, PdfOptions, Timing,
-        CHROME_ARGS, TIMING,
+        CHROME_ARGS, DialogEvent, DialogManager, DialogType, EngineAdapter, EngineError,
+        EngineType, Logger, LoggerOptions, PdfOptions, TIMING, Timing, is_navigation_error,
+        is_timeout_error,
     };
     pub use crate::downloads::{
-        attach_downloads, normalize_download_options, CaptureOptions, DownloadArtifact,
-        DownloadConflict, DownloadError, DownloadEvent, DownloadManager, DownloadOptions,
-        DownloadSetting,
+        CaptureOptions, DownloadArtifact, DownloadConflict, DownloadError, DownloadEvent,
+        DownloadManager, DownloadOptions, DownloadSetting, attach_downloads,
+        normalize_download_options,
     };
     pub use crate::elements::{
-        count, get_attribute, input_value, is_enabled, is_visible, normalize_selector,
-        text_content, ParsedSelector,
+        ParsedSelector, count, get_attribute, input_value, is_enabled, is_visible,
+        normalize_selector, text_content,
     };
     pub use crate::fingerprint::{
-        apply_automation_parity_args, apply_fingerprint, build_cdp_emulation_commands,
-        build_fingerprint_init_script, build_init_script_config, create_default_fingerprint_preset,
-        create_fingerprint_preset, derive_user_agent_data, detect_automation_controlled_triggers,
-        disables_automation_controlled, find_fingerprint_limitation, fingerprint_field_mechanism,
-        parity_ignored_default_args, relevant_fingerprint_limitations, resolve_fingerprint_profile,
-        AppliedFingerprint, ApplyOptions, AutomationTrigger, BrandVersion, CdpCommand,
-        CdpTransport, ColorScheme as FingerprintColorScheme, DetectedTrigger, FieldMechanism,
+        AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS, AppliedFingerprint,
+        ApplyOptions, AutomationTrigger, BrandVersion, CdpCommand, CdpTransport,
+        ColorScheme as FingerprintColorScheme, DEFAULT_CHROME_VERSION, DetectedTrigger,
+        FINGERPRINT_FIELD_MECHANISMS, FINGERPRINT_LIMITATIONS, FINGERPRINT_LIMITATIONS_SOURCE,
+        FINGERPRINT_PAYLOAD_SOURCE, FINGERPRINT_PRESET_NAMES, FieldMechanism,
         FingerprintLimitation, FingerprintProfile, ForcedColors, GeolocationProfile,
         InitScriptOptions, LimitationContext, LimitationEvidence, LimitationSeverity,
-        ReducedMotion, ScreenProfile, UserAgentData, ViewportProfile, WebglProfile,
-        AUTOMATION_CONTROLLED_OFF_ARG, AUTOMATION_CONTROLLED_TRIGGERS, DEFAULT_CHROME_VERSION,
-        FINGERPRINT_FIELD_MECHANISMS, FINGERPRINT_LIMITATIONS, FINGERPRINT_LIMITATIONS_SOURCE,
-        FINGERPRINT_PAYLOAD_SOURCE, FINGERPRINT_PRESET_NAMES, PLAYWRIGHT_HEADLESS_POINTER_ARG,
-        PLAYWRIGHT_SOFTWARE_WEBGL_ARG,
+        PLAYWRIGHT_HEADLESS_POINTER_ARG, PLAYWRIGHT_SOFTWARE_WEBGL_ARG, ReducedMotion,
+        ScreenProfile, UserAgentData, ViewportProfile, WebglProfile, apply_automation_parity_args,
+        apply_fingerprint, build_cdp_emulation_commands, build_fingerprint_init_script,
+        build_init_script_config, create_default_fingerprint_preset, create_fingerprint_preset,
+        derive_user_agent_data, detect_automation_controlled_triggers,
+        disables_automation_controlled, find_fingerprint_limitation, fingerprint_field_mechanism,
+        parity_ignored_default_args, relevant_fingerprint_limitations, resolve_fingerprint_profile,
     };
     pub use crate::high_level::{
         check_and_clear_flag, find_toggle_button, install_click_listener, wait_for_url_condition,
     };
     pub use crate::interactions::{
-        click_button, click_element, fill_text_area, key_down, key_up, perform_fill, press_key,
-        scroll_into_view, scroll_into_view_if_needed, type_text, ActivationOptions,
-        ClickActionability, ClickActivation, ClickDispatchError, ClickEffect, ClickOptions,
-        ClickResult, ClickScroll, ClickStatus, Evidence, FillOptions, FillResult, ScrollBehavior,
-        ScrollOptions, ScrollResult,
+        ActivationOptions, ClickActionability, ClickActivation, ClickDispatchError, ClickEffect,
+        ClickOptions, ClickResult, ClickScroll, ClickStatus, Evidence, FillOptions, FillResult,
+        ScrollBehavior, ScrollOptions, ScrollResult, click_button, click_element, fill_text_area,
+        key_down, key_up, perform_fill, press_key, scroll_into_view, scroll_into_view_if_needed,
+        type_text,
     };
     pub use crate::traces::{
-        diff_control_state, parse_ndjson, read_trace, start_trace, write_trace_viewer,
-        AdapterTracePage, ControlChange, ControlChangeKind, Trace, TraceCheckpoint,
-        TraceCheckpointReason, TraceError, TraceEvent, TraceFiles, TraceLiveState, TraceManifest,
-        TraceMode, TraceMutationKind, TraceOptions, TraceOutcome, TraceRecorder,
-        TraceReplaySupport, TRACE_SCHEMA_VERSION,
+        AdapterTracePage, ControlChange, ControlChangeKind, TRACE_SCHEMA_VERSION, Trace,
+        TraceCheckpoint, TraceCheckpointReason, TraceError, TraceEvent, TraceFiles, TraceLiveState,
+        TraceManifest, TraceMode, TraceMutationKind, TraceOptions, TraceOutcome, TraceRecorder,
+        TraceReplaySupport, diff_control_state, parse_ndjson, read_trace, start_trace,
+        write_trace_viewer,
     };
     pub use crate::utilities::{
-        evaluate, get_domain, get_url, parse_url, safe_evaluate, same_origin, unfocus_address_bar,
-        wait, wait_with_cancel, WaitResult,
+        WaitResult, evaluate, get_domain, get_url, parse_url, safe_evaluate, same_origin,
+        unfocus_address_bar, wait, wait_with_cancel,
     };
 }
 

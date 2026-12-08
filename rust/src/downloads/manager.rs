@@ -38,19 +38,19 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use async_trait::async_trait;
-use tokio::sync::{broadcast, oneshot, Notify};
+use tokio::sync::{Notify, broadcast, oneshot};
 
+use crate::downloads::DownloadError;
 use crate::downloads::destination::{prepare_download_directory, resolve_download_directory};
 use crate::downloads::options::{CaptureOptions, DownloadArtifact, DownloadEvent, DownloadOptions};
 use crate::downloads::sources::{
-    prepare_staging_directory, set_download_behavior, DownloadFailure, DownloadSink, DownloadStart,
-    SourceHandle,
+    DownloadFailure, DownloadSink, DownloadStart, SourceHandle, prepare_staging_directory,
+    set_download_behavior,
 };
 use crate::downloads::store::{
-    save_download, DownloadConflict, DownloadNamer, DownloadSource, DownloadValidator, SaveRequest,
+    DownloadConflict, DownloadNamer, DownloadSource, DownloadValidator, SaveRequest, save_download,
 };
-use crate::downloads::watcher::{attach_filesystem_watcher, DEFAULT_POLL_INTERVAL};
-use crate::downloads::DownloadError;
+use crate::downloads::watcher::{DEFAULT_POLL_INTERVAL, attach_filesystem_watcher};
 use crate::fingerprint::CdpTransport;
 
 /// How long [`DownloadManager::capture`] waits for a download by default.

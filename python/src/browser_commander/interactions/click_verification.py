@@ -12,7 +12,8 @@ reported as ``not-observed`` rather than as success.
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from browser_commander.core.engine_adapter import create_engine_adapter
 from browser_commander.core.engine_detection import EngineType

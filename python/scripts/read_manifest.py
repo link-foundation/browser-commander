@@ -21,8 +21,8 @@ rewrites the scriv literal as if it were a version number, silently destroying
 the changelog configuration on the next bump.
 
 This module keeps both operations scoped to the table that owns the key. It
-implements only the TOML subset the manifests use (single-line scalar values in
-named tables) so it also runs on Python 3.9, where ``tomllib`` does not exist.
+uses the standard TOML parser for reads and preserves the original formatting
+when rewriting a single-line manifest field.
 
 Usage:
     python scripts/read_manifest.py pyproject.toml
@@ -35,6 +35,7 @@ import argparse
 import os
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 # TOML table that owns the package metadata, per manifest file name.
@@ -80,13 +81,15 @@ def find_field_line(content: str, table: str, field: str) -> int | None:
 
 def read_field(content: str, table: str, field: str) -> str | None:
     """Return the value of ``field`` inside ``table``, or ``None`` when absent."""
-    index = find_field_line(content, table, field)
-    if index is None:
-        return None
+    section = tomllib.loads(content)
+    for name in table.split("."):
+        value = section.get(name)
+        if not isinstance(value, dict):
+            return None
+        section = value
 
-    value = strip_comment(content.split("\n")[index]).split("=", 1)[1].strip()
-    quoted = re.match(r"^(['\"])(.*)\1$", value)
-    return quoted.group(2) if quoted else value
+    value = section.get(field)
+    return value if isinstance(value, str) else None
 
 
 def replace_field(content: str, table: str, field: str, new_value: str) -> str:

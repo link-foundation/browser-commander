@@ -36,4 +36,4 @@ use the feature restriction above.
 Chrome feature names and UI behavior vary by release. The catalogue records the
 requested switches and ordinary preferences; it does not patch Chrome or modify
 the user's default profile. See Chrome's
-[tracked preference implementation](https://chromium.googlesource.com/chromium/src/+/fb473a87fb9a0cb77a70811505929ba08c580e74/chrome/browser/prefs/chrome_pref_service_factory.cc).
+[tracked preference implementation](https://github.com/chromium/chromium/blob/fb473a87fb9a0cb77a70811505929ba08c580e74/chrome/browser/prefs/chrome_pref_service_factory.cc).

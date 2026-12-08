@@ -5,12 +5,16 @@ on:
     branches:
       - main
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'python/**'
       - 'scripts/**'
       - '.github/workflows/python.yml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - '.github/actions/**'
+      - '.node-version'
       - 'python/**'
       - 'scripts/**'
       - '.github/workflows/python.yml'
@@ -65,19 +69,19 @@ jobs:
       workflow-changed: ${{ steps.changes.outputs.workflow-changed }}
       any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
       - name: Detect changes
         id: changes
@@ -100,18 +104,15 @@ jobs:
     needs: [detect-changes]
     if: github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.13"
-
-      - name: Install scriv
-        run: pip install "scriv[toml]"
+          python-version: '3.15.2'
 
       - name: Check for changelog fragments
         # GITHUB_BASE_REF is passed as an environment variable rather than
@@ -170,7 +171,7 @@ jobs:
         needs.detect-changes.outputs.workflow-changed == 'true'
       )
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -190,14 +191,11 @@ jobs:
         run: bash scripts/simulate-fresh-merge.sh
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run Ruff linting
         run: ruff check .
@@ -209,14 +207,13 @@ jobs:
         run: mypy src
 
       # `mypy src` leaves the CI helpers under python/scripts/ unchecked, the
-      # same blind spot ESLint had outside js/. They run on the job's Python
-      # rather than the package's `requires-python = ">=3.9"` floor, so they use
-      # tomllib and `X | None` and need their own target version.
+      # same blind spot ESLint had outside js/. Check the helpers against the
+      # release job's interpreter separately from the supported package floor.
       - name: Run mypy on the CI scripts
         # The Playwright/Selenium overrides are used by `src` but not by this
         # narrow helper pass. Keep useful unused-config checks in the primary
         # pass without printing a false-positive note here.
-        run: mypy --no-warn-unused-configs --python-version 3.13 scripts tests/unit/scripts
+        run: mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts
 
       - name: Check file size limit
         run: python scripts/check_file_size.py
@@ -243,12 +240,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
-        python-version: ['3.13']
+        python-version: ['3.15.2']
         include:
           - os: ubuntu-24.04
-            python-version: '3.9'
+            python-version: '3.11'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Full history: simulate-fresh-merge.sh needs a merge base.
           fetch-depth: 0
@@ -269,14 +266,11 @@ jobs:
         run: bash scripts/simulate-fresh-merge.sh
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - uses: ./.github/actions/setup-locked-python
 
       - name: Run tests
         shell: bash
@@ -328,19 +322,18 @@ jobs:
       (needs.lint.result == 'success' || needs.lint.result == 'skipped') &&
       (needs.test.result == 'success' || needs.test.result == 'skipped')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install build dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Build package
         run: python -m build
@@ -349,7 +342,7 @@ jobs:
         run: twine check dist/*
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: python-dist
           path: python/dist/
@@ -381,7 +374,7 @@ jobs:
       # claims PyPI matches (repository, workflow file) are this workflow's.
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -438,21 +431,20 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           # The release pushes its version commit and tag with this token.
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine "scriv[toml]"
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Check if version changed
         id: version_check
@@ -504,7 +496,7 @@ jobs:
 
       - name: Download artifacts
         if: steps.version_check.outputs.should_release == 'true'
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: python-dist
           path: ${{ runner.temp }}/python-dist-raw
@@ -581,7 +573,7 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -589,14 +581,13 @@ jobs:
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15.2'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine "scriv[toml]"
+      - uses: ./.github/actions/setup-locked-python
+        with:
+          sync-args: --extra dev --group release
 
       - name: Configure git
         run: |
@@ -697,14 +688,14 @@ jobs:
     if: >-
       !cancelled()
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24.x'
+          node-version-file: .node-version
 
       - name: Fail the run when a required job was cancelled or failed
         working-directory: .

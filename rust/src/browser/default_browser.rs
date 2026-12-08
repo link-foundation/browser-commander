@@ -22,8 +22,8 @@ use std::sync::{Arc, LazyLock};
 use anyhow::Result;
 use regex::Regex;
 
-use super::browser_sources::{browser_sources, Environment};
-use crate::utilities::subprocess::{run_command_blocking, RunCommandOptions};
+use super::browser_sources::{Environment, browser_sources};
+use crate::utilities::subprocess::{RunCommandOptions, run_command_blocking};
 
 /// A command runner: `(command, args, environment) -> stdout`. A spawn failure
 /// (for example a missing binary) is an `Err`; any exit code, even non-zero, is

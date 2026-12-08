@@ -1,10 +1,10 @@
 //! Open a URL with the operating system's default browser, without automation.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 use url::Url;
 
-use crate::utilities::subprocess::{run_command, RunCommandOptions};
+use crate::utilities::subprocess::{RunCommandOptions, run_command};
 
 const ALLOWED_SCHEMES: [&str; 8] = [
     "http",
@@ -55,7 +55,7 @@ pub fn build_open_command(url: &str, platform: &str) -> Result<Vec<String>> {
         _ => {
             return Err(anyhow!(
                 "open_in_user_browser is not supported on {platform}"
-            ))
+            ));
         }
     };
     command.push(url.to_string());

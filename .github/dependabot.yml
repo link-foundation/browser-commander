@@ -18,6 +18,10 @@ updates:
     directory: /js/examples/react-test-app
     schedule:
       interval: weekly
+    groups:
+      react-runtime:
+        applies-to: version-updates
+        patterns: [react, react-dom]
   - package-ecosystem: pip
     directory: /python
     schedule:
@@ -36,5 +40,9 @@ updates:
       interval: weekly
   - package-ecosystem: cargo
     directory: /experiments/issue-128/cookie-fixture-equivalence
+    schedule:
+      interval: weekly
+  - package-ecosystem: pre-commit
+    directory: /
     schedule:
       interval: weekly

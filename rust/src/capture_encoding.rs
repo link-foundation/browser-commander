@@ -169,7 +169,7 @@ fn gif_frames(
                 entry.1 += 1;
             }
             let mut buckets = buckets.into_iter().collect::<Vec<_>>();
-            buckets.sort_by(|a, b| b.1 .1.cmp(&a.1 .1).then_with(|| a.0.cmp(&b.0)));
+            buckets.sort_by(|a, b| b.1.1.cmp(&a.1.1).then_with(|| a.0.cmp(&b.0)));
             let mut palette = buckets
                 .iter()
                 .take(colors - usize::from(transparent))

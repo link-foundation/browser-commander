@@ -4,12 +4,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use aes::Aes128;
 use browser_commander::{
-    list_browser_profiles, read_browser_cookies, BrowserCookieReadOptions, BrowserProfileOptions,
-    Environment,
+    BrowserCookieReadOptions, BrowserProfileOptions, Environment, list_browser_profiles,
+    read_browser_cookies,
 };
-use cbc::cipher::{block_padding::Pkcs7, BlockModeEncrypt, KeyIvInit};
+use cbc::cipher::{BlockModeEncrypt, KeyIvInit, block_padding::Pkcs7};
 use pbkdf2::pbkdf2_hmac_array;
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 use sha1::Sha1;
 use sha2::{Digest, Sha256};
 
@@ -152,10 +152,12 @@ fn partial_result_cache_is_not_reused_for_strict_import() -> anyhow::Result<()> 
             .environment(Environment::new())
             .cache_dir(cache_dir),
     );
-    assert!(strict
-        .unwrap_err()
-        .to_string()
-        .contains("Could not decrypt cookie SID"));
+    assert!(
+        strict
+            .unwrap_err()
+            .to_string()
+            .contains("Could not decrypt cookie SID")
+    );
     Ok(())
 }
 

@@ -1,6 +1,6 @@
 use super::ManagedWebDriver;
 use crate::browser::storage_state::StorageState;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde_json::json;
 
 impl ManagedWebDriver {

@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::Duration;
 
-use browser_commander::{connect_browser, ConnectOptions};
+use browser_commander::{ConnectOptions, connect_browser};
 
 #[tokio::test]
 #[ignore]

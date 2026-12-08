@@ -17,10 +17,10 @@ import json
 import logging
 import os
 import sys
-from collections.abc import Awaitable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.request import urlopen
 
 from browser_commander.browser.connector import ConnectOptions, connect_browser
@@ -443,7 +443,7 @@ async def _wait_for_exit(process: Any, timeout_ms: float) -> bool:
         return _exit_code(process) is not None
     try:
         await asyncio.wait_for(pending, timeout=max(0.0, timeout_ms / 1000))
-    except asyncio.TimeoutError:
+    except TimeoutError:
         return _exit_code(process) is not None
     return True
 

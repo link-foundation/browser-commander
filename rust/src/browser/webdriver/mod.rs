@@ -13,12 +13,12 @@ pub use fantoccini::{Client as WebDriverClient, Locator};
 #[cfg(feature = "webdriver")]
 pub(crate) use managed::launch_webdriver_in_profile;
 #[cfg(feature = "webdriver")]
-pub use managed::{launch_webdriver, ManagedWebDriver};
+pub use managed::{ManagedWebDriver, launch_webdriver};
 #[cfg(feature = "webdriver")]
-pub use snapshot::{launch_webdriver_snapshot, WebDriverSnapshotResult};
+pub use snapshot::{WebDriverSnapshotResult, launch_webdriver_snapshot};
 
 use crate::downloads::DownloadSetting;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{collections::HashMap, path::PathBuf, time::Duration};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

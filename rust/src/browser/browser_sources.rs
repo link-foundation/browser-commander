@@ -17,7 +17,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 
 use super::browser_profiles::normalize_platform;
@@ -174,11 +174,7 @@ pub fn default_browser_identifiers(name: &str, platform: &str) -> Result<Vec<&'s
 }
 
 fn separator(platform: &str) -> char {
-    if platform == "win32" {
-        '\\'
-    } else {
-        '/'
-    }
+    if platform == "win32" { '\\' } else { '/' }
 }
 
 fn join_with(base: &str, parts: &[&str], separator: char) -> String {
@@ -510,8 +506,10 @@ mod tests {
             default_browser_identifiers("firefox", "win32").unwrap(),
             ["FirefoxHTML", "FirefoxURL"]
         );
-        assert!(default_browser_identifiers("chrome", "nope")
-            .unwrap()
-            .is_empty());
+        assert!(
+            default_browser_identifiers("chrome", "nope")
+                .unwrap()
+                .is_empty()
+        );
     }
 }

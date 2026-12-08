@@ -1,21 +1,21 @@
 //! Native CDP network events, bounded opt-in payloads and default credential redaction.
 use crate::{
     core::{EngineError, TraceEngineEvent},
-    traces::network::{headers, NetworkTraceOptions},
+    traces::network::{NetworkTraceOptions, headers},
 };
-use base64::{engine::general_purpose::STANDARD, Engine};
+use base64::{Engine, engine::general_purpose::STANDARD};
 use chromiumoxide::{
+    Page,
     cdp::browser_protocol::network::{
         EventLoadingFailed, EventLoadingFinished, EventRequestWillBeSent, EventResponseReceived,
         GetResponseBodyParams,
     },
-    Page,
 };
 use futures::{
-    stream::{self, BoxStream},
     StreamExt,
+    stream::{self, BoxStream},
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::collections::{HashMap, VecDeque};
 async fn events<T>(
     page: &Page,

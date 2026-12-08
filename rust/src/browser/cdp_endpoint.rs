@@ -12,15 +12,15 @@ use std::io;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde_json::Value;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 
 use crate::browser::browser_process::BrowserProcess;
 use crate::browser::debugging_port::{
-    assert_fixed_debugging_port, classify_dev_tools_ownership, DevToolsOutputWatcher,
-    DevToolsOwnership, PortRaceError, LOOPBACK_HOST,
+    DevToolsOutputWatcher, DevToolsOwnership, LOOPBACK_HOST, PortRaceError,
+    assert_fixed_debugging_port, classify_dev_tools_ownership,
 };
 
 const POLL_INTERVAL: Duration = Duration::from_millis(100);
@@ -180,8 +180,8 @@ where
 mod tests {
     use super::*;
     use crate::browser::browser_process::fake::FakeProcess;
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     const ANNOUNCED: &str = "ws://127.0.0.1:40001/devtools/browser/ours";
 

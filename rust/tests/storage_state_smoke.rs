@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 
 use browser_commander::{
-    launch_browser, save_storage_state, LaunchMode, LaunchOptions, StorageStateInput,
+    LaunchMode, LaunchOptions, StorageStateInput, launch_browser, save_storage_state,
 };
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpListener;

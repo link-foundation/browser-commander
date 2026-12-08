@@ -14,9 +14,9 @@ import contextlib
 import math
 import re
 import time
-from collections.abc import Awaitable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 
 class ReadinessStatus:
@@ -181,7 +181,7 @@ async def run_within_deadline(
             timed_out=False,
             value=await asyncio.wait_for(asyncio.shield(task), remaining / 1000),
         )
-    except asyncio.TimeoutError:
+    except TimeoutError:
         # The abandoned probe still settles on its own schedule; cancelling it
         # and absorbing the result keeps it from surfacing later as a warning
         # about a task nobody is waiting for.

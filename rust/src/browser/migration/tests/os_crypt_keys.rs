@@ -1,12 +1,12 @@
 //! Mirrors `js/tests/unit/browser/migration/os-crypt-keys.test.js`.
 
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::super::os_crypt_keys::{
-    create_source_key_resolver, local_state_path_for_profile, resolve_target_key,
-    target_keystore_for, KeystoreHooks, TargetKeystore,
+    KeystoreHooks, TargetKeystore, create_source_key_resolver, local_state_path_for_profile,
+    resolve_target_key, target_keystore_for,
 };
 use crate::browser::browser_cookie_crypto::derive_chromium_cookie_key;
 

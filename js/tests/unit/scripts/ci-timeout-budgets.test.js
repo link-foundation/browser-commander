@@ -215,9 +215,21 @@ describe('CI execution budgets', () => {
       'parity.yml storage-state Rust storage state transfer',
       'python.yml test pytest suite',
       'rust.yml coverage Rust code coverage',
-      'rust.yml test Rust Windows test compilation',
+      'rust.yml test Rust test compilation',
       'rust.yml test Rust test suite',
     ]);
+  });
+
+  it('budgets Rust test compilation separately on every platform', () => {
+    const block = getJobBlock(readWorkflow('rust.yml'), 'test');
+    const [compile, run] = block.split('      - name: Run tests');
+
+    assert.ok(run);
+    assert.match(compile, /- name: Compile test binaries\n\s+shell: bash\n/);
+    assert.match(
+      compile,
+      /480 "Rust test compilation"\n\s+cargo test --locked --all-features --no-run\s*$/m
+    );
   });
 
   it('runs the Rust doc tests once, inside the main test suite', () => {
@@ -226,7 +238,6 @@ describe('CI execution budgets', () => {
     // stalled silently until its budget killed it (issue #128).
     const block = getJobBlock(readWorkflow('rust.yml'), 'test');
 
-    assert.match(block, /cargo test --locked --all-features --no-run\s*$/m);
     assert.match(block, /cargo test --locked --all-features --verbose\s*$/m);
     assert.doesNotMatch(block, /cargo test[^\n]* --doc\b/);
   });

@@ -221,8 +221,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
-      # Full debug info makes cold MSVC linking expensive across the test binaries.
-      CARGO_PROFILE_TEST_DEBUG: ${{ matrix.os == 'windows-2025' && '0' || '2' }}
+      # Full debug info is expensive to link across the cold MSVC and macOS test binaries.
+      CARGO_PROFILE_TEST_DEBUG: >-
+        ${{ matrix.os == 'windows-2025' && '0' || matrix.os == 'macos-26' && 'line-tables-only' || '2' }}
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.os }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
@@ -276,12 +277,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
-      # Cold Windows builds can spend most of the test budget compiling.
-      - name: Compile Windows test binaries
-        if: runner.os == 'Windows'
+      # Cold builds can consume the whole test budget before the suite runs.
+      - name: Compile test binaries
         shell: bash
         run: >-
-          bash ../scripts/run-with-budget-warning.sh 480 "Rust Windows test compilation"
+          bash ../scripts/run-with-budget-warning.sh 480 "Rust test compilation"
           cargo test --locked --all-features --no-run
 
       # This step also runs the doc tests ("Doc-tests browser_commander" in its

@@ -77,7 +77,9 @@ test('all native Safari suites share one required macOS runner', () => {
   ];
   const reset = 'bash scripts/reset-safari-ci.sh';
   for (const [index, [directory, target]] of suites.entries()) {
-    const position = smoke.steps.findIndex((step) => step.run?.includes(target));
+    const position = smoke.steps.findIndex((step) =>
+      step.run?.includes(target)
+    );
     const step = smoke.steps[position];
     assert.ok(step, target);
     assert.equal(step['working-directory'], directory);

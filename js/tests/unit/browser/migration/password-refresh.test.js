@@ -247,7 +247,7 @@ for (const kind of [
   });
 }
 
-it('refuses a target browser process even without lock markers', async () => {
+it('refuses a target browser process even without lock markers', async (t) => {
   const { spawn } = await import('node:child_process');
   const { once } = await import('node:events');
   const { assertPasswordTargetClosed } =
@@ -278,6 +278,49 @@ it('refuses a target browser process even without lock markers', async () => {
     await once(child, 'spawn');
     await assertPasswordTargetClosed(path.join(root, 'closed'));
     await assert.rejects(assertPasswordTargetClosed(target), /target-active/u);
+  } catch (error) {
+    if (process.platform === 'win32' && child.pid) {
+      const { runCommand } =
+        await import('../../../../src/utilities/subprocess.js');
+      const args = [
+        '-NoProfile',
+        '-NonInteractive',
+        '-Command',
+        `Get-CimInstance Win32_Process -Filter 'ProcessId = ${child.pid}' | Select-Object -ExpandProperty CommandLine`,
+      ];
+      function summarize(stdout) {
+        return {
+          length: stdout.length,
+          includesProfile: stdout.toLowerCase().includes(target.toLowerCase()),
+          includesSwitch: stdout.includes('--user-data-dir='),
+          includesNull: stdout.includes('\0'),
+        };
+      }
+      const probes = [false, true].map(async (detached) => {
+        const probe = spawn('powershell.exe', args, {
+          detached,
+          stdio: ['ignore', 'pipe', 'ignore'],
+        });
+        let stdout = '';
+        probe.stdout.setEncoding('utf8');
+        probe.stdout.on('data', (text) => (stdout += text));
+        const [code] = await once(probe, 'close');
+        return { detached, code, ...summarize(stdout) };
+      });
+      probes.push(
+        runCommand('powershell.exe', args, { check: false }).then(
+          ({ code, stdout }) => ({
+            commandStream: true,
+            code,
+            ...summarize(stdout),
+          })
+        )
+      );
+      t.diagnostic(
+        `Windows process listing: ${JSON.stringify(await Promise.allSettled(probes))}`
+      );
+    }
+    throw error;
   } finally {
     const closed = once(child, 'exit');
     child.kill();

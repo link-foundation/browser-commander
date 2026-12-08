@@ -59,7 +59,7 @@ const MIRRORED_COMMANDS = [
   {
     id: 'rust-clippy',
     workflow: 'rust.yml',
-    command: 'cargo clippy --all-targets --all-features',
+    command: 'cargo clippy --all-targets --all-features --keep-going',
   },
   {
     id: 'file-line-limits',

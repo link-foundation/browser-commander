@@ -16,14 +16,33 @@ const helper = fileURLToPath(
   new URL('../../../../scripts/changed-files.mjs', import.meta.url)
 );
 
-const fixtureGit =
-  (dir, env = process.env) =>
-  (...args) =>
+const fixtureGit = (dir, env = process.env) => {
+  const git = (...args) =>
     execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {
       cwd: dir,
       encoding: 'utf8',
       env,
     }).trim();
+  git('init', '-q', '--initial-branch=main');
+  return git;
+};
+
+const fixtureCommit =
+  (dir, git) =>
+  (file, content = 'test') => {
+    writeFileSync(join(dir, file), content);
+    git('add', '--', file);
+    git(
+      '-c',
+      'user.name=CI test',
+      '-c',
+      'user.email=ci@example.com',
+      'commit',
+      '-qm',
+      file
+    );
+    return git('rev-parse', 'HEAD');
+  };
 
 test('planner inventories both sides of source renames into excluded documentation', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-rename-'));
@@ -47,7 +66,6 @@ test('planner inventories both sides of source renames into excluded documentati
       'fixture'
     );
   try {
-    git('init', '-q', '--initial-branch=main');
     git('config', 'diff.renames', 'true');
     writeFileSync(join(dir, 'source.js'), 'export const value = 1;\n');
     git('add', '.');
@@ -93,22 +111,8 @@ test('planner inventories both sides of source renames into excluded documentati
 test('planner includes every push commit, preserves file names, and widens past failed pushes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ci-diff-'));
   const git = fixtureGit(dir);
-  const commit = (file) => {
-    writeFileSync(join(dir, file), 'test');
-    git('add', '--', file);
-    git(
-      '-c',
-      'user.name=CI test',
-      '-c',
-      'user.email=ci@example.com',
-      'commit',
-      '-qm',
-      file
-    );
-    return git('rev-parse', 'HEAD');
-  };
+  const commit = fixtureCommit(dir, git);
   try {
-    git('init', '-q', '--initial-branch=main');
     const first = commit('first.js');
     const before = commit('second.py');
     const unusualName = process.platform === 'win32' ? 'a b.rs' : 'a\nb.rs';
@@ -207,3 +211,120 @@ test('all language planners consume the shared inventory and lock/shared inputs'
   assert.match(py, /changed-files\.mjs/);
   assert.match(py, /startswith\("scripts\/"\)/);
 });
+
+test(
+  'PR synchronization reuses green inputs and retains unverified changes',
+  {
+    skip: process.platform === 'win32',
+  },
+  () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ci-job-scopes-'));
+    const eventPath = join(dir, 'event.json');
+    const outputPath = join(dir, 'output');
+    const apiPath = join(dir, 'api');
+    const script = fileURLToPath(
+      new URL('../../../../scripts/plan-ci.mjs', import.meta.url)
+    );
+    const git = fixtureGit(dir);
+    const commit = fixtureCommit(dir, git);
+    try {
+      const base = commit('.gitkeep', 'base');
+      git('switch', '-qc', 'feature');
+      mkdirSync(join(dir, 'rust', 'src'), { recursive: true });
+      const green = commit('rust/src/lib.rs', 'verified change');
+      const next = commit('rust/src/lib.rs', 'pending or failed change');
+      const withLog = commit('.gitkeep', 'placeholder edit');
+      writeFileSync(
+        join(dir, 'gh'),
+        `#!/bin/sh
+case "$2" in
+  */jobs\\?*) cat "$TEST_API/jobs" ;;
+  */runs\\?*) cat "$TEST_API/runs" ;;
+  *) exit 2 ;;
+esac
+`,
+        { mode: 0o755 }
+      );
+      mkdirSync(apiPath);
+      const run = (sha, conclusion) => ({
+        id: 1,
+        head_sha: sha,
+        conclusion,
+        pull_requests: [{ number: 12 }],
+        head_repository: { full_name: 'owner/repo' },
+      });
+      const verify = (before, runs, baseRecord = base) => {
+        writeFileSync(
+          eventPath,
+          JSON.stringify({
+            action: 'synchronize',
+            before,
+            pull_request: {
+              number: 12,
+              base: { sha: base },
+              head: {
+                sha: withLog,
+                ref: 'feature',
+                repo: { full_name: 'owner/repo' },
+              },
+            },
+          })
+        );
+        writeFileSync(
+          join(apiPath, 'runs'),
+          JSON.stringify({ workflow_runs: runs })
+        );
+        writeFileSync(
+          join(apiPath, 'jobs'),
+          JSON.stringify({
+            jobs: [
+              {
+                name: 'Detect Changes',
+                steps: [
+                  {
+                    name: `Record PR base ${baseRecord}`,
+                    conclusion: 'success',
+                  },
+                ],
+              },
+            ],
+          })
+        );
+        writeFileSync(outputPath, '');
+        const stdout = execFileSync(process.execPath, [script, 'safari'], {
+          encoding: 'utf8',
+          cwd: dir,
+          env: {
+            ...process.env,
+            PATH: `${dir}:${process.env.PATH}`,
+            TEST_API: apiPath,
+            GITHUB_EVENT_NAME: 'pull_request',
+            GITHUB_EVENT_PATH: eventPath,
+            GITHUB_OUTPUT: outputPath,
+            GITHUB_REPOSITORY: 'owner/repo',
+            GITHUB_BASE_SHA: '',
+            GITHUB_HEAD_SHA: '',
+            GH_TOKEN: 'test',
+          },
+        });
+        const jobs = JSON.parse(
+          readFileSync(outputPath, 'utf8').split('\n')[0].slice('jobs='.length)
+        );
+        return { jobs, stdout };
+      };
+      const reused = verify(next, [run(next, 'success')]);
+      assert.deepEqual(reused.jobs, [], reused.stdout);
+      assert.deepEqual(
+        verify(next, [run(next, 'failure'), run(green, 'success')]).jobs,
+        ['safari-rust']
+      );
+      assert.deepEqual(
+        verify(next, [run(next, 'success')], 'unavailable').jobs,
+        ['safari-rust']
+      );
+      assert.deepEqual(verify(next, []).jobs, ['safari-rust']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+);

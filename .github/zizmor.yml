@@ -6,6 +6,10 @@
 # execution in any job that holds credentials. Namespaces we do trust to keep
 # their release tags immutable are allowed to stay on a readable ref.
 rules:
+  # GitHub supports $/ references, but actionlint 1.7.12 cannot parse them yet.
+  # https://github.com/rhysd/actionlint/issues/711
+  self-repository:
+    disable: true
   unpinned-uses:
     config:
       policies:

@@ -84,7 +84,7 @@
     "command-stream": "^3.0.1",
     "csv-parse": "^7.0.3",
     "gifenc": "^1.0.3",
-    "links-notation": "^0.32.0",
+    "links-notation": "^0.31.8 || ^0.32.0",
     "log-lazy": "^1.0.4",
     "plist": "^5.1.3",
     "test-anywhere": "^0.9.1",
@@ -100,9 +100,9 @@
     "jscpd": "^5.4.3",
     "jsdoc": "^4.0.5",
     "lino-arguments": "^0.4.1",
-    "playwright": "^1.65.2",
+    "playwright": "1.65.2",
     "prettier": "^3.10.2",
-    "puppeteer": "^26.0.0",
+    "puppeteer": "26.0.0",
     "selenium-webdriver": "^4.54.0",
     "typescript": "^7.0.2",
     "yaml": "^2.9.1"
@@ -118,10 +118,10 @@
   "packageManager": "npm@12.2.3",
   "overrides": {
     "lino-arguments": {
-      "links-notation": "0.32.0"
+      "links-notation": "$links-notation"
     },
     "lino-env": {
-      "links-notation": "0.32.0"
+      "links-notation": "$links-notation"
     }
   }
 }

@@ -89,7 +89,7 @@ jobs:
       # Annotations rather than SARIF: code scanning is not enabled on every
       # fork of this repository, and the job should fail loudly either way.
       #
-      # `inputs` is scoped to this repository's own workflows. The action
+      # `inputs` is scoped to this repository's workflows and composite actions. The action
       # defaults to `.`, which also collects
       # `docs/case-studies/issue-55/template-snapshots/*/.github/workflows/*` -
       # frozen upstream copies kept as evidence for a case study. They never
@@ -101,13 +101,13 @@ jobs:
       #
       # Reproduce this job locally with:
       #   pipx run zizmor==1.33.1 --config .github/zizmor.yml \
-      #     --min-confidence low .github/workflows
+      #     --min-confidence low .github/workflows .github/actions
       - uses: zizmorcore/zizmor-action@v0.9.2
         with:
           advanced-security: false
           annotations: true
           config: .github/zizmor.yml
-          inputs: .github/workflows
+          inputs: .github/workflows .github/actions
           # Low, not medium: artipacked and template-injection report at low
           # confidence, so the medium floor this job used to run with hid 38
           # checkouts that left the job token in .git/config and 10 step
@@ -127,7 +127,7 @@ jobs:
         run: |
           pipx run zizmor==1.33.1 --config .github/zizmor.yml \
             --persona pedantic --min-severity high --min-confidence high \
-            .github/workflows
+            .github/workflows .github/actions
 
   # === PIPELINE STATUS ===
   # The only job that can tell "somebody pressed stop" apart from "a check ran

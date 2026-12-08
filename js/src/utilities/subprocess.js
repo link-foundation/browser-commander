@@ -1,6 +1,11 @@
 import { constants as osConstants } from 'node:os';
 import { ProcessRunner } from 'command-stream/process-runner';
 
+/** Start a background command that needs no streams or exit notification. */
+export function startBackgroundProcess(file, args = [], options = {}) {
+  return runnerFor(file, args, options).spawnDetached();
+}
+
 /** Start an explicitly persistent process, with no parent-owned pipes or signal forwarding. */
 export async function startDetachedProcess(file, args = [], options = {}) {
   const runner = runnerFor(file, args, { ...options, capture: false });

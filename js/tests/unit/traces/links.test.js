@@ -537,10 +537,15 @@ describe('trace links export (issue #94)', () => {
     const read = async (file) =>
       JSON.parse(await fs.readFile(new URL(file, import.meta.url), 'utf8'));
     const lock = await read('../../../package-lock.json');
+    const manifest = await read('../../../package.json');
     const installed = await read(
       '../../../node_modules/links-notation/package.json'
     );
 
+    assert.strictEqual(
+      manifest.dependencies['links-notation'],
+      '^0.31.8 || ^0.32.0'
+    );
     assert.strictEqual(
       installed.version,
       lock.packages['node_modules/links-notation'].version

@@ -5,4 +5,5 @@ runs:
   steps:
     - shell: bash
       working-directory: ${{ github.workspace }}
-      run: npm install --global --ignore-scripts "$(node -p "require('./js/package.json').packageManager")"
+      # packageManager pins the tool's release before it installs project locks.
+      run: npm install --global --ignore-scripts "$(node -p "require('./js/package.json').packageManager")" # zizmor: ignore[adhoc-packages]

@@ -356,6 +356,45 @@ Offline trace render uses checkpoint screenshots; optional trace recording store
 `recording.<format>` alongside them. Movie render launches a temporary headless
 Playwright encoder page, or uses the caller's explicit ffmpeg backend.
 
+### Links Notation from the CLI
+
+Export a finished bundle without starting a browser:
+
+```sh
+browser-commander trace links --trace run.bc-trace --out page.lino \
+  --include trace,checkpoints --dom text
+```
+
+`--include` accepts a comma-separated list of `trace`, `timeline`, `checkpoints`
+and `control-diffs`. It defaults to all four sections. `--dom full` embeds
+checkpoint HTML and DOM mutation records. `--dom text` includes visible text
+captured in the bundle as `dom-text` records. For checkpoint text, record the
+bundle with `--links-dom text` or the library's `links: { output, dom: 'text' }`
+option. Omitting `--dom` writes the selected sections without inline DOM records,
+matching `writeTraceLinks`.
+
+To read the file while the trace is recording, start with the live export options:
+
+```sh
+browser-commander trace start --out run.bc-trace --url https://example.com \
+  --links-out live.lino --links-include trace,checkpoints --links-dom text
+```
+
+In another terminal, read `live.lino` and run
+`browser-commander trace stop --out run.bc-trace` to finalize the trace and export.
+The live export defaults to `DIR/trace.lino`, all sections, and full DOM. Control
+diffs, when selected, are appended on stop. Both export commands also accept an
+existing directory as the Links Notation output and write `trace.lino` inside it.
+
+For a single text checkpoint after navigation, use:
+
+```sh
+browser-commander goto https://example.com --single-tab --links-out page.lino
+```
+
+`goto` writes the trace metadata, checkpoint and visible text without taking a
+screenshot. Its JSON result includes the path as `links`.
+
 ## Privacy and continuous trace limits
 
 Continuous traces now rotate at the bundle limit and retain all segments unless

@@ -179,6 +179,12 @@ def _create_safari(options: Any, driver_path: str) -> Any:
     from selenium.webdriver.safari.options import Options
     from selenium.webdriver.safari.service import Service
 
+    class SafariService(Service):
+        def send_remote_shutdown_command(self) -> None:
+            # SafariDriver only supports deleting the session. Selenium's stop()
+            # still terminates the owned process and closes its streams.
+            pass
+
     safari_options = Options()
     source = find_browser_source(options.channel)
     safari_options.use_technology_preview = bool(
@@ -186,7 +192,7 @@ def _create_safari(options: Any, driver_path: str) -> Any:
     )
     with tempfile.TemporaryDirectory(prefix="browser-commander-safari-") as logs:
         output = Path(logs) / "safaridriver.log"
-        service = Service(
+        service = SafariService(
             executable_path=driver_path,
             env={**os.environ, **(options.env or {})},
             log_output=str(output),

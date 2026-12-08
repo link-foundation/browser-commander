@@ -393,6 +393,8 @@ impl Connection {
         let result = root
             .initialize(RootInitializeParams {
                 sdk_language: SDKLanguage::Javascript,
+                // Rust strings cannot represent an unpaired UTF-16 surrogate.
+                supports_lone_surrogates: Some(false),
             })
             .await?;
         self.object(&result.playwright)

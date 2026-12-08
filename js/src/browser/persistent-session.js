@@ -6,7 +6,10 @@ import { connectBrowser, pickForegroundPage } from './connector.js';
 import { launchAndConnectRealBrowserWithDependencies } from './real-browser.js';
 import { assertDedicatedUserDataDir } from './system-browser.js';
 import { findSessionProcess } from './session-adoption.js';
-import { startDetachedProcess } from '../utilities/subprocess.js';
+import {
+  startBackgroundProcess,
+  startDetachedProcess,
+} from '../utilities/subprocess.js';
 import { closeRemoteBrowser, probeSession } from './cdp-browser-endpoint.js';
 import { pageTargetId } from './browser-handoff.js';
 
@@ -220,7 +223,7 @@ async function lifecycle(
   };
   await remember(page, engine, file, metadata, idleTimeoutMs);
   if (!reused || adopted) {
-    await startDetachedProcess(process.execPath, [
+    await startBackgroundProcess(process.execPath, [
       fileURLToPath(new URL('./session-watchdog.js', import.meta.url)),
       file,
       metadata.token,

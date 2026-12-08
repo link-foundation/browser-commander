@@ -1,6 +1,4 @@
-//! Reproduces command-stream#252. Use this file as a Cargo binary with
-//! `command-stream = { version = "=2.0.0", default-features = false }` and
-//! `tokio = { version = "=1.54.1", features = ["rt", "time"] }`.
+//! Reproduces command-stream#252 using the trace harness's locked dependencies.
 
 use command_stream::StreamingRunner;
 

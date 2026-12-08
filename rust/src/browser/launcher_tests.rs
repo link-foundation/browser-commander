@@ -30,6 +30,12 @@ fn launch_options_default() {
 }
 
 #[test]
+fn selenium_alias_selects_engine_launch_mode() {
+    let options = LaunchOptions::default().engine("selenium".parse().unwrap());
+    assert_eq!(options.launch, LaunchMode::Engine);
+}
+
+#[test]
 fn launch_options_builder() {
     let options = LaunchOptions::chromiumoxide()
         .headless(true)

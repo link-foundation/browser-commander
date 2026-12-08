@@ -1,11 +1,11 @@
 //! Drives a real browser through `PlaywrightDriverPage`, the engine adapter.
 //! Skipped unless PW_SMOKE_EXECUTABLE names a Chromium binary.
 
-use playwright_harness::browser::playwright_driver_page::{
+use browser_commander::browser::playwright_driver_page::{
     PlaywrightConnect, PlaywrightDriverPage, PlaywrightLaunch,
 };
-use playwright_harness::core::engine::{EngineAdapter, EngineError, PdfOptions};
-use playwright_harness::playwright::DriverOptions;
+use browser_commander::core::engine::{EngineAdapter, EngineError, PdfOptions};
+use browser_commander::playwright::DriverOptions;
 use serde_json::json;
 
 fn driver_options() -> DriverOptions {
@@ -120,11 +120,13 @@ async fn the_adapter_drives_a_launched_browser() {
     .await
     .unwrap();
     let state = page.export_storage_state().await.unwrap();
-    assert!(state["cookies"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .any(|cookie| cookie["name"] == "c"));
+    assert!(
+        state["cookies"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|cookie| cookie["name"] == "c")
+    );
 
     page.close().await.expect("close");
     let _ = std::fs::remove_dir_all(&profile);
@@ -175,11 +177,13 @@ async fn the_adapter_attaches_over_cdp() {
         json!("attached")
     );
     let state = page.export_storage_state().await.unwrap();
-    assert!(state["cookies"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .any(|cookie| cookie["name"] == "seed"));
+    assert!(
+        state["cookies"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|cookie| cookie["name"] == "seed")
+    );
     page.close().await.expect("disconnect");
 
     // Disconnecting leaves the browser running.

@@ -1,8 +1,8 @@
 //! Talks to a real `playwright run-driver` through the generated bindings.
 //! Skipped unless PW_SMOKE_EXECUTABLE names a Chromium binary.
 
-use playwright_harness::playwright::protocol::*;
-use playwright_harness::playwright::{ChannelType, DriverOptions, PlaywrightDriver};
+use browser_commander::playwright::protocol::*;
+use browser_commander::playwright::{ChannelType, DriverOptions, PlaywrightDriver};
 
 #[tokio::test]
 async fn generated_bindings_drive_a_real_browser() {
@@ -91,7 +91,7 @@ async fn generated_bindings_drive_a_real_browser() {
         .await
         .unwrap_err();
     assert!(
-        matches!(&timed_out, playwright_harness::playwright::ProtocolError::Remote { name, .. } if name == "TimeoutError"),
+        matches!(&timed_out, browser_commander::playwright::ProtocolError::Remote { name, .. } if name == "TimeoutError"),
         "{timed_out:?}"
     );
 

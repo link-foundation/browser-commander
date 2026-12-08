@@ -25,7 +25,9 @@ pub const ACTION_TIMEOUT_MS: f64 = 30_000.0;
 pub const LAUNCH_TIMEOUT_MS: f64 = 180_000.0;
 const VERSION_PAGE_TIMEOUT_MS: f64 = 10_000.0;
 
+#[path = "playwright_driver_page/capture.rs"]
 mod capture;
+#[path = "playwright_driver_page/selection.rs"]
 mod selection;
 use selection::pick_foreground_page;
 

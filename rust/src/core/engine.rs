@@ -596,9 +596,6 @@ mod tests {
             serde_json::from_str::<EngineType>("\"selenium\"").unwrap(),
             EngineType::Fantoccini
         );
-        let options =
-            crate::browser::launcher::LaunchOptions::default().engine("selenium".parse().unwrap());
-        assert_eq!(options.launch, crate::browser::launcher::LaunchMode::Engine);
     }
 
     #[test]

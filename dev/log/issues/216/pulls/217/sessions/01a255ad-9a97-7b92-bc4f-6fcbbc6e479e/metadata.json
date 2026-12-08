@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-08T15:59:01.386Z",
+  "issueNumber": 216,
+  "prNumber": "217",
+  "branchName": "issue-216-96765db272d4",
+  "tool": "codex",
+  "sessionId": "01a255ad-9a97-7b92-bc4f-6fcbbc6e479e",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.14.0/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/solve.mjs https://github.com/link-foundation/browser-commander/issues/216 --development-log --deep-analysis --update-all-dependencies --tool codex --think xhigh --model gpt-6.2-sol --auto-merge --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/216/pulls/217",
+  "caseStudyDirectory": "./docs/case-studies/issue-216",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/216/pulls/217/sessions/01a255ad-9a97-7b92-bc4f-6fcbbc6e479e/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 5800953
+    },
+    "sessionFiles": [
+      "./dev/log/issues/216/pulls/217/sessions/01a255ad-9a97-7b92-bc4f-6fcbbc6e479e/codex-01a255ad-9a97-7b92-bc4f-6fcbbc6e479e.jsonl"
+    ]
+  }
+}

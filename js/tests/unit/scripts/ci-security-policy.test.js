@@ -62,6 +62,27 @@ test('all language dispatches and planners have usable defaults and full push ev
   }
 });
 
+test('all native Safari suites share one required macOS runner', () => {
+  const { jobs } = load('safari.yml');
+  const smoke = jobs.smoke;
+  assert.equal(smoke['runs-on'], 'macos-26');
+  assert.equal(smoke.strategy?.matrix, undefined);
+  assert.equal(smoke.env.RUN_SAFARI_E2E, 'true');
+  assert.deepEqual(jobs['pipeline-status'].needs, ['smoke']);
+
+  for (const [directory, target] of [
+    ['js', 'tests/e2e/safari.e2e.test.js'],
+    ['python', 'tests/e2e/test_safari.py'],
+    ['rust', 'safari_local_page_smoke'],
+  ]) {
+    const step = smoke.steps.find((step) => step.run?.includes(target));
+    assert.ok(step, target);
+    assert.equal(step['working-directory'], directory);
+    assert.equal(step.if, undefined);
+    assert.equal(step['continue-on-error'], undefined);
+  }
+});
+
 test('security requires validated SARIF and raw verified artifact extraction', () => {
   const security = load('security.yml');
   const codeql = security.jobs.codeql;

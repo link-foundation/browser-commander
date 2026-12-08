@@ -31,15 +31,13 @@ env:
 
 jobs:
   smoke:
-    name: Safari (${{ matrix.language }})
+    name: Safari smoke tests
+    # SafariDriver runs one session at a time. Run the suites sequentially
+    # so the workflow only has to acquire one macOS ARM runner.
     runs-on: macos-26
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript, python, rust]
     concurrency:
-      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-${{ matrix.language }}
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-smoke
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     env:
       RUN_SAFARI_E2E: 'true'
@@ -57,39 +55,29 @@ jobs:
           driver_setup=$!
           wait "$driver_setup"
       - uses: actions/setup-node@v7.2.0
-        if: matrix.language == 'javascript'
         with:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-npm
-        if: matrix.language == 'javascript'
       - name: Install JavaScript dependencies
-        if: matrix.language == 'javascript'
         working-directory: js
         run: npm ci --ignore-scripts
       - name: Exercise JavaScript Safari commands
-        if: matrix.language == 'javascript'
         working-directory: js
         run: node scripts/run-tests.mjs tests/e2e/safari.e2e.test.js
       - uses: actions/setup-python@v7.1.0
-        if: matrix.language == 'python'
         with:
           python-version: '3.15.2'
       - uses: ./.github/actions/setup-locked-python
-        if: matrix.language == 'python'
       - name: Exercise Python Safari commands
-        if: matrix.language == 'python'
         working-directory: python
         run: pytest tests/e2e/test_safari.py -v
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
-        if: matrix.language == 'rust'
         with:
           toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        if: matrix.language == 'rust'
         with:
           workspaces: rust
       - name: Exercise Rust Safari commands
-        if: matrix.language == 'rust'
         working-directory: rust
         run: cargo test --locked --test safari_webdriver safari_local_page_smoke -- --ignored --nocapture
 

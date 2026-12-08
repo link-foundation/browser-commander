@@ -149,6 +149,31 @@ export async function runCommand(file, args = [], options = {}) {
   return normalized;
 }
 
+/** Run a Windows PowerShell script and capture its output. */
+export function runWindowsPowerShell(script, options) {
+  const encoded = Buffer.from(
+    [
+      "$ErrorActionPreference = 'Stop'",
+      '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)',
+      script,
+    ].join('\n'),
+    'utf16le'
+  ).toString('base64');
+  // Command Stream 3.1 starts direct Windows commands detached. PowerShell
+  // can lose its captured output in that mode. cmd.exe stays attached, and the
+  // Base64 payload keeps the script out of cmd's argument parser.
+  return runCommand(
+    'cmd.exe',
+    [
+      '/d',
+      '/s',
+      '/c',
+      `powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand ${encoded}`,
+    ],
+    options
+  );
+}
+
 /**
  * Start a long-running process, such as a browser or a driver server.
  *

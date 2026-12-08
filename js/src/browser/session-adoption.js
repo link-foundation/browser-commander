@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { runCommand } from '../utilities/subprocess.js';
+import { runCommand, runWindowsPowerShell } from '../utilities/subprocess.js';
 
 /** Match both the dedicated profile and fixed port before adopting ownership. */
 export function matchesSessionProcess(args, options) {
@@ -54,12 +54,9 @@ export async function findSessionProcess(options) {
       }
     }
   } else if (process.platform === 'win32') {
-    const { stdout } = await runCommand('powershell.exe', [
-      '-NoProfile',
-      '-NonInteractive',
-      '-Command',
-      'Get-CimInstance Win32_Process | Where-Object { $_.Name -match "^(chrome|chromium|brave|msedge)\\.exe$" } | Select-Object ProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress',
-    ]);
+    const { stdout } = await runWindowsPowerShell(
+      'Get-CimInstance Win32_Process | Where-Object { $_.Name -match "^(chrome|chromium|brave|msedge)\\.exe$" } | Select-Object ProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress'
+    );
     const records = JSON.parse(stdout || '[]');
     for (const record of Array.isArray(records) ? records : [records]) {
       const args = processArguments(record.CommandLine ?? '');

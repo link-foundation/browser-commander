@@ -32,7 +32,10 @@ import {
 } from '../../../src/browser/browser-cookies.js';
 import { openSqliteDatabase } from '../../../src/browser/browser-cookie-database.js';
 import { getCachedCredential } from '../../../src/browser/browser-cookie-cache.js';
-import { readSafeStoragePassword } from '../../../src/browser/browser-cookie-credentials.js';
+import {
+  decryptWindowsDpapi,
+  readSafeStoragePassword,
+} from '../../../src/browser/browser-cookie-credentials.js';
 import { decodeChromiumCookiePlaintext } from '../../../src/browser/browser-cookie-crypto.js';
 import {
   listBrowserProfiles as publicListBrowserProfiles,
@@ -490,6 +493,31 @@ describe('installed browser cookie import', () => {
       /app-bound.*cannot be decrypted outside the browser/i
     );
   });
+
+  it(
+    'decrypts a native Windows DPAPI payload',
+    { skip: process.platform !== 'win32' },
+    async () => {
+      const plaintext = Buffer.from('browser-commander test payload');
+      const script = [
+        "$ErrorActionPreference = 'Stop'",
+        'Add-Type -AssemblyName System.Security',
+        `$bytes = [Convert]::FromBase64String('${plaintext.toString('base64')}')`,
+        '$encrypted = [Security.Cryptography.ProtectedData]::Protect($bytes, $null, [Security.Cryptography.DataProtectionScope]::CurrentUser)',
+        '[Convert]::ToBase64String($encrypted)',
+      ].join('; ');
+      const { stdout } = await execFile('powershell.exe', [
+        '-NoProfile',
+        '-NonInteractive',
+        '-Command',
+        script,
+      ]);
+      assert.deepStrictEqual(
+        await decryptWindowsDpapi(Buffer.from(stdout.trim(), 'base64')),
+        plaintext
+      );
+    }
+  );
 
   it('removes and validates the version-24 host hash after legacy DPAPI', () => {
     const host = '.legacy.example';

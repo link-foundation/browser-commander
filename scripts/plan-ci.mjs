@@ -25,6 +25,16 @@ function verifiedPullRequestDiff(event) {
   }
   const head = pr.head.sha;
   try {
+    // Language jobs also merge the live base before running. Reuse an
+    // event's result only while the base remained the same.
+    const liveBase = git([
+      'rev-parse',
+      '--verify',
+      `refs/remotes/origin/${pr.base.ref}`,
+    ]).trim();
+    if (pr.base.sha !== liveBase) {
+      return null;
+    }
     const runs = gh(
       `repos/${env.GITHUB_REPOSITORY}/actions/workflows/${workflow}.yml/runs?branch=${encodeURIComponent(pr.head.ref)}&event=pull_request&status=success&per_page=30`
     ).workflow_runs;
@@ -55,7 +65,7 @@ function verifiedPullRequestDiff(event) {
             name.startsWith(stepPrefix) && conclusion === 'success'
         );
       const testedBase = baseStep?.name.slice(stepPrefix.length);
-      if (!isSha(testedBase)) {
+      if (testedBase !== liveBase) {
         return null;
       }
       const testedTree = git([

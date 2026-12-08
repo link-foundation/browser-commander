@@ -229,6 +229,7 @@ test(
     const commit = fixtureCommit(dir, git);
     try {
       const base = commit('.gitkeep', 'base');
+      git('update-ref', 'refs/remotes/origin/main', base);
       git('switch', '-qc', 'feature');
       mkdirSync(join(dir, 'rust', 'src'), { recursive: true });
       const green = commit('rust/src/lib.rs', 'verified change');
@@ -261,7 +262,7 @@ esac
             before,
             pull_request: {
               number: 12,
-              base: { sha: base },
+              base: { ref: 'main', sha: base },
               head: {
                 sha: withLog,
                 ref: 'feature',
@@ -323,6 +324,10 @@ esac
         ['safari-rust']
       );
       assert.deepEqual(verify(next, []).jobs, ['safari-rust']);
+      git('update-ref', 'refs/remotes/origin/main', green);
+      assert.deepEqual(verify(next, [run(next, 'success')]).jobs, [
+        'safari-rust',
+      ]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

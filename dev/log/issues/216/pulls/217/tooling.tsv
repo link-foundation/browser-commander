@@ -36,3 +36,6 @@ secretlint	14.1.0	14.1.0	14.1.0	https://registry.npmjs.org/secretlint/latest	—
 GitHub macOS runner	macos-15	macos-26	macos-26	https://github.com/actions/runner-images	ARM runner preserves the matrix architecture
 GitHub Linux runner	ubuntu-24.04	ubuntu-26.04	ubuntu-26.04	https://github.com/actions/runner-images	Stable hosted runner label
 GitHub Windows runner	windows-2025	windows-2025	windows-2025	https://github.com/actions/runner-images	Stable hosted runner label
+GitHub Linux system Chrome	image-managed	158.0.8127.88	159.0.8154.59	https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json	Hosted installer version is outside the repository; the installed-browser suites verify the image's Chrome and resolve its matching driver
+GitHub Linux system Firefox	image-managed	161.0	162.0	https://product-details.mozilla.org/1.0/firefox_versions.json	Hosted installer version is outside the repository; the native parity suites verify the installed browser
+GitHub Linux system geckodriver	image-managed	0.37.1	0.37.1	https://github.com/mozilla/geckodriver/releases/tag/v0.37.1	Hosted installer version as listed for Ubuntu 26.04

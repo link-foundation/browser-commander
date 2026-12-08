@@ -2,6 +2,8 @@
 
 [Issue 216](https://github.com/link-foundation/browser-commander/issues/216) requests one pull request for all dependency updates and the regressions from the Dependabot merges. The GitHub sub-issues endpoint returned an empty list. The one issue comment lists default-branch runs to recheck. PR 217 had no conversation comments, inline comments, or reviews when work began.
 
+The [CI change-scoping follow-up](./ci-change-scoping.md) records the later review feedback, the checks selected for both cited commits, and the refreshed audit evidence.
+
 ## Requirements and implementation plan
 
 | Requirement | Approach | Verification |

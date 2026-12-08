@@ -892,8 +892,8 @@ npm	js/examples/react-test-app/package.json	react-dom	manifest	^19.3.1	^19.3.1	1
 npm	js/examples/react-test-app/package.json	vite	manifest	^8.3.3	^8.4.2	8.4.2	https://registry.npmjs.org/vite/latest
 npm	js/package-lock.json	@babel/helper-string-parser	lock	7.27.1	7.29.17	8.1.5	https://registry.npmjs.org/@babel%2Fhelper-string-parser/latest
 npm	js/package-lock.json	@babel/helper-validator-identifier	lock	7.28.5	7.29.17	8.1.5	https://registry.npmjs.org/@babel%2Fhelper-validator-identifier/latest
-npm	js/package-lock.json	@babel/parser	lock	7.28.5	7.29.17	8.1.5	https://registry.npmjs.org/@babel%2Fparser/latest
-npm	js/package-lock.json	@babel/types	lock	7.28.5	7.29.17	8.1.5	https://registry.npmjs.org/@babel%2Ftypes/latest
+npm	js/package-lock.json	@babel/parser	lock	7.28.5	7.29.17	8.1.6	https://registry.npmjs.org/@babel%2Fparser/latest
+npm	js/package-lock.json	@babel/types	lock	7.28.5	7.29.17	8.1.6	https://registry.npmjs.org/@babel%2Ftypes/latest
 npm	js/package-lock.json	@bazel/runfiles	lock	6.5.0	6.5.0	6.5.0	https://registry.npmjs.org/@bazel%2Frunfiles/latest
 npm	js/package-lock.json	@cacheable/memory	lock	2.2.0	2.2.0	2.2.0	https://registry.npmjs.org/@cacheable%2Fmemory/latest
 npm	js/package-lock.json	@cacheable/utils	lock	2.5.0	2.5.0	2.5.0	https://registry.npmjs.org/@cacheable%2Futils/latest

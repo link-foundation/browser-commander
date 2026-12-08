@@ -610,22 +610,20 @@ async fn set_up_page(
         .await
         .map_err(|error| anyhow::anyhow!("{error}"))?;
 
-    if let Some(ref color_scheme) = options.color_scheme {
-        if let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await {
-            if options.verbose {
-                tracing::warn!(%error, "could not set color scheme");
-            }
-        }
+    if let Some(ref color_scheme) = options.color_scheme
+        && let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await
+        && options.verbose
+    {
+        tracing::warn!(%error, "could not set color scheme");
     }
 
     // Bring the page to front so the address bar is not focused when running
     // headful - mirrors the JS launcher's behavior.
-    if !options.headless {
-        if let Err(error) = adapter.bring_to_front().await {
-            if options.verbose {
-                tracing::debug!(%error, "bring_to_front failed");
-            }
-        }
+    if !options.headless
+        && let Err(error) = adapter.bring_to_front().await
+        && options.verbose
+    {
+        tracing::debug!(%error, "bring_to_front failed");
     }
     Ok(downloads)
 }

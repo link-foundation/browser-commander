@@ -115,10 +115,10 @@ pub(crate) fn firefox_bookmarks_to_chrome(rows: &[FirefoxBookmarkRow]) -> (Value
     }
     let mut root_ids: HashMap<&str, i64> = HashMap::new();
     for row in rows {
-        if let Some(root) = row.root.as_deref() {
-            if let Some(name) = FIREFOX_ROOTS.iter().find(|name| **name == root) {
-                root_ids.insert(name, row.id);
-            }
+        if let Some(root) = row.root.as_deref()
+            && let Some(name) = FIREFOX_ROOTS.iter().find(|name| **name == root)
+        {
+            root_ids.insert(name, row.id);
         }
     }
 

@@ -378,16 +378,16 @@ fn read_rolling(root: &Path) -> Result<Trace, TraceError> {
         }
         for event in &mut opened.events {
             event["segment"] = Value::String(name.to_owned());
-            if event["kind"] == "checkpoint" {
-                if let Some(index) = event["index"].as_u64() {
-                    event["originalIndex"] = Value::from(index);
-                    event["index"] = Value::from(index + u64::from(offset));
-                }
+            if event["kind"] == "checkpoint"
+                && let Some(index) = event["index"].as_u64()
+            {
+                event["originalIndex"] = Value::from(index);
+                event["index"] = Value::from(index + u64::from(offset));
             }
-            if event["kind"] == "mutations" {
-                if let Some(index) = event["checkpoint"].as_u64() {
-                    event["checkpoint"] = Value::from(index + u64::from(offset));
-                }
+            if event["kind"] == "mutations"
+                && let Some(index) = event["checkpoint"].as_u64()
+            {
+                event["checkpoint"] = Value::from(index + u64::from(offset));
             }
         }
         if let Some(result) = &mut result {

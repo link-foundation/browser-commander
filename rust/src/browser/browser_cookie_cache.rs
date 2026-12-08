@@ -351,13 +351,12 @@ where
     let cached_path = cache_path(cache, "credential", identity);
     let lock_path = PathBuf::from(format!("{}.lock", cached_path.display()));
     let initial = read_fresh_json(&cached_path, cache.ttl_seconds);
-    if !refresh {
-        if let Some(value) = initial
+    if !refresh
+        && let Some(value) = initial
             .as_ref()
             .filter(|value| value.get("kind").and_then(Value::as_str) == Some("derived-key"))
-        {
-            return decode_cached_credential(value);
-        }
+    {
+        return decode_cached_credential(value);
     }
     let initial_saved_at = initial
         .as_ref()

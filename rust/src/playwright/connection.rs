@@ -616,10 +616,10 @@ impl Connection {
                 self.lock_objects().insert(child, entry);
             }
             "__adopt__" => {
-                if let Some(child) = params["guid"].as_str() {
-                    if let Some(entry) = self.lock_objects().get_mut(child) {
-                        entry.parent = guid;
-                    }
+                if let Some(child) = params["guid"].as_str()
+                    && let Some(entry) = self.lock_objects().get_mut(child)
+                {
+                    entry.parent = guid;
                 }
             }
             "__dispose__" => self.dispose(&guid),
@@ -661,10 +661,10 @@ impl Connection {
                 let Some(states) = states.as_array_mut() else {
                     return;
                 };
-                if let Some(added) = params.get("add") {
-                    if !states.contains(added) {
-                        states.push(added.clone());
-                    }
+                if let Some(added) = params.get("add")
+                    && !states.contains(added)
+                {
+                    states.push(added.clone());
                 }
                 if let Some(removed) = params.get("remove") {
                     states.retain(|state| state != removed);

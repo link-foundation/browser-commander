@@ -255,10 +255,10 @@ fn positive_integer(value: Option<u32>, name: &str) -> Result<Option<u32>> {
 }
 
 fn positive_number(value: Option<f64>, name: &str) -> Result<Option<f64>> {
-    if let Some(number) = value {
-        if !number.is_finite() || number <= 0.0 {
-            bail!("{name} must be a positive number");
-        }
+    if let Some(number) = value
+        && (!number.is_finite() || number <= 0.0)
+    {
+        bail!("{name} must be a positive number");
     }
     Ok(value)
 }
@@ -360,10 +360,10 @@ pub fn resolve_fingerprint_profile(profile: &FingerprintProfile) -> Result<Finge
     if let Some(accept_language) = &resolved.accept_language {
         validate_accept_language(accept_language)?;
     }
-    if resolved.user_agent_data.is_none() {
-        if let Some(user_agent) = &resolved.user_agent {
-            resolved.user_agent_data = derive_user_agent_data(user_agent);
-        }
+    if resolved.user_agent_data.is_none()
+        && let Some(user_agent) = &resolved.user_agent
+    {
+        resolved.user_agent_data = derive_user_agent_data(user_agent);
     }
     resolved.user_agent_data = resolved.user_agent_data.map(with_full_version);
 

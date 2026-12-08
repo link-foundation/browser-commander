@@ -338,17 +338,17 @@ pub fn redact_url(url: &str, privacy: &NormalizedPrivacy) -> String {
             let _ = parsed.set_username(if has_user { REDACTED } else { "" });
             let _ = parsed.set_password(if has_password { Some(REDACTED) } else { None });
         }
-        if let Some(query) = parsed.query().map(str::to_string) {
-            if let Some(redacted) = redact_params(&query, privacy) {
-                parsed.set_query(Some(&redacted));
-            }
+        if let Some(query) = parsed.query().map(str::to_string)
+            && let Some(redacted) = redact_params(&query, privacy)
+        {
+            parsed.set_query(Some(&redacted));
         }
-        if let Some(fragment) = parsed.fragment().map(str::to_string) {
-            if !fragment.is_empty() {
-                let body = fragment.strip_prefix('?').unwrap_or(&fragment);
-                if let Some(redacted) = redact_params(body, privacy) {
-                    parsed.set_fragment(Some(&redacted));
-                }
+        if let Some(fragment) = parsed.fragment().map(str::to_string)
+            && !fragment.is_empty()
+        {
+            let body = fragment.strip_prefix('?').unwrap_or(&fragment);
+            if let Some(redacted) = redact_params(body, privacy) {
+                parsed.set_fragment(Some(&redacted));
             }
         }
         text = parsed.to_string().replace("%5Bredacted%5D", REDACTED);

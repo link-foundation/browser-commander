@@ -323,10 +323,8 @@ impl Drop for PlaywrightDriver {
             .try_lock()
             .map(|runner| runner.is_some())
             .unwrap_or(true);
-        if still_owned {
-            if let Some(pid) = self.pid {
-                kill_owned_process_tree(pid);
-            }
+        if still_owned && let Some(pid) = self.pid {
+            kill_owned_process_tree(pid);
         }
     }
 }

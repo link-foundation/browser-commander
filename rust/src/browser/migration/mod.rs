@@ -553,10 +553,10 @@ fn resolve_password_keys(
     target_browser: &str,
     source_profile_dir: &Path,
 ) -> Result<Option<MigrationKeys>> {
-    if let Some(keys) = &options.keys {
-        if keys.target_key.as_ref().is_some_and(|key| !key.is_empty()) {
-            return Ok(Some(keys.clone()));
-        }
+    if let Some(keys) = &options.keys
+        && keys.target_key.as_ref().is_some_and(|key| !key.is_empty())
+    {
+        return Ok(Some(keys.clone()));
     }
     let platform = options.platform.as_str();
     if platform != "darwin" && platform != "linux" {

@@ -29,12 +29,12 @@ pub(crate) fn validate_options(options: &MigrateProfileOptions) -> Result<()> {
     }) {
         return Err(anyhow!("domains must be an array of host names"));
     }
-    if let Some(target) = &options.target_browser {
-        if browser_family(target)? != "chromium" {
-            return Err(anyhow!(
-                "Migration target {target} does not yet have a supported target file writer"
-            ));
-        }
+    if let Some(target) = &options.target_browser
+        && browser_family(target)? != "chromium"
+    {
+        return Err(anyhow!(
+            "Migration target {target} does not yet have a supported target file writer"
+        ));
     }
     assert_dedicated_user_data_dir(&options.to)
 }

@@ -451,12 +451,11 @@ async fn connect_chromiumoxide(
             tracing::info!("Fingerprint profile applied");
         }
     }
-    if let Some(color_scheme) = settings.color_scheme {
-        if let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await {
-            if options.verbose {
-                tracing::warn!(%error, "could not set color scheme");
-            }
-        }
+    if let Some(color_scheme) = settings.color_scheme
+        && let Err(error) = adapter.set_color_scheme(Some(color_scheme)).await
+        && options.verbose
+    {
+        tracing::warn!(%error, "could not set color scheme");
     }
 
     // `Browser.setDownloadBehavior` is browser-wide, so an attached browser's
@@ -563,12 +562,12 @@ async fn pick_foreground_page(
         }
     }
     selected = selected.or_else(|| pages.first().cloned());
-    if options.single_tab {
-        if let Some(selected) = &selected {
-            for page in &pages {
-                if page.target_id() != selected.target_id() {
-                    page.clone().close().await?;
-                }
+    if options.single_tab
+        && let Some(selected) = &selected
+    {
+        for page in &pages {
+            if page.target_id() != selected.target_id() {
+                page.clone().close().await?;
             }
         }
     }

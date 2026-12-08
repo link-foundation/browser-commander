@@ -64,13 +64,12 @@ pub fn browser_for_identifier(identifier: &str, platform: &str) -> Option<&'stat
         return None;
     }
     for source in browser_sources() {
-        if let Some(identifiers) = source.default.get(platform) {
-            if identifiers
+        if let Some(identifiers) = source.default.get(platform)
+            && identifiers
                 .iter()
                 .any(|candidate| candidate.to_lowercase() == needle)
-            {
-                return Some(source.id.as_str());
-            }
+        {
+            return Some(source.id.as_str());
         }
     }
     None

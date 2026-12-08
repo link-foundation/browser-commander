@@ -10,13 +10,12 @@ pub fn normalize_session_cookies(cookies: Vec<Value>, engine: EngineType) -> Vec
                 .get("expires")
                 .and_then(Value::as_f64)
                 .is_none_or(|expiry| expiry <= 0.0)
+                && let Some(object) = cookie.as_object_mut()
             {
-                if let Some(object) = cookie.as_object_mut() {
-                    if engine == EngineType::Playwright {
-                        object.insert("expires".into(), json!(-1));
-                    } else {
-                        object.remove("expires");
-                    }
+                if engine == EngineType::Playwright {
+                    object.insert("expires".into(), json!(-1));
+                } else {
+                    object.remove("expires");
                 }
             }
             if let Some(site) = cookie.get("sameSite").and_then(Value::as_str) {

@@ -189,10 +189,10 @@ pub async fn start_trace(
     let events = normalize_events(options.events.as_deref())?;
     let privacy =
         normalize_privacy_options(&options.privacy).map_err(|error| invalid(error.to_string()))?;
-    if let Some(links) = &options.links {
-        if links.output.as_os_str().is_empty() {
-            return Err(invalid("trace links require an output path"));
-        }
+    if let Some(links) = &options.links
+        && links.output.as_os_str().is_empty()
+    {
+        return Err(invalid("trace links require an output path"));
     }
     let engine = options.engine.clone().or_else(|| page.engine());
     let identity = TraceIdentity::new(page.context_key(), page.page_key(), page.has_context());

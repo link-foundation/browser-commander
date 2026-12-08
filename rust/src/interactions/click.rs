@@ -518,10 +518,10 @@ async fn watch_for_navigation(
 ) -> String {
     loop {
         deadline.sleep_at_most(NAVIGATION_POLL_INTERVAL).await;
-        if let Ok(now) = adapter.url().await {
-            if now != url_before {
-                return now;
-            }
+        if let Ok(now) = adapter.url().await
+            && now != url_before
+        {
+            return now;
         }
         if deadline.expired() {
             // Let the verification side of the race report the timeout, so a

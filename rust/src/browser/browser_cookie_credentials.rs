@@ -59,18 +59,16 @@ fn read_safe_storage_password_with_runner(
         if let Ok(password) = run(
             "secret-tool",
             &["lookup", "application", &identity.application],
-        ) {
-            if !password.is_empty() {
-                return Ok(password);
-            }
+        ) && !password.is_empty()
+        {
+            return Ok(password);
         }
         if let Ok(password) = run(
             "kwallet-query",
             &["-r", &identity.service, "-f", &identity.folder, "kdewallet"],
-        ) {
-            if !password.is_empty() {
-                return Ok(password);
-            }
+        ) && !password.is_empty()
+        {
+            return Ok(password);
         }
         return Err(anyhow!(
             "Could not read {} from libsecret or KWallet; install secret-tool or unlock the browser key store",

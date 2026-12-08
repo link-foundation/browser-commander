@@ -193,12 +193,10 @@ pub async fn finish_scenario_trace(
             "could not capture the {reason} checkpoint: {checkpoint_error}"
         )));
     }
-    if !discard {
-        if let Err(viewer_error) = write_trace_viewer(&stopped.path) {
-            stopped.problems.push(problem(format!(
-                "could not write the viewer: {viewer_error}"
-            )));
-        }
+    if !discard && let Err(viewer_error) = write_trace_viewer(&stopped.path) {
+        stopped.problems.push(problem(format!(
+            "could not write the viewer: {viewer_error}"
+        )));
     }
     Ok(Some(stopped))
 }

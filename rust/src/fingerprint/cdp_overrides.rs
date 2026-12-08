@@ -110,11 +110,11 @@ fn device_metrics(profile: &FingerprintProfile) -> Option<Value> {
     );
     // The profile guarantees width and height come as a pair, so the page never
     // sees a screen with one dimension overridden and the other real.
-    if let Some(screen) = &profile.screen {
-        if let (Some(width), Some(height)) = (screen.width, screen.height) {
-            params.insert("screenWidth".to_string(), json!(width));
-            params.insert("screenHeight".to_string(), json!(height));
-        }
+    if let Some(screen) = &profile.screen
+        && let (Some(width), Some(height)) = (screen.width, screen.height)
+    {
+        params.insert("screenWidth".to_string(), json!(width));
+        params.insert("screenHeight".to_string(), json!(height));
     }
     Some(Value::Object(params))
 }

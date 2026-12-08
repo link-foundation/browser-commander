@@ -303,14 +303,14 @@ impl BridgeClient {
             };
             // The server may emit right after answering, so the channel must
             // exist before the reader handles the next line.
-            if let (true, Ok(result)) = (waiter.subscribe, &outcome) {
-                if let Some(subscription) = result.get("subscription").and_then(Value::as_str) {
-                    let (sender, receiver) = mpsc::unbounded_channel();
-                    self.lock_subscribers()
-                        .insert(subscription.to_string(), sender);
-                    self.lock_receivers()
-                        .insert(subscription.to_string(), receiver);
-                }
+            if let (true, Ok(result)) = (waiter.subscribe, &outcome)
+                && let Some(subscription) = result.get("subscription").and_then(Value::as_str)
+            {
+                let (sender, receiver) = mpsc::unbounded_channel();
+                self.lock_subscribers()
+                    .insert(subscription.to_string(), sender);
+                self.lock_receivers()
+                    .insert(subscription.to_string(), receiver);
             }
             let _ = waiter.sender.send(outcome);
             return;
@@ -327,10 +327,10 @@ impl BridgeClient {
             _ => Vec::new(),
         };
         let mut subscribers = self.lock_subscribers();
-        if let Some(sender) = subscribers.get(subscription) {
-            if sender.send(args).is_err() {
-                subscribers.remove(subscription);
-            }
+        if let Some(sender) = subscribers.get(subscription)
+            && sender.send(args).is_err()
+        {
+            subscribers.remove(subscription);
         }
     }
 }
@@ -899,10 +899,8 @@ impl Drop for PuppeteerBridge {
             .try_lock()
             .map(|runner| runner.is_some())
             .unwrap_or(true);
-        if still_owned {
-            if let Some(pid) = self.pid {
-                kill_owned_process_tree(pid);
-            }
+        if still_owned && let Some(pid) = self.pid {
+            kill_owned_process_tree(pid);
         }
     }
 }

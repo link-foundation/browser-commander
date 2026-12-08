@@ -173,10 +173,10 @@ pub fn configure_user_data_dir_for_profile(
             );
         }
     }
-    if let Some(browser) = overrides.get("browser") {
-        if !browser.is_object() {
-            return Err(anyhow!("preferences.browser must be a JSON object"));
-        }
+    if let Some(browser) = overrides.get("browser")
+        && !browser.is_object()
+    {
+        return Err(anyhow!("preferences.browser must be a JSON object"));
     }
     if let Some(check) = default_browser_check {
         let browser = overrides

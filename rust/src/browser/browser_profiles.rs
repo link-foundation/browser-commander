@@ -305,10 +305,9 @@ fn parse_ini(contents: &str) -> Vec<BTreeMap<String, String>> {
             section.insert("section".into(), line[1..line.len() - 1].into());
             current = Some(section);
         } else if let (Some(section), Some((key, value))) = (current.as_mut(), line.split_once('='))
+            && !line.starts_with(';')
         {
-            if !line.starts_with(';') {
-                section.insert(key.trim().into(), value.trim().into());
-            }
+            section.insert(key.trim().into(), value.trim().into());
         }
     }
     if let Some(section) = current {

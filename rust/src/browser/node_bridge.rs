@@ -320,10 +320,10 @@ impl Drop for NodeBridgePage {
         if let Ok(mut inner) = self.inner.try_lock() {
             let _ = inner.child.start_kill();
         }
-        if let Ok(mut task) = self.stderr_task.try_lock() {
-            if let Some(handle) = task.take() {
-                handle.abort();
-            }
+        if let Ok(mut task) = self.stderr_task.try_lock()
+            && let Some(handle) = task.take()
+        {
+            handle.abort();
         }
     }
 }

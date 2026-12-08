@@ -193,10 +193,10 @@ pub async fn find_toggle_button(
 
             match adapter.evaluate(&script).await {
                 Ok(value) => {
-                    if let Some(count) = value.as_u64() {
-                        if count > 0 {
-                            return Ok(Some(xpath));
-                        }
+                    if let Some(count) = value.as_u64()
+                        && count > 0
+                    {
+                        return Ok(Some(xpath));
                     }
                 }
                 Err(_) => continue,

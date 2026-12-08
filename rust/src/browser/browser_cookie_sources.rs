@@ -233,13 +233,13 @@ pub fn resolve_import_source(
         .iter()
         .filter(|source| Some(source.browser.as_str()) == system_default)
         .collect();
-    if from_default.is_empty() {
-        if let Some(error) = unreadable_default {
-            return Err(anyhow!(
-                "Could not inspect the default browser ({}): {error}",
-                system_default.unwrap_or("unknown")
-            ));
-        }
+    if from_default.is_empty()
+        && let Some(error) = unreadable_default
+    {
+        return Err(anyhow!(
+            "Could not inspect the default browser ({}): {error}",
+            system_default.unwrap_or("unknown")
+        ));
     }
     let candidates = if from_default.is_empty() {
         holders.iter().collect()

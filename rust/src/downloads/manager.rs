@@ -423,10 +423,10 @@ impl DownloadSink for DownloadManager {
         // yet is merged: a browser is free to reuse a handle once the file it
         // named is gone, and a second download must not disappear into the
         // record of the first.
-        if let Some(index) = state.by_handle.get(&start.engine_handle).copied() {
-            if state.records[index].artifact.state == DownloadEvent::Started {
-                return state.records[index].artifact.id.clone();
-            }
+        if let Some(index) = state.by_handle.get(&start.engine_handle).copied()
+            && state.records[index].artifact.state == DownloadEvent::Started
+        {
+            return state.records[index].artifact.id.clone();
         }
 
         let id = format!(

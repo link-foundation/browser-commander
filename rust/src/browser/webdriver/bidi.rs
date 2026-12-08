@@ -236,11 +236,11 @@ impl BidiClient {
         let task = self.task.lock().unwrap().take();
         self.state.disconnect();
         let _ = self.shutdown.send(true);
-        if let Some(mut task) = task {
-            if timeout(Duration::from_secs(2), &mut task).await.is_err() {
-                task.abort();
-                let _ = task.await;
-            }
+        if let Some(mut task) = task
+            && timeout(Duration::from_secs(2), &mut task).await.is_err()
+        {
+            task.abort();
+            let _ = task.await;
         }
     }
 }

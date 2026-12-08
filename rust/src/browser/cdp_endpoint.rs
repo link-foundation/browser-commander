@@ -156,14 +156,14 @@ where
             // The HTTP handler can lag the listening line by a moment, so an
             // unanswered probe is simply retried.
             if let Some(served) = probe(port, remaining.min(PROBE_TIMEOUT)).await {
-                if let Some(announced) = output.listening.as_ref().map(|listening| &listening.url) {
-                    if &served != announced {
-                        return Err(PortRaceError::new(
-                            port,
-                            format!("port serves {served}, browser announced {announced}"),
-                        )
-                        .into());
-                    }
+                if let Some(announced) = output.listening.as_ref().map(|listening| &listening.url)
+                    && &served != announced
+                {
+                    return Err(PortRaceError::new(
+                        port,
+                        format!("port serves {served}, browser announced {announced}"),
+                    )
+                    .into());
                 }
                 return Ok(endpoint);
             }

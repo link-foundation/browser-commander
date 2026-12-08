@@ -865,12 +865,11 @@ async fn launch_real(options: &LaunchOptions) -> Result<LaunchResult, anyhow::Er
 
     // Bring the page to front so the address bar is not focused when running
     // headful - mirrors the JS launcher's behavior.
-    if !options.headless {
-        if let Err(error) = result.page.bring_to_front().await {
-            if options.verbose {
-                tracing::debug!(%error, "bring_to_front failed");
-            }
-        }
+    if !options.headless
+        && let Err(error) = result.page.bring_to_front().await
+        && options.verbose
+    {
+        tracing::debug!(%error, "bring_to_front failed");
     }
 
     result.browser.user_data_dir = launched.user_data_dir;

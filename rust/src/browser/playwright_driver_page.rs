@@ -850,10 +850,10 @@ impl EngineAdapter for PlaywrightDriverPage {
         if options.format == crate::capture::ScreenshotFormat::Webp {
             return Err(crate::capture::unsupported(self, "WebP screenshot"));
         }
-        if options.stable_viewport {
-            if let Some(bytes) = capture::stable_viewport(self, options).await? {
-                return Ok(bytes);
-            }
+        if options.stable_viewport
+            && let Some(bytes) = capture::stable_viewport(self, options).await?
+        {
+            return Ok(bytes);
         }
         let params = serde_json::from_value(options.native())
             .map_err(|e| EngineError::Browser(e.to_string()))?;

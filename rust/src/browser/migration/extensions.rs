@@ -208,10 +208,10 @@ pub(crate) fn migrate_extensions(
             continue;
         }
         copy_dir_recursive(&source_dir, &target_extensions_dir.join(id))?;
-        if let Some((_, entry)) = settings.iter().find(|(key, _)| key == id) {
-            if is_truthy(Some(entry)) {
-                migrated_settings.push((id.clone(), entry.clone()));
-            }
+        if let Some((_, entry)) = settings.iter().find(|(key, _)| key == id)
+            && is_truthy(Some(entry))
+        {
+            migrated_settings.push((id.clone(), entry.clone()));
         }
         outcome.migrated += 1;
     }

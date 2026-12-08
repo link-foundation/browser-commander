@@ -462,16 +462,15 @@ impl Bundle {
                 .as_bytes(),
         )?;
         fs::rename(temporary, self.root.join("segments.json"))?;
-        if carry {
-            if let (Some((index, html, state, shot)), Some(mut event)) =
+        if carry
+            && let (Some((index, html, state, shot)), Some(mut event)) =
                 (self.base.clone(), self.base_event.clone())
-            {
-                let members =
-                    self.write_checkpoint(index, html.as_deref(), state.as_ref(), shot.as_deref())?;
-                event.insert("members", members);
-                event.insert("reason", "rotation-base");
-                self.append_event(event, true)?;
-            }
+        {
+            let members =
+                self.write_checkpoint(index, html.as_deref(), state.as_ref(), shot.as_deref())?;
+            event.insert("members", members);
+            event.insert("reason", "rotation-base");
+            self.append_event(event, true)?;
         }
         Ok(())
     }
@@ -681,12 +680,11 @@ impl Bundle {
         let name = sequence_name(index);
         let dir = TraceFiles::CHECKPOINTS_DIR;
         let mut members = JsonObject::new();
-        if let Some(html) = html {
-            if let Some(member) =
+        if let Some(html) = html
+            && let Some(member) =
                 self.write_member(&format!("{dir}/{name}.html"), html.as_bytes())?
-            {
-                members.insert("html", member);
-            }
+        {
+            members.insert("html", member);
         }
         if let Some(state) = state {
             let body = format!("{}\n", Json::Object(state.clone()).to_pretty());
@@ -696,10 +694,10 @@ impl Bundle {
                 members.insert("state", member);
             }
         }
-        if let Some(shot) = screenshot {
-            if let Some(member) = self.write_member(&format!("{dir}/{name}.png"), shot)? {
-                members.insert("screenshot", member);
-            }
+        if let Some(shot) = screenshot
+            && let Some(member) = self.write_member(&format!("{dir}/{name}.png"), shot)?
+        {
+            members.insert("screenshot", member);
         }
         self.checkpoints += 1;
         Ok(members)

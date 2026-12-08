@@ -274,8 +274,8 @@ continues to return `null`/`None`.
 require its native build. Node's built-in SQLite handles supported reads; online
 backup requires Node 22.16 or later. Older runtimes need the optional addon for
 SQLite workflows and receive an installation hint when it is unavailable.
-`command-stream` uses `^3.0.1` and `links-notation` uses `^0.32.0`. A consumer
-with compatible direct dependencies can share Browser Commander's copies after
+`command-stream` uses `^3.0.1` and `links-notation` uses `^0.31.8 || ^0.32.0 || ^0.33.0`.
+A consumer with compatible direct dependencies can share Browser Commander's copies after
 refreshing its lockfile. Run `npm dedupe` if the installation retains a nested
 copy.
 The `Link`, `Parser`, `StreamParser` and `formatLinks` APIs used by trace exports

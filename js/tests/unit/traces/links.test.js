@@ -544,7 +544,7 @@ describe('trace links export (issue #94)', () => {
 
     assert.strictEqual(
       manifest.dependencies['links-notation'],
-      '^0.31.8 || ^0.32.0'
+      '^0.31.8 || ^0.32.0 || ^0.33.0'
     );
     assert.strictEqual(
       installed.version,

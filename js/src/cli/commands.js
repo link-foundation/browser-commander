@@ -23,6 +23,11 @@ import { DEFAULT_DEPENDENCIES } from './modules.js';
 import { runScript } from './script.js';
 import { serveStdio } from './serve.js';
 import { encodeAnimation } from '../capture/index.js';
+import {
+  TRACE_LINKS_FILE,
+  TRACE_LINKS_SECTIONS,
+  writeTraceLinks,
+} from '../traces/links.js';
 import { renderTrace, summarizeTrace } from '../traces/render.js';
 
 function mediaOptions(options) {
@@ -284,15 +289,55 @@ async function markerAppears(marker, stopped) {
   }
 }
 
+function traceLinksOptions({ include, dom }, prefix = '') {
+  const sections = include?.split(',').map((section) => section.trim());
+  if (sections?.some((section) => !TRACE_LINKS_SECTIONS.includes(section))) {
+    throw new UsageError(
+      `--${prefix}include expects a comma-separated list from ${TRACE_LINKS_SECTIONS.join(', ')}`
+    );
+  }
+  if (dom !== undefined && dom !== 'text' && dom !== 'full') {
+    throw new UsageError(`--${prefix}dom must be text or full`);
+  }
+  return { include: sections, dom };
+}
+
+async function traceLinks(parsed) {
+  const { options } = parsed;
+  const bundle = requireOption(options, 'trace', 'trace links');
+  const output = requireOption(options, 'out', 'trace links');
+  return done({
+    path: await writeTraceLinks(bundle, output, traceLinksOptions(options)),
+  });
+}
+
 /** Record until `trace stop --out DIR` writes the marker, or SIGINT. */
 function traceStart(parsed, io) {
-  const out = path.resolve(requireOption(parsed.options, 'out', 'trace start'));
+  const { options } = parsed;
+  const out = path.resolve(requireOption(options, 'out', 'trace start'));
+  const { linksOut, linksInclude, linksDom } = options;
+  const links =
+    linksOut !== undefined ||
+    linksInclude !== undefined ||
+    linksDom !== undefined
+      ? {
+          ...traceLinksOptions(
+            { include: linksInclude, dom: linksDom ?? 'full' },
+            'links-'
+          ),
+          output:
+            linksOut === undefined
+              ? path.join(out, TRACE_LINKS_FILE)
+              : requireOption(options, 'linksOut', 'trace start'),
+        }
+      : undefined;
   const marker = path.join(out, TRACE_STOP_MARKER);
   return withPageSession(parsed, io, async (session, dispatcher) => {
     await rm(marker, { force: true });
     const { trace } = await dispatcher.dispatch('trace.start', {
       session,
       out,
+      links,
     });
     let stopped = false;
     await waitForStop({
@@ -453,9 +498,19 @@ export const COMMAND_HANDLERS = Object.freeze({
   version,
   launch,
   open,
-  goto: pageCommand('page.goto', ({ args }) => ({ url: args.url }), {
-    skipUrl: true,
-  }),
+  goto: pageCommand(
+    'page.goto',
+    ({ args, options }) => ({
+      url: args.url,
+      linksOut:
+        options.linksOut === undefined
+          ? undefined
+          : requireOption(options, 'linksOut', 'goto'),
+    }),
+    {
+      skipUrl: true,
+    }
+  ),
   click: pageCommand('page.click', ({ args }) => ({
     selector: args.selector,
   })),
@@ -474,6 +529,7 @@ export const COMMAND_HANDLERS = Object.freeze({
   'trace start': traceStart,
   'trace stop': traceStop,
   'trace view': traceView,
+  'trace links': traceLinks,
   'trace summarize': traceSummarize,
   'trace render': traceRender,
   'record start': recordStart,

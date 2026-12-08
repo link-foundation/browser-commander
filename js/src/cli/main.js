@@ -4,7 +4,7 @@
  * Every command writes exactly one JSON document to stdout. Exit codes: 0
  * success, 1 error, 2 `doctor` found an unlisted difference, 64 usage error.
  */
-import { parseCommandLine, UsageError } from './args.js';
+import { commandHelp, parseCommandLine, UsageError } from './args.js';
 import { COMMAND_HANDLERS } from './commands.js';
 import { describeError, RPC_ERROR, RpcError } from './rpc-error.js';
 
@@ -46,6 +46,11 @@ export async function runCli(argv, io = {}) {
     dependencies: io.dependencies,
   };
   try {
+    const help = commandHelp(argv);
+    if (help) {
+      print(help);
+      return EXIT_CODES.OK;
+    }
     const parsed = parseCommandLine(argv);
     const { document, exitCode } = await COMMAND_HANDLERS[parsed.command](
       parsed,

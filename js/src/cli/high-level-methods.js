@@ -6,11 +6,14 @@
  * Every method is `(state, params) => result`, where `state` is the
  * dispatcher state built by `createDispatcher()`.
  */
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
   screenshot as captureScreenshot,
   startRecording,
 } from '../capture/index.js';
+import { TRACE_MODE } from '../traces/schema.js';
 
 import { invalidParams, requireString } from './rpc-error.js';
 import {
@@ -81,10 +84,48 @@ async function closeSession(state, params) {
   return { closed: true };
 }
 
+async function capturePageLinks(startTrace, page, output) {
+  const directory = await mkdtemp(path.join(tmpdir(), 'bc-page-'));
+  try {
+    const trace = await startTrace({
+      page,
+      output: path.join(directory, 'page'),
+      mode: TRACE_MODE.CHECKPOINTS,
+      initialCheckpoint: 'page',
+      screenshots: false,
+      network: false,
+      events: false,
+      dom: { html: false },
+      strict: true,
+      links: { output, include: ['trace', 'checkpoints'], dom: 'text' },
+    });
+    const result = await trace.stop();
+    if (result.problems.length > 0) {
+      throw new Error(result.problems[0].detail);
+    }
+    return result.links;
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
 async function goto(state, params) {
   const { page } = sessionOf(state, params);
-  await page.goto(requireString(params, 'url'));
-  return { url: page.url(), title: await page.title() };
+  const url = requireString(params, 'url');
+  const linksOut =
+    params.linksOut === undefined
+      ? undefined
+      : requireString(params, 'linksOut');
+  await page.goto(url);
+  const result = { url: page.url(), title: await page.title() };
+  if (linksOut !== undefined) {
+    result.links = await capturePageLinks(
+      state.dependencies.startTrace,
+      page,
+      linksOut
+    );
+  }
+  return result;
 }
 
 async function click(state, params) {
@@ -175,6 +216,7 @@ async function traceStart(state, params) {
   session.trace = await state.dependencies.startTrace({
     page: session.page,
     output,
+    links: params.links,
   });
   return { trace: session.trace.path ?? output };
 }

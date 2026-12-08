@@ -100,7 +100,10 @@ export const COMMANDS = Object.freeze({
     },
   },
   open: { positionals: ['url'], options: {} },
-  goto: { positionals: ['url'], options: PAGE_OPTIONS },
+  goto: {
+    positionals: ['url'],
+    options: { ...PAGE_OPTIONS, 'links-out': STRING },
+  },
   click: { positionals: ['selector'], options: PAGE_OPTIONS },
   fill: { positionals: ['selector', 'value'], options: PAGE_OPTIONS },
   eval: { positionals: ['expression'], options: PAGE_OPTIONS },
@@ -109,9 +112,25 @@ export const COMMANDS = Object.freeze({
     options: SCREENSHOT_OPTIONS,
   },
   pdf: { positionals: ['path'], options: PAGE_OPTIONS },
-  'trace start': { positionals: [], options: { ...PAGE_OPTIONS, out: STRING } },
+  'trace start': {
+    positionals: [],
+    options: {
+      ...PAGE_OPTIONS,
+      out: STRING,
+      'links-out': STRING,
+      'links-include': STRING,
+      'links-dom': STRING,
+    },
+    usage:
+      '--out DIR [--links-out FILE] [--links-include LIST] [--links-dom text|full] [page options]',
+  },
   'trace stop': { positionals: [], options: { out: STRING } },
   'trace view': { positionals: ['dir'], options: { out: STRING } },
+  'trace links': {
+    positionals: [],
+    options: { trace: STRING, out: STRING, include: STRING, dom: STRING },
+    usage: '--trace DIR --out FILE [--include LIST] [--dom text|full]',
+  },
   'trace summarize': {
     positionals: ['dir'],
     options: { from: STRING, to: STRING, grep: STRING },
@@ -185,6 +204,36 @@ const GROUPS = new Set(
     .filter((name) => name.includes(' '))
     .map((name) => name.split(' ')[0])
 );
+
+/** Describe the available commands or options for a standalone --help request. */
+export function commandHelp(argv) {
+  if (argv.at(-1) !== '--help') {
+    return undefined;
+  }
+  const command = argv.slice(0, -1).join(' ');
+  if (command === '' || GROUPS.has(command)) {
+    return {
+      usage: `browser-commander ${command ? `${command} ` : ''}<command> [options]`,
+      commands: Object.keys(COMMANDS).filter(
+        (name) => command === '' || name.startsWith(`${command} `)
+      ),
+    };
+  }
+  if (Object.hasOwn(COMMANDS, command)) {
+    const spec = COMMANDS[command];
+    const argumentsHelp =
+      spec.usage ??
+      [
+        ...spec.positionals.map((name) => `<${name}>`),
+        ...(Object.keys(spec.options).length ? ['[options]'] : []),
+      ].join(' ');
+    return {
+      usage: `browser-commander ${command} ${argumentsHelp}`.trimEnd(),
+      options: Object.keys(spec.options).map((name) => `--${name}`),
+    };
+  }
+  return undefined;
+}
 
 /** `executable-path` → `executablePath`. */
 export function camelCase(name) {

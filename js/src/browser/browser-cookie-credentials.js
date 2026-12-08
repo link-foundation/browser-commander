@@ -103,11 +103,11 @@ export async function decryptWindowsDpapi(
   const { stdout } = await runWindowsPowerShell(
     [
       'Add-Type -AssemblyName System.Security',
-      `$inputBytes = [Convert]::FromBase64String('${payload}')`,
+      '$inputBytes = [Convert]::FromBase64String([Console]::In.ReadToEnd())',
       '$outputBytes = [Security.Cryptography.ProtectedData]::Unprotect($inputBytes, $null, [Security.Cryptography.DataProtectionScope]::CurrentUser)',
       '[Convert]::ToBase64String($outputBytes)',
     ].join('\n'),
-    { env: environment }
+    { env: environment, input: payload }
   );
   return Buffer.from(stdout.trim(), 'base64');
 }

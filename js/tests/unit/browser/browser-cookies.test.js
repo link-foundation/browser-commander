@@ -498,7 +498,8 @@ describe('installed browser cookie import', () => {
     'decrypts a native Windows DPAPI payload',
     { skip: process.platform !== 'win32' },
     async () => {
-      const plaintext = Buffer.from('browser-commander test payload');
+      // Encoding this payload within the PowerShell script would exceed cmd's limit.
+      const plaintext = Buffer.alloc(3072, 0x61);
       const script = [
         "$ErrorActionPreference = 'Stop'",
         'Add-Type -AssemblyName System.Security',

@@ -70,16 +70,22 @@ test('all native Safari suites share one required macOS runner', () => {
   assert.equal(smoke.env.RUN_SAFARI_E2E, 'true');
   assert.deepEqual(jobs['pipeline-status'].needs, ['smoke']);
 
-  for (const [directory, target] of [
+  const suites = [
     ['js', 'tests/e2e/safari.e2e.test.js'],
     ['python', 'tests/e2e/test_safari.py'],
     ['rust', 'safari_local_page_smoke'],
-  ]) {
-    const step = smoke.steps.find((step) => step.run?.includes(target));
+  ];
+  const reset = 'bash scripts/reset-safari-ci.sh';
+  for (const [index, [directory, target]] of suites.entries()) {
+    const position = smoke.steps.findIndex((step) => step.run?.includes(target));
+    const step = smoke.steps[position];
     assert.ok(step, target);
     assert.equal(step['working-directory'], directory);
     assert.equal(step.if, undefined);
     assert.equal(step['continue-on-error'], undefined);
+    if (index < suites.length - 1) {
+      assert.equal(smoke.steps[position + 1]?.run, reset);
+    }
   }
 });
 

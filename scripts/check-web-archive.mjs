@@ -5,8 +5,7 @@
  *
  * `links.yml` runs lychee with `fail: false` and lets this script decide, so
  * everything that separates "the documentation needs editing" from "a third
- * party had a bad minute" lives here. Two ways that decision used to go wrong,
- * both observed on run 33959793880:
+ * party had a bad minute" lives here. Ways that decision used to go wrong:
  *
  *   1. The report was scraped with a bullet-line regular expression that had no
  *      idea which section it was in, so
@@ -26,10 +25,15 @@
  *      and crates.io, so they link docs on main by absolute URL, and main has
  *      the file only once the pull request merges. A 404 on this
  *      repository's main branch is checked against the checkout instead.
+ *   5. One re-check seconds after lychee gave up is not patient enough: run
+ *      48168869041 failed main for a chromium.googlesource.com 503 that
+ *      recovered within minutes (issue #218). Transient answers are now
+ *      retried with a doubling wait within a shared budget.
  *
  * So: only the errors section is read, every rejected URL is re-checked from
- * this script. Confirmed failures without an archive and incomplete verification
- * both fail the gate, with different diagnostics so maintainers can act on them.
+ * this script, and a refusal to answer is retried before it is believed.
+ * Confirmed failures without an archive and incomplete verification both fail
+ * the gate, with different diagnostics so maintainers can act on them.
  *
  * Usage:
  *   node scripts/check-web-archive.mjs
@@ -56,6 +60,20 @@ import { debug } from './debug-print.mjs';
 
 const WAYBACK_API = 'https://archive.org/wayback/available?url=';
 const REQUEST_TIMEOUT_MS = 10000;
+
+// A host that answers 5xx or 429 - or nothing at all - has not said the link
+// is gone, and one re-check seconds after lychee gave up is not patient
+// enough: run 48168869041 failed main for a chromium.googlesource.com 503
+// that recovered within minutes (issue #218). Transient answers are retried
+// with a doubling wait, up to RECHECK_ROUNDS attempts per URL, and the waits
+// share a budget across all rejected URLs so a mass outage cannot run the job
+// into its timeout-minutes backstop.
+const RECHECK_ROUNDS = 6;
+const RECHECK_INITIAL_WAIT_MS = 5000;
+const RECHECK_BUDGET_MS = 240000;
+
+const sleep = (ms) =>
+  new Promise((resolve) => globalThis.setTimeout(resolve, ms));
 
 /**
  * Write output to the GitHub Actions output file.
@@ -143,6 +161,18 @@ export function classifyStatus(status) {
     return 'gone';
   }
   return 'transient';
+}
+
+/**
+ * Whether a re-check answer says nothing about the link: no answer at all
+ * (a timeout), a rate limit, or any 5xx. The server is still refusing to
+ * answer, so the link has not been shown to be gone.
+ *
+ * @param {number | null} status - the re-check status, null when no answer
+ * @returns {boolean}
+ */
+export function isTransientStatus(status) {
+  return status === null || status === 429 || status >= 500;
 }
 
 /**
@@ -263,9 +293,14 @@ export function ownRepositoryPath(url, repository) {
 /**
  * Decide the fate of one rejected link.
  *
+ * A transient answer is not final: the re-check is repeated up to
+ * `maxRounds` times with a doubling wait, because a host that recovers a
+ * minute after lychee gave up is still a working link (issue #218). A
+ * definitive answer - 2xx or any 4xx other than 429 - ends the loop at once.
+ *
  * @param {{url: string, status: string}} link - as parsed from the report
- * @param {{recheckImpl?: Function, waybackImpl?: Function, repository?: string, fileExists?: Function}} [deps]
- * @returns {Promise<{url: string, status: string, verdict: 'alive' | 'transient' | 'unmerged' | 'archived' | 'gone', archiveUrl?: string, date?: string}>}
+ * @param {{recheckImpl?: Function, waybackImpl?: Function, repository?: string, fileExists?: Function, waitImpl?: Function, maxRounds?: number, initialWaitMs?: number}} [deps]
+ * @returns {Promise<{url: string, status: string, verdict: 'alive' | 'transient' | 'unmerged' | 'archived' | 'gone', rounds?: number, archiveUrl?: string, date?: string}>}
  */
 export async function judge(link, deps = {}) {
   const recheckImpl = deps.recheckImpl ?? recheck;
@@ -273,6 +308,9 @@ export async function judge(link, deps = {}) {
   const repository = deps.repository ?? process.env.GITHUB_REPOSITORY;
   const fileExists =
     deps.fileExists ?? ((relative) => existsSync(path.resolve(relative)));
+  const waitImpl = deps.waitImpl ?? sleep;
+  const maxRounds = deps.maxRounds ?? RECHECK_ROUNDS;
+  let waitMs = deps.initialWaitMs ?? RECHECK_INITIAL_WAIT_MS;
 
   // A file the checkout has is on main as soon as this branch merges.
   const own = link.status === '404' && ownRepositoryPath(link.url, repository);
@@ -281,15 +319,24 @@ export async function judge(link, deps = {}) {
     return { ...link, verdict: 'unmerged' };
   }
 
-  const second = await recheckImpl(link.url);
-  if (second.alive) {
-    return { ...link, verdict: 'alive' };
+  let second = await recheckImpl(link.url);
+  let rounds = 1;
+  while (rounds < maxRounds && isTransientStatus(second.status)) {
+    await waitImpl(waitMs);
+    waitMs *= 2;
+    second = await recheckImpl(link.url);
+    rounds += 1;
+    debug('recheck round', { url: link.url, rounds, status: second.status });
   }
 
-  // After a 429 or 5xx, a second refusal or no answer at all (a timeout)
-  // still says nothing about the link, and a host that answered resolves.
-  if (second.status === null || second.status >= 500 || second.status === 429) {
-    return { ...link, verdict: 'transient' };
+  if (second.alive) {
+    return { ...link, verdict: 'alive', rounds };
+  }
+
+  // After a 429 or 5xx, every round refused or went unanswered: the host is
+  // still not answering, and a host that answered resolves.
+  if (isTransientStatus(second.status)) {
+    return { ...link, verdict: 'transient', rounds };
   }
 
   const archive = await waybackImpl(link.url);
@@ -327,31 +374,46 @@ async function main() {
 
   console.log(`Found ${rejected.length} rejected URL(s). Re-checking...\n`);
 
+  // The waits share one budget across all rejected URLs, so a mass outage
+  // spends at most RECHECK_BUDGET_MS of patience before the remaining URLs
+  // are judged on a single re-check. The job's timeout-minutes stays the
+  // backstop.
+  let waitedMs = 0;
   const verdicts = [];
   for (const link of rejected) {
     console.log(`Checking: [${link.status}] ${link.url}`);
-    const verdict = await judge(link);
+    const budgetLeft = waitedMs < RECHECK_BUDGET_MS;
+    const verdict = await judge(link, {
+      waitImpl: (ms) => {
+        waitedMs += ms;
+        return sleep(ms);
+      },
+      maxRounds: budgetLeft ? RECHECK_ROUNDS : 1,
+    });
     verdicts.push(verdict);
     console.log(`  -> ${verdict.verdict}`);
     // Small delay to avoid rate-limiting the Wayback API.
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 500));
+    await sleep(500);
   }
 
-  for (const { url, status } of verdicts.filter((v) => v.verdict === 'alive')) {
+  for (const { url, status, rounds } of verdicts.filter(
+    (v) => v.verdict === 'alive'
+  )) {
     console.log(
       `::notice title=Link recovered on re-check::${url} was reported as [${status}] ` +
-        `by lychee but answered normally on a second request. Nothing to fix here; ` +
-        `the first check hit a transient failure.`
+        `by lychee but answered normally on re-check${rounds > 1 ? ` after ${rounds} rounds` : ''}. ` +
+        `Nothing to fix here; the first check hit a transient failure.`
     );
   }
 
-  for (const { url, status } of verdicts.filter(
+  for (const { url, status, rounds } of verdicts.filter(
     (v) => v.verdict === 'transient'
   )) {
     console.log(
       `::error title=Link verification incomplete::${url} was reported as [${status}] ` +
-        `and could not be verified on re-check. This run cannot ` +
-        `say whether the link is valid. Retry the workflow after the host recovers.`
+        `and could not be verified after ${rounds ?? 1} re-check${(rounds ?? 1) > 1 ? 's' : ''} ` +
+        `with a doubling wait. This run cannot say whether the link is valid. ` +
+        `Retry the workflow after the host recovers.`
     );
   }
 

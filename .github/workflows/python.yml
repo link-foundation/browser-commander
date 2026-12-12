@@ -268,7 +268,11 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-build
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [lint, test]
-    if: needs.lint.result == 'success' && needs.test.result == 'success'
+    # !cancelled() keeps cancellation propagating through the job graph, the
+    # way every other needs-based job in this repository states it; the
+    # result comparisons still require both gates to have succeeded.
+    if: >-
+      !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success'
     steps:
       - uses: actions/checkout@v7.0.1
         with:

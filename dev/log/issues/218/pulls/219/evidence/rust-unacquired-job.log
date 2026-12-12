@@ -1,0 +1,34 @@
+Rust CI/CD Pipeline, run 48168869204, main @ 4ff9baf, 2026-12-08T21:45:57Z.
+Collected with: gh run view 48168869204 --repo link-foundation/browser-commander
+
+== job conclusions ==
+Detect Changes | success | completed
+OpenSSL-free Build | success | completed
+Lint and Format Check | success | completed
+Release Preflight | success | completed
+Changelog Fragment Check | skipped | completed
+Test (windows-2025) | success | completed
+Test (ubuntu-26.04) | success | completed
+Test (macos-26) | cancelled | completed        <-- the abandoned job
+Pipeline Status | failure | completed          <-- the gate, failing on `abandoned`
+Build Package | skipped | completed
+Manual Release | skipped | completed
+Auto Release | skipped | completed
+Code Coverage | skipped | completed
+
+== the macos-26 job, via the jobs API ==
+{"conclusion":"cancelled","name":"Test (macos-26)","runner_name":"","started_at":"2026-12-08T21:47:48Z","steps_length":0}
+
+runner_name is empty and steps_length is 0: GitHub never handed the job to a
+hosted runner, so no code ran. The run is red, but the commit is untested on
+macOS rather than broken on it.
+
+== Pipeline Status job log ==
+    "result": "abandoned",
+Unexpected job results: test (abandoned)
+##[error]Pipeline has unexpected job results: test (abandoned). Required jobs must complete with a recognized result.
+
+The needs result for a job that never ran surfaces as `abandoned`. Before this
+pull request check-pipeline-status.sh folded it into the generic "unexpected
+job results" error, which reads like a code failure and gives a maintainer
+nothing to act on.

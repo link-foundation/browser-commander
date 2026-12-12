@@ -37,7 +37,10 @@
 #
 # Hosted-runner acquisition failures can instead appear as `abandoned` in
 # toJSON(needs), even when the check conclusion is cancelled (run 37362314527).
-# Reject undocumented or missing results rather than claiming those jobs passed.
+# An abandoned job never ran, so its result says nothing about the commit; it
+# gets its own error naming the jobs, and .github/workflows/rerun-unacquired.yml
+# confirms and retries such runs through the jobs API. Any other undocumented
+# or missing result is rejected rather than claimed to have passed.
 #
 # Usage (in a job that `needs:` every other job in the workflow):
 #   env:
@@ -79,7 +82,10 @@ select_by_result() {
   NEEDS_JSON="$NEEDS_JSON" WANT_RESULT="$1" node --input-type=module -e '
     const needs = JSON.parse(process.env.NEEDS_JSON);
     const unexpected = process.env.WANT_RESULT === "unexpected";
-    const known = ["success", "skipped", "failure", "cancelled"];
+    // "abandoned" is a documented result: GitHub gave up before any runner
+    // acquired the job (issue #218). It is reported on its own, not as an
+    // undocumented result.
+    const known = ["success", "skipped", "failure", "cancelled", "abandoned"];
     const jobs = Object.entries(needs)
       .filter(([, value]) => unexpected
         ? !known.includes(value?.result)
@@ -180,16 +186,23 @@ classify_cancellations() {
 
 failed="$(select_by_result failure)"
 cancelled="$(select_by_result cancelled)"
+abandoned="$(select_by_result abandoned)"
 unexpected="$(select_by_result unexpected)"
 
 echo "Failed jobs:    ${failed:-<none>}"
 echo "Cancelled jobs: ${cancelled:-<none>}"
+echo "Abandoned jobs: ${abandoned:-<none>}"
 echo "Unexpected job results: ${unexpected:-<none>}"
 
 status=0
 
 if [ -n "$failed" ]; then
   echo "::error::Pipeline failed. Failing jobs: ${failed}"
+  status=1
+fi
+
+if [ -n "$abandoned" ]; then
+  echo "::error title=Hosted runner not acquired::Pipeline jobs were abandoned before a runner acquired them: ${abandoned}. No code ran in those jobs, so their results say nothing about this commit; the Rerun unacquired jobs workflow confirms and retries such runs."
   status=1
 fi
 

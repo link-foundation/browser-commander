@@ -12,6 +12,12 @@ const jsTests = /^js\/tests\/(?:fixtures|helpers)\//;
 const pythonTestSetup =
   /^python\/tests\/(?:conftest\.py$|(?:fixtures|helpers)\/|e2e\/(?:conftest\.py$|(?:fixtures|helpers)\/))/;
 const rustTests = /^rust\/tests\/(?:support\/|fixtures\/)/;
+// The repository-root fixtures are read by the unit tests of all three
+// languages (js/tests/unit/browser/*, python/tests/unit/browser/*,
+// rust/tests/*), so they live outside every language scope above. Without
+// this route a fixture edit selected no test job at all (issue #218). The
+// lint jobs do not read them, so the route belongs to the test jobs only.
+const sharedFixtures = /^tests\/fixtures\//;
 const pythonBridge =
   /^js\/(?:src\/|bin\/|extension\/|package(?:-lock)?\.json$)/;
 const nativeDriver = /^experiments\/issue-110\/resolve-webdriver\.mjs$/;
@@ -70,7 +76,7 @@ const safari = {
 const workflows = {
   js: {
     lint: [...javascriptChecks, reactFixture, /^js\/examples\/.*\.[cm]?js$/],
-    test: javascriptChecks,
+    test: [...javascriptChecks, sharedFixtures],
     'release-preflight': [
       javascript,
       ...jsSetup,
@@ -84,7 +90,7 @@ const workflows = {
   },
   python: {
     lint: pythonChecks,
-    test: pythonChecks,
+    test: [...pythonChecks, sharedFixtures],
     'release-preflight': [
       python,
       ...pythonSetup,
@@ -94,7 +100,7 @@ const workflows = {
   },
   rust: {
     lint: rustChecks,
-    test: rustChecks,
+    test: [...rustChecks, sharedFixtures],
     'no-openssl': [rust],
     'release-preflight': [
       rust,

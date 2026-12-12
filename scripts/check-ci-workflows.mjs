@@ -664,8 +664,18 @@ function checkJobConcurrency(filePath, block, jobName, start) {
     failures++;
   }
 
+  // The main-writer group exists so a non-cancellable job never queues in
+  // front of cancellable checks. A job that keeps no checkout credential
+  // (every checkout sets persist-credentials: false, which
+  // checkCheckoutCredentials already enforces) cannot corrupt a branch, so
+  // it may be non-cancellable in its own run-scoped group: the rerun
+  // workflow queues duplicate workflow_run events for the same run instead
+  // of cancelling the event that carries the run ID (issue #218).
+  const retainsCredential = /persist-credentials:\s*true/.test(blockText);
+
   if (
     blockText.includes('cancel-in-progress: false') &&
+    retainsCredential &&
     !blockText.includes('group: main-writer-${{ github.repository }}-main')
   ) {
     report(

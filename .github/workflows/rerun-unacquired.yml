@@ -1,0 +1,110 @@
+name: Rerun unacquired jobs
+
+# When GitHub cannot provide a hosted runner (usually macOS under capacity
+# constraints) it gives up on the job with "The job was not acquired by Runner
+# of type hosted even after multiple attempts" (issue #218). No code ran in
+# that job, so its result says nothing about the commit - yet the run is red
+# and the status gate of the watched workflow fails with an `abandoned` job
+# (scripts/check-pipeline-status.sh). This workflow confirms the failure
+# through the jobs API and reruns the run, at most twice, and only when no job
+# that ran steps failed: a real failure is never rerun, because rerunning
+# cannot turn it green.
+on:
+  # Runs the default branch's code, reads only numeric run IDs from the event,
+  # and never checks out the commit of the run it inspects. Every workflow
+  # that can leave an abandoned job behind is watched; this one is not, so it
+  # cannot trigger itself.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows:
+      - CI Workflow Policy
+      - Documentation
+      - Feature Parity Matrix
+      - JS CI/CD Pipeline
+      - Broken Link Checker
+      - Browser Parity
+      - Python CI/CD Pipeline
+      - Repository Quality Gates
+      - Rust CI/CD Pipeline
+      - Safari WebDriver
+      - Security
+    types: [completed]
+
+permissions:
+  contents: read
+
+# Provide Git config to actions/checkout itself; checkout runs git init before
+# any workflow step can configure Git.
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  rerun:
+    name: Rerun jobs that never got a runner
+    # Attempts 1 and 2 may be rerun; scripts/rerun-unacquired.mjs repeats
+    # these checks and additionally requires that the run is still the newest
+    # of its workflow, branch and event, and that no job failed after running
+    # steps.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      # One queue per inspected run: a second workflow_run event for the same
+      # run queues behind the first instead of cancelling the event that
+      # carries the run ID. The job keeps no checkout credential, so it cannot
+      # corrupt a branch and does not need the main-writer group
+      # (scripts/check-ci-workflows.mjs).
+      group: rerun-unacquired-${{ github.event.workflow_run.id }}
+      cancel-in-progress: false
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Rerun the run when only runner acquisition failed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/rerun-unacquired.mjs rerun
+
+  pipeline-status:
+    name: Pipeline Status
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-pipeline-status
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs:
+      - rerun
+    # A status function is required here, or the gate would inherit the
+    # implicit "every dependency succeeded" condition and be skipped in
+    # exactly the runs it exists to report - including a rerun job stopped by
+    # hand, which must not pass unannounced. See scripts/check-pipeline-status.sh.
+    if: >-
+      !cancelled()
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Fail the run when a required job was cancelled or failed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+        run: bash scripts/check-pipeline-status.sh

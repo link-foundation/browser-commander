@@ -1,0 +1,21 @@
+Broken Link Checker, run 48168869041, main @ 4ff9baf, 2026-12-08T21:45:57Z.
+Collected with: gh run view 48168869041 --repo link-foundation/browser-commander --log-failed
+
+== lychee rejection ==
+[503] https://chromium.googlesource.com/chromium/src/+/HEAD/docs/enterprise/policies.md (at 114:44) | Rejected status code: 503 Service Unavailable
+* [503] <https://chromium.googlesource.com/chromium/src/+/HEAD/docs/enterprise/policies.md> (at 114:44) | Rejected status code: 503 Service Unavailable
+
+== the single re-check, one second later ==
+Checking: [503] https://chromium.googlesource.com/chromium/src/+/HEAD/docs/enterprise/policies.md
+  -> transient
+##[error]https://chromium.googlesource.com/chromium/src/+/HEAD/docs/enterprise/policies.md was reported as [503] and could not be verified on re-check. This run cannot say whether the link is valid. Retry the workflow after the host recovers.
+  transient https://chromium.googlesource.com/chromium/src/+/HEAD/docs/enterprise/policies.md
+all_archived=false
+Action required: resolve confirmed broken links or retry incomplete checks.
+
+The re-check ran about one second after lychee gave up and hit the same 503, so
+the link was judged unverifiable and the gate failed. chromium.googlesource.com
+recovered within minutes (the same URL answers 200 now); a host that recovers
+after a minute is still a working link. Before this pull request
+scripts/check-web-archive.mjs re-checked each rejected URL exactly once, so a
+brief outage on any third-party host turned a green run red.

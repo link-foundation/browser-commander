@@ -1,0 +1,49 @@
+Security, run 48788963670, branch dependabot/github_actions/actions-dac03081b4,
+2026-12-11T13:07:50Z. Collected with: gh run view 48788963670 --repo
+link-foundation/browser-commander --log-failed
+
+== Cargo audit job ==
+    Scanning .../experiments/issue-128/cookie-fixture-equivalence/Cargo.lock for vulnerabilities (22 crate dependencies)
+    Scanning .../experiments/playwright-harness/Cargo.lock for vulnerabilities (141 crate dependencies)
+error: 3 denied warnings found!
+Warning:  yanked
+Warning:  yanked
+Warning:  yanked
+    Scanning .../experiments/trace-harness/Cargo.lock for vulnerabilities (138 crate dependencies)
+error: 3 denied warnings found!
+
+The cargo-audit JSON names the three denied yanked warnings (ANSI stripped):
+  serde       1.0.229  denied: true
+  serde_core  1.0.229  denied: true
+  serde_derive 1.0.229 denied: true
+
+serde 1.0.229 (and its two companion crates) were yanked from crates.io between
+the 2026-12-08 push run (Security 48168869302, success) and this 2026-12-11 run.
+Every lockfile that pins 1.0.229 fails cargo-audit until it moves to a non-yanked
+release. The yank is a registry-side event, so it turns every branch red at once,
+including Dependabot pull requests that never touched a lockfile.
+
+== why the rust/Cargo.lock exception path did not save the run ==
+rust/scripts/audit-lockfile.sh tolerates exactly one finding, RUSTSEC-2026-0594
+on cookie 0.16.2, and only after scripts/check-cookie-features.mjs proves the
+affected code is disabled. The three yanked warnings make the finding set larger
+than that single cookie entry, so the exact-match exception does not apply and the
+audit exits non-zero. Bumping serde/serde_core/serde_derive to 1.0.230 (the latest
+non-yanked release; 1.0.229 is yanked) clears all three warnings.
+
+== weekly Security schedule history (gh run list --workflow security.yml) ==
+47884001119 | failure | 2026-12-07T17:52:42Z   cookie 0.16.2 + serde_json 1.0.154 (RUSTSEC-2026-0649/0650)
+46476951528 | failure | 2026-11-30T17:46:03Z
+45220883827 | failure | 2026-11-23T16:49:47Z
+43884111324 | failure | 2026-11-16T14:17:07Z
+42637064989 | failure | 2026-11-09T14:40:59Z   RUSTSEC-2026-0459 libsqlite3-sys
+41459619902 | success | 2026-11-02T14:11:46Z
+40318165908 | failure | 2026-10-26T11:51:27Z
+39245459324 | success | 2026-10-19T11:33:13Z
+38258792490 | success | 2026-10-12T13:52:37Z
+
+Five consecutive weekly failures (Nov 9 through Dec 7) as new advisories landed.
+libsqlite3-sys (RUSTSEC-2026-0459) and serde_json 1.0.154 (RUSTSEC-2026-0649/0650,
+patched in 1.0.157) are already fixed on main; cookie 0.16.2 (RUSTSEC-2026-0594)
+is handled by the documented exception path. The yanked serde 1.0.229 is the one
+remaining blocker this pull request clears.

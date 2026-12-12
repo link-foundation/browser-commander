@@ -5,9 +5,17 @@ import { parse } from 'yaml';
 import { selectJobs } from '../../../../scripts/ci-job-scopes.mjs';
 
 const workflows = new URL('../../../../.github/workflows/', import.meta.url);
+// rerun-unacquired.yml triggers on workflow_run only: it has no planner and
+// is not in the scopes map, so change-based selection does not apply to it.
 const workflowNames = readdirSync(workflows)
   .filter((file) => file.endsWith('.yml'))
-  .map((file) => file.slice(0, -4));
+  .map((file) => file.slice(0, -4))
+  .filter((name) => {
+    const { on } = parse(
+      readFileSync(new URL(`${name}.yml`, workflows), 'utf8')
+    );
+    return Boolean(on?.push || on?.pull_request);
+  });
 const prJobs = (workflow, ...files) =>
   selectJobs(workflow, files, 'pull_request');
 
@@ -57,6 +65,13 @@ test('docs, browser fixtures, locks, and helpers route to their consumers', () =
     'safari-python',
     'safari-rust',
   ]);
+  // The repository-root fixtures are read by the unit tests of all three
+  // languages; before the sharedFixtures route they selected no test job at
+  // all (issue #218). The lint jobs do not read them.
+  const sharedFixture = 'tests/fixtures/safari/Cookies.binarycookies';
+  assert.deepEqual(prJobs('js', sharedFixture), ['test'], 'js');
+  assert.deepEqual(prJobs('python', sharedFixture), ['test'], 'python');
+  assert.deepEqual(prJobs('rust', sharedFixture), ['test'], 'rust');
   assert.deepEqual(
     prJobs('quality', '.gitkeep', 'js/README.md'),
     prJobs('quality', 'js/README.md')
@@ -85,4 +100,29 @@ test('every workflow has a planner and uses its manual selections', () => {
     selectJobs('security', null, 'schedule').includes('dependency-review')
   );
   assert.ok(selectJobs('rust', null, 'pull_request').includes('test'));
+});
+
+test('the rerun workflow is workflow_run-only and outside change planning', () => {
+  const { on, jobs } = parse(
+    readFileSync(new URL('rerun-unacquired.yml', workflows), 'utf8')
+  );
+  assert.equal(on.push, undefined);
+  assert.equal(on.pull_request, undefined);
+  assert.ok(on.workflow_run.types.includes('completed'));
+  assert.deepEqual(jobs['pipeline-status'].needs, ['rerun']);
+  // selectJobs fails closed for a workflow it does not plan.
+  assert.throws(
+    () => selectJobs('rerun-unacquired', ['README.md'], 'push'),
+    /Unknown CI workflow: rerun-unacquired/
+  );
+  // Every change-planned workflow must be watched, or its abandoned jobs
+  // would never be rerun; the rerun workflow never watches itself.
+  const watched = new Set(on.workflow_run.workflows);
+  for (const name of workflowNames) {
+    const { name: displayName } = parse(
+      readFileSync(new URL(`${name}.yml`, workflows), 'utf8')
+    );
+    assert.ok(watched.has(displayName), `${name} is not watched`);
+  }
+  assert.equal(watched.has('Rerun unacquired jobs'), false);
 });

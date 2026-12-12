@@ -23,6 +23,8 @@ issue were red; the green runs carried the warnings and gaps below.
 | `evidence/rust-unacquired-job.log`      | Run 48168869204: the abandoned macos-26 job and the gate failure                                                    |
 | `evidence/links-transient.log`          | Run 48168869041: the chromium.googlesource.com 503 and the single re-check                                          |
 | `evidence/security-yanked.log`          | Run 48788963670: the yanked serde 1.0.229 and the weekly schedule history                                           |
+| `evidence/codeql-reorder.log`           | Run 49027474507: the dismissed NSS findings and the re-ordered data-flow messages                                   |
+| `evidence/zizmor-ref-mismatch.log`      | Run 49027474523: the stale dtolnay pins and the dispatched verification run                                         |
 
 ## Outcome in short
 

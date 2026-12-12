@@ -119,3 +119,14 @@ rejected them. The fixture finding (alert #26, eight identical flows) matched on
 because its order is irrelevant. The same defect would fail `main` whenever a push
 triggers the JavaScript analysis. Fixed by comparing the flow lines as a sorted
 multiset.
+
+### S12. zizmor ref-version-mismatch: stale dtolnay pin — false positive
+
+Pull-request run 49027474523, found during delivery. zizmor's
+`ref-version-mismatch` audit failed all 13 `dtolnay/rust-toolchain` pins in five
+workflows: the pins still pointed at `683b588` (toolchain 1.99.1) while the
+comment claimed `# v1`, and the floating `v1` tag had moved to `d915a31d3cb6`
+(toolchain 1.100.1). The pin is not wrong about what it installs — it is wrong
+about which version it claims. Fixed by updating every pin to the commit `v1`
+now points to, keeping the `# v1` comment, mirroring what Dependabot's
+github-actions updater would do.

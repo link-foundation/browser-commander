@@ -48,12 +48,14 @@ issue were red; the green runs carried the warnings and gaps below.
   accepts a run-scoped non-cancellable concurrency group for jobs that keep no
   checkout credential; `tests/fixtures/` is routed to the js/python/rust test
   scopes.
-- **A gate false positive found during delivery, fixed:** the CodeQL gate rejected
+- **Two false positives found during delivery, fixed:** the CodeQL gate rejected
   the already-dismissed NSS SHA-1 findings because GitHub re-orders data-flow paths
   when it ingests a run, so the dismissed instance message listed the same flows in
-  a different order than the SARIF of the same commit. The gate now compares the
+  a different order than the SARIF of the same commit — the gate now compares the
   flow lines as a sorted multiset, honouring the dismissal while staying exactly as
-  strict about the flow set, rule, location, ref and commit.
+  strict about the flow set, rule, location, ref and commit. And zizmor's
+  ref-version-mismatch audit failed all 13 `dtolnay/rust-toolchain` pins because the
+  floating `v1` tag had moved; every pin now names the commit `v1` points to.
 - **Template issues:** matching findings are filed in the template repositories
   (see `analysis/template-comparison.md` for what was found and reported).
 - **Follow-up, out of scope for this PR:** a Dependabot Health workflow

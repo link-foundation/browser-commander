@@ -165,6 +165,19 @@ about what a dismissal must prove.
 **Guarding test.** `js/tests/unit/scripts/check-codeql-results.test.js` pins that a
 re-ordered multi-flow dismissal is honoured and that a reworded flow still fails.
 
+## S12. zizmor ref-version-mismatch: stale dtolnay pin
+
+**Root cause.** Five workflows pin `dtolnay/rust-toolchain` by commit hash with a
+`# v1` comment, but the pins still named the commit the floating `v1` tag pointed
+to when they were written (`683b588`, toolchain 1.99.1). The tag had since moved
+to `d915a31d3cb6` (toolchain 1.100.1), so zizmor's `ref-version-mismatch` audit
+failed all 13 pins. The audit only runs online, which is why it was not caught by
+the offline local reproduction.
+
+**Fix.** Update all 13 pins in the five workflow files to the commit `v1` now
+points to, keeping the `# v1` comment — the same shape Dependabot's github-actions
+updater produces. Both zizmor audits pass locally in online mode (exit 0).
+
 ## What remains for maintainers
 
 - **Dependabot Health workflow** (hive-mind best practice #17, hive-mind issue

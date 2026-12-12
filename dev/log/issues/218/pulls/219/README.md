@@ -12,17 +12,17 @@ issue were red; the green runs carried the warnings and gaps below.
 
 ## Contents
 
-| Path | What it holds |
-|---|---|
-| `analysis/requirements.md` | Every requirement from the issue and where it is met |
-| `analysis/signals.md` | Every signal found, classified false positive / false negative / warning / real finding, with run IDs and log lines |
-| `analysis/template-comparison.md` | Gaps against the four link-foundation templates, and what was reused |
-| `analysis/root-causes-and-solutions.md` | Root cause, fix, and guarding test for every signal and gap; what remains for maintainers |
-| `evidence/issue-218.md` | The issue body, verbatim |
-| `evidence/main-run-history.txt` | The recent `main` runs as JSON-derived lines |
-| `evidence/rust-unacquired-job.log` | Run 48168869204: the abandoned macos-26 job and the gate failure |
-| `evidence/links-transient.log` | Run 48168869041: the chromium.googlesource.com 503 and the single re-check |
-| `evidence/security-yanked.log` | Run 48788963670: the yanked serde 1.0.229 and the weekly schedule history |
+| Path                                    | What it holds                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `analysis/requirements.md`              | Every requirement from the issue and where it is met                                                                |
+| `analysis/signals.md`                   | Every signal found, classified false positive / false negative / warning / real finding, with run IDs and log lines |
+| `analysis/template-comparison.md`       | Gaps against the four link-foundation templates, and what was reused                                                |
+| `analysis/root-causes-and-solutions.md` | Root cause, fix, and guarding test for every signal and gap; what remains for maintainers                           |
+| `evidence/issue-218.md`                 | The issue body, verbatim                                                                                            |
+| `evidence/main-run-history.txt`         | The recent `main` runs as JSON-derived lines                                                                        |
+| `evidence/rust-unacquired-job.log`      | Run 48168869204: the abandoned macos-26 job and the gate failure                                                    |
+| `evidence/links-transient.log`          | Run 48168869041: the chromium.googlesource.com 503 and the single re-check                                          |
+| `evidence/security-yanked.log`          | Run 48788963670: the yanked serde 1.0.229 and the weekly schedule history                                           |
 
 ## Outcome in short
 
@@ -48,6 +48,12 @@ issue were red; the green runs carried the warnings and gaps below.
   accepts a run-scoped non-cancellable concurrency group for jobs that keep no
   checkout credential; `tests/fixtures/` is routed to the js/python/rust test
   scopes.
+- **A gate false positive found during delivery, fixed:** the CodeQL gate rejected
+  the already-dismissed NSS SHA-1 findings because GitHub re-orders data-flow paths
+  when it ingests a run, so the dismissed instance message listed the same flows in
+  a different order than the SARIF of the same commit. The gate now compares the
+  flow lines as a sorted multiset, honouring the dismissal while staying exactly as
+  strict about the flow set, rule, location, ref and commit.
 - **Template issues:** matching findings are filed in the template repositories
   (see `analysis/template-comparison.md` for what was found and reported).
 - **Follow-up, out of scope for this PR:** a Dependabot Health workflow

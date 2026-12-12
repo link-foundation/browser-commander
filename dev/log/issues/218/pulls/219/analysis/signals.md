@@ -103,3 +103,19 @@ workflow uses `edited`. Removing `opened`/`reopened` would leave a pull request
 opened directly (not via draft) with no checks at all. The trigger types are kept
 as `opened, synchronize, reopened, ready_for_review`, and the deviation is
 recorded in the PR body rather than followed.
+
+### S11. CodeQL gate rejects re-ordered multi-flow dismissals — false positive
+
+Pull-request run 49027474507 (`issue-218-ba4c40836e13` @ `5814d27`), found during
+delivery rather than among the issue's `main` runs. The
+`CodeQL (javascript-typescript)` job failed with two "Unresolved CodeQL finding"
+warnings for `js/insufficient-password-hash` at `firefox-nss.js:100` and `:145` —
+the documented NSS SHA-1 key derivation, already dismissed as false positives
+(alerts #24 and #25). The gate did not honour the dismissals: GitHub re-orders the
+data-flow paths when it ingests a run into an alert instance, so the dismissed
+instance message lists the same thirteen flows in a different order than the SARIF
+of the same merge commit (`82143d91`), and the gate's exact message-text match
+rejected them. The fixture finding (alert #26, eight identical flows) matched only
+because its order is irrelevant. The same defect would fail `main` whenever a push
+triggers the JavaScript analysis. Fixed by comparing the flow lines as a sorted
+multiset.

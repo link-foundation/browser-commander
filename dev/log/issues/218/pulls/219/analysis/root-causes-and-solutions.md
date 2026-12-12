@@ -13,6 +13,7 @@ unrecognized result and failed the run with a generic "unexpected job results"
 error, which reads like a code failure and gives a maintainer nothing to act on.
 
 **Fix.**
+
 - `scripts/check-pipeline-status.sh` now separates `abandoned` from other
   unexpected results and reports it as `::error title=Hosted runner not acquired::`,
   naming the jobs and stating that no code ran. `skipped` remains a known, OK
@@ -142,6 +143,27 @@ repository in the family follows that line, and no workflow uses `edited`.
 Removing `opened`/`reopened` would leave a pull request opened directly with no
 checks. The trigger types are kept as `opened, synchronize, reopened,
 ready_for_review`, and the deviation is recorded in the PR body.
+
+## S11. CodeQL gate rejects re-ordered multi-flow dismissals
+
+**Root cause.** `scripts/check-codeql-results.mjs` matched a dismissed alert to a
+SARIF finding with an exact `instance.message.text` comparison. GitHub re-orders
+the data-flow paths when it ingests a CodeQL run into an alert instance, so the
+dismissed instance message for a multi-flow finding — the firefox-nss.js NSS SHA-1
+key derivation, alerts #24 and #25 — lists the same flows in a different order than
+the SARIF of the same merge commit (`82143d91`). The exact comparison rejected the
+valid false-positive dismissal and failed the gate. Single-flow findings (alert
+#26, eight identical flows) were unaffected because their order is irrelevant.
+
+**Fix.** Compare the message flow lines as a sorted multiset (`sameMessageLines`)
+so a reviewed dismissal still matches when only the enumeration order differs; an
+added, removed or reworded flow still fails the match. Every other dismissal
+condition — state, reason, comment, reviewer, tool version, rule, ref, commit sha,
+category and location — is unchanged, so the gate stays exactly as strict as before
+about what a dismissal must prove.
+
+**Guarding test.** `js/tests/unit/scripts/check-codeql-results.test.js` pins that a
+re-ordered multi-flow dismissal is honoured and that a reworded flow still fails.
 
 ## What remains for maintainers
 

@@ -12,13 +12,13 @@ matching issues in the templates. The four templates were cloned to
 
 ## Best practices reused here
 
-| Practice | Source | Where it landed |
-|---|---|---|
-| Rerun infrastructure for unacquired jobs | js template `rerun-unacquired.yml`, rust template `rerun-infrastructure-failures.yml` | `.github/workflows/rerun-unacquired.yml` + `scripts/rerun-unacquired.mjs` |
-| `Hosted runner not acquired` gate diagnostic | js/rust/cpp template `check-pipeline-status.sh` | `scripts/check-pipeline-status.sh` |
-| Patient link re-check (budget + doubling wait) | js template `recheck-broken-links.mjs` (240s budget, 5s initial wait) | `scripts/check-web-archive.mjs` |
-| Dependabot `cooldown: default-days: 7` | all four templates | `.github/dependabot.yml` (all nine entries) |
-| `ready_for_review` in PR trigger types | python/cpp templates (and this repository) | already present in browser-commander |
+| Practice                                       | Source                                                                                | Where it landed                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Rerun infrastructure for unacquired jobs       | js template `rerun-unacquired.yml`, rust template `rerun-infrastructure-failures.yml` | `.github/workflows/rerun-unacquired.yml` + `scripts/rerun-unacquired.mjs` |
+| `Hosted runner not acquired` gate diagnostic   | js/rust/cpp template `check-pipeline-status.sh`                                       | `scripts/check-pipeline-status.sh`                                        |
+| Patient link re-check (budget + doubling wait) | js template `recheck-broken-links.mjs` (240s budget, 5s initial wait)                 | `scripts/check-web-archive.mjs`                                           |
+| Dependabot `cooldown: default-days: 7`         | all four templates                                                                    | `.github/dependabot.yml` (all nine entries)                               |
+| `ready_for_review` in PR trigger types         | python/cpp templates (and this repository)                                            | already present in browser-commander                                      |
 
 ## Gaps in browser-commander that this pull request closes
 
@@ -39,17 +39,21 @@ closed here rather than reported upstream:
 These are the findings from browser-commander that also exist in a template, so
 an issue is filed in that template:
 
-1. **rust template — Security workflow red.** `Cargo.lock` pins serde 1.0.229
-   (yanked) and serde_json 1.0.154 (vulnerable to RUSTSEC-2026-0649/0650, patched
-   in 1.0.157). The dependency-audit run fails with `3 vulnerabilities found` and
-   `3 denied warnings found` (the yanked serde trio), and pip audit reports 30
-   known vulnerabilities in one package. This is the same yanked-serde finding as
-   browser-commander's S3. Confirmed red on run 49010741466 (2026-12-12).
-2. **js and rust templates — PR triggers missing `ready_for_review`.** Their
-   workflows use `types: [opened, synchronize, reopened]` without
-   `ready_for_review`, so marking a draft pull request ready triggers no checks
-   until the next push. The python and cpp templates (and browser-commander)
-   include `ready_for_review`.
+1. **rust template — yanked serde 1.0.229**, filed as
+   [rust-ai-driven-development-pipeline-template#320](https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/320).
+   `Cargo.lock` pins serde 1.0.229, serde_core 1.0.229 and serde_derive 1.0.229,
+   all yanked from crates.io, so `cargo audit --deny warnings` reports three
+   denied yanked warnings and the Cargo audit job fails. This is the same finding
+   as browser-commander's S3. Confirmed on Security run 49010741466 (2026-12-12),
+   which fails with `3 denied warnings found!` naming the serde trio. The
+   serde_json 1.0.154 vulnerability (RUSTSEC-2026-0649/0650) is a separate,
+   already-tracked finding (rust template #312); clearing it does not clear the
+   yanked serde warnings, so both moves are needed.
+
+The other browser-commander findings have no matching template issue: the
+templates are ahead of this repository on rerun infrastructure, the `Hosted runner
+not acquired` diagnostic, the Dependabot cooldown and the patient link re-check
+(see the gaps closed above), so there is nothing to report upstream for them.
 
 ## Deviations from hive-mind best practice, recorded not followed
 
@@ -57,13 +61,27 @@ an issue is filed in that template:
   and `reopened`. No repository in the family follows that line, and no workflow
   uses `edited`. Removing them would leave a pull request opened directly with no
   checks. browser-commander keeps `opened, synchronize, reopened,
-  ready_for_review`; the deviation is recorded in the PR body.
+ready_for_review`; the deviation is recorded in the PR body.
 
 ## Observations not filed as issues
 
+- **js and rust templates lack `ready_for_review` in PR trigger types.** Their
+  workflows use `types: [opened, synchronize, reopened]`, so marking a draft pull
+  request ready triggers no checks until the next push. The python and cpp
+  templates (and browser-commander) include `ready_for_review`. This is a
+  template-only gap — browser-commander already has the trigger — so it is not
+  "the same issue" the issue asks to report, and no issue is filed.
+- **python template gate lacks the `Hosted runner not acquired` diagnostic.** Its
+  `check-pipeline-status.sh` folds an unacquired job's `abandoned` result into a
+  generic "Pipeline failed" error. But the python template carries
+  `rerun-unacquired.yml`, which reruns unacquired jobs automatically, so the run
+  recovers on its own and the generic message is cosmetic. No issue is filed.
+- **rust template pip audit reports 30 known vulnerabilities in one package**
+  (Security run 49010741466). This is a separate python-dependency finding, not
+  the yanked-serde issue, and is left to the template's own dependency updates.
 - The templates' rerun workflows set `RUN_SHA` differently (cpp uses
   `${{ github.sha }}`, rust uses `${{ github.event.pull_request.head.sha ||
-  github.sha }}`). In a `workflow_run` context neither expression resolves to the
+github.sha }}`). In a `workflow_run` context neither expression resolves to the
   inspected run's head SHA (`github.event.workflow_run.head_sha` does), but the
   gate job in those workflows checks the rerun workflow's own needs, so the
   practical impact could not be substantiated as a failure and no issue is filed.

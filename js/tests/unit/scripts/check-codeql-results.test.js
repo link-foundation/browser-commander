@@ -147,6 +147,88 @@ test('only an exact current-commit GitHub-reviewed false positive is accepted', 
   }
 });
 
+test('a reviewed dismissal matches when CodeQL re-orders the data-flow paths', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'codeql-reorder-'));
+  // CodeQL numbers each data-flow path in the SARIF message.
+  const finding = {
+    ruleId: 'js/insufficient-password-hash',
+    message: {
+      text: [
+        'Password from [an access to primaryPassword](1) is hashed insecurely.',
+        'Password from [a call to resolvePasswordKeys](2) is hashed insecurely.',
+        'Password from [an access to passwordKeys](3) is hashed insecurely.',
+      ].join('\n'),
+    },
+    locations: [
+      {
+        physicalLocation: {
+          artifactLocation: { uri: 'src/nss.js' },
+          region: { startLine: 100, startColumn: 13, endColumn: 57 },
+        },
+      },
+    ],
+  };
+  const report = run([finding]);
+  report.tool.driver.semanticVersion = '2.27.6';
+  // GitHub ingests the very same flows into the alert instance in another order.
+  const context = {
+    ref: 'refs/pull/219/merge',
+    sha: 'a'.repeat(40),
+    category: 'language:javascript-typescript',
+    alerts: [
+      {
+        number: 24,
+        state: 'dismissed',
+        tool: { name: 'CodeQL', version: '2.27.6' },
+        rule: { id: finding.ruleId },
+        dismissed_reason: 'false positive',
+        dismissed_comment: 'NSS key4.db is fixed SHA-1; not a password store.',
+        dismissed_by: { login: 'reviewer' },
+        dismissed_at: '2026-09-29T07:00:08Z',
+        html_url: 'https://github.com/owner/repo/security/code-scanning/24',
+        most_recent_instance: {
+          state: 'dismissed',
+          ref: 'refs/pull/219/merge',
+          commit_sha: 'a'.repeat(40),
+          category: 'language:javascript-typescript',
+          message: {
+            text: [
+              'Password from a call to resolvePasswordKeys is hashed insecurely.',
+              'Password from an access to primaryPassword is hashed insecurely.',
+              'Password from an access to passwordKeys is hashed insecurely.',
+            ].join('\n'),
+          },
+          location: {
+            path: 'src/nss.js',
+            start_line: 100,
+            end_line: 100,
+            start_column: 13,
+            end_column: 57,
+          },
+        },
+      },
+    ],
+  };
+  try {
+    writeFileSync(join(dir, 'js.sarif'), JSON.stringify(sarif(report)));
+    // Identical flow set in a different enumeration order: honoured.
+    assert.equal(checkCodeqlResults(dir, context), 1);
+    // A reworded flow is a different finding and must still fail the match.
+    const reworded = JSON.parse(JSON.stringify(context));
+    reworded.alerts[0].most_recent_instance.message.text = [
+      'Password from a call to resolvePasswordKeys is hashed insecurely.',
+      'Password from an access to primaryPassword is hashed insecurely.',
+      'Password from an access to someOtherKey is hashed insecurely.',
+    ].join('\n');
+    assert.throws(
+      () => checkCodeqlResults(dir, reworded),
+      /Unresolved CodeQL finding/
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('SARIF gate rejects missing/invalid reports and checks every file/run/severity', () => {
   const dir = mkdtempSync(join(tmpdir(), 'codeql-results-'));
   const check = (expected) => {

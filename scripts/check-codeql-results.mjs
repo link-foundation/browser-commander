@@ -112,6 +112,31 @@ function sameLocation(location, physical) {
   );
 }
 
+// CodeQL numbers every data-flow path in a result message, but the enumeration
+// order is not a stable contract: GitHub re-orders the paths when it ingests a
+// run into an alert instance, so the dismissed instance text can list the same
+// flows in a different order than the SARIF of the same commit. Compare the
+// flow lines as a sorted multiset so a reviewed dismissal still matches when
+// only the enumeration order differs, while any added, removed or reworded flow
+// still fails the match.
+function sameMessageLines(actual, expected) {
+  if (typeof actual !== 'string' || typeof expected !== 'string') {
+    return false;
+  }
+  const flows = (text) =>
+    text
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .sort();
+  const actualFlows = flows(actual);
+  const expectedFlows = flows(expected);
+  return (
+    actualFlows.length === expectedFlows.length &&
+    actualFlows.every((line, index) => line === expectedFlows[index])
+  );
+}
+
 function reviewedFalsePositive(result, run, review) {
   if (!review) {
     return undefined;
@@ -138,7 +163,7 @@ function reviewedFalsePositive(result, run, review) {
       instance.ref === review.ref &&
       instance.commit_sha === review.sha &&
       instance.category === review.category &&
-      instance.message?.text === message &&
+      sameMessageLines(instance.message?.text, message) &&
       sameLocation(instance.location, physical)
     );
   });

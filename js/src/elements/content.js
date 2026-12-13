@@ -31,11 +31,18 @@ export async function content(options = {}) {
  * @param {Object} options.page - Browser page object
  * @param {string} options.engine - Engine type ('playwright' or 'puppeteer')
  * @param {string|Object} [options.selector='body'] - CSS selector or element
+ * @param {number} [options.index] - Zero-based match index when the selector matches multiple elements
  * @param {Object} options.adapter - Engine adapter (optional, will be created if not provided)
  * @returns {Promise<string|null>} - Rendered text, or null if unavailable
  */
 export async function innerText(options = {}) {
-  const { page, engine, selector = 'body', adapter: providedAdapter } = options;
+  const {
+    page,
+    engine,
+    selector = 'body',
+    index,
+    adapter: providedAdapter,
+  } = options;
 
   try {
     const adapter = providedAdapter || createEngineAdapter(page, engine);
@@ -43,6 +50,7 @@ export async function innerText(options = {}) {
       page,
       engine,
       selector,
+      index,
     });
     if (!locatorOrElement) {
       return null;
@@ -63,11 +71,12 @@ export async function innerText(options = {}) {
  * @param {Object} options.page - Browser page object
  * @param {string} options.engine - Engine type ('playwright' or 'puppeteer')
  * @param {string|Object} options.selector - CSS selector or element
+ * @param {number} [options.index] - Zero-based match index when the selector matches multiple elements
  * @param {Object} options.adapter - Engine adapter (optional, will be created if not provided)
  * @returns {Promise<string|null>} - Text content or null
  */
 export async function textContent(options = {}) {
-  const { page, engine, selector, adapter: providedAdapter } = options;
+  const { page, engine, selector, index, adapter: providedAdapter } = options;
 
   if (!selector) {
     throw new Error('selector is required in options');
@@ -79,6 +88,7 @@ export async function textContent(options = {}) {
       page,
       engine,
       selector,
+      index,
     });
     if (!locatorOrElement) {
       return null;
@@ -99,11 +109,12 @@ export async function textContent(options = {}) {
  * @param {Object} options.page - Browser page object
  * @param {string} options.engine - Engine type ('playwright' or 'puppeteer')
  * @param {string|Object} options.selector - CSS selector or element
+ * @param {number} [options.index] - Zero-based match index when the selector matches multiple elements
  * @param {Object} options.adapter - Engine adapter (optional, will be created if not provided)
  * @returns {Promise<string>} - Input value
  */
 export async function inputValue(options = {}) {
-  const { page, engine, selector, adapter: providedAdapter } = options;
+  const { page, engine, selector, index, adapter: providedAdapter } = options;
 
   if (!selector) {
     throw new Error('selector is required in options');
@@ -115,6 +126,7 @@ export async function inputValue(options = {}) {
       page,
       engine,
       selector,
+      index,
     });
     if (!locatorOrElement) {
       return '';
@@ -138,6 +150,7 @@ export async function inputValue(options = {}) {
  * @param {string} options.engine - Engine type ('playwright' or 'puppeteer')
  * @param {string|Object} options.selector - CSS selector or element
  * @param {string} options.attribute - Attribute name
+ * @param {number} [options.index] - Zero-based match index when the selector matches multiple elements
  * @param {Object} options.adapter - Engine adapter (optional, will be created if not provided)
  * @returns {Promise<string|null>} - Attribute value or null
  */
@@ -147,6 +160,7 @@ export async function getAttribute(options = {}) {
     engine,
     selector,
     attribute,
+    index,
     adapter: providedAdapter,
   } = options;
 
@@ -160,6 +174,7 @@ export async function getAttribute(options = {}) {
       page,
       engine,
       selector,
+      index,
     });
     if (!locatorOrElement) {
       return null;

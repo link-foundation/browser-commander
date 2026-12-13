@@ -1,0 +1,22 @@
+# Local verification for PR #222 (head cbbf9c6, rebased onto origin/main 20eead7a), run 2026-12-13T07:35:10Z
+
+## node --test tests/unit/elements/content.test.js
+# tests 41
+# suites 9
+# pass 41
+# fail 0
+# skipped 0
+
+## prettier
+All matched files use Prettier code style!
+
+## eslint
+exit 0
+
+## check:duplication
+jscpd: 259 clones, 0 new (the rest are accepted in .jscpd-baseline.json).
+
+## e2e-suite-coverage
+# tests 3
+# pass 3
+# fail 0

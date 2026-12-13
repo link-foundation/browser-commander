@@ -11,11 +11,12 @@ element. The issue's suggested fix is to destructure `index` and forward it to
 
 ## Contents
 
-| Path                             | What it holds                                                            |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| `analysis/root-cause-and-fix.md` | Root cause, the scope decision (why four functions, not two), and guards |
-| `evidence/issue-221.md`          | The issue body, verbatim                                                 |
-| `evidence/local-checks.log`      | Unit tests, prettier, eslint, duplication gate, e2e-coverage gate        |
+| Path                             | What it holds                                                                |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `analysis/root-cause-and-fix.md` | Root cause, the scope decision (why four functions, not two), and guards     |
+| `analysis/ci-runs.md`            | The three CI states: stale-base changeset failure, Safari flake, green rerun |
+| `evidence/issue-221.md`          | The issue body, verbatim                                                     |
+| `evidence/local-checks.log`      | Unit tests, prettier, eslint, duplication gate, e2e-coverage gate            |
 
 ## Requirements and approach
 
@@ -36,3 +37,7 @@ element. The issue's suggested fix is to destructure `index` and forward it to
   clones that already exist on `main` (accepted); 0 new clones, following the
   `fc9cf663` precedent.
 - Changeset `js/.changeset/content-index-option.md` (patch).
+- CI: two failures root-caused and resolved (see `analysis/ci-runs.md`) — a
+  stale base after the v0.37.1 release consumed a changeset (fixed by rebase),
+  and a load-induced Safari test flake (fixed by rerunning the failed jobs).
+  All 79 check runs on the head are green; the PR is MERGEABLE.

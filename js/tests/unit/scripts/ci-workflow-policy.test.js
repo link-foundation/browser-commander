@@ -243,6 +243,34 @@ jobs:
     assert.equal(countFailures(content), 0);
   });
 
+  it('accepts a non-cancellable job that keeps no checkout credential', () => {
+    // The rerun workflow's jobs queue duplicate workflow_run events for the
+    // same run instead of cancelling the event that carries the run ID
+    // (issue #218). They hold no checkout credential, so a run-scoped
+    // non-cancellable group is safe: nothing else queues in that group.
+    const content = workflow({ job: 'rerun', steps: '' }).replace(
+      'group: ${{ github.workflow }}-${{ github.ref }}-rerun\n      cancel-in-progress: true',
+      'group: rerun-unacquired-${{ github.event.workflow_run.id }}\n      cancel-in-progress: false'
+    );
+
+    assert.equal(countFailures(content), 0);
+  });
+
+  it('still rejects a non-cancellable credential holder outside main-writer', () => {
+    // A job that keeps the checkout token is a writer: only the
+    // repository-wide main-writer group may hold it non-cancellable, so a
+    // private group here both loses the serialization and leaks the token
+    // (checkCheckoutCredentials reports the second half).
+    const content = workflow({ job: 'release', steps: '' })
+      .replace(
+        'group: ${{ github.workflow }}-${{ github.ref }}-release\n      cancel-in-progress: true',
+        'group: release-${{ github.run_id }}\n      cancel-in-progress: false'
+      )
+      .replace('persist-credentials: false', 'persist-credentials: true');
+
+    assert.equal(countFailures(content), 2);
+  });
+
   it('accepts a base_ref bound to any environment variable name', () => {
     const content = workflow({
       on: 'pull_request',

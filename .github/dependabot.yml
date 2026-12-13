@@ -1,9 +1,17 @@
+# Dependabot turns new releases into pull requests that run the whole pipeline
+# before they can merge. The cooldown waits a week after a release before
+# proposing it, so a compromised or yanked release is usually found before it
+# reaches the pipeline: serde 1.0.229 was yanked days after publication, and
+# every cargo-audit run stayed red until the lockfiles moved to 1.0.230
+# (issue #218). The seven-day cooldown matches the sibling templates.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
@@ -11,6 +19,8 @@ updates:
     directory: /js
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       development:
         dependency-type: development
@@ -18,6 +28,8 @@ updates:
     directory: /js/examples/react-test-app
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       react-runtime:
         applies-to: version-updates
@@ -26,24 +38,36 @@ updates:
     directory: /python
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: cargo
     directory: /rust
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: cargo
     directory: /experiments/playwright-harness
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: cargo
     directory: /experiments/trace-harness
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: cargo
     directory: /experiments/issue-128/cookie-fixture-equivalence
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   # The cargo-audit-warnings lockfile is a historical capture without a crate.
   - package-ecosystem: pre-commit
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

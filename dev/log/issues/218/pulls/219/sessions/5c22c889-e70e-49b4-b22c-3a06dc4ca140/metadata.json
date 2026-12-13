@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-09T21:17:37.683Z",
+  "issueNumber": 218,
+  "prNumber": "219",
+  "branchName": "issue-218-ba4c40836e13",
+  "tool": "claude",
+  "sessionId": "5c22c889-e70e-49b4-b22c-3a06dc4ca140",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.14.0/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/solve.mjs https://github.com/link-foundation/browser-commander/issues/218 --development-log --deep-analysis --auto-merge --think high --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/218/pulls/219",
+  "caseStudyDirectory": "./docs/case-studies/issue-218",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/218/pulls/219/sessions/5c22c889-e70e-49b4-b22c-3a06dc4ca140/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 127074
+    },
+    "sessionFiles": [
+      "./dev/log/issues/218/pulls/219/sessions/5c22c889-e70e-49b4-b22c-3a06dc4ca140/claude-5c22c889-e70e-49b4-b22c-3a06dc4ca140.jsonl"
+    ]
+  }
+}

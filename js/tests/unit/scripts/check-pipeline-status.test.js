@@ -17,8 +17,10 @@
  * #128), and it excused a cancelled release writer on a superseded `main` run
  * although `cancel-in-progress: false` means no newer run can cancel it.
  *
- * Hosted-runner failures can report an undocumented abandoned result; it and
- * other unexpected/missing results must fail on every branch.
+ * Hosted-runner acquisition failures report an `abandoned` needs result; the
+ * gate names those jobs under their own error title and fails on every branch,
+ * and other unexpected/missing results still fail. See
+ * .github/workflows/rerun-unacquired.yml for the retry side of the same failure.
  *
  * See docs/CI-TIMEOUT-BUDGETS.md.
  */
@@ -182,14 +184,20 @@ describe('check-pipeline-status.sh', { skip: !BASH_AVAILABLE }, () => {
     it(`fails on an abandoned runner job (branch head ${env.BRANCH_HEAD_SHA ?? 'abc'})`, () => {
       // Hosted-runner acquisition failure in run 37362314527 left the macOS
       // check cancelled, but GitHub sent "abandoned" to the needs context.
+      // The job never ran, so the gate names it under its own error title
+      // instead of filing it with undocumented results.
       const { status, output } = runGate(
         results({ lint: 'success', test: 'abandoned', release: 'skipped' }),
         env
       );
 
       assert.equal(status, 1);
-      assert.match(output, /::error::Pipeline has unexpected job results/);
-      assert.match(output, /test \(abandoned\)/);
+      assert.match(
+        output,
+        /::error title=Hosted runner not acquired::.*: test\./
+      );
+      assert.match(output, /Abandoned jobs: test/);
+      assert.doesNotMatch(output, /Pipeline has unexpected job results/);
       assert.doesNotMatch(output, /All required jobs succeeded/);
     });
   }

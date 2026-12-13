@@ -20,10 +20,27 @@ test('all check workflows preserve full review/manual runs and use reproducible 
       );
     }
     for (const [id, job] of Object.entries(workflow.jobs)) {
+      const retainsCredential = (job.steps ?? []).some(
+        (step) => String(step?.with?.['persist-credentials']) === 'true'
+      );
       if (job.concurrency.group.startsWith('main-writer-')) {
         assert.equal(
           job.concurrency['cancel-in-progress'],
           false,
+          `${name}/${id}`
+        );
+      } else if (
+        job.concurrency['cancel-in-progress'] === false &&
+        !retainsCredential
+      ) {
+        // A non-cancellable job that keeps no checkout credential may run in
+        // its own run-scoped group: duplicate events queue behind each other
+        // instead of cancelling the event they inspect (rerun-unacquired.yml,
+        // issue #218). Cancelling would drop the event that carries the run
+        // ID, so the group must name the run.
+        assert.match(
+          job.concurrency.group,
+          /github\.event\.workflow_run\.id|github\.run_id/,
           `${name}/${id}`
         );
       } else {

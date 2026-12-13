@@ -1,0 +1,62 @@
+CodeQL gate rejecting re-ordered dismissals. Run 49027474507,
+issue-218-ba4c40836e13 @ 5814d27, 2026-12-12. Alert data collected with:
+gh api "repos/link-foundation/browser-commander/code-scanning/alerts?ref=refs/pull/219/merge&state=dismissed"
+
+== the failing job ==
+CodeQL (javascript-typescript) | failure | job 150803359830
+CodeQL (rust) | success
+CodeQL (python) | success
+CodeQL (actions) | success
+Pipeline Status | failure   <-- the gate, failing on the CodeQL job
+
+The gate reported two "Unresolved CodeQL finding" warnings for
+js/insufficient-password-hash at js/src/browser/migration/firefox-nss.js:100
+and :145 — the documented NSS SHA-1 key derivation, already dismissed as
+false positives (alerts #24 and #25, dismissed 2026-09-29 by konard).
+
+== alert #24 instance message (GitHub ingestion order) ==
+instance sha: 82143d916956060a7e0ce337ccb9a6139be75b68
+  1: Password from an access to primaryPassword is hashed insecurely.
+  2: Password from an access to primaryPassword is hashed insecurely.
+  3: Password from an access to primaryPassword is hashed insecurely.
+  4: Password from an access to primaryPassword is hashed insecurely.
+  5: Password from an access to primaryPassword is hashed insecurely.
+  6: Password from an access to primaryPassword is hashed insecurely.
+  7: Password from an access to primaryPassword is hashed insecurely.
+  8: Password from a call to resolvePasswordKeys is hashed insecurely.
+  9: Password from an access to primaryPassword is hashed insecurely.
+ 10: Password from an access to primaryPassword is hashed insecurely.
+ 11: Password from an access to passwordKeys is hashed insecurely.
+ 12: Password from an access to primaryPassword is hashed insecurely.
+ 13: Password from an access to primaryPassword is hashed insecurely.
+
+== the SARIF message for the same finding (CodeQL enumeration order) ==
+  8: Password from [an access to primaryPassword](8) is hashed insecurely.
+  9: Password from [a call to resolvePasswordKeys](9) is hashed insecurely.
+ 10: Password from [an access to primaryPassword](10) is hashed insecurely.
+ 11: Password from [an access to passwordKeys](11) is hashed insecurely.
+
+Same 13-flow multiset, different order: GitHub puts resolvePasswordKeys at
+line 8, the SARIF at line 9. The gate's exact `instance.message.text`
+comparison rejected the valid dismissal.
+
+== the instance is fresh, not stale ==
+$ gh api repos/link-foundation/browser-commander/commits/82143d91...
+commit msg: Merge 5814d27add12126d5afca0ad48fe62b778a00194 into
+            8fd75b35988a0e465ab38e98c0d3b93dd24047e5
+parents: ['8fd75b359', '5814d27ad']
+
+The dismissed instance is on the merge commit of the very analysis whose
+SARIF the gate compared, so this is ingestion-order non-determinism, not a
+stale-instance problem. Alert #26 (eight identical flows) and #55 matched
+only because their order is irrelevant.
+
+== after the fix (sorted-multiset comparison) ==
+Run for 080d9071: CodeQL (javascript-typescript) | pass | 1m41s
+Alert #24 most_recent_instance is now on merge commit
+5348b313fc9961a0d792713695b95ab73ba09469 ("Merge 080d90713 into
+8fd75b35"), still dismissed, still in GitHub order (line 8 =
+resolvePasswordKeys) — and the gate honoured it. The dismissal is honoured
+across analyses while every other condition (state, reason, comment,
+reviewer, tool version, rule, ref, commit sha, category, location) still
+has to match exactly.

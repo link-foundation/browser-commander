@@ -118,10 +118,18 @@ describe('classifying a lychee status', () => {
 });
 
 // Stubs for the two questions `judge` asks. Naming them keeps each case below
-// to the one thing it is about: what the second look said, and whether the
+// to the one thing it is about: what the re-checks said, and whether the
 // Wayback Machine had a copy.
 const answers = (status) => async () => ({ alive: status < 400, status });
 const unreachable = () => async () => ({ alive: false, status: null });
+
+// The waits between re-check rounds are real time in production; tests
+// replace them so the retry loop runs instantly while the recorded sequence
+// still pins the backoff.
+const instantWait = () => Promise.resolve();
+const recordingWait = (waits) => async (ms) => {
+  waits.push(ms);
+};
 
 const waybackNever = () => async () => {
   throw new Error('the Wayback Machine must not be consulted here');
@@ -152,24 +160,69 @@ describe('judging one rejected link', () => {
     assert.equal(verdict.verdict, 'alive');
   });
 
-  it('does not fail for a host that is down twice', async () => {
-    const verdict = await verdictFor(playwright, answers(503), waybackNever());
+  it('does not fail for a host that stays down through every round', async () => {
+    const verdict = await verdictFor(playwright, answers(503), waybackNever(), {
+      waitImpl: instantWait,
+    });
     assert.equal(verdict.verdict, 'transient');
+    // The default is six attempts; the verdict says how many were spent.
+    assert.equal(verdict.rounds, 6);
   });
 
-  it('does not fail for a host that answered 5xx and then timed out', async () => {
+  it('waits with a doubling backoff and clears a link that recovers', async () => {
+    // Run 48168869041: lychee saw 503 and the single re-check missed a host
+    // that recovered within minutes. Patience turns that false positive into
+    // a recovered link.
+    const waits = [];
+    const replies = [answers(503), answers(503), answers(200)];
+    let call = 0;
+    const verdict = await verdictFor(
+      playwright,
+      async () => replies[Math.min(call++, replies.length - 1)](),
+      waybackNever(),
+      { waitImpl: recordingWait(waits) }
+    );
+    assert.equal(verdict.verdict, 'alive');
+    assert.equal(verdict.rounds, 3);
+    assert.deepEqual(waits, [5000, 10000]);
+  });
+
+  it('stops retrying once the host gives a definitive answer', async () => {
+    // A 404 between two 503s is the resource being gone: the archive check
+    // decides, and no further rounds are spent.
+    const replies = [answers(503), answers(404)];
+    let calls = 0;
+    const verdict = await verdictFor(
+      playwright,
+      async () => {
+        calls += 1;
+        return replies[Math.min(calls - 1, replies.length - 1)]();
+      },
+      waybackNothing()
+    );
+    assert.equal(verdict.verdict, 'gone');
+    assert.equal(calls, 2);
+  });
+
+  it('does not claim a link is gone when the re-checks time out', async () => {
     // chromium.googlesource.com answered 503 to lychee and then let the
-    // re-check time out: neither said the link is gone, and a host that
-    // answered at all still resolves.
-    const verdict = await verdictFor(playwright, unreachable(), waybackNever());
-    assert.equal(verdict.verdict, 'transient');
+    // re-check time out; a 404 whose re-checks time out is the same story.
+    // Neither said the link is gone, and a host that answered at all still
+    // resolves.
+    for (const link of [playwright, gone]) {
+      const verdict = await verdictFor(link, unreachable(), waybackNever(), {
+        waitImpl: instantWait,
+      });
+      assert.equal(verdict.verdict, 'transient', link.url);
+    }
   });
 
   it('does not fail for a host that keeps rate-limiting the runner', async () => {
     const verdict = await verdictFor(
       { url: 'https://example.com/x', status: '429' },
       answers(429),
-      waybackNever()
+      waybackNever(),
+      { waitImpl: instantWait }
     );
     assert.equal(verdict.verdict, 'transient');
   });
@@ -198,13 +251,9 @@ describe('judging one rejected link', () => {
     const verdict = await verdictFor(
       { url: 'https://example.invalid/x', status: 'ERROR' },
       unreachable(),
-      waybackNothing()
+      waybackNothing(),
+      { waitImpl: instantWait }
     );
-    assert.equal(verdict.verdict, 'transient');
-  });
-
-  it('does not claim a 404 was confirmed when the second request times out', async () => {
-    const verdict = await verdictFor(gone, unreachable(), waybackNever());
     assert.equal(verdict.verdict, 'transient');
   });
 });

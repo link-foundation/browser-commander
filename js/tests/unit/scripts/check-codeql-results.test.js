@@ -18,55 +18,75 @@ const run = (results = []) => ({
 });
 const sarif = (...runs) => ({ version: '2.1.0', runs });
 
+// Shared scaffolding for the dismissal tests: a SARIF finding and the GitHub
+// alert instance that matches it on the current merge commit.
+const findingAt = (ruleId, text, uri, region) => ({
+  ruleId,
+  message: { text },
+  locations: [{ physicalLocation: { artifactLocation: { uri }, region } }],
+});
+const dismissedContext = ({
+  number,
+  ruleId,
+  ref,
+  category,
+  comment,
+  dismissedAt,
+  instanceText,
+  location,
+}) => ({
+  ref,
+  sha: 'a'.repeat(40),
+  category,
+  alerts: [
+    {
+      number,
+      state: 'dismissed',
+      tool: { name: 'CodeQL', version: '2.27.6' },
+      rule: { id: ruleId },
+      dismissed_reason: 'false positive',
+      dismissed_comment: comment,
+      dismissed_by: { login: 'reviewer' },
+      dismissed_at: dismissedAt,
+      html_url: `https://github.com/owner/repo/security/code-scanning/${number}`,
+      most_recent_instance: {
+        state: 'dismissed',
+        ref,
+        commit_sha: 'a'.repeat(40),
+        category,
+        message: { text: instanceText },
+        location,
+      },
+    },
+  ],
+});
+
 test('only an exact current-commit GitHub-reviewed false positive is accepted', () => {
   const dir = mkdtempSync(join(tmpdir(), 'codeql-reviewed-'));
-  const finding = {
-    ruleId: 'rust/legacy-format',
-    message: { text: 'Read [legacy data](1).' },
-    locations: [
-      {
-        physicalLocation: {
-          artifactLocation: { uri: 'src/legacy.rs' },
-          region: { startLine: 10, startColumn: 3, endColumn: 8 },
-        },
-      },
-    ],
-  };
+  const finding = findingAt(
+    'rust/legacy-format',
+    'Read [legacy data](1).',
+    'src/legacy.rs',
+    { startLine: 10, startColumn: 3, endColumn: 8 }
+  );
   const report = run([finding]);
   report.tool.driver.semanticVersion = '2.27.6';
-  const context = {
+  const context = dismissedContext({
+    number: 12,
+    ruleId: finding.ruleId,
     ref: 'refs/pull/199/merge',
-    sha: 'a'.repeat(40),
     category: 'language:rust',
-    alerts: [
-      {
-        number: 12,
-        state: 'dismissed',
-        tool: { name: 'CodeQL', version: '2.27.6' },
-        rule: { id: finding.ruleId },
-        dismissed_reason: 'false positive',
-        dismissed_comment:
-          'Existing format is only decrypted; changing it breaks migration.',
-        dismissed_by: { login: 'reviewer' },
-        dismissed_at: '2026-10-08T19:41:36Z',
-        html_url: 'https://github.com/owner/repo/security/code-scanning/12',
-        most_recent_instance: {
-          state: 'dismissed',
-          ref: 'refs/pull/199/merge',
-          commit_sha: 'a'.repeat(40),
-          category: 'language:rust',
-          message: { text: 'Read legacy data.' },
-          location: {
-            path: 'src/legacy.rs',
-            start_line: 10,
-            end_line: 10,
-            start_column: 3,
-            end_column: 8,
-          },
-        },
-      },
-    ],
-  };
+    comment: 'Existing format is only decrypted; changing it breaks migration.',
+    dismissedAt: '2026-10-08T19:41:36Z',
+    instanceText: 'Read legacy data.',
+    location: {
+      path: 'src/legacy.rs',
+      start_line: 10,
+      end_line: 10,
+      start_column: 3,
+      end_column: 8,
+    },
+  });
   try {
     const write = () =>
       writeFileSync(join(dir, 'rust.sarif'), JSON.stringify(sarif(report)));
@@ -141,6 +161,62 @@ test('only an exact current-commit GitHub-reviewed false positive is accepted', 
     assert.throws(
       () => checkCodeqlResults(dir, context),
       /Incomplete CodeQL analysis/
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a reviewed dismissal matches when CodeQL re-orders the data-flow paths', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'codeql-reorder-'));
+  // CodeQL numbers each data-flow path in the SARIF message.
+  const finding = findingAt(
+    'js/insufficient-password-hash',
+    [
+      'Password from [an access to primaryPassword](1) is hashed insecurely.',
+      'Password from [a call to resolvePasswordKeys](2) is hashed insecurely.',
+      'Password from [an access to passwordKeys](3) is hashed insecurely.',
+    ].join('\n'),
+    'src/nss.js',
+    { startLine: 100, startColumn: 13, endColumn: 57 }
+  );
+  const report = run([finding]);
+  report.tool.driver.semanticVersion = '2.27.6';
+  // GitHub ingests the very same flows into the alert instance in another order.
+  const context = dismissedContext({
+    number: 24,
+    ruleId: finding.ruleId,
+    ref: 'refs/pull/219/merge',
+    category: 'language:javascript-typescript',
+    comment: 'NSS key4.db is fixed SHA-1; not a password store.',
+    dismissedAt: '2026-09-29T07:00:08Z',
+    instanceText: [
+      'Password from a call to resolvePasswordKeys is hashed insecurely.',
+      'Password from an access to primaryPassword is hashed insecurely.',
+      'Password from an access to passwordKeys is hashed insecurely.',
+    ].join('\n'),
+    location: {
+      path: 'src/nss.js',
+      start_line: 100,
+      end_line: 100,
+      start_column: 13,
+      end_column: 57,
+    },
+  });
+  try {
+    writeFileSync(join(dir, 'js.sarif'), JSON.stringify(sarif(report)));
+    // Identical flow set in a different enumeration order: honoured.
+    assert.equal(checkCodeqlResults(dir, context), 1);
+    // A reworded flow is a different finding and must still fail the match.
+    const reworded = JSON.parse(JSON.stringify(context));
+    reworded.alerts[0].most_recent_instance.message.text = [
+      'Password from a call to resolvePasswordKeys is hashed insecurely.',
+      'Password from an access to primaryPassword is hashed insecurely.',
+      'Password from an access to someOtherKey is hashed insecurely.',
+    ].join('\n');
+    assert.throws(
+      () => checkCodeqlResults(dir, reworded),
+      /Unresolved CodeQL finding/
     );
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -1,0 +1,46 @@
+zizmor ref-version-mismatch failure on stale dtolnay pins. Run
+49027474523 (CI Workflow Policy), issue-218-ba4c40836e13 @ 5814d27,
+2026-12-12. Annotations collected with:
+gh api repos/link-foundation/browser-commander/check-runs/150803370000/annotations
+
+== the failing job ==
+Detect Changes | success
+Check CI Workflow Policy | success
+zizmor | failure | job 150803370000, exit code 13
+actionlint | success
+Pipeline Status | failure   <-- the gate, failing on the zizmor job
+
+== the annotations (first 10 of 13) ==
+rust.yml:507: action's hash pin has mismatched or missing version comment:
+              tag points to commit d915a31d3cb6
+rust.yml:404: action's hash pin has mismatched or missing version comment:
+              tag points to commit d915a31d3cb6
+rust.yml:336: action's hash pin has mismatched or missing version comment:
+              tag points to commit d915a31d3cb6
+rust.yml:226: action's hash pin has mismatched or missing version comment:
+              tag points to commit d915a31d3cb6
+rust.yml:149: action's hash pin has mismatched or missing version comment:
+              tag points to commit d915a31d3cb6
+parity.yml:736: ... tag points to commit d915a31d3cb6
+parity.yml:405: ... tag points to commit d915a31d3cb6
+parity.yml:330: ... tag points to commit d915a31d3cb6
+parity.yml:255: ... tag points to commit d915a31d3cb6
+docs.yml:69: ... tag points to commit d915a31d3cb6
+(+ safari.yml and security.yml pins, 13 in total)
+
+== why ==
+Every pin is dtolnay/rust-toolchain@683b588... with a `# v1` comment. The
+floating v1 tag moved from 683b588 (toolchain 1.99.1) to d915a31d3cb6
+(toolchain 1.100.1), so the hash no longer matches the version the comment
+claims. The audit only runs online (GHA_ZIZMOR_ONLINE_AUDITS: true in CI),
+which is why the offline local reproduction did not show it.
+
+== after the fix (commit 4200a649) ==
+All 13 pins updated to d915a31d3cb64096b97269d1c7dd6373c82e7d31, keeping
+the `# v1` comment. Verified two ways:
+- Locally, zizmor 1.33.1 both audits (low-confidence and pedantic) with
+  GH_TOKEN set: exit 0.
+- In CI, dispatched run 49034861473 on issue-218-ba4c40836e13 @ 080d9071
+  (workflow_dispatch runs every scope): Detect Changes | success,
+  Check CI Workflow Policy | success, zizmor | success, actionlint |
+  success, Pipeline Status | success.

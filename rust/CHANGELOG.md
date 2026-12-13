@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- changelog-insert-here -->
+## [0.23.1] - 2026-12-13
+
+Refresh the browser engines and Rust dependencies, adopt Rust edition 2024,
+and raise the minimum supported compiler to Rust 1.100.
+Use Command Stream 2's process APIs without the optional translation engine.
+
 ## [0.23.0] - 2026-12-05
 
 Fix RustSec advisory applicability checks using locked all-feature resolution while preserving strict audits and WebDriver support. Verify security analysis results and CI change ranges.

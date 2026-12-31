@@ -236,8 +236,14 @@ jobs:
             node --test --test-concurrency=1 tests/e2e/startup-readiness.e2e.test.js
 
       - name: Check the first supported Command Stream 4 and Links Notation 0.34 releases
+        # Last step in this disposable checkout. Swap in the locked aliases
+        # so the detached launcher also resolves the minimum versions.
+        shell: bash
         run: |
-          npm install --no-save --ignore-scripts --no-audit --no-fund command-stream@4.0.2 links-notation@0.34.0
+          mv node_modules/command-stream node_modules/command-stream-current
+          mv node_modules/command-stream-min node_modules/command-stream
+          mv node_modules/links-notation node_modules/links-notation-current
+          mv node_modules/links-notation-034 node_modules/links-notation
           node --test --test-concurrency=1 tests/unit/utilities/subprocess.test.js tests/unit/traces/links-compatibility.test.js
 
   # === RELEASE PREFLIGHT - prove npm will accept the publish (issue #128) ===

@@ -16,4 +16,29 @@ printf '%s\n' '{"name":"browser-commander-consumer-audit","version":"1.0.0","pri
 npm install --package-lock-only --ignore-scripts --omit=dev --no-audit "$consumer_dir/$tarball"
 node -e 'const lock = require("./package-lock.json"); for (const [path, entry] of Object.entries(lock.packages)) { if (path.endsWith("/command-stream")) console.log(path + ": " + entry.version); }'
 
+# npm ignores library overrides in a fresh consumer. Only the upstream
+# meta-language pin may be substituted, and only for pull request validation.
+if npm audit --package-lock-only --omit=dev --audit-level=low --json > audit.json; then
+  echo 'Fresh consumer audit passed'
+  exit 0
+fi
+cat audit.json
+if ! jq -e '
+  .auditReportVersion == 2 and
+  ([.vulnerabilities[].via[] | objects | .url] ==
+    ["https://github.com/advisories/GHSA-rfgr-cjwv-66j6"])
+' audit.json >/dev/null; then
+  exit 1
+fi
+
+action='Ask the meta-language npm maintainer to publish a 0.46.x patch using peggy 5.1.1 or later, then rerun the consumer audit.'
+if [[ ${GITHUB_EVENT_NAME:-} != pull_request ]]; then
+  echo "::error::$action"
+  exit 1
+fi
+
+echo "::warning::Fresh consumer blocked by the upstream semver pin. $action Auditing with the repository override on this PR."
+jq '.overrides["meta-language@0.46.0"].peggy = "5.1.1"' package.json > patched.json
+mv patched.json package.json
+npm install --package-lock-only --ignore-scripts --omit=dev --no-audit
 npm audit --package-lock-only --omit=dev --audit-level=low

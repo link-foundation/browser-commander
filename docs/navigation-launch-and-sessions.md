@@ -274,7 +274,9 @@ continues to return `null`/`None`.
 require its native build. Node's built-in SQLite handles supported reads; online
 backup requires Node 22.16 or later. Older runtimes need the optional addon for
 SQLite workflows and receive an installation hint when it is unavailable.
-`command-stream` uses `^3.0.1` and `links-notation` uses `^0.31.8 || ^0.32.0 || ^0.33.0`.
+`command-stream` uses `^3.1.0 || ^4.0.2`. Command Stream 4 requires Node.js 22.13 or later.
+Browser Commander retains its own Node.js minimum of 26.14.0.
+`links-notation` uses `^0.31.8 || ^0.32.0 || ^0.33.0 || ^0.34.0 || ^0.36.0`.
 A consumer with compatible direct dependencies can share Browser Commander's copies after
 refreshing its lockfile. Run `npm dedupe` if the installation retains a nested
 copy.

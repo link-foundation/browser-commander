@@ -216,6 +216,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Check trace syntax with record-local labels
+        run: npm run check:trace
+
       - name: Run tests
         shell: bash
         # The budget, not `timeout-minutes`, owns this step's deadline: a job
@@ -231,6 +234,11 @@ jobs:
         run: |
           bash ../scripts/run-with-budget-warning.sh 180 "macOS Chrome startup regression" \
             node --test --test-concurrency=1 tests/e2e/startup-readiness.e2e.test.js
+
+      - name: Check the first supported Command Stream 4 and Links Notation 0.34 releases
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund command-stream@4.0.2 links-notation@0.34.0
+          node --test --test-concurrency=1 tests/unit/utilities/subprocess.test.js tests/unit/traces/links-compatibility.test.js
 
   # === RELEASE PREFLIGHT - prove npm will accept the publish (issue #128) ===
   # Principle 16 of the link-foundation pipeline templates, "Prove You Can

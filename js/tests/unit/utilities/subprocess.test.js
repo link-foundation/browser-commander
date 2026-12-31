@@ -7,6 +7,7 @@ import {
   CommandError,
   runCommand,
   startProcess,
+  startBackgroundProcess,
 } from '../../../src/utilities/subprocess.js';
 import { repoPath } from '../../helpers/repo.js';
 import { waitForFileText } from '../../helpers/temp-directory.js';
@@ -133,52 +134,54 @@ describe('startProcess', { timeout: 10000 }, () => {
   );
 });
 
-describe(
-  'startDetachedProcess',
-  {
-    timeout: 10000,
-    // Both the original 1.4.0 and 2.0.2 runner disable Windows detachment.
-    skip:
-      process.platform === 'win32' &&
-      'Command Stream only creates detached process groups on Unix',
-  },
-  () => {
-    it('lets the launcher exit while the detached child survives', async (t) => {
-      const directory = await fs.mkdtemp(
-        path.join(tmpdir(), 'bc-detached-164-')
-      );
-      const marker = path.join(directory, 'survived');
-      let pid;
-      const launcher = startProcess(node, [
-        repoPath('experiments', 'issue-164', 'detached-launcher.mjs'),
-        marker,
-      ]);
-      t.after(async () => {
-        launcher.kill();
-        if (pid) {
-          try {
-            process.kill(pid, 'SIGKILL');
-          } catch (error) {
-            if (error.code !== 'ESRCH') {
-              throw error;
-            }
+describe('detached subprocesses', { timeout: 10000 }, () => {
+  it('starts a background command with exact arguments', async (t) => {
+    const directory = await fs.mkdtemp(path.join(tmpdir(), 'bc-background-'));
+    t.after(() => fs.rm(directory, { recursive: true, force: true }));
+    const marker = path.join(directory, 'background result');
+    const result = await startBackgroundProcess(node, [
+      '-e',
+      'require("node:fs").writeFileSync(process.argv[1], process.argv[2])',
+      marker,
+      'a & b',
+    ]);
+    assert.ok(result.pid > 0);
+    assert.equal(await waitForFileText(marker, 'a & b'), true);
+  });
+
+  it('lets the launcher exit while the detached child survives', async (t) => {
+    const directory = await fs.mkdtemp(path.join(tmpdir(), 'bc-detached-164-'));
+    const marker = path.join(directory, 'survived');
+    let pid;
+    const launcher = startProcess(node, [
+      repoPath('experiments', 'issue-164', 'detached-launcher.mjs'),
+      marker,
+    ]);
+    t.after(async () => {
+      launcher.kill();
+      if (pid) {
+        try {
+          process.kill(pid, 'SIGKILL');
+        } catch (error) {
+          if (error.code !== 'ESRCH') {
+            throw error;
           }
         }
-        await fs.rm(directory, { recursive: true, force: true });
-      });
-      let output = '';
-      launcher.stdout.on('data', (chunk) => {
-        output += chunk;
-        pid = Number(output.trim());
-      });
-      assert.equal(await launcher.exited, 0, launcher.stderrTail);
-      assert.ok(pid > 0);
-      await assert.rejects(fs.readFile(marker), { code: 'ENOENT' });
-      assert.equal(
-        await waitForFileText(marker, 'survived'),
-        true,
-        'detached child did not survive the launcher exit'
-      );
+      }
+      await fs.rm(directory, { recursive: true, force: true });
     });
-  }
-);
+    let output = '';
+    launcher.stdout.on('data', (chunk) => {
+      output += chunk;
+      pid = Number(output.trim());
+    });
+    assert.equal(await launcher.exited, 0, launcher.stderrTail);
+    assert.ok(pid > 0);
+    await assert.rejects(fs.readFile(marker), { code: 'ENOENT' });
+    assert.equal(
+      await waitForFileText(marker, 'survived'),
+      true,
+      'detached child did not survive the launcher exit'
+    );
+  });
+});

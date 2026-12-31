@@ -39,6 +39,10 @@ import {
 function fieldsOf(link) {
   const fields = {};
   for (const value of link.values ?? []) {
+    assert.ok(
+      !Object.hasOwn(fields, value.id),
+      `duplicate ${value.id} in ${link.id}`
+    );
     fields[value.id] = decodeLinkText(
       (value.values ?? []).map((inner) => inner.id).join(' ')
     );
@@ -544,7 +548,7 @@ describe('trace links export (issue #94)', () => {
 
     assert.strictEqual(
       manifest.dependencies['links-notation'],
-      '^0.31.8 || ^0.32.0 || ^0.33.0'
+      '^0.31.8 || ^0.32.0 || ^0.33.0 || ^0.34.0 || ^0.36.0'
     );
     assert.strictEqual(
       installed.version,

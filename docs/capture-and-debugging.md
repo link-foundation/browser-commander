@@ -395,6 +395,29 @@ browser-commander goto https://example.com --single-tab --links-out page.lino
 `goto` writes the trace metadata, checkpoint and visible text without taking a
 screenshot. Its JSON result includes the path as `links`.
 
+### Trace Links dialect
+
+All three SDKs write version 1 as an ordered stream of records, one per line.
+The outer label gives the record type. For example, `(trace: ...)` is the header
+and each `(timeline: (trace: trace-1) ...)` is a separate event whose local
+`trace` field holds a trace ID. Record types and field names may recur across
+lines. Within a record each field name occurs once. A field such as `replay`
+can contain multiple values. Preserve record order and read scalar IDs as
+data, applying `decodeLinkText` after parsing to reverse trace escapes.
+Resolving labels as global IDs would merge unrelated records.
+
+From `js/`, check the shared fixture with the trace-specific policy:
+
+```sh
+npm run check:trace
+node --test tests/unit/traces/links-compatibility.test.js
+```
+
+The checker validates syntax while allowing repeated labels and the compact
+one-line layout. The test rejects duplicate fields locally and
+decodes and re-encodes the complete export. Keep `duplicate-definition=error`
+for documents whose IDs are global.
+
 ## Privacy and continuous trace limits
 
 Continuous traces now rotate at the bundle limit and retain all segments unless

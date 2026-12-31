@@ -13,7 +13,7 @@ check red the way a failure does, and until this pull request nothing in this
 repository looked at it.
 
 The blind spot is visible in this repository's own history. Run
-[24045269874](https://github.com/link-foundation/browser-commander/actions/runs/24045269874)
+[24045269874 (saved job results in RC-16)](../dev/log/issues/81/pulls/82/analysis/root-causes.md)
 is a push to `main` whose `Auto Release`, `Build Package` and both `Test` jobs
 are `cancelled`, and whose run conclusion is `cancelled`. That one was benign —
 a second push arrived 38 seconds later and superseded it — but a job killed by

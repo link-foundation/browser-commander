@@ -9,6 +9,7 @@ A universal browser automation library with a unified API across multiple browse
 | JavaScript/TypeScript | [browser-commander](https://www.npmjs.com/package/browser-commander) | [![npm](https://img.shields.io/npm/v/browser-commander)](https://www.npmjs.com/package/browser-commander)     |
 | Rust                  | [browser-commander](https://crates.io/crates/browser-commander)      | [![crates.io](https://img.shields.io/crates/v/browser-commander)](https://crates.io/crates/browser-commander) |
 | Python                | [browser-commander](python/)                                         | PyPI release pending; [install from source](python/README.md#installation)                                    |
+| Go                    | [browsercommander](docs/go.md)                                      | Native Chromium page triggers and isolated temporary profiles                                                 |
 
 ## Engine Support
 
@@ -17,6 +18,7 @@ A universal browser automation library with a unified API across multiple browse
 | JavaScript/TypeScript | Playwright, Puppeteer, Selenium                             | Official native Node APIs through the common launcher and commander.                                   |
 | Rust                  | Chromiumoxide, Playwright, Puppeteer, Selenium / Fantoccini | Native CDP, native typed Playwright driver, native WebDriver; Puppeteer uses the explicit Node bridge. |
 | Python                | Playwright, Selenium; typed Puppeteer bridge                | Official native Python engines; Puppeteer is available through the explicit typed stdio bridge.        |
+| Go                    | Chromium via chromedp                                      | Native Go library for the [page trigger lifecycle](docs/go.md).                                        |
 
 All three CLIs support Playwright, Puppeteer, and Selenium. See
 [the engine/API matrix](docs/engine-support.md) for native defaults, optional
@@ -26,7 +28,7 @@ See [docs/feature-parity.md](docs/feature-parity.md) for the cross-language feat
 
 See [docs/chrome-for-testing.md](docs/chrome-for-testing.md) for the Chrome for Testing every engine starts by default, its matching ChromeDriver, its default restrictions and the Ubuntu sandbox note.
 
-All three implementations can attach to a running Chrome-family browser over
+The JavaScript, Python and Rust implementations can attach to a running Chrome-family browser over
 CDP or find and start an installed Chrome, Edge, Brave, or Chromium with a
 safe, dedicated automation profile before attaching. Use
 `launchRealBrowser()` in JavaScript and `launch_real_browser()` in Python or
@@ -37,7 +39,7 @@ WebSocket URL to the connector. See the
 [hosted Chrome example](js/README.md#attach-to-hosted-chrome-with-playwright)
 and the [shared connection and lifecycle contract](docs/navigation-launch-and-sessions.md#attach-to-a-hosted-browser).
 
-All implementations also expose installed-browser profile discovery and local
+These three implementations also expose installed-browser profile discovery and local
 cookie import for Chrome, Edge, Brave, Chromium, and Firefox. Cookie values are
 returned in the automation-engine shape and cached locally with owner-only
 permissions so platform credential stores are touched at most once per TTL.
@@ -47,7 +49,7 @@ permissions so platform credential stores are touched at most once per TTL.
 Imports read from a shared, data-driven catalogue
 ([`js/src/browser/browser-sources.json`](js/src/browser/browser-sources.json)),
 which the Python and Rust packages ship byte-identical, so the table below
-describes every language at once. The matrix is generated from that catalogue
+covers those three languages. The matrix is generated from that catalogue
 by `scripts/generate-browser-support.mjs` and checked in CI; add a browser to
 the JSON and regenerate to change it. `browser: 'default'` (or `'auto'`)
 resolves the operating-system default browser to one of these ids. When a
@@ -184,7 +186,11 @@ Browser Commander manages the browser as a state machine with two states:
 
 ## Page Trigger Lifecycle
 
-The library provides a guarantee when navigation is detected:
+The [Go binding](docs/go.md) uses Chromium's load event, cancels the action
+context on navigation and waits for the action to return before dispatching
+the next trigger.
+
+The JavaScript implementation provides this guarantee when navigation is detected:
 
 1. **Action is signaled to stop** (AbortController.abort())
 2. **Wait for action to finish** (up to 10 seconds for graceful cleanup)
@@ -203,6 +209,7 @@ For installation and usage instructions, see the documentation for your preferre
 - **JavaScript/TypeScript**: See [js/README.md](js/README.md)
 - **Rust**: See [rust/README.md](rust/README.md)
 - **Python**: See [python/README.md](python/README.md)
+- **Go**: See [Go page triggers](docs/go.md) and the [runnable example](examples/go/main.go)
 
 ## Profiles
 

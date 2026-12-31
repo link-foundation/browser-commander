@@ -5,6 +5,7 @@ import (
 	"errors"
 	"slices"
 	"sync"
+	"sync/atomic"
 
 	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/inspector"
@@ -12,8 +13,9 @@ import (
 )
 
 type trigger struct {
-	match  func(string) bool
-	action func(context.Context, string)
+	match   func(string) bool
+	action  func(context.Context, string)
+	removed atomic.Bool
 }
 
 type triggers struct {
@@ -56,11 +58,13 @@ func (p *Page) Register(match func(string) bool, action func(context.Context, st
 	if p.ctx.Err() != nil {
 		return nil, ErrClosed
 	}
-	tr := &trigger{match, action}
+	tr := &trigger{match: match, action: action}
 	p.registered = append(p.registered, tr)
 	return sync.OnceFunc(func() {
 		p.mu.Lock()
 		defer p.mu.Unlock()
+		// The worker may already have taken a snapshot for this load.
+		tr.removed.Store(true)
 		remove := func(candidate *trigger) bool { return candidate == tr }
 		p.registered = slices.DeleteFunc(p.registered, remove)
 		p.candidates = slices.DeleteFunc(p.candidates, remove)
@@ -189,11 +193,11 @@ func (t *triggers) dispatch() {
 		if ctx.Err() != nil {
 			return
 		}
-		if tr.match != nil && !tr.match(raw) {
+		if tr.removed.Load() || (tr.match != nil && !tr.match(raw)) {
 			continue
 		}
 		t.mu.Lock()
-		if !slices.Contains(t.registered, tr) {
+		if tr.removed.Load() {
 			t.mu.Unlock()
 			continue
 		}

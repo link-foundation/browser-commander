@@ -156,3 +156,28 @@ func TestUnregisterDuringMatch(t *testing.T) {
 		t.Fatal(name)
 	}
 }
+
+func TestRemovedMatcherIsSkipped(t *testing.T) {
+	p := testPage(t)
+	var remove func()
+	_, err := p.Register(func(string) bool {
+		remove()
+		return false
+	}, func(context.Context, string) { t.Error("unexpected first match") })
+	if err != nil {
+		t.Fatal(err)
+	}
+	remove, err = p.Register(func(string) bool {
+		t.Error("called a matcher after unregister returned")
+		return true
+	}, func(context.Context, string) { t.Error("unexpected removed action") })
+	if err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan struct{})
+	if _, err := p.Register(nil, func(context.Context, string) { close(done) }); err != nil {
+		t.Fatal(err)
+	}
+	load(p, "one", "/app")
+	receive(t, done)
+}

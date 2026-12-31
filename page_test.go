@@ -230,3 +230,58 @@ func TestIsolatedProfilesAndOrigins(t *testing.T) {
 	cancel()
 	checkClosed(t, b, dirB)
 }
+
+func TestHistoryAndBoundedShutdown(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "<title>history</title>")
+	}))
+	defer server.Close()
+	ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
+	defer cancel()
+	p := launchFixture(t, ctx, server.URL)
+	dir := profile(t, p)
+	started := make(chan string, 2)
+	cancelled := make(chan string, 2)
+	finish := make(chan struct{})
+	_, err := p.Register(nil, func(action context.Context, raw string) {
+		started <- raw
+		<-action.Done()
+		cancelled <- raw
+		if strings.HasSuffix(raw, "/next") {
+			select {
+			case <-finish:
+			case <-ctx.Done():
+			}
+		}
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := p.Navigate(ctx, server.URL+"/start"); err != nil {
+		t.Fatal(err)
+	}
+	if receive(t, started) != server.URL+"/start" {
+		t.Fatal("unexpected initial URL")
+	}
+	if _, err := chromedp.Run(p.ctx, chromedp.Evaluate[bool]("history.pushState({}, '', '/next'); true")); err != nil {
+		t.Fatal(err)
+	}
+	if receive(t, cancelled) != server.URL+"/start" || receive(t, started) != server.URL+"/next" {
+		t.Fatal("unexpected history transition")
+	}
+	wait, stop := context.WithCancel(ctx)
+	stop()
+	if err := p.Shutdown(wait); !errors.Is(err, context.Canceled) {
+		t.Fatalf("shutdown ignored wait context: %v", err)
+	}
+	if receive(t, cancelled) != server.URL+"/next" {
+		t.Fatal("shutdown did not cancel the current action")
+	}
+	select {
+	case <-p.Done():
+		t.Fatal("shutdown completed during action cleanup")
+	default:
+	}
+	close(finish)
+	checkClosed(t, p, dir)
+}

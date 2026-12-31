@@ -87,7 +87,7 @@ BROWSER_COMMANDER_CHROME="$(command -v google-chrome)" go test -race -v ./...
 ```
 
 Set the variable to a valid Chromium executable for the second command.
-Without it, the two browser tests skip. The remaining tests use protocol
+Without it, the three browser tests skip. The remaining tests use protocol
 events in memory. The browser tests use only loopback HTTP fixtures and
 check cancellation before the next response, serialized cleanup, listener
-release, origin changes, storage isolation and profile deletion.
+release, history changes, bounded shutdown, origin checks, storage isolation and profile deletion.

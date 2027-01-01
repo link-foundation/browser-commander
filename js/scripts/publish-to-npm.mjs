@@ -16,6 +16,7 @@ import { readFileSync, appendFileSync } from 'fs';
 import {
   isVersionPublished,
   permanentPublishFailure,
+  stagedPublish,
 } from './npm-registry.mjs';
 
 import {
@@ -109,7 +110,16 @@ async function main() {
         );
         return;
       } catch (error) {
-        if (permanentPublishFailure(commandErrorText(error))) {
+        const output = commandErrorText(error);
+        if (stagedPublish(output)) {
+          console.log(
+            'Upload already staged. Waiting for public download in the verification step.'
+          );
+          setOutput('staged', 'true');
+          setOutput('published_version', currentVersion);
+          return;
+        }
+        if (permanentPublishFailure(output)) {
           throw new Error(
             'npm refused publication. Check trusted publishing permissions and the tarball size before retrying.',
             { cause: error }

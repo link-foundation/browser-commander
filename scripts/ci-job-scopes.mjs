@@ -47,6 +47,7 @@ const javascriptChecks = [
   /^scripts\/|^\.pre-commit-config\.yaml$/,
 ];
 const pythonChecks = [
+  /^scripts\/check_release_files\.py$/,
   python,
   pythonBridge,
   ...pythonSetup,
@@ -54,6 +55,7 @@ const pythonChecks = [
   /^python\/(?:tests\/|scripts\/|changelog\.d\/)/,
 ];
 const rustChecks = [
+  /^scripts\/check_release_files\.py$/,
   rust,
   testRunner,
   /^rust\/(?:tests\/|examples\/|scripts\/|changelog\.d\/)/,

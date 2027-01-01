@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { permanentPublishFailure } from '../../../scripts/npm-registry.mjs';
+import {
+  permanentPublishFailure,
+  stagedPublish,
+  isVersionPublished,
+} from '../../../scripts/npm-registry.mjs';
 import {
   checkedTarball,
   packedFilename,
@@ -57,4 +61,22 @@ test('publish retries distinguish permanent refusals from outages', () => {
   for (const message of ['npm error 429', 'E503', 'ETIMEDOUT']) {
     assert.equal(permanentPublishFailure(message), false);
   }
+});
+
+test('staged npm uploads wait for verification, other conflicts fail', async () => {
+  assert.ok(
+    stagedPublish('E409 Cannot publish over the previously staged version')
+  );
+  assert.equal(stagedPublish('E409 Conflict'), false);
+  assert.ok(permanentPublishFailure('E409 Conflict'));
+  const check = (data) =>
+    isVersionPublished('demo', '1.0.0', async () => ({
+      ok: true,
+      json: async () => data,
+    }));
+  await assert.rejects(
+    check({ version: '2.0.0' }),
+    /Unexpected registry metadata/
+  );
+  assert.equal(await check({ name: 'demo', version: '1.0.0' }), true);
 });

@@ -27,12 +27,22 @@ export async function isVersionPublished(
   }
 
   const metadata = await response.json();
-  return metadata?.version === version;
+  if (metadata?.version !== version || metadata.name !== packageName) {
+    throw new Error(
+      `Unexpected registry metadata for ${packageName}@${version}`
+    );
+  }
+  return true;
+}
+
+// npm can accept an upload before the tarball becomes publicly readable.
+export function stagedPublish(output) {
+  return /previously staged version/i.test(output);
 }
 
 // Policy refusals and oversized uploads cannot recover by retrying the same bytes.
 export function permanentPublishFailure(output) {
-  return /\b(?:E(?:401|403|404|413|NEEDAUTH)|npm error (?:401|403|404|413)|payload too large)\b/i.test(
+  return /\b(?:E(?:401|403|404|409|413|NEEDAUTH)|npm error (?:401|403|404|409|413)|payload too large)\b/i.test(
     output
   );
 }

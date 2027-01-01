@@ -369,15 +369,19 @@ jobs:
         id: publish
         run: node scripts/publish-to-npm.mjs --should-pull
 
+      - name: Verify anonymous package download
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
+        run: python3 ../scripts/check_release_files.py js --public
+
       - name: Create GitHub Release
-        if: steps.publish.outputs.published == 'true'
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
         env:
           PUBLISHED_VERSION: ${{ steps.publish.outputs.published_version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/create-github-release.mjs --release-version "$PUBLISHED_VERSION" --repository "${{ github.repository }}"
 
       - name: Format GitHub release notes
-        if: steps.publish.outputs.published == 'true'
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
         env:
           PUBLISHED_VERSION: ${{ steps.publish.outputs.published_version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -445,15 +449,19 @@ jobs:
         id: publish
         run: node scripts/publish-to-npm.mjs
 
+      - name: Verify anonymous package download
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
+        run: python3 ../scripts/check_release_files.py js --public
+
       - name: Create GitHub Release
-        if: steps.publish.outputs.published == 'true'
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
         env:
           PUBLISHED_VERSION: ${{ steps.publish.outputs.published_version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/create-github-release.mjs --release-version "$PUBLISHED_VERSION" --repository "${{ github.repository }}"
 
       - name: Format GitHub release notes
-        if: steps.publish.outputs.published == 'true'
+        if: steps.publish.outputs.published == 'true' || steps.publish.outputs.staged == 'true'
         env:
           PUBLISHED_VERSION: ${{ steps.publish.outputs.published_version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

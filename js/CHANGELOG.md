@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.38.0
+
+### Minor Changes
+
+- The repository now ships a native Go module for cancellable Chromium page triggers, isolated temporary profiles, origin checks and deterministic shutdown (#250). The JavaScript API is unchanged.
+
+  Allow applications to share command-stream 4 from 4.0.2 and links-notation 0.34 or 0.36 while retaining support for earlier compatible releases.
+
+  Ship the lightweight Command Stream process runner for standalone installs so they avoid a vulnerable parser dependency. Applications with a compatible command-stream installation still share it. Wait for Chrome to report the executable path before reading browser parity data.
+
 ## 0.37.2
 
 ### Patch Changes

@@ -29,6 +29,14 @@ test('development logs only need secret scanning and placeholders select no chec
 });
 
 test('docs, browser fixtures, locks, and helpers route to their consumers', () => {
+  assert.deepEqual(prJobs('ci-policy', 'scripts/preflight-credentials.sh'), [
+    'shellcheck',
+  ]);
+  assert.ok(
+    prJobs('security', 'python/src/browser_commander/capture.py').includes(
+      'python-audit'
+    )
+  );
   const markdown = 'docs/PUBLISHING.md';
   for (const name of [
     'js',

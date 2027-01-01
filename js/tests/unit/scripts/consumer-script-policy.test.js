@@ -63,7 +63,7 @@ test(
       const manifestPath = join(consumer, 'package.json');
       writeFileSync(
         manifestPath,
-        /printf '%s\\n' '([^']+)' > package.json/.exec(source)[1]
+        /<<'JSON'\r?\n([^\n]+)\r?\nJSON/.exec(source)[1]
       );
       npm(
         consumer,

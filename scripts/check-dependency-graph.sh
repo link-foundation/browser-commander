@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Adapted from the JS pipeline template.
 # Reports whether the repository's dependency graph is enabled, which
 # actions/dependency-review-action needs. Enabling it is a repository setting
 # that only an administrator can change, so pull requests skip the review
@@ -29,23 +30,32 @@ debug() {
 classify() {
   local status="$1" response="$2"
   if [ "$status" = 0 ]; then
-    echo enabled
-  elif printf '%s' "$response" | grep -Eqi 'rate limit|\(HTTP (429|5[0-9][0-9])\)|unexpected end of JSON input|connection reset|timed? out'; then
+    if jq -se 'length > 0 and all(.[]; type == "array" and all(.[];
+      type == "object" and (.change_type == "added" or .change_type == "removed")
+      and ([.manifest, .ecosystem, .name, .version] | all(type == "string"))))' <<< "$response" >/dev/null 2>&1; then
+      echo enabled
+    else
+      echo retry
+    fi
+  elif grep -Eqi 'rate limit|\(HTTP (429|5[0-9][0-9])\)|unexpected end of JSON input|connection reset|timed? out' <<<"$response"; then
     echo retry
-  elif printf '%s' "$response" | grep -Eqi 'dependency graph (is|has been) (disabled|not enabled)'; then
+  elif [[ "$response" != *$'\n'* ]] && grep -Eqi '^gh: (The )?dependency graph (is|has been) (disabled|not enabled)( for this repository)?\.? \(HTTP 403\)$' <<<"$response"; then
     echo disabled
-  elif printf '%s' "$response" | grep -Eq '\(HTTP 4[0-9][0-9]\)'; then
+  elif grep -Eq '\(HTTP 4[0-9][0-9]\)' <<<"$response"; then
     echo unavailable
   else
     echo retry
   fi
 }
 
+diagnostic=$(mktemp)
+trap 'rm -f "$diagnostic"' EXIT
 state=unavailable
 response=""
 for attempt in $(seq 1 "$ATTEMPTS"); do
   status=0
-  response="$(gh api "repos/$REPO/dependency-graph/compare/$BASE...$HEAD" 2>&1)" || status=$?
+  response="$(gh api --paginate "repos/$REPO/dependency-graph/compare/$BASE...$HEAD" 2>"$diagnostic")" || status=$?
+  if [ "$status" != 0 ]; then response=$(cat "$diagnostic"); fi
   verdict="$(classify "$status" "$response")"
   debug "attempt $attempt/$ATTEMPTS: exit $status, verdict $verdict, answer: $response"
   if [ "$verdict" != retry ]; then
@@ -67,7 +77,6 @@ enabled=false
 } >> "${GITHUB_OUTPUT:-/dev/null}"
 [ "$state" = enabled ] && { echo "The dependency graph is enabled."; exit 0; }
 
-echo "GitHub answered: ${response:0:300}"
 if [ "$state" = disabled ]; then
   message="The dependency graph of $REPO is disabled, so dependency review cannot run. \
 A repository administrator has to enable \"Dependency graph\" at $SETTINGS."
@@ -77,7 +86,7 @@ the GitHub API could not confirm access. Check \"Dependency graph\" at $SETTINGS
 and verify that the workflow token has repository contents access. \
 Set DEPENDENCY_GRAPH_DEBUG=1 to print every answer."
 fi
-if [ "$MODE" = "--require" ] || [ "$state" != disabled ]; then
+if [ "$state" != disabled ] || [ "$MODE" = "--require" ]; then
   echo "::error::$message"
   exit 1
 fi

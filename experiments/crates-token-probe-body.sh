@@ -13,4 +13,9 @@ const b = Buffer.alloc(4 + m.length); b.writeUInt32LE(m.length); m.copy(b, 4);
 process.stdout.write(b.toString("hex"));' "$package")
 echo "bash: $bash_hex"
 echo "node: $node_hex"
-[ "$bash_hex" = "$node_hex" ] && echo match || { echo MISMATCH; exit 1; }
+if [ "$bash_hex" = "$node_hex" ]; then
+  echo match
+else
+  echo MISMATCH
+  exit 1
+fi

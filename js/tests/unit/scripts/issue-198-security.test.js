@@ -130,7 +130,13 @@ test(
     try {
       writeFileSync(
         join(dir, 'gh'),
-        '#!/bin/sh\necho "$ANSWER"\nexit "${STATUS:-1}"\n',
+        [
+          '#!/bin/sh',
+          'if [ "$STATUS" = 0 ]; then echo "$ANSWER"; exit 0; fi',
+          'echo "$ANSWER" >&2',
+          'if [ "$ANSWER" = "rate limit (HTTP 403)" ]; then printf "%240000s" " " >&2; fi',
+          'exit "$STATUS"',
+        ].join('\n'),
         { mode: 0o755 }
       );
       const check = (answer, status, require, expected) => {
@@ -150,16 +156,28 @@ test(
               REPO: 'owner/repo',
               ANSWER: answer,
               STATUS: String(status),
+              DEPENDENCY_GRAPH_DEBUG: '1',
               DEPENDENCY_GRAPH_ATTEMPTS: '2',
               DEPENDENCY_GRAPH_RETRY_SECONDS: '0',
             },
           }
         );
         assert.equal(result.status, expected, result.stdout + result.stderr);
+        return result.stdout;
       };
       check('[]', 0, false, 0);
-      check('dependency graph is disabled (HTTP 403)', 1, false, 0);
-      check('dependency graph is disabled (HTTP 403)', 1, true, 1);
+      for (const malformed of ['', '{}', '[null]', 'truncated', '[{}]']) {
+        check(malformed, 0, false, 1);
+      }
+      assert.match(check('rate limit (HTTP 403)', 1, false, 1), /attempt 2\/2/);
+      check('gh: dependency graph is disabled (HTTP 403)', 1, false, 0);
+      check(
+        'gh: dependency graph is disabled (HTTP 403)\nother error',
+        1,
+        false,
+        1
+      );
+      check('gh: dependency graph is disabled (HTTP 403)', 1, true, 1);
       for (const answer of [
         'permission denied (HTTP 403)',
         'not found (HTTP 404)',

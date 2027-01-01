@@ -15,7 +15,9 @@ cd "$consumer_dir"
 # is installed for dependency resolution, but this consumer never loads it.
 # Exercise the common parser with the override tracked by lino-arguments #46
 # and lino-env #33 until those packages publish compatible ranges.
-printf '%s\n' '{"name":"browser-commander-consumer","version":"1.0.0","private":true,"type":"module","allowScripts":{"node-pty":true,"better-sqlite3":false},"overrides":{"lino-arguments":{"links-notation":"$links-notation"},"lino-env":{"links-notation":"$links-notation"}}}' > package.json
+cat > package.json <<'JSON'
+{"name":"browser-commander-consumer","version":"1.0.0","private":true,"type":"module","allowScripts":{"node-pty":true,"better-sqlite3":false},"overrides":{"lino-arguments":{"links-notation":"$links-notation"},"lino-env":{"links-notation":"$links-notation"}}}
+JSON
 cp "$repo_root/experiments/issue-168/consumer.mjs" ./consumer.mjs
 for pair in 3.1.0:0.31.8 3.1.0:0.32.0 3.1.0:0.33.0 4.0.2:0.34.0 4.0.3:0.36.0; do
   command_version=${pair%:*}

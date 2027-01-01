@@ -118,6 +118,7 @@ const workflows = {
   'ci-policy': {
     check: [workflowFiles, policyFiles],
     actionlint: [workflowFiles, policyFiles],
+    shellcheck: [/\.sh$/],
     zizmor: [workflowFiles, policyFiles],
   },
   docs: {

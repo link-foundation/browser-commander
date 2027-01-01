@@ -180,6 +180,7 @@ describe('check-pipeline-status.sh', { skip: !BASH_AVAILABLE }, () => {
       [],
       plan('bad'),
       plan('null'),
+      results({ 'detect-changes': 'skipped', lint: 'skipped' }),
       plan('["test"]'),
       { ...plan('["test"]'), ...results({ test: 'skipped' }) },
     ]) {

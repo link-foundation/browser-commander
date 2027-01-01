@@ -97,6 +97,7 @@ jobs:
           trap-caching: false
 
       - name: Analyze
+        id: analyze
         uses: github/codeql-action/analyze@v4.39.5
         with:
           output: codeql-results
@@ -110,6 +111,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
           CODEQL_ANALYSIS_CATEGORY: .github/workflows/security.yml:codeql/language:${{ matrix.language }}
         run: node scripts/check-codeql-results.mjs codeql-results --reviewed-dismissals
 

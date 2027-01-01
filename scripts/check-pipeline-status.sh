@@ -98,6 +98,9 @@ select_by_result() {
         : name);
     // A successful planner is a contract. Matrix and Safari selections
     // collapse to one entry each in the workflow needs object.
+    if (unexpected && needs["detect-changes"]?.result === "skipped") {
+      jobs.push("detect-changes (required but skipped)");
+    }
     if (unexpected && needs["detect-changes"]?.result === "success") {
       const selected = JSON.parse(needs["detect-changes"].outputs.jobs);
       if (!Array.isArray(selected) || !selected.every(id => /^[a-z][a-z0-9-]*$/.test(id) && typeof id === "string")) {

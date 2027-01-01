@@ -136,6 +136,13 @@ test('security requires validated SARIF and raw verified artifact extraction', (
     step.run?.includes('check-codeql-results.mjs')
   );
   assert.ok(gate.run.includes('--reviewed-dismissals'));
+  assert.equal(gate.env.SARIF_ID, '${{ steps.analyze.outputs.sarif-id }}');
+  assert.ok(
+    codeql.steps.some(
+      (step) =>
+        step.id === 'analyze' && step.uses?.includes('codeql-action/analyze')
+    )
+  );
   assert.ok(gate.env.GH_TOKEN);
   assert.ok(
     gate.env.CODEQL_ANALYSIS_CATEGORY.includes('${{ matrix.language }}')

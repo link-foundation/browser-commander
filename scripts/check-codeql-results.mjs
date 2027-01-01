@@ -269,33 +269,70 @@ export function checkCodeqlResults(directory, review) {
   return reports.length;
 }
 
+// Like the JS and Python template gates, check GitHub's processed record
+// independently of the local SARIF and the upload action's exit status.
+export function checkStoredAnalysis(records, id, sha, category) {
+  if (
+    !id ||
+    !sha ||
+    !category ||
+    !Array.isArray(records) ||
+    !records.length ||
+    records.some(
+      (row) =>
+        row?.sarif_id !== id ||
+        row.commit_sha !== sha ||
+        row.category !== category ||
+        !['', null].includes(row.error) ||
+        row.warning
+    )
+  ) {
+    throw new Error(
+      `Missing, mismatched or unhealthy stored CodeQL analysis for ${id} at ${sha} (${category})`
+    );
+  }
+}
+
+function githubRows(endpoint) {
+  const pages = JSON.parse(
+    execFileSync('gh', ['api', '--paginate', '--slurp', endpoint], {
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+  );
+  if (!Array.isArray(pages) || !pages.every(Array.isArray)) {
+    throw new Error('Invalid GitHub CodeQL evidence response');
+  }
+  return pages.flat();
+}
+
 function githubReviews() {
   const {
     GITHUB_REPOSITORY,
     GITHUB_REF,
     GITHUB_SHA,
     CODEQL_ANALYSIS_CATEGORY,
+    SARIF_ID,
   } = process.env;
   if (!/^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPOSITORY ?? '') || !GITHUB_REF) {
     throw new Error('Missing GitHub repository/ref for CodeQL review evidence');
   }
-  const pages = JSON.parse(
-    execFileSync(
-      'gh',
-      [
-        'api',
-        '--paginate',
-        '--slurp',
-        `repos/${GITHUB_REPOSITORY}/code-scanning/alerts?ref=${encodeURIComponent(GITHUB_REF)}&state=dismissed&per_page=100`,
-      ],
-      { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }
-    )
-  );
-  if (!Array.isArray(pages) || !pages.every(Array.isArray)) {
-    throw new Error('Invalid GitHub CodeQL review evidence response');
+  if (!SARIF_ID) {
+    throw new Error('Missing CodeQL upload ID');
   }
+  const api = `repos/${GITHUB_REPOSITORY}/code-scanning`;
+  checkStoredAnalysis(
+    githubRows(
+      `${api}/analyses?sarif_id=${encodeURIComponent(SARIF_ID)}&per_page=100`
+    ),
+    SARIF_ID,
+    GITHUB_SHA,
+    CODEQL_ANALYSIS_CATEGORY
+  );
   return {
-    alerts: pages.flat(),
+    alerts: githubRows(
+      `${api}/alerts?ref=${encodeURIComponent(GITHUB_REF)}&state=dismissed&per_page=100`
+    ),
     ref: GITHUB_REF,
     sha: GITHUB_SHA,
     category: CODEQL_ANALYSIS_CATEGORY,

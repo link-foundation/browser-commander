@@ -288,6 +288,7 @@ jobs:
           (github.event_name == 'workflow_dispatch' && github.event.inputs.release_mode == 'instant')
         run: |
           bash ../scripts/audit-npm-locks.sh
+          npm ci --ignore-scripts
           bash ../experiments/issue-164/audit-consumer.sh
 
       - name: Probe the npm trusted publisher

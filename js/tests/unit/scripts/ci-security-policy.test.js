@@ -194,3 +194,29 @@ test('security, release and packed-consumer audits reject every vulnerability se
     );
   }
 });
+
+test('fresh consumer audits have no PR override or advisory exception', () => {
+  const script = readFileSync(
+    new URL(
+      '../../../../experiments/issue-164/audit-consumer.sh',
+      import.meta.url
+    ),
+    'utf8'
+  );
+  assert.doesNotMatch(
+    script,
+    /GITHUB_EVENT_NAME|GHSA-|\.overrides|npm pack --ignore-scripts/
+  );
+  for (const [file, job] of [
+    ['security.yml', 'npm-audit'],
+    ['js.yml', 'release-preflight'],
+  ]) {
+    const commands = load(file)
+      .jobs[job].steps.map((step) => step.run)
+      .join('\n');
+    assert.match(
+      commands,
+      /npm ci --ignore-scripts[\s\S]+issue-164\/audit-consumer\.sh/
+    );
+  }
+});

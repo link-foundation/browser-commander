@@ -7,7 +7,7 @@ consumer_dir=$(mktemp -d)
 trap 'rm -rf "$consumer_dir"' EXIT
 
 cd "$repo_root/js"
-npm pack --ignore-scripts --pack-destination "$consumer_dir" --json > "$consumer_dir/pack.json"
+npm pack --pack-destination "$consumer_dir" --json > "$consumer_dir/pack.json"
 tarball=$(node "$repo_root/scripts/npm-pack-result.mjs" "$consumer_dir/pack.json")
 
 cd "$consumer_dir"

@@ -183,6 +183,9 @@ jobs:
       - name: Audit all active npm locks
         run: bash ../scripts/audit-npm-locks.sh
 
+      - name: Install locked packaging tools
+        run: npm ci --ignore-scripts
+
       # The published range can resolve differently from this repository's
       # lock (issue #164). Audit a fresh consumer of the actual packed package.
       - name: Audit fresh packed consumer

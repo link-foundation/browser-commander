@@ -18,11 +18,38 @@ export function packedFilename(result) {
   return filename;
 }
 
+// Match the JS template's conservative compressed upload budget.
+export function checkedTarball(result) {
+  const filename = packedFilename(result);
+  const [{ size, files }] = Object.values(result);
+  if (
+    !Number.isSafeInteger(size) ||
+    size <= 0 ||
+    !Array.isArray(files) ||
+    !files.length ||
+    !files.every(
+      (file) =>
+        typeof file?.path === 'string' &&
+        Number.isSafeInteger(file.size) &&
+        file.size >= 0
+    )
+  ) {
+    throw new Error('Invalid npm tarball size evidence');
+  }
+  if (size > 157 * 1024 * 1024) {
+    const largest = [...files].sort((a, b) => b.size - a.size).slice(0, 10);
+    throw new Error(
+      `npm tarball exceeds 157 MiB. Largest files: ${JSON.stringify(largest)}`
+    );
+  }
+  return filename;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   console.log(
-    packedFilename(JSON.parse(readFileSync(process.argv[2], 'utf8')))
+    checkedTarball(JSON.parse(readFileSync(process.argv[2], 'utf8')))
   );
 }

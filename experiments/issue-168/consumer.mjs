@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { $ } from 'command-stream';
+import { ProcessRunner } from 'command-stream/process-runner';
 import {
   makeConfig,
   Parser as ConfigParser,
@@ -19,6 +20,9 @@ import {
 const lock = JSON.parse(await fs.readFile('package-lock.json', 'utf8'));
 const require = createRequire(import.meta.url);
 const commanderRequire = createRequire(require.resolve('browser-commander'));
+const adapter =
+  await import('./node_modules/browser-commander/src/utilities/process-runner.js');
+assert.equal(adapter.ProcessRunner, ProcessRunner, 'must use the shared peer');
 const installed = Object.keys(lock.packages);
 for (const dependency of ['command-stream', 'links-notation']) {
   assert.equal(

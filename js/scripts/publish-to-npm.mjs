@@ -13,17 +13,22 @@
 
 import { readFileSync, appendFileSync } from 'fs';
 
-import { isVersionPublished } from './npm-registry.mjs';
-
-const PACKAGE_NAME = 'browser-commander';
+import {
+  isVersionPublished,
+  permanentPublishFailure,
+} from './npm-registry.mjs';
 
 import {
+  commandErrorText,
   loadCommandStream,
   loadLinoArguments,
 } from '../../scripts/use-module.mjs';
 
-const { $ } = await loadCommandStream();
-const { makeConfig } = await loadLinoArguments();
+const PACKAGE_NAME = 'browser-commander';
+const [{ $ }, { makeConfig }] = await Promise.all([
+  loadCommandStream(),
+  loadLinoArguments(),
+]);
 
 // Parse CLI arguments using lino-arguments
 const config = makeConfig({
@@ -104,6 +109,12 @@ async function main() {
         );
         return;
       } catch (error) {
+        if (permanentPublishFailure(commandErrorText(error))) {
+          throw new Error(
+            'npm refused publication. Check trusted publishing permissions and the tarball size before retrying.',
+            { cause: error }
+          );
+        }
         if (i < MAX_RETRIES) {
           console.log(
             `Publish failed: ${error.message}, waiting ${RETRY_DELAY / 1000}s before retry...`

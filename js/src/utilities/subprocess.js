@@ -1,4 +1,4 @@
-import { ProcessRunner } from 'command-stream/process-runner';
+import { ProcessRunner } from './process-runner.js';
 
 /** Start a background command that needs no streams or exit notification. */
 export function startBackgroundProcess(file, args = [], options = {}) {

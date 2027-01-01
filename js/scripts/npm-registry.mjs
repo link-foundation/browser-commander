@@ -29,3 +29,10 @@ export async function isVersionPublished(
   const metadata = await response.json();
   return metadata?.version === version;
 }
+
+// Policy refusals and oversized uploads cannot recover by retrying the same bytes.
+export function permanentPublishFailure(output) {
+  return /\b(?:E(?:401|403|404|413|NEEDAUTH)|npm error (?:401|403|404|413)|payload too large)\b/i.test(
+    output
+  );
+}

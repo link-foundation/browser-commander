@@ -1,4 +1,4 @@
-revision	4da944f62a9093fe5f416a58e5a96df7f646f82b
+revision	7d4c352da42fbddf891c13fea74990b53a6c9af9
 .github/actionlint.yaml	5724b201ad59044d92be94bf9f4f81d6b2c06429
 .github/actions/plan-checks/action.yml	10564b56e9f1921b9e9ae46dd6c36566606a95b7
 .github/actions/setup-locked-python/action.yml	35dd99ae9cd4be541bb23ebaed0b33e6f31ed609
@@ -10,7 +10,7 @@ revision	4da944f62a9093fe5f416a58e5a96df7f646f82b
 .github/workflows/feature-parity.yml	ae0eaf5c4478c1d8c81cd365b7c7d0a90ea71de7
 .github/workflows/js.yml	62c3e08ee1e6d841effd20075709cbc0ef6e0cbf
 .github/workflows/links.yml	82b0e0277eb76fddbee1e8da5d44ef84675cdcf2
-.github/workflows/parity.yml	0032299c46f630942b5346a8c5275df264331f05
+.github/workflows/parity.yml	109e107ad6fd8a7126d80db7b9a78997d4522026
 .github/workflows/python.yml	ae1a2a5615907164b17750b44aa02a1f25f250fd
 .github/workflows/quality.yml	7eec8287c654d552564e8fc1f87753551f6b5b35
 .github/workflows/rerun-unacquired.yml	8c4ae9f4de6e16238b90ae58ab366ce5bec21f72
@@ -71,7 +71,7 @@ scripts/check-shared-fingerprint-assets.sh	ff6c24207df8441f644ac7eea3f87052d3081
 scripts/check-version-modification.mjs	169d66b7c1c3707a5976239c121c97a8fe5abf1a
 scripts/check-web-archive.mjs	a03ad91e45208e4508280fc7dd1e9c0a55b9ea5b
 scripts/check_release_files.py	e1b662b66e8f524cb59e4cb28e85a3bd91bacec3
-scripts/ci-job-scopes.mjs	b9d721a6bc7cea2672f5fbcb2f7f5422a249f674
+scripts/ci-job-scopes.mjs	8239eeb7ef47af5bf32e2d70733a8f4bcf7946a9
 scripts/debug-print.mjs	53b2764cce14c73e0d53000188237e5ce8cc6f0d
 scripts/detect-code-changes.mjs	31f46cbf1dd496eae9309e45e37671eeb872649d
 scripts/extract-artifacts.py	4bf0bf10e32b6bb43a5fdbea128f7a82a318d9e0
@@ -86,6 +86,7 @@ scripts/github-actions-log.mjs	31745fc78652dec5aceb9356367637b507ee7f8a
 scripts/npm-pack-result.mjs	05243ec5d683271ce7ce5389fe60669ab717758f
 scripts/plan-ci.mjs	fc7345828d515d56556ee79451ca7672c3ae383c
 scripts/preflight-credentials.sh	94542793676d23e1c2a3f28c1e5276381e1b9d7c
+scripts/prepare-firefox.sh	87c036080256b916a5257c03b7ad3268caa7f884
 scripts/puppeteer-api.mjs	27b76194924bce714f9656857b14fa1b05fb2db5
 scripts/push-failure-classifier.mjs	b887309a690d20a25eb90cc1adbb953ab1142249
 scripts/push-with-rebase-retry.mjs	4988d0a4f3fbe80fa64ad8a8b019ac93183ce924

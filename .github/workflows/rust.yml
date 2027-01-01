@@ -82,34 +82,8 @@ jobs:
           persist-credentials: false
 
       - name: Check for changelog fragments
-        # GITHUB_BASE_REF is passed as an environment variable rather than
-        # interpolated into the script body: a branch name is attacker-controlled
-        # data on pull_request events.
-        env:
-          GITHUB_BASE_REF: ${{ github.base_ref }}
-        run: |
-          set -euo pipefail
-
-          # Get list of fragment files (excluding README and template)
-          FRAGMENTS=$(find changelog.d -name "*.md" ! -name "README.md" 2>/dev/null | wc -l)
-
-          # Get changed files in PR
-          CHANGED_FILES=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD")
-
-          # Check if any source files changed (excluding docs and config)
-          SOURCE_CHANGED=$(printf '%s\n' "$CHANGED_FILES" | grep -cE "^rust/(src/|tests/|Cargo\.toml)" || true)
-
-          if [ "$SOURCE_CHANGED" -gt 0 ] && [ "$FRAGMENTS" -eq 0 ]; then
-            echo "::error::No changelog fragment found. Please add a changelog entry in rust/changelog.d/"
-            echo ""
-            echo "To create a changelog fragment:"
-            echo "  Create a new .md file in rust/changelog.d/ with your changes"
-            echo ""
-            echo "See rust/changelog.d/README.md for more information."
-            exit 1
-          fi
-
-          echo "Changelog check passed"
+        working-directory: .
+        run: node scripts/check-changelog-fragment.mjs rust
 
   # === LINT AND FORMAT CHECK ===
   # Lint runs independently of changelog check - it's a fast check that should always run

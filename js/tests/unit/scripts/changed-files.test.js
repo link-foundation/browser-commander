@@ -333,3 +333,45 @@ esac
     }
   }
 );
+
+for (const language of ['python', 'rust']) {
+  test(`${language} requires a new fragment even with another release pending`, () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ci-fragment-'));
+    const git = fixtureGit(dir);
+    const commit = fixtureCommit(dir, git);
+    const script = fileURLToPath(
+      new URL(
+        '../../../../scripts/check-changelog-fragment.mjs',
+        import.meta.url
+      )
+    );
+    const check = () =>
+      spawnSync(process.execPath, [script, language], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_BASE_REF: 'main' },
+      });
+    try {
+      const notes = `${language}/changelog.d`;
+      mkdirSync(join(dir, notes), { recursive: true });
+      mkdirSync(join(dir, language, 'src'));
+      git(
+        'update-ref',
+        'refs/remotes/origin/main',
+        commit(`${notes}/old.md`, 'Previous fix')
+      );
+      commit('docs.md');
+      assert.equal(check().status, 0);
+      commit(`${language}/src/file`);
+      assert.match(check().stderr, /Add a new changelog fragment/);
+      git('mv', `${notes}/old.md`, `${notes}/renamed.md`);
+      commit(`${notes}/README.md`);
+      commit(`${notes}/empty.md`, ' ');
+      assert.equal(check().status, 1);
+      commit(`${notes}/new.md`, 'Current fix');
+      assert.equal(check().status, 0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+}

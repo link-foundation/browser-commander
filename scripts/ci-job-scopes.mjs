@@ -105,7 +105,11 @@ const workflows = {
       ...pythonSetup,
       /^python\/(?:changelog\.d\/|scripts\/)|^scripts\/preflight-credentials\.sh$/,
     ],
-    changelog: [python, /^python\/(?:tests\/|scripts\/|changelog\.d\/)/],
+    changelog: [
+      /^scripts\/check-changelog-fragment\.mjs$/,
+      python,
+      /^python\/(?:tests\/|scripts\/|changelog\.d\/)/,
+    ],
   },
   rust: {
     lint: [...rustChecks, sharedFixtures],
@@ -115,7 +119,11 @@ const workflows = {
       rust,
       /^rust\/(?:changelog\.d\/|scripts\/)|^scripts\/preflight-credentials\.sh$/,
     ],
-    changelog: [rust, /^rust\/(?:tests\/|changelog\.d\/)/],
+    changelog: [
+      /^scripts\/check-changelog-fragment\.mjs$/,
+      rust,
+      /^rust\/(?:tests\/|changelog\.d\/)/,
+    ],
   },
   'ci-policy': {
     check: [workflowFiles, policyFiles],

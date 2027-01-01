@@ -263,6 +263,7 @@ const workflows = {
     ],
     'python-audit': [
       pythonManifest,
+      /^python\/src\//,
       ...pythonSetup,
       /^python\/scripts\/audit_dependencies\.py$/,
     ],

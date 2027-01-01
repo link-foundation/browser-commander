@@ -260,7 +260,7 @@ jobs:
         shell: bash
         run: |
           uv export --locked --all-extras --all-groups --no-emit-project -o "${RUNNER_TEMP}/python-audit-requirements.txt"
-          pip-audit --disable-pip --require-hashes -r "${RUNNER_TEMP}/python-audit-requirements.txt"
+          python scripts/audit_dependencies.py --locked-requirements "${RUNNER_TEMP}/python-audit-requirements.txt"
 
       # Published extras can resolve differently from the repository lock.
       - name: Audit pyproject.toml

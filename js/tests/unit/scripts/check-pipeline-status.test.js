@@ -171,6 +171,36 @@ describe('check-pipeline-status.sh', { skip: !BASH_AVAILABLE }, () => {
     );
   });
 
+  it('requires a valid nonempty needs object and the selected jobs', () => {
+    const plan = (jobs) => ({
+      'detect-changes': { result: 'success', outputs: { jobs } },
+    });
+    for (const needs of [
+      {},
+      [],
+      plan('bad'),
+      plan('null'),
+      plan('["test"]'),
+      { ...plan('["test"]'), ...results({ test: 'skipped' }) },
+    ]) {
+      assert.notEqual(runGate(needs).status, 0, JSON.stringify(needs));
+    }
+    const matrix = plan('["safari-js","codeql-js","codeql-actions"]');
+    const complete = results({
+      smoke: 'success',
+      codeql: 'success',
+      release: 'skipped',
+    });
+    assert.equal(runGate({ ...matrix, ...complete }).status, 0);
+    assert.notEqual(
+      runGate({
+        ...matrix,
+        ...results({ smoke: 'success', codeql: 'skipped' }),
+      }).status,
+      0
+    );
+  });
+
   it('fails on a failed job and names it', () => {
     const { status, output } = runGate(
       results({ lint: 'failure', test: 'success' })

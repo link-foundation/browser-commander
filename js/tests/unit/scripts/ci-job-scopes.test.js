@@ -19,11 +19,12 @@ const workflowNames = readdirSync(workflows)
 const prJobs = (workflow, ...files) =>
   selectJobs(workflow, files, 'pull_request');
 
-test('development logs and placeholder-only edits select no checks across the repository', () => {
+test('development logs only need secret scanning and placeholders select no checks', () => {
   const evidence = 'dev/log/issues/216/pulls/217/sessions/run/solve.log';
   for (const name of workflowNames) {
-    assert.deepEqual(prJobs(name, evidence, '.gitkeep'), [], name);
-    assert.deepEqual(selectJobs(name, [evidence], 'push'), [], name);
+    const expected = name === 'quality' ? ['secrets-scan'] : [];
+    assert.deepEqual(prJobs(name, evidence, '.gitkeep'), expected, name);
+    assert.deepEqual(selectJobs(name, [evidence], 'push'), expected, name);
   }
 });
 
@@ -67,11 +68,11 @@ test('docs, browser fixtures, locks, and helpers route to their consumers', () =
   ]);
   // The repository-root fixtures are read by the unit tests of all three
   // languages; before the sharedFixtures route they selected no test job at
-  // all (issue #218). The lint jobs do not read them.
+  // all (issue #218). Test jobs require lint to succeed.
   const sharedFixture = 'tests/fixtures/safari/Cookies.binarycookies';
-  assert.deepEqual(prJobs('js', sharedFixture), ['test'], 'js');
-  assert.deepEqual(prJobs('python', sharedFixture), ['test'], 'python');
-  assert.deepEqual(prJobs('rust', sharedFixture), ['test'], 'rust');
+  assert.deepEqual(prJobs('js', sharedFixture), ['lint', 'test'], 'js');
+  assert.deepEqual(prJobs('python', sharedFixture), ['lint', 'test'], 'python');
+  assert.deepEqual(prJobs('rust', sharedFixture), ['lint', 'test'], 'rust');
   assert.deepEqual(
     prJobs('quality', '.gitkeep', 'js/README.md'),
     prJobs('quality', 'js/README.md')
@@ -95,7 +96,10 @@ test('every workflow has a planner and uses its manual selections', () => {
       assert.match(jobs[id].if, new RegExp(`'${id}'`), `${name}/${id}`);
     }
   }
-  assert.deepEqual(selectJobs('quality', null, 'schedule'), ['secrets-scan']);
+  assert.deepEqual(selectJobs('quality', null, 'schedule'), [
+    'secrets-scan',
+    'dependabot-health',
+  ]);
   assert.ok(
     selectJobs('security', null, 'schedule').includes('dependency-review')
   );
@@ -125,4 +129,34 @@ test('the rerun workflow is workflow_run-only and outside change planning', () =
     assert.ok(watched.has(displayName), `${name} is not watched`);
   }
   assert.equal(watched.has('Rerun unacquired jobs'), false);
+});
+
+test('language tests always select their required lint job', () => {
+  for (const name of ['js', 'python', 'rust']) {
+    const fragment =
+      name === 'js' ? '.changeset/example.md' : 'changelog.d/264.fixed.md';
+    const jobs = selectJobs(name, [`${name}/${fragment}`], 'push');
+    for (const job of ['lint', 'test', 'release-preflight']) {
+      assert.ok(jobs.includes(job), `${name} omitted ${job}`);
+    }
+  }
+});
+
+test('native sources and dependency changes reach the relevant checks', () => {
+  for (const path of ['page.go', 'examples/go/main.go', 'go.mod', 'go.sum']) {
+    assert.ok(prJobs('quality', path).includes('go-test'));
+    assert.ok(prJobs('security', path).includes('go-audit'));
+  }
+  assert.ok(prJobs('security', 'go.sum').includes('dependency-review'));
+  assert.ok(
+    prJobs('quality', 'experiments/issue-122/coarse_realtime.c').includes(
+      'c-check'
+    )
+  );
+  assert.deepEqual(prJobs('quality', 'dev/log/issues/264/evidence.log'), [
+    'secrets-scan',
+  ]);
+  assert.ok(
+    prJobs('security', 'scripts/npm-pack-result.mjs').includes('npm-audit')
+  );
 });

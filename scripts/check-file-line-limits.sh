@@ -65,7 +65,7 @@ while IFS= read -r file; do
       check_file "$file"
       ;;
   esac
-done < <(git ls-files -- '*.js' '*.mjs' '*.cjs' '*.md' '*.py' '*.rs' '.github/workflows/*.yml' '.github/workflows/*.yaml')
+done < <(git ls-files -- '*.js' '*.mjs' '*.cjs' '*.md' '*.jsx' '*.py' '*.rs' '*.go' '*.c' '*.sh' '.github/actions/*/action.yml' '.github/workflows/*.yml' '.github/workflows/*.yaml')
 
 echo ""
 if [ "${#WARNINGS[@]}" -gt 0 ]; then

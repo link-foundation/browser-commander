@@ -1,0 +1,4 @@
+Found 1 known vulnerability in 1 package
+{"dependencies": [{"name": "pillow", "version": "13.0.0", "vulns": [{"id": "CVE-2026-137940", "fix_versions": [], "aliases": ["GHSA-rr9w-vmjp-9cg9"]}]}], "fixes": []}
+
+::notice::CVE-2026-137940 affects Pillow ImageMath. Browser Commander uses only PIL.Image for capture. Upgrade Pillow when a patched release is available.

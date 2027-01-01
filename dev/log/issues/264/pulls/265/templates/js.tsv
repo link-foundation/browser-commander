@@ -1,0 +1,598 @@
+template	area	local	comparison	template jobs	local jobs
+.changeset/README.md	project	js/.changeset/README.md	different	-	-
+.changeset/ci-audit-coverage.md	audit	-	no direct pair	-	-
+.changeset/ci-infrastructure-resilience.md	project	-	no direct pair	-	-
+.changeset/config.json	project	js/.changeset/config.json	different	-	-
+.changeset/current-template-dependencies.md	audit	-	no direct pair	-	-
+.changeset/fix-repository-audits-and-test-coverage.md	audit	-	no direct pair	-	-
+.changeset/honest-release-checks.md	publication	-	no direct pair	-	-
+.changeset/javascript-first-rust-integration.md	other-distribution	-	no direct pair	-	-
+.changeset/merge-tree-and-registry-cleanup.md	publication	-	no direct pair	-	-
+.changeset/pages-artifact-retry.md	artifacts	-	no direct pair	-	-
+.changeset/pipeline-checks-and-release-audits.md	audit	-	no direct pair	-	-
+.changeset/quiet-safe-release-gates.md	publication	-	no direct pair	-	-
+.changeset/release-and-ci-integrity.md	publication	-	no direct pair	-	-
+.changeset/release-formatter-exact-moves.md	quality	-	no direct pair	-	-
+.changeset/reliable-pipeline.md	project	-	no direct pair	-	-
+.changeset/reliable-template-ci-helpers.md	project	-	no direct pair	-	-
+.changeset/reliable-template-pipelines.md	project	-	no direct pair	-	-
+.changeset/repair-release-security-evidence.md	audit	-	no direct pair	-	-
+.changeset/repository-pipeline-repairs.md	project	-	no direct pair	-	-
+.changeset/tidy-checks-hooks-links.md	docs	-	no direct pair	-	-
+.changeset/transient-links-bun-pin.md	docs	-	no direct pair	-	-
+.changeset/verify-pipeline-evidence.md	project	-	no direct pair	-	-
+.changeset/verify-release-evidence.md	publication	-	no direct pair	-	-
+.changeset/whole-file-ci-budgets.md	quality	-	no direct pair	-	-
+.gitattributes	project	.gitattributes	different	-	-
+.github/actions/artifact-transport/README.md	tooling	-	no direct pair	-	-
+.github/actions/artifact-transport/action.yml	tooling	-	no direct pair	-	-
+.github/actions/artifact-transport/extract.mjs	artifacts	-	no direct pair	-	-
+.github/actions/artifact-transport/index.mjs	tooling	-	no direct pair	-	-
+.github/actions/artifact-transport/package-lock.json	publication	-	no direct pair	-	-
+.github/actions/artifact-transport/package.json	publication	-	no direct pair	-	-
+.github/actions/artifact-transport/run/action.yml	tooling	-	no direct pair	-	-
+.github/actions/artifact-transport/search.mjs	tooling	-	no direct pair	-	-
+.github/actions/publish-dockerhub/action.yml	tooling	-	no direct pair	-	-
+.github/actions/root-cache/action.yml	tooling	-	no direct pair	-	-
+.github/actions/setup-buildx-resilient/action.yml	tooling	-	no direct pair	-	-
+.github/actions/setup-bun/action.yml	tooling	-	no direct pair	-	-
+.github/codeql/accepted-findings.json	tooling	-	no direct pair	-	-
+.github/codeql/codeql-config.yml	audit	.github/codeql/codeql-config.yml	different	-	-
+.github/dependabot.yml	audit	.github/dependabot.yml	different	-	-
+.github/workflows/example-app.yml	workflow	.github/workflows/parity.yml	different	web-build,pages-prerequisite,pages-deploy,desktop-package,android-build,ios-build,preview-tools,preview-regen,pipeline-status	detect-changes,parity,cli,storage-state,snapshots,engine-suites,fixture-suites,persistent-profile,rust-persistent-profile,pipeline-status
+.github/workflows/javascript-first-example.yml	other-distribution	-	no direct pair	-	-
+.github/workflows/javascript-first-gate.yml	other-distribution	-	no direct pair	-	-
+.github/workflows/links.yml	workflow	.github/workflows/links.yml	different	link-checker,pipeline-status	detect-changes,link-checker,pipeline-status
+.github/workflows/npm-lock-audit.yml	workflow	.github/workflows/security.yml	different	npm-audit	detect-changes,codeql,dependency-review,npm-audit,cargo-audit,python-audit,go-audit,pipeline-status
+.github/workflows/release.yml	workflow	.github/workflows/js.yml	different	detect-changes,test-compilation,check-file-line-limits,version-check,changeset-check,lint,test,docker-build,validate-docs,npm-audit,release-preflight,release,instant-release,docker-publish-config,docker-publish-build,docker-publish,changeset-pr,pipeline-status	detect-changes,changeset-check,lint,test,release-preflight,release,instant-release,changeset-pr,pipeline-status
+.github/workflows/rerun-unacquired.yml	workflow	.github/workflows/rerun-unacquired.yml	different	rerun	rerun,pipeline-status
+.github/workflows/security.yml	workflow	.github/workflows/security.yml	different	scope,codeql,dependency-graph,dependency-review,npm-audit,pipeline-status	detect-changes,codeql,dependency-review,npm-audit,cargo-audit,python-audit,go-audit,pipeline-status
+.github/workflows/workflows.yml	workflow	.github/workflows/ci-policy.yml	different	actionlint,shellcheck,status-gate-coverage,zizmor,artifact-roundtrip,pipeline-status	detect-changes,check,actionlint,shellcheck,zizmor,pipeline-status
+.github/zizmor.yml	workflow-policy	.github/zizmor.yml	different	-	-
+.gitignore	project	.gitignore	different	-	-
+.husky/pre-commit	quality	-	no direct pair	-	-
+.jscpd.json	project	js/.jscpd.json	different	-	-
+.lycheeignore	docs	.lycheeignore	different	-	-
+.prettierignore	project	js/.prettierignore	different	-	-
+.prettierrc	project	.prettierrc	identical	-	-
+.secretlintrc.json	audit	.secretlintrc.json	different	-	-
+AGENTS.md	project	-	no direct pair	-	-
+CHANGELOG.md	publication	js/CHANGELOG.md	different	-	-
+LICENSE	project	LICENSE	identical	-	-
+README.md	project	js/README.md	different	-	-
+bin/example-package-name.js	publication	-	no direct pair	-	-
+bunfig.toml	project	js/bunfig.toml	different	-	-
+deno.json	other-distribution	-	no direct pair	-	-
+deno.lock	other-distribution	-	no direct pair	-	-
+dev/log/issues/426/pulls/427/README.md	evidence	-	no direct pair	-	-
+dev/log/issues/426/pulls/427/action.md	evidence	-	no direct pair	-	-
+dev/log/issues/426/pulls/427/app.md	evidence	-	no direct pair	-	-
+dev/log/issues/426/pulls/427/deno.md	evidence	-	no direct pair	-	-
+dev/log/issues/426/pulls/427/root.md	evidence	-	no direct pair	-	-
+docs/BEST-PRACTICES.md	project	-	no direct pair	-	-
+docs/CI-TIMEOUT-BUDGETS.md	quality	docs/CI-TIMEOUT-BUDGETS.md	different	-	-
+docs/CONTRIBUTING.md	project	-	no direct pair	-	-
+docs/ISSUE-199-RELEASE-ANALYSIS.md	audit	-	no direct pair	-	-
+docs/ISSUE-203-ANALYSIS.md	audit	-	no direct pair	-	-
+docs/ISSUE-216-ANALYSIS.md	audit	-	no direct pair	-	-
+docs/ISSUE-228-ANALYSIS.md	audit	-	no direct pair	-	-
+docs/ISSUE-262-ANALYSIS.md	audit	-	no direct pair	-	-
+docs/case-studies/issue-13/README.md	evidence	docs/case-studies/issue-13/README.md	different	-	-
+docs/case-studies/issue-13/hive-mind-issue-960.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-13/hive-mind-pr-961-diff.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-13/hive-mind-pr-961.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/ci-logs/run-20803315337.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/ci-logs/run-20885464993.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/issue-111-data.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/issue-113-data.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/pr-112-data.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/pr-112-diff.patch	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/pr-114-data.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-21/pr-114-diff.patch	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/baseline-regressions.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/bun-tests.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/checks-and-release-37557125805.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/commit-message-crlf-after.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/commit-message-crlf-before.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/deno-tests.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/node-tests.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-212/validation/security-37555257997.log.gz	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/hive-mind-check-version.mjs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/hive-mind-ci.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/hive-mind-eslint.config.mjs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/hive-mind-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/issue-1126-details.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/issue-1141-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/issue-1141-details.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1127-conversation-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1127-diff.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1127-review-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1142-conversation-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1142-diff.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-23/data/pr-1142-review-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/DETAILED-COMPARISON.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/data/hive-mind-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/data/issue-1274-case-study.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/data/issue-1278-case-study.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-25/data/template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-29/README.md	evidence	docs/case-studies/issue-29/README.md	different	-	-
+docs/case-studies/issue-299/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/created-issues.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/issue-data.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/original-format-release-notes.mjs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/reference-pr-59-diff.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/reference-pr-59.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/release-v0.1.0.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/repositories-with-same-script.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-3/research-notes.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-31/README.md	evidence	docs/case-studies/issue-31/README.md	different	-	-
+docs/case-studies/issue-31/web-capture-pr49-commits.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-33/README.md	evidence	docs/case-studies/issue-33/README.md	different	-	-
+docs/case-studies/issue-33/ci-logs/release-24395209194.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-33/ci-logs/upstream-nodejs-62430.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-33/ci-logs/upstream-npm-cli-9151.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-33/ci-logs/upstream-runner-images-13883.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-36/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-36/ci-logs/release-24399965550.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-38/CASE-STUDY.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/CICD-COMPARISON.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/ci-run-25212337438.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/ci-runs-branch.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/downstream-web-capture-issue-98.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/downstream-web-capture-pr-99.diff	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/downstream-web-capture-pr-99.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/issue-40.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/js-cicd-files.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/js-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/pr-43.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/related-js-merged-prs.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/rust-cicd-files.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/rust-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/rust-template-head.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/shields-broken-prefixed-badge.svg	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/shields-broken-prefixed-prerelease-badge.svg	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/shields-working-normalized-badge.svg	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/data/shields-working-prerelease-badge.svg	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/rust-template/create-github-release.rs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-40/rust-template/release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-check-file-line-limits.sh	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1593-case-study.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1593-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1593.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1730-case-study.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1730-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/hive-mind-issue-1730.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-check-file-line-limits-before.sh	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-eslint.config.js	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-issue-41-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-issue-41.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/js-template-warn-threshold-search-before.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-check-file-size.rs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-created-issue-url.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-issue-40.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-issues.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-max-lines-search.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-41/data/rust-template-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/ci-runs-branch.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/issue-42-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/issue-42.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/js-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/js-template-pre-fix-head.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/link-foundation-my-package-search.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/link-foundation-package-name-search.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/pr-45-conversation-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/pr-45-review-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/pr-45-reviews.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/pr-45.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/related-merged-prs-check-release-needed.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/related-merged-prs-publish-to-npm.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/rust-template-ci-cd-findings.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/rust-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-42/data/rust-template-head.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/artifacts/universal-app-mobile.png	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/artifacts/universal-app-web.png	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-checkout-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-configure-pages-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-deploy-pages-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-setup-node-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-upload-artifact-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/actions-upload-pages-artifact-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/bun-test-final.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/changeset-status-after-stage.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/check-file-line-limits-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/check-mjs-syntax-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-capacitor.config.ts	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-electron-package.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-gh-pages.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-package.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deep-sdk-repo.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/deno-test-final.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/example-desktop-package-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/example-mobile-sync-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/example-web-build-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/issue-56-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/issue-56.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/link-foundation-code-search.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-capacitor-cli.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-capacitor-core.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-check-final-4.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-electron-forge-cli.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-install-root.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-install-universal-app-node20-compatible.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-test-final-3.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/npm-vite.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/pr-57.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/recent-merged-prs.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/universal-app-test-before.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/universal-app-test-final-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/validate-changeset-final.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-build-renderer.mjs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-electron-main.cjs	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-js-workflow.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-package.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-56/data/vk-bot-desktop-repo.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/actions-configure-pages-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/actions-deploy-pages-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/actions-upload-artifact-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/actions-upload-pages-artifact-release.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/bun-test.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/check-file-line-limits.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/check-mjs-syntax.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/checks-and-release-25733140225.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/checks-and-release-25733140225.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/checks-and-release-25743983223.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/ci-run-25743983223.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/csharp-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/csharp-template-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/deno-test.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/example-app-25733140224.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/example-app-25733140224.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/example-desktop-package.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/example-mobile-sync.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/example-web-build.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/issue-58-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/issue-58.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/js-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/link-foundation-example-package-name-search.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/main-ci-runs.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-check-final.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-example-package-name-view.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-global-install.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-install-after-metadata.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-install-universal-app.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-install.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-pack-dry-run-final.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-test-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/npm-whoami.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pages-enable-result.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pages-status-after-enable.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-57.diff	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-57.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-59-conversation-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-59-review-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-59-reviews.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/pr-59.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/python-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/python-template-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/regression-after-2.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/regression-after-3.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/regression-after.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/regression-before.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/rust-template-file-tree.txt	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/rust-template-release.yml	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/secretlint.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-58/data/validate-changeset.log	evidence	-	no direct pair	-	-
+docs/case-studies/issue-7/BEST-PRACTICES-COMPARISON.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-7/FORMATTER-COMPARISON.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-7/current-repository-analysis.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-7/effect-template-analysis.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-75/CASE-STUDY.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/README.md	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/ci-runs-issue-93.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/issue-93-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/issue-93.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/link-foundation-eslint-rules-search.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/link-foundation-no-changelog-comments-search.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/merged-prs-case-study.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/merged-prs-eslint.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/npm-search-eslint-changelog-comments.json	evidence	-	no direct pair	-	-
+docs/case-studies/issue-93/data/pr-94.json	evidence	-	no direct pair	-	-
+docs/issue-273-analysis.md	audit	-	no direct pair	-	-
+docs/issue-287/plan.md	project	-	no direct pair	-	-
+docs/issue-287/research.md	project	-	no direct pair	-	-
+docs/issue-287/verification.md	project	-	no direct pair	-	-
+docs/issue-292/plan.md	project	-	no direct pair	-	-
+docs/issue-292/research.md	project	-	no direct pair	-	-
+docs/issue-292/verification.md	project	-	no direct pair	-	-
+docs/issue-308-analysis.md	audit	-	no direct pair	-	-
+docs/javascript-first.md	other-distribution	-	no direct pair	-	-
+docs/screenshots/example-app/example-app-en-dark.png	project	-	no direct pair	-	-
+docs/screenshots/example-app/example-app-en-light.png	project	-	no direct pair	-	-
+docs/screenshots/example-app/example-app-ru-dark.png	project	-	no direct pair	-	-
+docs/screenshots/example-app/example-app-ru-light.png	project	-	no direct pair	-	-
+docs/screenshots/example-app/example-app.png	project	-	no direct pair	-	-
+eslint-rules/no-changelog-comments.js	publication	-	no direct pair	-	-
+eslint.config.js	quality	js/eslint.config.js	different	-	-
+examples/basic-usage.js	project	-	no direct pair	-	-
+examples/javascript-first/Dockerfile	other-distribution	-	no direct pair	-	-
+examples/javascript-first/README.md	project	-	no direct pair	-	-
+examples/javascript-first/cases.json	project	-	no direct pair	-	-
+examples/javascript-first/check-parity.mjs	project	-	no direct pair	-	-
+examples/javascript-first/generate.mjs	project	-	no direct pair	-	-
+examples/javascript-first/generated/lib.rs	project	-	no direct pair	-	-
+examples/javascript-first/generated/typed-ir.json	project	-	no direct pair	-	-
+examples/javascript-first/inventory.json	project	-	no direct pair	-	-
+examples/javascript-first/native-check.mjs	project	-	no direct pair	-	-
+examples/javascript-first/native.mjs	project	-	no direct pair	-	-
+examples/javascript-first/pins.json	project	-	no direct pair	-	-
+examples/universal-app/README.md	project	-	no direct pair	-	-
+examples/universal-app/capacitor.config.json	project	-	no direct pair	-	-
+examples/universal-app/compat/README.md	project	-	no direct pair	-	-
+examples/universal-app/compat/temp-rimraf/index.cjs	project	-	no direct pair	-	-
+examples/universal-app/compat/temp-rimraf/package.json	publication	-	no direct pair	-	-
+examples/universal-app/electron/main.cjs	project	-	no direct pair	-	-
+examples/universal-app/electron/preload.cjs	project	-	no direct pair	-	-
+examples/universal-app/index.html	project	-	no direct pair	-	-
+examples/universal-app/package-lock.json	publication	-	no direct pair	-	-
+examples/universal-app/package.json	publication	-	no direct pair	-	-
+examples/universal-app/public/favicon.svg	project	-	no direct pair	-	-
+examples/universal-app/src/App.js	project	-	no direct pair	-	-
+examples/universal-app/src/main.js	project	-	no direct pair	-	-
+examples/universal-app/src/styles.css	project	-	no direct pair	-	-
+examples/universal-app/vite.config.js	project	-	no direct pair	-	-
+experiments/budget-runner-demo.sh	quality	-	no direct pair	-	-
+experiments/ci-lockfile-probe.mjs	project	-	no direct pair	-	-
+experiments/cli-symlink-probe.mjs	project	-	no direct pair	-	-
+experiments/codemod-visible-skips.mjs	project	-	no direct pair	-	-
+experiments/find-conditional-tests.mjs	quality	-	no direct pair	-	-
+experiments/issue-141-multilang-ignore-list.sh	project	-	no direct pair	-	-
+experiments/issue-203-changesets-version.mjs	publication	-	no direct pair	-	-
+experiments/issue-212-regressions.mjs	project	-	no direct pair	-	-
+experiments/issue-212-secretlint.mjs	audit	-	no direct pair	-	-
+experiments/issue-216-ci-fixtures.mjs	project	-	no direct pair	-	-
+experiments/issue-216-release-dry-run.mjs	publication	-	no direct pair	-	-
+experiments/issue-230-plan.md	project	-	no direct pair	-	-
+experiments/issue-254-plan.md	project	-	no direct pair	-	-
+experiments/issue-262-crlf-checkout.mjs	project	-	no direct pair	-	-
+experiments/issue-273-large-pr.mjs	project	-	no direct pair	-	-
+experiments/issue-273-offline-release.mjs	publication	-	no direct pair	-	-
+experiments/issue-273-plan.md	project	-	no direct pair	-	-
+experiments/issue-273-release-fixture.mjs	publication	-	no direct pair	-	-
+experiments/issue-275-deno-allow-scripts.mjs	other-distribution	-	no direct pair	-	-
+experiments/issue-275-deno-native.mjs	other-distribution	-	no direct pair	-	-
+experiments/issue-275-desktop-apis.mjs	other-distribution	-	no direct pair	-	-
+experiments/issue-287/reproduce.mjs	project	-	no direct pair	-	-
+experiments/issue-299/verify-compressed-scan.mjs	project	-	no direct pair	-	-
+experiments/release-notes-fixture.mjs	publication	-	no direct pair	-	-
+experiments/test-changeset-scripts.mjs	quality	-	no direct pair	-	-
+experiments/test-check-release-needed.mjs	quality	-	no direct pair	-	-
+experiments/test-detect-changes.mjs	planner	-	no direct pair	-	-
+experiments/test-failure-detection.mjs	planner	-	no direct pair	-	-
+experiments/test-format-major-changes.mjs	planner	-	no direct pair	-	-
+experiments/test-format-minor-changes.mjs	planner	-	no direct pair	-	-
+experiments/test-format-no-hash.mjs	quality	-	no direct pair	-	-
+experiments/test-format-patch-changes.mjs	planner	-	no direct pair	-	-
+experiments/test-issue75-buildx-mirror-fallback.sh	other-distribution	-	no direct pair	-	-
+experiments/trace-changeset-fixture.cjs	publication	-	no direct pair	-	-
+experiments/use-m-cdn-unreachable.mjs	project	-	no direct pair	-	-
+package-lock.json	publication	js/package-lock.json	different	-	-
+package.json	publication	js/package.json	different	-	-
+scripts/artifact-files.mjs	artifacts	-	no direct pair	-	-
+scripts/artifact-transport.mjs	artifacts	-	no direct pair	-	-
+scripts/bootstrap-dependencies.mjs	audit	-	no direct pair	-	-
+scripts/changeset-version.mjs	publication	js/scripts/changeset-version.mjs	different	-	-
+scripts/check-artifact-archive.mjs	artifacts	-	no direct pair	-	-
+scripts/check-changesets.mjs	publication	-	no direct pair	-	-
+scripts/check-ci-workflows.mjs	workflow-policy	scripts/check-ci-workflows.mjs	different	-	-
+scripts/check-codeql-results.mjs	audit	scripts/check-codeql-results.mjs	different	-	-
+scripts/check-dependency-graph.sh	audit	scripts/check-dependency-graph.sh	different	-	-
+scripts/check-deprecated-packages.mjs	audit	-	no direct pair	-	-
+scripts/check-desktop-compat.mjs	other-distribution	-	no direct pair	-	-
+scripts/check-desktop-payload.sh	other-distribution	-	no direct pair	-	-
+scripts/check-docker-build.mjs	other-distribution	-	no direct pair	-	-
+scripts/check-docker-publish.mjs	other-distribution	-	no direct pair	-	-
+scripts/check-file-line-limits.sh	quality	scripts/check-file-line-limits.sh	different	-	-
+scripts/check-javascript-syntax.mjs	quality	-	no direct pair	-	-
+scripts/check-mjs-syntax.sh	quality	-	no direct pair	-	-
+scripts/check-npm-tarball-size.mjs	quality	-	no direct pair	-	-
+scripts/check-package-manager.mjs	publication	-	no direct pair	-	-
+scripts/check-pages.sh	docs	-	no direct pair	-	-
+scripts/check-pipeline-status.sh	workflow-policy	scripts/check-pipeline-status.sh	different	-	-
+scripts/check-preview-tools.sh	other-distribution	-	no direct pair	-	-
+scripts/check-release-identity.mjs	publication	-	no direct pair	-	-
+scripts/check-release-needed.mjs	publication	-	no direct pair	-	-
+scripts/check-required-docs.sh	docs	scripts/check-required-docs.sh	different	-	-
+scripts/check-secrets.mjs	audit	scripts/check-secrets.mjs	different	-	-
+scripts/check-staged-formatting.mjs	quality	-	no direct pair	-	-
+scripts/check-status-gate-covers-all-jobs.mjs	workflow-policy	-	no direct pair	-	-
+scripts/check-stored-analysis.mjs	audit	-	no direct pair	-	-
+scripts/check-tool-freshness.mjs	audit	-	no direct pair	-	-
+scripts/check-version.mjs	publication	-	no direct pair	-	-
+scripts/check-web-archive.mjs	artifacts	scripts/check-web-archive.mjs	different	-	-
+scripts/create-github-release.mjs	publication	js/scripts/create-github-release.mjs	different	-	-
+scripts/create-manual-changeset.mjs	publication	js/scripts/create-manual-changeset.mjs	different	-	-
+scripts/debug-print.mjs	tooling	scripts/debug-print.mjs	identical	-	-
+scripts/deploy-pages.mjs	docs	-	no direct pair	-	-
+scripts/detect-code-changes.mjs	planner	scripts/detect-code-changes.mjs	different	-	-
+scripts/format-github-release.mjs	quality	js/scripts/format-github-release.mjs	different	-	-
+scripts/format-release-notes-helpers.mjs	quality	-	no direct pair	-	-
+scripts/format-release-notes.mjs	quality	js/scripts/format-release-notes.mjs	different	-	-
+scripts/github-actions-log.mjs	recovery	scripts/github-actions-log.mjs	different	-	-
+scripts/github-api-evidence.mjs	recovery	-	no direct pair	-	-
+scripts/github-api.mjs	recovery	-	no direct pair	-	-
+scripts/github-release-state.mjs	publication	-	no direct pair	-	-
+scripts/green-base.mjs	planner	-	no direct pair	-	-
+scripts/install-git-hooks.mjs	quality	-	no direct pair	-	-
+scripts/install-lychee.sh	docs	-	no direct pair	-	-
+scripts/instant-version-bump.mjs	publication	js/scripts/instant-version-bump.mjs	different	-	-
+scripts/js-paths.mjs	tooling	-	no direct pair	-	-
+scripts/land-via-pull-request.mjs	tooling	-	no direct pair	-	-
+scripts/lint-changed-files.mjs	quality	-	no direct pair	-	-
+scripts/lint.mjs	quality	-	no direct pair	-	-
+scripts/lychee-report.mjs	docs	-	no direct pair	-	-
+scripts/markdown-lines.mjs	docs	-	no direct pair	-	-
+scripts/merge-changesets.mjs	publication	js/scripts/merge-changesets.mjs	different	-	-
+scripts/npm-audit-report.mjs	audit	-	no direct pair	-	-
+scripts/npm-registry.mjs	publication	js/scripts/npm-registry.mjs	different	-	-
+scripts/package-info.mjs	publication	-	no direct pair	-	-
+scripts/pr-comparison.mjs	planner	-	no direct pair	-	-
+scripts/preflight-credentials.sh	publication	scripts/preflight-credentials.sh	different	-	-
+scripts/preview-paths.mjs	other-distribution	-	no direct pair	-	-
+scripts/publish-failure-classifier.mjs	publication	-	no direct pair	-	-
+scripts/publish-retry.mjs	recovery	-	no direct pair	-	-
+scripts/publish-to-npm.mjs	publication	js/scripts/publish-to-npm.mjs	different	-	-
+scripts/push-failure-classifier.mjs	publication	scripts/push-failure-classifier.mjs	different	-	-
+scripts/push-main-with-rebase-retry.mjs	recovery	-	no direct pair	-	-
+scripts/read-job-cancel-in-progress.sh	workflow-policy	scripts/read-job-cancel-in-progress.mjs	different	-	-
+scripts/recheck-broken-links.mjs	docs	-	no direct pair	-	-
+scripts/release-metadata.mjs	publication	-	no direct pair	-	-
+scripts/release-naming.mjs	publication	-	no direct pair	-	-
+scripts/release-publication.mjs	publication	-	no direct pair	-	-
+scripts/required-jobs.mjs	workflow-policy	-	no direct pair	-	-
+scripts/rerun-unacquired.mjs	recovery	scripts/rerun-unacquired.mjs	different	-	-
+scripts/retry-install.sh	recovery	-	no direct pair	-	-
+scripts/run-command.mjs	tooling	-	no direct pair	-	-
+scripts/run-with-budget-warning.sh	quality	scripts/run-with-budget-warning.sh	different	-	-
+scripts/sanitize-npm-userconfig.mjs	tooling	-	no direct pair	-	-
+scripts/security-scope.mjs	audit	-	no direct pair	-	-
+scripts/setup-npm.mjs	tooling	-	no direct pair	-	-
+scripts/setup-preview-gh.sh	other-distribution	-	no direct pair	-	-
+scripts/simulate-fresh-merge.sh	tooling	scripts/simulate-fresh-merge.sh	different	-	-
+scripts/smoke-test-package.mjs	quality	-	no direct pair	-	-
+scripts/update-preview-images.mjs	other-distribution	-	no direct pair	-	-
+scripts/use-module.mjs	tooling	scripts/use-module.mjs	different	-	-
+scripts/validate-changeset.mjs	publication	js/scripts/validate-changeset.mjs	different	-	-
+scripts/version-and-commit.mjs	publication	js/scripts/version-and-commit.mjs	different	-	-
+scripts/version-lock.mjs	publication	-	no direct pair	-	-
+scripts/wait-for-npm.mjs	publication	-	no direct pair	-	-
+src/index.d.ts	project	-	no direct pair	-	-
+src/index.js	project	js/src/index.js	different	-	-
+tests/action-versions.test.js	quality	-	no direct pair	-	-
+tests/archive-and-discovery.test.js	artifacts	-	no direct pair	-	-
+tests/artifact-files.test.js	artifacts	-	no direct pair	-	-
+tests/artifact-transport.test.js	artifacts	-	no direct pair	-	-
+tests/bootstrap-dependencies.test.js	audit	-	no direct pair	-	-
+tests/bot-commit-attribution.test.js	quality	-	no direct pair	-	-
+tests/bounded-run.test.js	quality	-	no direct pair	-	-
+tests/changeset-config.test.js	quality	-	no direct pair	-	-
+tests/check-changesets.test.js	quality	-	no direct pair	-	-
+tests/check-file-line-limits.test.js	quality	-	no direct pair	-	-
+tests/check-pages.test.js	docs	-	no direct pair	-	-
+tests/check-release-needed.test.js	quality	-	no direct pair	-	-
+tests/check-staged-formatting.test.js	quality	-	no direct pair	-	-
+tests/check-web-archive.test.js	artifacts	-	no direct pair	-	-
+tests/checkout-credentials.test.js	quality	-	no direct pair	-	-
+tests/ci-audit-regressions.test.js	audit	-	no direct pair	-	-
+tests/ci-issue-299.test.js	quality	-	no direct pair	-	-
+tests/ci-timeouts.test.js	quality	-	no direct pair	-	-
+tests/ci-workflow-policy.test.js	workflow-policy	-	no direct pair	-	-
+tests/codeql-results.test.js	audit	-	no direct pair	-	-
+tests/commit-message.test.js	quality	-	no direct pair	-	-
+tests/compressed-secrets.test.js	audit	-	no direct pair	-	-
+tests/container-jobs.test.js	quality	-	no direct pair	-	-
+tests/create-github-release.test.js	quality	-	no direct pair	-	-
+tests/debug-print.test.js	quality	-	no direct pair	-	-
+tests/dependency-graph.test.js	audit	-	no direct pair	-	-
+tests/deploy-pages.test.js	docs	-	no direct pair	-	-
+tests/deprecated-packages.test.js	audit	-	no direct pair	-	-
+tests/detect-code-changes.test.js	planner	-	no direct pair	-	-
+tests/docker-build.test.js	other-distribution	-	no direct pair	-	-
+tests/docker-publish.test.js	other-distribution	-	no direct pair	-	-
+tests/fixtures/lychee-report.md	docs	-	no direct pair	-	-
+tests/fixtures/npm-audit-moderate.json	audit	-	no direct pair	-	-
+tests/fixtures/pages-stub/gh	project	-	no direct pair	-	-
+tests/fixtures/playwright-index.json	project	-	no direct pair	-	-
+tests/fixtures/preflight-stub/curl	project	-	no direct pair	-	-
+tests/fixtures/wayback-fetch.mjs	project	-	no direct pair	-	-
+tests/github-actions-log.test.js	recovery	-	no direct pair	-	-
+tests/helpers/bounded-run.js	project	-	no direct pair	-	-
+tests/helpers/ci-workflow-budgets.js	workflow-policy	-	no direct pair	-	-
+tests/helpers/conditional-registration.js	project	-	no direct pair	-	-
+tests/helpers/env.js	project	-	no direct pair	-	-
+tests/helpers/network.js	project	-	no direct pair	-	-
+tests/helpers/skip.js	project	-	no direct pair	-	-
+tests/index.test.js	quality	-	no direct pair	-	-
+tests/install-git-hooks.test.js	quality	-	no direct pair	-	-
+tests/issue-228-regressions.test.js	quality	-	no direct pair	-	-
+tests/issue-262-regressions.test.js	quality	-	no direct pair	-	-
+tests/issue-287-policy.test.js	quality	-	no direct pair	-	-
+tests/issue-424.test.js	quality	-	no direct pair	-	-
+tests/javascript-first-adoption.test.js	other-distribution	-	no direct pair	-	-
+tests/javascript-first-gate.test.js	other-distribution	-	no direct pair	-	-
+tests/land-via-pull-request.test.js	quality	-	no direct pair	-	-
+tests/links-workflow.test.js	workflow-policy	-	no direct pair	-	-
+tests/lint-changed-files.test.js	quality	-	no direct pair	-	-
+tests/lychee-install.test.js	docs	-	no direct pair	-	-
+tests/lychee-step.test.js	docs	-	no direct pair	-	-
+tests/merge-changesets.test.js	quality	-	no direct pair	-	-
+tests/network-skip-reason.test.js	quality	-	no direct pair	-	-
+tests/no-changelog-comments.test.js	quality	-	no direct pair	-	-
+tests/npm-audit-report.test.js	audit	-	no direct pair	-	-
+tests/npm-registry.test.js	quality	-	no direct pair	-	-
+tests/package-info.test.js	quality	-	no direct pair	-	-
+tests/package-manager.test.js	quality	-	no direct pair	-	-
+tests/package-metadata.test.js	quality	-	no direct pair	-	-
+tests/pipeline-recovery.test.js	quality	-	no direct pair	-	-
+tests/pipeline-requirements.test.js	quality	-	no direct pair	-	-
+tests/pipeline-status.test.js	workflow-policy	-	no direct pair	-	-
+tests/pr-guards.test.js	quality	-	no direct pair	-	-
+tests/preview-tools.test.js	other-distribution	-	no direct pair	-	-
+tests/publish-failure-classifier.test.js	quality	-	no direct pair	-	-
+tests/publish-retry.test.js	recovery	-	no direct pair	-	-
+tests/push-failure-classifier.test.js	quality	-	no direct pair	-	-
+tests/push-main-with-rebase-retry.test.js	recovery	-	no direct pair	-	-
+tests/recheck-broken-links.test.js	docs	-	no direct pair	-	-
+tests/release-api-integrity.test.js	quality	-	no direct pair	-	-
+tests/release-badge.test.js	quality	-	no direct pair	-	-
+tests/release-integrity.test.js	quality	-	no direct pair	-	-
+tests/release-metadata.test.js	quality	-	no direct pair	-	-
+tests/release-naming.test.js	quality	-	no direct pair	-	-
+tests/release-notes-description.test.js	quality	-	no direct pair	-	-
+tests/release-notes-integration.test.js	quality	-	no direct pair	-	-
+tests/release-preflight.test.js	quality	-	no direct pair	-	-
+tests/release-publication.test.js	quality	-	no direct pair	-	-
+tests/release-push-recovery.test.js	quality	-	no direct pair	-	-
+tests/required-docs.test.js	docs	-	no direct pair	-	-
+tests/rerun-unacquired.test.js	recovery	-	no direct pair	-	-
+tests/run-with-budget-warning.test.js	quality	-	no direct pair	-	-
+tests/sanitize-npm-userconfig.test.js	quality	-	no direct pair	-	-
+tests/scripts-use-module-adoption.test.js	quality	-	no direct pair	-	-
+tests/security-workflow.test.js	workflow-policy	-	no direct pair	-	-
+tests/setup-buildx-resilient.test.js	other-distribution	-	no direct pair	-	-
+tests/setup-npm.test.js	quality	-	no direct pair	-	-
+tests/simulate-fresh-merge.test.js	quality	-	no direct pair	-	-
+tests/smoke-test-package.test.js	quality	-	no direct pair	-	-
+tests/status-gate-coverage.test.js	workflow-policy	-	no direct pair	-	-
+tests/tag-prefix.test.js	quality	-	no direct pair	-	-
+tests/temp-cleanup.test.js	quality	-	no direct pair	-	-
+tests/transient-links.test.js	docs	-	no direct pair	-	-
+tests/universal-app.test.js	quality	-	no direct pair	-	-
+tests/use-module-integration.test.js	quality	-	no direct pair	-	-
+tests/use-module.test.js	quality	-	no direct pair	-	-
+tests/version-and-commit.test.js	quality	-	no direct pair	-	-
+tests/version-lock-integrity.test.js	quality	-	no direct pair	-	-
+tests/version-lock-validation.test.js	quality	-	no direct pair	-	-
+tests/version-recovery.test.js	quality	-	no direct pair	-	-
+tests/visible-skips.test.js	quality	-	no direct pair	-	-
+tests/wait-for-npm.test.js	quality	-	no direct pair	-	-
+tests/wayback-cli.test.js	quality	-	no direct pair	-	-
+tests/wayback-retry.test.js	recovery	-	no direct pair	-	-
+tests/workflow-permissions.test.js	workflow-policy	-	no direct pair	-	-
+tests/workflow-reliability.test.js	workflow-policy	-	no direct pair	-	-
+tests/workflows-lint.test.js	workflow-policy	-	no direct pair	-	-

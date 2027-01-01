@@ -1,0 +1,18 @@
+::group::Auditing js/examples/react-test-app/package-lock.json
+found 0 vulnerabilities
+::endgroup::
+::group::Auditing js/package-lock.json
+found 0 vulnerabilities
+::endgroup::
+npm notice run browser-commander@0.37.2 prepack
+npm notice run node scripts/build-process-runner.mjs
+
+added 15 packages in 1s
+found 0 vulnerabilities
+Fresh consumer audit and standalone process runner passed
+npm notice run browser-commander@0.37.2 prepack
+npm notice run node scripts/build-process-runner.mjs
+
+added 15 packages in 847ms
+found 0 vulnerabilities
+Fresh consumer audit and standalone process runner passed

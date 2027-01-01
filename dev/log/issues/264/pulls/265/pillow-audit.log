@@ -1,0 +1,18 @@
+{
+  "dependencies": [
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "vulns": [
+        {
+          "id": "CVE-2026-137940",
+          "fix_versions": [],
+          "aliases": [
+            "GHSA-rr9w-vmjp-9cg9"
+          ]
+        }
+      ]
+    }
+  ],
+  "fixes": []
+}

@@ -1,0 +1,32 @@
+npm notice run browser-commander@0.37.2 prepack
+npm notice run node scripts/build-process-runner.mjs
+
+added 15 packages in 2s
+found 0 vulnerabilities
+Fresh consumer audit and standalone process runner passed
+npm notice run browser-commander@0.37.2 prepack
+npm notice run node scripts/build-process-runner.mjs
+Checking command-stream 3.1.0 with links-notation 0.31.8
+
+added 68 packages in 8s
+Shared dependencies, shell CLI, Links Notation config, and trace exports pass.
+Checking command-stream 3.1.0 with links-notation 0.32.0
+
+changed 1 package in 1s
+Shared dependencies, shell CLI, Links Notation config, and trace exports pass.
+Checking command-stream 3.1.0 with links-notation 0.33.0
+
+changed 1 package in 2s
+Shared dependencies, shell CLI, Links Notation config, and trace exports pass.
+Checking command-stream 4.0.2 with links-notation 0.34.0
+
+removed 3 packages, and changed 5 packages in 866ms
+Shared dependencies, shell CLI, Links Notation config, and trace exports pass.
+Checking command-stream 4.0.3 with links-notation 0.36.0
+
+changed 2 packages in 795ms
+Shared dependencies, shell CLI, Links Notation config, and trace exports pass.
+
+added 3 packages in 7s
+rebuilt dependencies successfully
+Recorded the packaged CLI through a PTY and produced asciicast and GIF artifacts.

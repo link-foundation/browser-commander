@@ -1,0 +1,360 @@
+template	area	local	comparison	template jobs	local jobs
+.gitattributes	project	.gitattributes	different	-	-
+.github/actionlint.yaml	workflow-policy	.github/actionlint.yaml	different	-	-
+.github/actions/artifact/action.yml	tooling	-	no direct pair	-	-
+.github/actions/artifact/dist/835.index.mjs	tooling	-	no direct pair	-	-
+.github/actions/artifact/dist/extract.py	artifacts	-	no direct pair	-	-
+.github/actions/artifact/dist/index.mjs	tooling	-	no direct pair	-	-
+.github/actions/artifact/dist/licenses.txt	tooling	-	no direct pair	-	-
+.github/actions/artifact/extract.py	artifacts	-	no direct pair	-	-
+.github/actions/artifact/files.mjs	tooling	-	no direct pair	-	-
+.github/actions/artifact/index.mjs	tooling	-	no direct pair	-	-
+.github/actions/artifact/package-lock.json	publication	-	no direct pair	-	-
+.github/actions/artifact/package.json	publication	-	no direct pair	-	-
+.github/actions/artifact/transport.mjs	tooling	-	no direct pair	-	-
+.github/actions/deploy-pages/action.yml	tooling	-	no direct pair	-	-
+.github/actions/deploy-pages/deploy.mjs	tooling	-	no direct pair	-	-
+.github/actions/deploy-pages/index.mjs	tooling	-	no direct pair	-	-
+.github/codeql/codeql-config.yml	audit	.github/codeql/codeql-config.yml	different	-	-
+.github/dependabot.yml	audit	.github/dependabot.yml	different	-	-
+.github/workflows/dependabot-health.yml	workflow	.github/workflows/quality.yml	different	health,pipeline-status	detect-changes,secrets-scan,version-check,file-line-limits,shared-fingerprint-assets,validate-docs,repo-scripts-lint,go-test,c-check,dependabot-health,pipeline-status
+.github/workflows/dependency-audit.yml	workflow	.github/workflows/security.yml	different	python-audit,npm-audit	detect-changes,codeql,dependency-review,npm-audit,cargo-audit,python-audit,go-audit,pipeline-status
+.github/workflows/docs.yml	workflow	.github/workflows/docs.yml	different	build,deploy,pipeline-status	detect-changes,build-docs,deploy-docs,pipeline-status
+.github/workflows/links.yml	workflow	.github/workflows/links.yml	different	link-checker,pipeline-status	detect-changes,link-checker,pipeline-status
+.github/workflows/release.yml	workflow	.github/workflows/python.yml	different	detect-changes,lint,validate-docs,pre-commit,dependency-audit,release-preflight,test,build,changelog,docker-build,auto-release,manual-release,docker-publish-config,docker-publish-build,docker-publish,pipeline-status	detect-changes,changelog,lint,test,build,release-preflight,auto-release,manual-release,pipeline-status
+.github/workflows/rerun-unacquired.yml	workflow	.github/workflows/rerun-unacquired.yml	different	rerun,pipeline-status	rerun,pipeline-status
+.github/workflows/security.yml	workflow	.github/workflows/security.yml	different	dependency-audit,codeql,dependency-review,pipeline-status	detect-changes,codeql,dependency-review,npm-audit,cargo-audit,python-audit,go-audit,pipeline-status
+.github/workflows/workflows.yml	workflow	.github/workflows/ci-policy.yml	different	actionlint,zizmor,shellcheck,artifact-roundtrip,pipeline-status	detect-changes,check,actionlint,shellcheck,zizmor,pipeline-status
+.github/zizmor.yml	workflow-policy	.github/zizmor.yml	different	-	-
+.gitignore	project	python/.gitignore	different	-	-
+.lycheeignore	docs	.lycheeignore	different	-	-
+.nvmrc	project	-	no direct pair	-	-
+.pre-commit-config.yaml	quality	.pre-commit-config.yaml	different	-	-
+.python-version	publication	-	no direct pair	-	-
+.ruff.toml	project	-	no direct pair	-	-
+.secretlintrc.json	audit	.secretlintrc.json	different	-	-
+CHANGELOG.md	publication	python/CHANGELOG.md	different	-	-
+CONTRIBUTING.md	project	-	no direct pair	-	-
+LICENSE	project	LICENSE	identical	-	-
+README.md	project	python/README.md	different	-	-
+changelog.d/142-ci-reliability.md	project	-	no direct pair	-	-
+changelog.d/200.md	project	-	no direct pair	-	-
+changelog.d/20251218_133759_drakonard_issue_1_3b50e2f12be6.md	project	-	no direct pair	-	-
+changelog.d/20260509_204000_issue_6_release_metadata.md	publication	-	no direct pair	-	-
+changelog.d/20260515_000000_issue_8_docs_pages.md	docs	-	no direct pair	-	-
+changelog.d/20260529_222900_issue_9_preview_regeneration.md	other-distribution	-	no direct pair	-	-
+changelog.d/20260604_170000_issue_16_release_notes_limit.md	quality	-	no direct pair	-	-
+changelog.d/20260609_000000_issue_18_manual_release_skip.md	publication	-	no direct pair	-	-
+changelog.d/20260614_000000_issue_20_published_package_smoke_test.md	quality	-	no direct pair	-	-
+changelog.d/20260614_issue_21_python_monorepo_releases.md	publication	-	no direct pair	-	-
+changelog.d/20260628_issue_24_file_size_warnings.md	quality	-	no direct pair	-	-
+changelog.d/20260703_issue_26_docs_pages_opt_in.md	docs	-	no direct pair	-	-
+changelog.d/20260703_issue_27_codecov_token_gate.md	project	-	no direct pair	-	-
+changelog.d/20260703_issue_28_git_default_branch_env.md	publication	-	no direct pair	-	-
+changelog.d/20260722_issue_32_node24_actions.md	project	-	no direct pair	-	-
+changelog.d/20260722_issue_33_release_permissions.md	publication	-	no direct pair	-	-
+changelog.d/20260722_issue_34_codecov_v7_input.md	project	-	no direct pair	-	-
+changelog.d/20260722_issue_35_ci_release_guards.md	publication	-	no direct pair	-	-
+changelog.d/20260727_issue_40_change_detection.md	planner	-	no direct pair	-	-
+changelog.d/20260801_issue_42_workflow_hardening.md	workflow-policy	-	no direct pair	-	-
+changelog.d/20260802_issue_44_mypy_python_39.md	project	-	no direct pair	-	-
+changelog.d/20260802_issue_45_changelog_check.md	publication	-	no direct pair	-	-
+changelog.d/20260809_issue_48_security_scanning.md	audit	-	no direct pair	-	-
+changelog.d/20260809_issue_49_broken_links.md	docs	-	no direct pair	-	-
+changelog.d/20260809_issue_50_pipeline_timeout_status.md	project	-	no direct pair	-	-
+changelog.d/20260812_issue_54_archived_broken_links.md	artifacts	-	no direct pair	-	-
+changelog.d/20260812_issue_55_multi_arch_docker.md	other-distribution	-	no direct pair	-	-
+changelog.d/20260816_issue_58_dependency_audit.md	audit	-	no direct pair	-	-
+changelog.d/20260820_issue_60_step_execution_budgets.md	quality	-	no direct pair	-	-
+changelog.d/20260828_issue_62_workflow_lint.md	workflow-policy	-	no direct pair	-	-
+changelog.d/20260903_issue_64_workflow_audit.md	workflow-policy	-	no direct pair	-	-
+changelog.d/20260909_issue_66_pipeline_hardening.md	project	-	no direct pair	-	-
+changelog.d/20260915_issue_83_pipeline_false_negatives.md	project	-	no direct pair	-	-
+changelog.d/20260927_issue_85_86_release_changelog_artifact.md	artifacts	-	no direct pair	-	-
+changelog.d/20261005_issue_91_ci_links.md	docs	-	no direct pair	-	-
+changelog.d/20261007_issue_100_fragment_replacements.md	project	-	no direct pair	-	-
+changelog.d/20261007_issue_93_changelog_validation.md	publication	-	no direct pair	-	-
+changelog.d/20261007_issue_98_ci_release_recovery.md	publication	-	no direct pair	-	-
+changelog.d/20261010_issue_102_zizmor_reproduction.md	workflow-policy	-	no direct pair	-	-
+changelog.d/20261024_pipeline_safeguards.md	project	-	no direct pair	-	-
+changelog.d/20261029_issue_126_ci_evidence.md	project	-	no direct pair	-	-
+changelog.d/20261101_issue_128_archiver_glob.md	artifacts	-	no direct pair	-	-
+changelog.d/20261102_issue_133_ci_reliability.md	project	-	no direct pair	-	-
+changelog.d/20261106_issue_136_release_integrity.md	publication	-	no direct pair	-	-
+changelog.d/20261106_issue_137_sarif_notifications.md	audit	-	no direct pair	-	-
+changelog.d/20261113_issue_147_ci_gates.md	project	-	no direct pair	-	-
+changelog.d/20261114_issue_149_dependabot_health.md	audit	-	no direct pair	-	-
+changelog.d/20261114_issue_151_dependencies.md	audit	-	no direct pair	-	-
+changelog.d/20261120_issue_161_pipeline_reliability.md	project	-	no direct pair	-	-
+changelog.d/20261121_issue_163_pages_artifact_retry.md	artifacts	-	no direct pair	-	-
+changelog.d/20261121_issue_165_scriv_fragment_selection.md	project	-	no direct pair	-	-
+changelog.d/20261121_issue_166_javascript_change_detection.md	planner	-	no direct pair	-	-
+changelog.d/20261202_issue_183_ci_and_link_reliability.md	project	-	no direct pair	-	-
+changelog.d/20261204_issue_190_ci_dependency_and_security.md	audit	-	no direct pair	-	-
+changelog.d/211.md	project	-	no direct pair	-	-
+changelog.d/README.md	project	-	no direct pair	-	-
+changelog.d/fragment_template.md.j2	project	-	no direct pair	-	-
+dev/log/issues/138/pulls/139/sessions/01a1af75-ad8e-7230-a043-d5bf39a4d8c7/metadata.json	evidence	-	no direct pair	-	-
+dev/log/issues/138/pulls/139/sessions/01a1af75-ad8e-7230-a043-d5bf39a4d8c7/solve.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/DEPENDENCIES-AUTOMATION.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/DEPENDENCIES-NPM.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/DEPENDENCIES-PYTHON.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/PLAN.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/RESEARCH.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/UPSTREAM-ARTIFACT.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/UPSTREAM-SCRIV.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/UPSTREAM-SPHINX.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/VALIDATION.md	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/actionlint-docker-1.7.12.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/actionlint-docker-latest.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/actionlint-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/actionlint-ubuntu-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/archiver-8-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/artifact-network-repro.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/artifact-report-url.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/branch-runs-after-push.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/branch-runs-current.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/branch-runs-initial.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/checkout-action-runtime.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/ci-implementation.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/ci-progress.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/ci-workflows-43579252326.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/codeql-action-releases.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/conversation-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/dependabot-alerts.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/dependency-update-best-practices.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/docs-build.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/file-size-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/file-size.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/hooks-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/implementation-review.diff	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/issue-comments-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/issue-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/issue.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/main-pipeline-43575817822.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/main-runs-initial.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/mypy-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/mypy-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/myst-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/node-releases.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/node-tests-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/nonlatest.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/npm-12-migration.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/npm-audit-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/npm-audit.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/npm-build-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/npm-ci-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pages-retry-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pip-audit.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pr-135.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pr-150.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pr-initial.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pr-progress.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pre-commit-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pre-commit-verified.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pytest-asyncio-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pytest-cov-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pytest-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/pytest-verified.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/python-build.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/python-tags.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/recent-prs.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/registry-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/registry-initial.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/review-comments-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/review-comments.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/reviews-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/reviews.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/ruff-verified.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/runner-node-runtimes.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/scriv-conflict.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/scriv-markdown-conflict.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/scriv-report-url.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/scriv-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/secretlint-evidence.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/secretlint-final.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/secretlint-update-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/setup-node-action.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/shellcheck-release.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sphinx-after.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sphinx-before.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sphinx-napoleon-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sphinx-report-url.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sub-issues-final.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/sub-issues.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/toolchain-occurrences.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/toolkit-related-issues.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/twine-check.log	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/twine-migration.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/ubuntu-2604.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-actionlint-654.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-actionlint-657.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-actionlint-682.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-actionlint-711.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-archiver-2483.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-archiver-all-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-archiver-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-2575.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-download.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-finalize-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-manifest.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-network-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-networkerror-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-reset-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-artifact-retry-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-buffer-2003-comments.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-buffer-2003.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-buffer-constructor-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-buffer-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-glob-2564.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-glob-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-lychee-2297.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-pages-434.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-pages-454.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-pages-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-toolkit-retry-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-unzip-all-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-unzip-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/upstream-zizmor-bootstrap-search.json	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/version-occurrences.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/workaround-inventory.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/zizmor-action.txt	evidence	-	no direct pair	-	-
+dev/log/issues/151/pulls/152/zizmor-verified.log	evidence	-	no direct pair	-	-
+docs/api.md	project	-	no direct pair	-	-
+docs/ci-evidence.md	project	-	no direct pair	-	-
+docs/conf.py	project	-	no direct pair	-	-
+docs/index.md	project	-	no direct pair	-	-
+docs/preview-regeneration.md	other-distribution	-	no direct pair	-	-
+docs/requirements.txt	project	-	no direct pair	-	-
+docs/sphinx_compat.py	project	-	no direct pair	-	-
+examples/basic_usage.py	project	-	no direct pair	-	-
+experiments/archiver_glob_probe.cjs	artifacts	-	no direct pair	-	-
+experiments/check_issue_149_upstream.py	project	-	no direct pair	-	-
+experiments/create_codeql_diff_fixture.py	audit	-	no direct pair	-	-
+experiments/find_files_differential.mjs	project	-	no direct pair	-	-
+experiments/issue-138/PLAN.md	project	-	no direct pair	-	-
+experiments/issue-138/VERIFICATION.md	project	-	no direct pair	-	-
+experiments/issue-138/original-reproduction.log	project	-	no direct pair	-	-
+experiments/issue-138/reproduce_original.py	project	-	no direct pair	-	-
+experiments/issue-138/verify_uv_lock.py	project	-	no direct pair	-	-
+experiments/issue-142/PLAN.md	project	-	no direct pair	-	-
+experiments/issue-142/VERIFICATION.md	project	-	no direct pair	-	-
+experiments/issue-142/reproduce_concurrency.py	workflow-policy	-	no direct pair	-	-
+experiments/issue-147/PLAN.md	project	-	no direct pair	-	-
+experiments/issue-147/VERIFICATION.md	project	-	no direct pair	-	-
+experiments/issue-147/reproduce_original.py	project	-	no direct pair	-	-
+experiments/issue-147/reproduction.txt	project	-	no direct pair	-	-
+experiments/issue-151/final_inventory.py	project	-	no direct pair	-	-
+experiments/issue-151/inventory.py	project	-	no direct pair	-	-
+experiments/issue-151/render_inventory.py	project	-	no direct pair	-	-
+experiments/issue-151/reproduce_artifact_network_retry.mjs	artifacts	-	no direct pair	-	-
+experiments/issue-151/reproduce_sphinx_options.py	project	-	no direct pair	-	-
+experiments/issue-151/update_manifests.py	publication	-	no direct pair	-	-
+experiments/issue-183/README.md	project	-	no direct pair	-	-
+experiments/issue-183/reproduce_link_and_cli_failures.py	project	-	no direct pair	-	-
+experiments/issue-190/README.md	project	-	no direct pair	-	-
+experiments/issue_126_plan.md	project	-	no direct pair	-	-
+experiments/issue_149_plan.md	project	-	no direct pair	-	-
+experiments/issue_149_verification.md	project	-	no direct pair	-	-
+experiments/issue_98_analysis.md	audit	-	no direct pair	-	-
+experiments/reproduce_actionlint_queue.py	workflow-policy	-	no direct pair	-	-
+experiments/reproduce_artifact_buffer.mjs	artifacts	-	no direct pair	-	-
+experiments/reproduce_partial_release.py	publication	-	no direct pair	-	-
+experiments/reproduce_zizmor_scope.py	workflow-policy	-	no direct pair	-	-
+lychee.toml	docs	-	no direct pair	-	-
+pyproject.toml	project	python/pyproject.toml	different	-	-
+scripts/audit-npm-locks.sh	audit	scripts/audit-npm-locks.sh	different	-	-
+scripts/audit_dependencies.py	audit	python/scripts/audit_dependencies.py	different	-	-
+scripts/bump_version.py	publication	-	no direct pair	-	-
+scripts/check-codeql-upload.sh	audit	-	no direct pair	-	-
+scripts/check-dependency-graph.sh	audit	scripts/check-dependency-graph.sh	different	-	-
+scripts/check-deprecated-packages.mjs	audit	-	no direct pair	-	-
+scripts/check-links.sh	docs	-	no direct pair	-	-
+scripts/check-pipeline-status.sh	workflow-policy	scripts/check-pipeline-status.sh	different	-	-
+scripts/check-required-docs.sh	docs	scripts/check-required-docs.sh	different	-	-
+scripts/check_codeql_results.py	audit	scripts/check-codeql-results.mjs	different	-	-
+scripts/check_dependabot_health.py	audit	scripts/check-dependabot-health.mjs	different	-	-
+scripts/check_dist_size.py	quality	-	no direct pair	-	-
+scripts/check_file_size.py	quality	python/scripts/check_file_size.py	different	-	-
+scripts/check_release.py	publication	-	no direct pair	-	-
+scripts/check_web_archive.py	artifacts	scripts/check-web-archive.mjs	different	-	-
+scripts/check_zizmor_compatibility.py	workflow-policy	-	no direct pair	-	-
+scripts/create_github_release.py	publication	python/scripts/create_github_release.py	different	-	-
+scripts/create_manual_changeset.py	publication	-	no direct pair	-	-
+scripts/detect_code_changes.py	planner	python/scripts/detect_code_changes.py	different	-	-
+scripts/format_release_notes.py	quality	-	no direct pair	-	-
+scripts/github_cli.py	recovery	-	no direct pair	-	-
+scripts/install-lychee.sh	docs	-	no direct pair	-	-
+scripts/install-python-dependencies.sh	audit	-	no direct pair	-	-
+scripts/lychee_report.py	docs	-	no direct pair	-	-
+scripts/preflight-credentials.sh	publication	scripts/preflight-credentials.sh	different	-	-
+scripts/prepare-codecov-signer.sh	tooling	-	no direct pair	-	-
+scripts/publish_to_pypi.py	publication	-	no direct pair	-	-
+scripts/read-job-cancel-in-progress.sh	workflow-policy	scripts/read-job-cancel-in-progress.mjs	different	-	-
+scripts/read_manifest.py	publication	python/scripts/read_manifest.py	different	-	-
+scripts/recheck_broken_links.py	docs	-	no direct pair	-	-
+scripts/release_naming.py	publication	-	no direct pair	-	-
+scripts/rerun_unacquired.py	recovery	scripts/rerun-unacquired.mjs	different	-	-
+scripts/retry-npm.sh	recovery	-	no direct pair	-	-
+scripts/run-with-budget-warning.sh	quality	scripts/run-with-budget-warning.sh	different	-	-
+scripts/simulate-fresh-merge.sh	tooling	scripts/simulate-fresh-merge.sh	different	-	-
+scripts/smoke_test_published_package.py	quality	-	no direct pair	-	-
+scripts/validate_changeset.py	publication	-	no direct pair	-	-
+scripts/version_and_commit.py	publication	python/scripts/version_and_commit.py	different	-	-
+src/my_package/__init__.py	project	-	no direct pair	-	-
+src/my_package/py.typed	project	-	no direct pair	-	-
+tests/__init__.py	project	python/tests/__init__.py	different	-	-
+tests/artifact.test.mjs	artifacts	-	no direct pair	-	-
+tests/check-deprecated-packages.test.mjs	audit	-	no direct pair	-	-
+tests/deploy-pages.test.mjs	docs	-	no direct pair	-	-
+tests/test_audit_dependencies.py	audit	-	no direct pair	-	-
+tests/test_audit_npm_locks.py	audit	-	no direct pair	-	-
+tests/test_check_codeql_results.py	audit	-	no direct pair	-	-
+tests/test_check_dependency_graph.py	audit	-	no direct pair	-	-
+tests/test_check_dist_size.py	quality	-	no direct pair	-	-
+tests/test_check_file_size.py	quality	-	no direct pair	-	-
+tests/test_check_pipeline_status.py	workflow-policy	-	no direct pair	-	-
+tests/test_check_release.py	quality	-	no direct pair	-	-
+tests/test_check_required_docs.py	docs	-	no direct pair	-	-
+tests/test_check_web_archive.py	artifacts	-	no direct pair	-	-
+tests/test_create_github_release.py	quality	-	no direct pair	-	-
+tests/test_create_manual_changeset.py	quality	-	no direct pair	-	-
+tests/test_dependabot_health.py	audit	-	no direct pair	-	-
+tests/test_dependabot_updates.py	audit	-	no direct pair	-	-
+tests/test_detect_code_changes.py	planner	-	no direct pair	-	-
+tests/test_extract_artifact.py	artifacts	-	no direct pair	-	-
+tests/test_format_release_notes.py	quality	-	no direct pair	-	-
+tests/test_github_cli.py	recovery	-	no direct pair	-	-
+tests/test_issue_118_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_126_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_133_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_140_concurrency.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_147_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_183_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_issue_200.py	quality	-	no direct pair	-	-
+tests/test_issue_211.py	quality	-	no direct pair	-	-
+tests/test_issue_91.py	quality	-	no direct pair	-	-
+tests/test_issue_98.py	quality	-	no direct pair	-	-
+tests/test_lychee_install_and_scan.py	docs	-	no direct pair	-	-
+tests/test_my_package.py	quality	-	no direct pair	-	-
+tests/test_preflight_credentials.py	quality	-	no direct pair	-	-
+tests/test_preview_regeneration_docs.py	other-distribution	-	no direct pair	-	-
+tests/test_project_metadata.py	quality	-	no direct pair	-	-
+tests/test_read_manifest.py	quality	-	no direct pair	-	-
+tests/test_recheck_broken_links.py	docs	-	no direct pair	-	-
+tests/test_release_badges.py	quality	-	no direct pair	-	-
+tests/test_release_integrity.py	quality	-	no direct pair	-	-
+tests/test_release_workflow.py	workflow-policy	-	no direct pair	-	-
+tests/test_rerun_unacquired.py	recovery	-	no direct pair	-	-
+tests/test_run_with_budget_warning.py	quality	-	no direct pair	-	-
+tests/test_simulate_fresh_merge.py	quality	-	no direct pair	-	-
+tests/test_smoke_test_published_package.py	quality	-	no direct pair	-	-
+tests/test_sphinx_compat.py	quality	-	no direct pair	-	-
+tests/test_validate_changeset.py	quality	-	no direct pair	-	-
+tests/test_version_and_commit.py	quality	-	no direct pair	-	-
+tests/test_workflow_budgets.py	workflow-policy	-	no direct pair	-	-
+tests/test_workflows.py	workflow-policy	-	no direct pair	-	-
+tests/test_zizmor_compatibility.py	workflow-policy	-	no direct pair	-	-
+tests/workflow_budgets.py	workflow-policy	-	no direct pair	-	-
+tests/workflow_helpers.py	workflow-policy	-	no direct pair	-	-
+uv.lock	project	python/uv.lock	different	-	-

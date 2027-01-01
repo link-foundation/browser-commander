@@ -1,0 +1,2 @@
+{"category":".github/workflows/security.yml:codeql/language:actions","commit_sha":"9ecee29b434b9dfa2f06754231f69c5cf0089254","error":"","ref":"refs/heads/main","sarif_id":"379156dc-0515-11f2-9b45-28c79b5cb9e7","warning":""}
+{"category":".github/workflows/security.yml:codeql/language:javascript-typescript","commit_sha":"9ecee29b434b9dfa2f06754231f69c5cf0089254","error":"","ref":"refs/heads/main","sarif_id":"073b16da-0515-11f2-9327-42a126b53d1a","warning":""}

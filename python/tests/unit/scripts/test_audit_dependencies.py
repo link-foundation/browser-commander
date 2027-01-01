@@ -103,3 +103,47 @@ def test_audit_output_is_streamed_not_captured(monkeypatch) -> None:
     for capture, command in audit_calls:
         assert capture is False
         assert command[:3] == [sys.executable, "-m", "pip_audit"]
+
+
+def test_image_math_decision_requires_exact_evidence(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import json
+    import subprocess
+
+    advisory = {"id": "CVE-2026-137940", "fix_versions": []}
+    pillow = {"name": "pillow", "version": "13.0.0", "vulns": [advisory]}
+    dependencies = [pillow]
+    status = 1
+
+    def fail(command, *, cwd):
+        assert "--ignore-vuln" not in command
+        Path(command[-1]).write_text(json.dumps({"dependencies": dependencies}))
+        raise subprocess.CalledProcessError(status, command)
+
+    monkeypatch.setattr(audit_dependencies, "run", fail)
+    audit_dependencies.audit(PROJECT_ROOT, [])
+    for changed in [
+        [],
+        [{**pillow, "version": "12.0.0"}],
+        [{**pillow, "name": "other"}],
+        [{**pillow, "vulns": [{**advisory, "id": "another"}]}],
+        [{**pillow, "vulns": [{**advisory, "fix_versions": ["13.1.0"]}]}],
+        [pillow, {**pillow, "name": "other"}],
+    ]:
+        dependencies = changed
+        with pytest.raises(subprocess.CalledProcessError):
+            audit_dependencies.audit(PROJECT_ROOT, [])
+    dependencies = [pillow]
+    status = 2
+    with pytest.raises(subprocess.CalledProcessError):
+        audit_dependencies.audit(PROJECT_ROOT, [])
+    status = 1
+    source = tmp_path / "src" / "browser_commander"
+    source.mkdir(parents=True)
+    for filename in ("capture.py", "capture_viewport.py"):
+        (source / filename).write_text("from PIL import Image\n")
+    for code in ("from PIL import ImageMath", "import PIL", "import PIL._imagingmath"):
+        (source / "extra.py").write_text(code)
+        with pytest.raises(subprocess.CalledProcessError):
+            audit_dependencies.audit(tmp_path, [])

@@ -5,7 +5,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { checkCodeqlResults } from '../../../../scripts/check-codeql-results.mjs';
+import {
+  checkCodeqlResults,
+  checkStoredAnalysis,
+} from '../../../../scripts/check-codeql-results.mjs';
+
+test('stored analysis must match this upload, commit and matrix entry', () => {
+  const record = {
+    sarif_id: 'abc',
+    commit_sha: '123',
+    category: 'js',
+    error: '',
+    warning: '',
+  };
+  const verify = (rows) => checkStoredAnalysis(rows, 'abc', '123', 'js');
+  verify([record]);
+  for (const rows of [
+    [],
+    [null],
+    ...Object.keys(record).map((key) => [
+      record,
+      { ...record, [key]: 'other' },
+    ]),
+  ]) {
+    assert.throws(() => verify(rows), /stored CodeQL analysis/);
+  }
+});
 
 const cli = new URL(
   '../../../../scripts/check-codeql-results.mjs',

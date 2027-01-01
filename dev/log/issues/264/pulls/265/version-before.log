@@ -1,0 +1,66 @@
+✖ waits for the asynchronous executable path after the command line renders (1.412333ms)
+▶ parsing a chrome://version command line
+  ✔ splits switches and drops the executable and start URL (0.512167ms)
+  ✔ keeps a value that contains spaces and drops only a trailing URL (0.102041ms)
+  ✔ stays linear on a long run of whitespace (0.299167ms)
+  ✔ accepts an argument array (0.055167ms)
+✔ parsing a chrome://version command line (1.161709ms)
+▶ comparing command lines
+  ✔ reports only what the reference browser did not have (0.132958ms)
+  ✔ reports missing and changed switches and feature lists (0.089791ms)
+✔ comparing command lines (0.294417ms)
+▶ explaining differences
+  ✔ leaves an unexplained difference unlisted (0.12675ms)
+  ✔ accepts a switch the caller asked for (0.045875ms)
+  ✔ ties engine switches and known leaks to catalogue entries (0.157833ms)
+  ✔ ties field-trial surfaces to the engine switches that move them (0.094167ms)
+  ✔ reports the default-off Global Privacy Control API disappearing with the Chromium testing trial (0.057583ms)
+  ✔ does not excuse navigator.webdriver for a launched browser (0.0225ms)
+✔ explaining differences (0.65125ms)
+▶ measureParity
+  ✔ is ok when the launched browser matches the hand-started one (0.644042ms)
+  ✔ fails on an unlisted switch or probe difference (0.087625ms)
+  ✔ accepts Chrome for Testing's default switches as requested (issue #179) (0.067292ms)
+  ✔ measures a provided session and leaves it open (0.058917ms)
+✔ measureParity (0.917791ms)
+ℹ tests 17
+ℹ suites 4
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.576875
+
+✖ failing tests:
+
+test at tests/unit/browser/parity.test.js:16:1
+✖ waits for the asynchronous executable path after the command line renders (1.412333ms)
+  AssertionError [ERR_ASSERTION]: '' == '/opt/google/chrome/chrome'
+      at TestContext.<anonymous> (file://js/tests/unit/browser/parity.test.js:30:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/opt/google/chrome/chrome',
+    operator: '==',
+    diff: 'simple'
+  }
+
+F................                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_waits_for_version_fields_and_closes_the_temporary_tab __________
+
+    async def test_waits_for_version_fields_and_closes_the_temporary_tab() -> None:
+        ready = {"commandLine": CHROME, "executablePath": CHROME}
+        tab = AsyncMock()
+        page = SimpleNamespace(context=SimpleNamespace(new_page=AsyncMock(return_value=tab)))
+        tab.evaluate.side_effect = [None, ready]
+>       assert await read_browser_version_page(page) == ready
+E       AssertionError: assert None == {'commandLine': '/opt/google/chrome/chrome', 'executablePath': '/opt/google/chrome/chrome'}
+
+tests/unit/browser/test_parity.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/browser/test_parity.py::test_waits_for_version_fields_and_closes_the_temporary_tab
+1 failed, 16 passed in 0.32s

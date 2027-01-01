@@ -91,6 +91,27 @@ jobs:
         with:
           args: -color
 
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    concurrency:
+      group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-shellcheck
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    needs: [detect-changes]
+    if: contains(fromJSON(needs.detect-changes.outputs.jobs), 'shellcheck')
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check standalone shell scripts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shellcheck-venv"
+          "$RUNNER_TEMP/shellcheck-venv/bin/pip" install --disable-pip-version-check shellcheck-py==0.12.0.1
+          git ls-files -z '*.sh' ':!dev/log/**' ':!docs/case-studies/**/template-snapshots/**' |
+            xargs -0 "$RUNNER_TEMP/shellcheck-venv/bin/shellcheck"
+
   zizmor:
     name: zizmor
     runs-on: ubuntu-26.04
@@ -165,6 +186,7 @@ jobs:
       - detect-changes
       - check
       - actionlint
+      - shellcheck
       - zizmor
     # A status function is required here, or the gate would inherit the implicit
     # "every dependency succeeded" condition and be skipped in exactly the runs

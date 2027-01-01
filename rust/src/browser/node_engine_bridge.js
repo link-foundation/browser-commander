@@ -554,8 +554,8 @@ async function handleCommand(method, params) {
       const versionPage = await (context ?? browser).newPage();
       try {
         await versionPage.goto('chrome://version');
-        const ready = () =>
-          document.getElementById('command_line')?.textContent;
+        // The path arrives asynchronously after the command line.
+        const ready = params.script;
         if (engineName === 'playwright') {
           await versionPage.waitForFunction(ready, null, { timeout: 10000 });
         } else {

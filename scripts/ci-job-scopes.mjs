@@ -15,9 +15,11 @@ const rustTests = /^rust\/tests\/(?:support\/|fixtures\/)/;
 // The repository-root fixtures are read by the unit tests of all three
 // languages (js/tests/unit/browser/*, python/tests/unit/browser/*,
 // rust/tests/*), so they live outside every language scope above. Without
-// this route a fixture edit selected no test job at all (issue #218). The
-// lint jobs do not read them, so the route belongs to the test jobs only.
+// this route a fixture edit selected no test job at all (issue #218). Each
+// test job also requires a successful lint job.
 const sharedFixtures = /^tests\/fixtures\//;
+const goManifest = /(?:^|\/)go\.(?:mod|sum)$/;
+const goChecks = [goManifest, /\.go$/];
 const pythonBridge =
   /^js\/(?:src\/|bin\/|extension\/|package(?:-lock)?\.json$)/;
 const nativeDriver = /^experiments\/issue-110\/resolve-webdriver\.mjs$/;
@@ -45,6 +47,7 @@ const javascriptChecks = [
   /^scripts\/|^\.pre-commit-config\.yaml$/,
 ];
 const pythonChecks = [
+  /^scripts\/check_release_files\.py$/,
   python,
   pythonBridge,
   ...pythonSetup,
@@ -52,6 +55,7 @@ const pythonChecks = [
   /^python\/(?:tests\/|scripts\/|changelog\.d\/)/,
 ];
 const rustChecks = [
+  /^scripts\/check_release_files\.py$/,
   rust,
   testRunner,
   /^rust\/(?:tests\/|examples\/|scripts\/|changelog\.d\/)/,
@@ -75,7 +79,12 @@ const safari = {
 
 const workflows = {
   js: {
-    lint: [...javascriptChecks, reactFixture, /^js\/examples\/.*\.[cm]?js$/],
+    lint: [
+      ...javascriptChecks,
+      sharedFixtures,
+      reactFixture,
+      /^js\/examples\/.*\.[cm]?js$/,
+    ],
     test: [...javascriptChecks, sharedFixtures],
     'release-preflight': [
       javascript,
@@ -89,28 +98,37 @@ const workflows = {
     ],
   },
   python: {
-    lint: pythonChecks,
+    lint: [...pythonChecks, sharedFixtures],
     test: [...pythonChecks, sharedFixtures],
     'release-preflight': [
       python,
       ...pythonSetup,
       /^python\/(?:changelog\.d\/|scripts\/)|^scripts\/preflight-credentials\.sh$/,
     ],
-    changelog: [python, /^python\/(?:tests\/|scripts\/|changelog\.d\/)/],
+    changelog: [
+      /^scripts\/check-changelog-fragment\.mjs$/,
+      python,
+      /^python\/(?:tests\/|scripts\/|changelog\.d\/)/,
+    ],
   },
   rust: {
-    lint: rustChecks,
+    lint: [...rustChecks, sharedFixtures],
     test: [...rustChecks, sharedFixtures],
     'no-openssl': [rust],
     'release-preflight': [
       rust,
       /^rust\/(?:changelog\.d\/|scripts\/)|^scripts\/preflight-credentials\.sh$/,
     ],
-    changelog: [rust, /^rust\/(?:tests\/|changelog\.d\/)/],
+    changelog: [
+      /^scripts\/check-changelog-fragment\.mjs$/,
+      rust,
+      /^rust\/(?:tests\/|changelog\.d\/)/,
+    ],
   },
   'ci-policy': {
     check: [workflowFiles, policyFiles],
     actionlint: [workflowFiles, policyFiles],
+    shellcheck: [/\.sh$/],
     zizmor: [workflowFiles, policyFiles],
   },
   docs: {
@@ -181,6 +199,7 @@ const workflows = {
       /^js\/tests\/e2e\/(?:playwright|puppeteer)\./,
     ],
     'persistent-profile': [
+      /^scripts\/prepare-firefox\.sh$/,
       javascript,
       python,
       ...jsSetup,
@@ -191,6 +210,7 @@ const workflows = {
       /^js\/tests\/e2e\/issue-187-session-cookies\./,
     ],
     'rust-persistent-profile': [
+      /^scripts\/prepare-firefox\.sh$/,
       javascript,
       rust,
       ...jsSetup,
@@ -201,13 +221,18 @@ const workflows = {
   },
   quality: {
     'secrets-scan': [regularFiles],
+    'go-test': goChecks,
+    'c-check': [/\.c$/],
+    'dependabot-health': [
+      /^scripts\/check-dependabot-health\.mjs$|^\.github\/dependabot\.yml$/,
+    ],
     'version-check': [
       /^js\/package\.json$|^python\/pyproject\.toml$|^rust\/Cargo\.toml$|^scripts\/check-version-modification\.mjs$/,
     ],
     'file-line-limits': [
       markdown,
       nodeFiles,
-      /\.(?:py|rs)$|^\.github\/workflows\/|^scripts\/check-file-line-limits\.sh$/,
+      /\.(?:py|rs|go|c|sh)$|^\.github\/(?:workflows|actions)\/|^scripts\/check-file-line-limits\.sh$/,
     ],
     'shared-fingerprint-assets': [
       /^scripts\/check-shared-fingerprint-assets\.sh$|^js\/extension\/|\/(?:extension_assets|fingerprint|parity)\/|\/(?:launch-restrictions\.json|browser-sources\.json|migration\/(?:chromium-history\.sql|capabilities\.json))$/,
@@ -229,7 +254,9 @@ const workflows = {
     'codeql-python': [/\.py$/, pythonManifest],
     'codeql-rust': [/\.rs$/, cargoManifest],
     'codeql-actions': [workflowFiles, /^\.github\/codeql\//],
+    'go-audit': goChecks,
     'dependency-review': [
+      goManifest,
       npmManifest,
       pythonManifest,
       cargoManifest,
@@ -238,6 +265,7 @@ const workflows = {
     ],
     'npm-audit': [
       npmManifest,
+      /^scripts\/npm-pack-result\.mjs$/,
       javascript,
       ...jsSetup,
       /^scripts\/audit-npm-locks\.sh$|^experiments\/issue-(?:164|168)\//,
@@ -248,6 +276,7 @@ const workflows = {
     ],
     'python-audit': [
       pythonManifest,
+      /^python\/src\//,
       ...pythonSetup,
       /^python\/scripts\/audit_dependencies\.py$/,
     ],
@@ -265,7 +294,7 @@ export function selectJobs(workflow, files, eventName) {
     throw new Error(`Unknown CI workflow: ${workflow}`);
   }
   if (eventName === 'schedule' && workflow === 'quality') {
-    return ['secrets-scan'];
+    return ['secrets-scan', 'dependabot-health'];
   }
   const inputs = files?.filter((file) => !excluded.test(file));
   const fullRun =
@@ -282,6 +311,12 @@ export function selectJobs(workflow, files, eventName) {
         eventName !== 'pull_request'
       ) {
         return false;
+      }
+      if (
+        job === 'secrets-scan' &&
+        files?.some((file) => /^dev\/log\//.test(file))
+      ) {
+        return true;
       }
       if (fullRun) {
         return true;

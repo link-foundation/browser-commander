@@ -12,9 +12,11 @@ Xvfb "$display" -screen 0 1280x800x24 -fbdir "$fbdir" >/dev/null 2>&1 &
 xvfb_pid=$!
 sleep 1
 here="$(cd "$(dirname "$0")" && pwd)"
-coproc NODE { DISPLAY="$display" node "$@"; }
-node_pid=$NODE_PID
-while read -r line <&"${NODE[0]}"; do
+coproc { DISPLAY="$display" node "$@"; }
+node_pid=$COPROC_PID
+input_fd=${COPROC[1]}
+output_fd=${COPROC[0]}
+while read -r line <&"$output_fd"; do
   echo "$line"
   if [[ "$line" == READY* ]]; then
     sleep "${SETTLE:-3}"
@@ -22,8 +24,8 @@ while read -r line <&"${NODE[0]}"; do
     break
   fi
 done
-exec {NODE[1]}>&-
-cat <&"${NODE[0]}" || true
+exec {input_fd}>&-
+cat <&"$output_fd" || true
 wait "$node_pid" || true
 kill "$xvfb_pid" || true
 rm -rf "$fbdir"

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import time
+from types import SimpleNamespace
 from typing import Any
+from unittest.mock import AsyncMock, MagicMock
 
 from browser_commander import (
     classify_differences,
@@ -11,10 +13,28 @@ from browser_commander import (
     measure_parity,
     parse_switches,
 )
+from browser_commander.browser.parity import read_browser_version_page
 from browser_commander.parity import diff_reports
 
 # feature-parity: parity.measure@native-typed
 CHROME = "/opt/google/chrome/chrome"
+
+
+async def test_waits_for_version_fields_and_closes_the_temporary_tab() -> None:
+    ready = {"commandLine": CHROME, "executablePath": CHROME}
+    tab = AsyncMock()
+    page = SimpleNamespace(
+        context=SimpleNamespace(new_page=AsyncMock(return_value=tab))
+    )
+    tab.evaluate.side_effect = [None, ready]
+    assert await read_browser_version_page(page) == ready
+    tab.close.assert_awaited_once()
+
+    driver = MagicMock()
+    driver.execute_script.side_effect = [None, ready]
+    assert await read_browser_version_page(driver) == ready
+    driver.close.assert_called_once()
+    driver.switch_to.window.assert_called_once_with(driver.current_window_handle)
 
 
 # ---------------------------------------------------------------------------

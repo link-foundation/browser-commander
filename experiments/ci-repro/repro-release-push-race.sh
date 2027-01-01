@@ -93,7 +93,7 @@ echo '0.10.12' > "$WORK/rust/Cargo.toml"
 git -C "$WORK/rust" add Cargo.toml
 git -C "$WORK/rust" commit --quiet -m 'chore: release v0.10.12'
 git -C "$WORK/rust" tag -a rust-v0.10.12 -m 'Release rust-v0.10.12'
-TAGGED_COMMIT="$(git -C "$WORK/rust" rev-parse rust-v0.10.12^{commit})"
+TAGGED_COMMIT="$(git -C "$WORK/rust" rev-parse 'rust-v0.10.12^{commit}')"
 
 git -C "$WORK/rust" push origin HEAD:main >/dev/null 2>&1 \
   && { echo 'UNEXPECTED: the push succeeded'; exit 1; }

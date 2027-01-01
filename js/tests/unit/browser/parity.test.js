@@ -1,15 +1,44 @@
 // feature-parity: parity.measure@native-typed
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 import {
   classifyDifferences,
   compareCommandLines,
   measureParity,
   parseSwitches,
+  readBrowserVersionPage,
 } from '../../../src/browser/parity.js';
 
 const CHROME = '/opt/google/chrome/chrome';
+
+it('waits for the asynchronous executable path after the command line renders', async () => {
+  let reads = 0;
+  let closed = false;
+  const tab = {
+    goto: async (url) => assert.equal(url, 'chrome://version'),
+    evaluate: async (expression) => {
+      const fields = {
+        command_line: CHROME,
+        executable_path: ++reads > 1 ? CHROME : ' ',
+      };
+      const document = {
+        getElementById: (id) => ({ textContent: fields[id] }),
+      };
+      const script =
+        typeof expression === 'function' ? `(${expression})()` : expression;
+      return runInNewContext(script, { document });
+    },
+    close: async () => {
+      closed = true;
+    },
+  };
+  const page = { browser: () => ({ newPage: async () => tab }) };
+  assert.equal((await readBrowserVersionPage(page)).executablePath, CHROME);
+  assert.equal(reads, 2);
+  assert.ok(closed);
+});
 
 describe('parsing a chrome://version command line', () => {
   it('splits switches and drops the executable and start URL', () => {

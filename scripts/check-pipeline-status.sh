@@ -81,6 +81,9 @@ select_by_result() {
   # shellcheck disable=SC2016 # the single quotes keep the script away from bash.
   NEEDS_JSON="$NEEDS_JSON" WANT_RESULT="$1" node --input-type=module -e '
     const needs = JSON.parse(process.env.NEEDS_JSON);
+    if (!needs || typeof needs !== "object" || Array.isArray(needs) || !Object.keys(needs).length) {
+      throw new Error("Expected a nonempty workflow needs object");
+    }
     const unexpected = process.env.WANT_RESULT === "unexpected";
     // "abandoned" is a documented result: GitHub gave up before any runner
     // acquired the job (issue #218). It is reported on its own, not as an
@@ -93,6 +96,24 @@ select_by_result() {
       .map(([name, value]) => unexpected
         ? `${name} (${value?.result ?? "missing"})`
         : name);
+    // A successful planner is a contract. Matrix and Safari selections
+    // collapse to one entry each in the workflow needs object.
+    if (unexpected && needs["detect-changes"]?.result === "skipped") {
+      jobs.push("detect-changes (required but skipped)");
+    }
+    if (unexpected && needs["detect-changes"]?.result === "success") {
+      const selected = JSON.parse(needs["detect-changes"].outputs.jobs);
+      if (!Array.isArray(selected) || !selected.every(id => /^[a-z][a-z0-9-]*$/.test(id) && typeof id === "string")) {
+        throw new Error("Invalid CI job selection");
+      }
+      for (const job of new Set(selected.map(id =>
+        id.startsWith("codeql-") ? "codeql" : id.startsWith("safari-") ? "smoke" : id
+      ))) {
+        if (!Object.hasOwn(needs, job) || needs[job]?.result === "skipped") {
+          jobs.push(`${job} (required but missing or skipped)`);
+        }
+      }
+    }
     console.log(jobs.join(", "));
   '
 }

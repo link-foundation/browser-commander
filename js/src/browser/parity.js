@@ -25,7 +25,10 @@ import {
   readProbeSource,
   startProbeServer,
 } from '../parity/harness.js';
-import { readReferenceVersionPage } from '../parity/version-page.js';
+import {
+  readReferenceVersionPage,
+  waitForVersionPage,
+} from '../parity/version-page.js';
 import { findFingerprintLimitation } from '../fingerprint/limitations.js';
 
 /**
@@ -301,15 +304,9 @@ export async function readBrowserVersionPage(page) {
   const versionPage = await opener.newPage();
   try {
     await versionPage.goto('chrome://version');
-    return await versionPage.evaluate(() => {
-      const text = (id) =>
-        (document.getElementById(id)?.textContent ?? '').trim();
-      return {
-        commandLine: text('command_line'),
-        version: text('version'),
-        executablePath: text('executable_path'),
-      };
-    });
+    return await waitForVersionPage((expression) =>
+      versionPage.evaluate(expression)
+    );
   } finally {
     await versionPage.close().catch(() => {});
   }

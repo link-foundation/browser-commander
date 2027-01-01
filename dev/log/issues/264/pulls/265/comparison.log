@@ -1,0 +1,5 @@
+js 597 {'different': 58, 'no direct pair': 536, 'identical': 3}
+rust 398 {'no direct pair': 353, 'different': 44, 'identical': 1}
+python 359 {'different': 40, 'no direct pair': 318, 'identical': 1}
+go 43 {'no direct pair': 29, 'different': 13, 'identical': 1}
+cpp 582 {'no direct pair': 554, 'different': 27, 'identical': 1}

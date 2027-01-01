@@ -136,6 +136,13 @@ test('security requires validated SARIF and raw verified artifact extraction', (
     step.run?.includes('check-codeql-results.mjs')
   );
   assert.ok(gate.run.includes('--reviewed-dismissals'));
+  assert.equal(gate.env.SARIF_ID, '${{ steps.analyze.outputs.sarif-id }}');
+  assert.ok(
+    codeql.steps.some(
+      (step) =>
+        step.id === 'analyze' && step.uses?.includes('codeql-action/analyze')
+    )
+  );
   assert.ok(gate.env.GH_TOKEN);
   assert.ok(
     gate.env.CODEQL_ANALYSIS_CATEGORY.includes('${{ matrix.language }}')
@@ -192,5 +199,48 @@ test('security, release and packed-consumer audits reject every vulnerability se
       ),
       name
     );
+  }
+});
+
+test('fresh consumer audits have no PR override or advisory exception', () => {
+  const script = readFileSync(
+    new URL(
+      '../../../../experiments/issue-164/audit-consumer.sh',
+      import.meta.url
+    ),
+    'utf8'
+  );
+  assert.doesNotMatch(
+    script,
+    /GITHUB_EVENT_NAME|GHSA-|\.overrides|npm pack --ignore-scripts/
+  );
+  for (const [file, job] of [
+    ['security.yml', 'npm-audit'],
+    ['js.yml', 'release-preflight'],
+  ]) {
+    const commands = load(file)
+      .jobs[job].steps.map((step) => step.run)
+      .join('\n');
+    assert.match(
+      commands,
+      /npm ci --ignore-scripts[\s\S]+issue-164\/audit-consumer\.sh/
+    );
+  }
+});
+
+test('both profile jobs require a successful isolated Firefox startup before WebDriver', () => {
+  const { jobs } = load('parity.yml');
+  for (const id of ['persistent-profile', 'rust-persistent-profile']) {
+    const steps = jobs[id].steps;
+    const setup = steps.findIndex(
+      (step) => step.run === 'bash scripts/prepare-firefox.sh'
+    );
+    const suite = steps.findIndex((step) =>
+      step.run?.includes('run-with-budget-warning.sh')
+    );
+    assert.ok(setup >= 0 && suite > setup, id);
+    assert.equal(steps[setup]['working-directory'], '.');
+    assert.equal(steps[setup]['continue-on-error'], undefined);
+    assert.equal(steps[setup].if, undefined);
   }
 });

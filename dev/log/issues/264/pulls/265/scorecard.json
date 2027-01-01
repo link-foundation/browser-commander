@@ -1,0 +1,26 @@
+[
+  {
+    "change_type": "added",
+    "manifest": "js/package-lock.json",
+    "ecosystem": "npm",
+    "name": "human-signals",
+    "version": "8.0.1",
+    "package_url": "pkg:npm/human-signals@8.0.1",
+    "license": "Apache-2.0",
+    "source_repository_url": "https://github.com/ehmicky/human-signals",
+    "scope": "development",
+    "vulnerabilities": []
+  },
+  {
+    "change_type": "removed",
+    "manifest": "js/package-lock.json",
+    "ecosystem": "npm",
+    "name": "human-signals",
+    "version": "8.0.1",
+    "package_url": "pkg:npm/human-signals",
+    "license": "Apache-2.0",
+    "source_repository_url": "https://github.com/ehmicky/human-signals",
+    "scope": "runtime",
+    "vulnerabilities": []
+  }
+]

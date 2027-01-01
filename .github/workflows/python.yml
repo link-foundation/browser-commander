@@ -79,42 +79,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.15.2'
-
       - name: Check for changelog fragments
-        # GITHUB_BASE_REF is passed as an environment variable rather than
-        # interpolated into the script body: a branch name is attacker-controlled
-        # data on pull_request events.
-        env:
-          GITHUB_BASE_REF: ${{ github.base_ref }}
-        run: |
-          set -euo pipefail
-
-          # Get list of fragment files (excluding README and template)
-          FRAGMENTS=$(find changelog.d -name "*.md" ! -name "README.md" ! -name "*.j2" 2>/dev/null | wc -l)
-
-          # Get changed files in PR
-          CHANGED_FILES=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD")
-
-          # Check if any source files changed (excluding docs and config)
-          SOURCE_CHANGED=$(printf '%s\n' "$CHANGED_FILES" | grep -cE "^python/(src/|tests/|scripts/)" || true)
-
-          if [ "$SOURCE_CHANGED" -gt 0 ] && [ "$FRAGMENTS" -eq 0 ]; then
-            echo "::error::No changelog fragment found. Please run 'scriv create' and document your changes."
-            echo ""
-            echo "To create a changelog fragment:"
-            echo "  pip install 'scriv[toml]'"
-            echo "  scriv create"
-            echo ""
-            echo "This is similar to adding a changeset in JavaScript projects."
-            echo "See changelog.d/README.md for more information."
-            exit 1
-          fi
-
-          echo "Changelog check passed"
+        working-directory: .
+        run: node scripts/check-changelog-fragment.mjs python
 
   # === LINT AND FORMAT CHECK ===
   lint:
@@ -291,7 +258,9 @@ jobs:
         run: python -m build --no-isolation
 
       - name: Check package
-        run: twine check dist/*
+        run: |
+          python3 ../scripts/check_release_files.py python
+          twine check dist/*
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -493,6 +462,10 @@ jobs:
             --repository "$REPOSITORY" \
             --workflow "$(basename "${WORKFLOW_REF%%@*}")"
 
+      - name: Verify anonymous package download
+        if: steps.version_check.outputs.should_release == 'true'
+        run: python3 ../scripts/check_release_files.py python --public
+
       - name: Create GitHub Release
         if: steps.version_check.outputs.should_release == 'true'
         env:
@@ -573,7 +546,9 @@ jobs:
 
       - name: Check package
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'
-        run: twine check dist/*
+        run: |
+          python3 ../scripts/check_release_files.py python
+          twine check dist/*
 
       - name: Publish to PyPI
         id: publish_pypi
@@ -601,6 +576,10 @@ jobs:
             --project "$(python scripts/read_manifest.py pyproject.toml --field name)" \
             --repository "$REPOSITORY" \
             --workflow "$(basename "${WORKFLOW_REF%%@*}")"
+
+      - name: Verify anonymous package download
+        if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'
+        run: python3 ../scripts/check_release_files.py python --public
 
       - name: Create GitHub Release
         if: steps.version.outputs.version_committed == 'true' || steps.version.outputs.already_released == 'true'

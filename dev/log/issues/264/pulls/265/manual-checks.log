@@ -1,0 +1,57 @@
+trailing-whitespace-fixer
+end-of-file-fixer
+check-merge-conflict
+detect-private-key
+check-added-large-files
+All checks passed!
+312 files already formatted
+Success: no issues found in 193 source files
+Success: no issues found in 18 source files
+...........                                                              [100%]
+11 passed in 0.03s
+npm notice run browser-commander@0.37.2 lint
+npm notice run eslint . --max-warnings 0
+npm notice run browser-commander@0.37.2 format:check
+npm notice run prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run browser-commander@0.37.2 check:duplication
+npm notice run node scripts/check-duplication.mjs
+jscpd: 258 clones, 0 new (the rest are accepted in .jscpd-baseline.json).
+CI workflow policy passed for 12 workflow(s).
+Checking tracked source, documentation and workflow files against the 1500 line limit...
+
+All checked files are within the 1500 line limit!
+Checking required documentation in ....
+All required documents and sections are present.
+Checking the copies of js/extension/manifest.json...
+ok: python/src/browser_commander/browser/extension_assets/manifest.json
+ok: rust/src/browser/extension_relay/extension_assets/manifest.json
+Checking the copies of js/extension/background.js...
+ok: python/src/browser_commander/browser/extension_assets/background.js
+ok: rust/src/browser/extension_relay/extension_assets/background.js
+Checking the copies of js/extension/relay-handler.js...
+ok: python/src/browser_commander/browser/extension_assets/relay-handler.js
+ok: rust/src/browser/extension_relay/extension_assets/relay-handler.js
+Checking the copies of js/src/parity/probe.js...
+ok: python/src/browser_commander/parity/probe.js
+ok: rust/src/browser/parity/probe.js
+Checking the copies of js/src/fingerprint/init-payload.js...
+ok: python/src/browser_commander/fingerprint/init_payload.js
+ok: rust/src/fingerprint/init_payload.js
+Checking the copies of js/src/fingerprint/limitations.json...
+ok: python/src/browser_commander/fingerprint/limitations.json
+ok: rust/src/fingerprint/limitations.json
+Checking the copies of js/src/browser/launch-restrictions.json...
+ok: python/src/browser_commander/browser/launch-restrictions.json
+ok: rust/src/browser/launch-restrictions.json
+Checking the copies of js/src/browser/browser-sources.json...
+ok: python/src/browser_commander/browser/browser-sources.json
+ok: rust/src/browser/browser-sources.json
+Checking the copies of js/src/browser/migration/chromium-history.sql...
+ok: python/src/browser_commander/browser/migration/chromium-history.sql
+ok: rust/src/browser/migration/chromium-history.sql
+Checking the copies of js/src/browser/migration/capabilities.json...
+ok: python/src/browser_commander/browser/migration/capabilities.json
+ok: rust/src/browser/migration/capabilities.json
+All shared fingerprint asset copies are identical.

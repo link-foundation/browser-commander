@@ -1,0 +1,13 @@
+anon 1936527360
+file 30609408
+kernel 109965312
+low 0
+high 0
+max 660382
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 266
+rustc           1456168     00:45
+2079657984
+2079809536

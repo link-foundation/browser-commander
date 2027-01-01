@@ -1,0 +1,302 @@
+trailing-whitespace-fixer
+end-of-file-fixer
+check-merge-conflict
+detect-private-key
+check-added-large-files
+All checks passed!
+312 files already formatted
+Success: no issues found in 193 source files
+Success: no issues found in 18 source files
+............................                                             [100%]
+28 passed in 0.43s
+npm notice run browser-commander@0.37.2 lint
+npm notice run eslint . --max-warnings 0
+npm notice run browser-commander@0.37.2 format:check
+npm notice run prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run browser-commander@0.37.2 check:duplication
+npm notice run node scripts/check-duplication.mjs
+jscpd: 258 clones, 0 new (the rest are accepted in .jscpd-baseline.json).
+CI workflow policy passed for 12 workflow(s).
+Checking tracked source, documentation and workflow files against the 1500 line limit...
+
+All checked files are within the 1500 line limit!
+Checking required documentation in ....
+All required documents and sections are present.
+Checking the copies of js/extension/manifest.json...
+ok: python/src/browser_commander/browser/extension_assets/manifest.json
+ok: rust/src/browser/extension_relay/extension_assets/manifest.json
+Checking the copies of js/extension/background.js...
+ok: python/src/browser_commander/browser/extension_assets/background.js
+ok: rust/src/browser/extension_relay/extension_assets/background.js
+Checking the copies of js/extension/relay-handler.js...
+ok: python/src/browser_commander/browser/extension_assets/relay-handler.js
+ok: rust/src/browser/extension_relay/extension_assets/relay-handler.js
+Checking the copies of js/src/parity/probe.js...
+ok: python/src/browser_commander/parity/probe.js
+ok: rust/src/browser/parity/probe.js
+Checking the copies of js/src/fingerprint/init-payload.js...
+ok: python/src/browser_commander/fingerprint/init_payload.js
+ok: rust/src/fingerprint/init_payload.js
+Checking the copies of js/src/fingerprint/limitations.json...
+ok: python/src/browser_commander/fingerprint/limitations.json
+ok: rust/src/fingerprint/limitations.json
+Checking the copies of js/src/browser/launch-restrictions.json...
+ok: python/src/browser_commander/browser/launch-restrictions.json
+ok: rust/src/browser/launch-restrictions.json
+Checking the copies of js/src/browser/browser-sources.json...
+ok: python/src/browser_commander/browser/browser-sources.json
+ok: rust/src/browser/browser-sources.json
+Checking the copies of js/src/browser/migration/chromium-history.sql...
+ok: python/src/browser_commander/browser/migration/chromium-history.sql
+ok: rust/src/browser/migration/chromium-history.sql
+Checking the copies of js/src/browser/migration/capabilities.json...
+ok: python/src/browser_commander/browser/migration/capabilities.json
+ok: rust/src/browser/migration/capabilities.json
+All shared fingerprint asset copies are identical.
+✔ waits for the asynchronous executable path after the command line renders (104.175417ms)
+▶ parsing a chrome://version command line
+  ✔ splits switches and drops the executable and start URL (1.724542ms)
+  ✔ keeps a value that contains spaces and drops only a trailing URL (0.274583ms)
+  ✔ stays linear on a long run of whitespace (0.791083ms)
+  ✔ accepts an argument array (0.075917ms)
+✔ parsing a chrome://version command line (3.348166ms)
+▶ comparing command lines
+  ✔ reports only what the reference browser did not have (0.182667ms)
+  ✔ reports missing and changed switches and feature lists (0.130666ms)
+✔ comparing command lines (0.413875ms)
+▶ explaining differences
+  ✔ leaves an unexplained difference unlisted (0.190083ms)
+  ✔ accepts a switch the caller asked for (0.064833ms)
+  ✔ ties engine switches and known leaks to catalogue entries (0.18375ms)
+  ✔ ties field-trial surfaces to the engine switches that move them (0.118584ms)
+  ✔ reports the default-off Global Privacy Control API disappearing with the Chromium testing trial (0.08125ms)
+  ✔ does not excuse navigator.webdriver for a launched browser (0.02475ms)
+✔ explaining differences (0.823333ms)
+▶ measureParity
+  ✔ is ok when the launched browser matches the hand-started one (0.762958ms)
+  ✔ fails on an unlisted switch or probe difference (0.100292ms)
+  ✔ accepts Chrome for Testing's default switches as requested (issue #179) (0.099ms)
+  ✔ measures a provided session and leaves it open (0.077542ms)
+✔ measureParity (1.109125ms)
+✔ planner inventories both sides of source renames into excluded documentation (87.577417ms)
+✔ planner includes every push commit, preserves file names, and widens past failed pushes (239.633625ms)
+✔ all language planners consume the shared inventory and lock/shared inputs (0.237042ms)
+✔ PR synchronization reuses green inputs and retains unverified changes (215.96675ms)
+✔ python requires a new fragment even with another release pending (157.78075ms)
+✔ rust requires a new fragment even with another release pending (133.018626ms)
+Reviewed CodeQL false positive: "https://github.com/owner/repo/security/code-scanning/12": "rust/legacy-format" "src/legacy.rs":"10": "Read [legacy data](1)."
+Reviewed CodeQL false positive: "https://github.com/owner/repo/security/code-scanning/12": "rust/legacy-format" "src/legacy.rs":"10": "Read [legacy data](1)."
+Reviewed CodeQL false positive: "https://github.com/owner/repo/security/code-scanning/24": "js/insufficient-password-hash" "src/nss.js":"100": "Password from [an access to primaryPassword](1) is hashed insecurely.\nPassword from [a call to resolvePasswordKeys](2) is hashed insecurely.\nPassword from [an access to passwordKeys](3) is hashed insecurely."
+✔ stored analysis must match this upload, commit and matrix entry (0.62625ms)
+✔ only an exact current-commit GitHub-reviewed false positive is accepted (2.858167ms)
+✔ a reviewed dismissal matches when CodeQL re-orders the data-flow paths (0.622125ms)
+✔ SARIF gate rejects missing/invalid reports and checks every file/run/severity (494.440458ms)
+✔ SARIF invocation diagnostics gate extraction even with no findings (639.90025ms)
+✔ SARIF collects malformed items, diagnostics and findings across files without workflow commands (19.205125ms)
+▶ readCancelInProgress
+  ✔ reads a literal job-level value, comments and all (0.315ms)
+  ✔ reports an expression as unknown instead of guessing (0.355958ms)
+  ✔ falls back to the workflow-level group, and to false for a bare group (0.042083ms)
+  ✔ says when the workflow has no such job (0.033ms)
+  ✔ says when neither the job nor the workflow has a group (0.046416ms)
+✔ readCancelInProgress (1.289ms)
+▶ check-pipeline-status.sh
+  ✔ passes when every job succeeded or was legitimately skipped (65.827959ms)
+  ✔ requires a valid nonempty needs object and the selected jobs (490.602833ms)
+  ✔ fails on a failed job and names it (85.958292ms)
+  ✔ fails on an abandoned runner job (branch head abc) (67.634084ms)
+  ✔ fails on an abandoned runner job (branch head def) (75.887334ms)
+  ✔ rejects an unexpected result of timed_out (64.962ms)
+  ✔ rejects an unexpected result of null (68.8875ms)
+  ✔ rejects an unexpected result of undefined (68.680834ms)
+  ✔ fails on a cancellation in a pull request run that nothing overtook (82.800416ms)
+  ✔ fails on a cancellation at the default branch head (83.803167ms)
+  ✔ only warns when a newer commit overtook a job that cancels in progress (86.631291ms)
+  ✔ fails on a superseded run's cancelled release job, which no supersede explains (84.116875ms)
+  ✔ fails on a superseded run's cancelled dynamic job, which no supersede explains (83.097875ms)
+  ✔ fails on a superseded run's cancelled inherits job, which no supersede explains (81.385542ms)
+  ✔ fails on a superseded run's cancelled absent job, which no supersede explains (87.717084ms)
+  ✔ fails closed when it cannot tell which workflow it is gating (65.1965ms)
+  ✔ finds its workflow through GITHUB_WORKFLOW_REF, from the repository root (88.716583ms)
+  ✔ fails rather than guesses when the branch head cannot be resolved (82.564959ms)
+  ✔ prints the classification trace only when asked (167.282084ms)
+  ✔ refuses to run without the job results (1.463625ms)
+✔ check-pipeline-status.sh (1985.061543ms)
+▶ workflows that run the gate
+  ✔ exist (0.138958ms)
+  ✔ ci-policy.yml tells the gate which commit and branch the run tests (0.03175ms)
+  ✔ ci-policy.yml gives every job a cancel-in-progress the gate can read (0.922041ms)
+  ✔ docs.yml tells the gate which commit and branch the run tests (0.017667ms)
+  ✔ docs.yml gives every job a cancel-in-progress the gate can read (0.126542ms)
+  ✔ feature-parity.yml tells the gate which commit and branch the run tests (0.010416ms)
+  ✔ feature-parity.yml gives every job a cancel-in-progress the gate can read (0.073208ms)
+  ✔ js.yml tells the gate which commit and branch the run tests (0.026125ms)
+  ✔ js.yml gives every job a cancel-in-progress the gate can read (0.275209ms)
+  ✔ links.yml tells the gate which commit and branch the run tests (0.020709ms)
+  ✔ links.yml gives every job a cancel-in-progress the gate can read (0.084292ms)
+  ✔ parity.yml tells the gate which commit and branch the run tests (0.034875ms)
+  ✔ parity.yml gives every job a cancel-in-progress the gate can read (0.26425ms)
+  ✔ python.yml tells the gate which commit and branch the run tests (0.02075ms)
+  ✔ python.yml gives every job a cancel-in-progress the gate can read (0.198041ms)
+  ✔ quality.yml tells the gate which commit and branch the run tests (0.014833ms)
+  ✔ quality.yml gives every job a cancel-in-progress the gate can read (0.130042ms)
+  ✔ rerun-unacquired.yml tells the gate which commit and branch the run tests (0.01075ms)
+  ✔ rerun-unacquired.yml gives every job a cancel-in-progress the gate can read (0.053666ms)
+  ✔ rust.yml tells the gate which commit and branch the run tests (0.021875ms)
+  ✔ rust.yml gives every job a cancel-in-progress the gate can read (0.242667ms)
+  ✔ safari.yml tells the gate which commit and branch the run tests (0.014875ms)
+  ✔ safari.yml gives every job a cancel-in-progress the gate can read (0.305042ms)
+  ✔ security.yml tells the gate which commit and branch the run tests (0.025042ms)
+  ✔ security.yml gives every job a cancel-in-progress the gate can read (0.092334ms)
+✔ workflows that run the gate (3.470375ms)
+✔ development logs only need secret scanning and placeholders select no checks (0.923167ms)
+✔ docs, browser fixtures, locks, and helpers route to their consumers (1.529875ms)
+✔ every workflow has a planner and uses its manual selections (24.159791ms)
+✔ the rerun workflow is workflow_run-only and outside change planning (19.751667ms)
+✔ language tests always select their required lint job (0.219459ms)
+✔ native sources and dependency changes reach the relevant checks (0.342791ms)
+✔ Firefox provisioning changes rerun both browser profile jobs (0.058167ms)
+✔ all check workflows preserve full review/manual runs and use reproducible runners (41.103792ms)
+✔ all language dispatches and planners have usable defaults and full push evidence (12.435875ms)
+✔ all native Safari suites share one required macOS runner (1.518958ms)
+✔ security requires validated SARIF and raw verified artifact extraction (5.402709ms)
+✔ security, release and packed-consumer audits reject every vulnerability severity (13.253334ms)
+✔ fresh consumer audits have no PR override or advisory exception (6.405ms)
+✔ both profile jobs require a successful isolated Firefox startup before WebDriver (4.084ms)
+▶ CI execution budgets
+  ✔ finds the workflows to check (0.357416ms)
+  ✔ keeps every declared step budget under its job backstop (3.03625ms)
+  ✔ wraps the long steps that used to be able to run past a backstop (1.595792ms)
+  ✔ budgets Rust test compilation separately on every platform (0.238542ms)
+  ✔ runs the Rust doc tests once, inside the main test suite (0.132708ms)
+  ✔ warns at the same share of a budget that this invariant allows (0.10575ms)
+  ✔ runs the wrapper under bash, not the Windows default shell (0.406958ms)
+✔ CI execution budgets (6.43975ms)
+▶ pipeline status gate
+  ✔ resolves WebDriver executables in the job that runs native WebDriver tests (0.357208ms)
+  ✔ is present in every workflow and needs every other job (0.553958ms)
+  ✔ runs the gate script after a failed dependency (0.22625ms)
+  ✔ reads the gate script from the repository root in scoped workflows (0.324667ms)
+✔ pipeline status gate (1.58025ms)
+▶ CI workflow policy
+  ✔ accepts bounded job-scoped checks (2.794083ms)
+  ✔ rejects workflow-wide cancellation and unbounded jobs (0.711625ms)
+  ✔ rejects untrusted expressions interpolated into run bodies (1.112542ms)
+  ✔ rejects a condition that starts with the YAML tag indicator (0.58625ms)
+  ✔ rejects outdated setup-python and codecov versions (0.58ms)
+  ✔ rejects download-artifact v7 after its runtime emitted DEP0005 (0.485833ms)
+  ✔ rejects the moving ubuntu-latest label in runs-on and in a matrix (0.543042ms)
+  ✔ rejects a checker that npx fetches at whatever version is newest (0.50475ms)
+  ✔ rejects a cargo audit that passes on advisory warnings (0.549ms)
+  ✔ rejects a checkout that leaves the job token in .git/config (0.535458ms)
+  ✔ rejects a persisted credential in a job that does not write to main (0.4865ms)
+  ✔ accepts a persisted credential in a main-writer job that pushes (0.4505ms)
+  ✔ accepts a non-cancellable job that keeps no checkout credential (0.64925ms)
+  ✔ still rejects a non-cancellable credential holder outside main-writer (0.426791ms)
+  ✔ accepts a base_ref bound to any environment variable name (0.4675ms)
+  ✔ still rejects a base_ref spliced into a run body (0.416625ms)
+  ✔ rejects a version scraped out of pyproject.toml with grep (0.455ms)
+  ✔ rejects a crate name scraped out of Cargo.toml with head -1 (0.489875ms)
+  ✔ rejects a workflow with no pipeline-status gate (0.471333ms)
+  ✔ rejects a gate that has stopped watching a job (0.546ms)
+  ✔ accepts the table-aware manifest readers (0.501875ms)
+  ✔ leaves a commented-out manifest grep alone (0.581083ms)
+✔ CI workflow policy (15.215625ms)
+▶ fast-fail job ordering
+  ✔ rejects a test matrix that does not wait for lint (2.307167ms)
+  ✔ rejects a lint gate neutralised by !cancelled() (1.631875ms)
+  ✔ accepts a lint gate that restates the failure guard (0.692167ms)
+  ✔ accepts a lint gate stated as an explicit result comparison (0.724625ms)
+  ✔ accepts a plain dependency with no status function at all (1.394584ms)
+✔ fast-fail job ordering (7.050875ms)
+✔ consumer rebuild allows the PTY and blocks unused SQLite without warnings (803.194584ms)
+✔ only open Dependabot PRs older than 14 days or with over two banners block health (0.740834ms)
+✔ cookie advisory applicability requires exact locked package and safe resolved features (0.791833ms)
+✔ strict audit applies the feature proof to PR and main; all other findings fail (124.576209ms)
+✔ dependency graph distinguishes disabled, permission denied and transient failure (147.348458ms)
+✔ compressed evidence is inspected and malformed or excessive payloads fail closed (1.385875ms)
+✔ pipeline gate understands only the exact synchronize-only cancellation expression (0.356083ms)
+✔ npm audits every active nested lock and fails closed (102.324708ms)
+✔ cargo audits every active nested lock and fails closed (81.228834ms)
+✔ packed consumer checks accept npm 11 arrays and npm 12 package maps (0.573ms)
+✔ packed consumers require size evidence within the upload budget (0.260417ms)
+✔ publish retries distinguish permanent refusals from outages (0.170292ms)
+✔ staged npm uploads wait for verification, other conflicts fail (0.164542ms)
+▶ npm release helpers
+  ▶ removeDeprecatedAlwaysAuth
+    ✔ removes always-auth while preserving other config (1.498583ms)
+    ✔ returns false when no config path exists (0.0445ms)
+  ✔ removeDeprecatedAlwaysAuth (1.954333ms)
+  ▶ isVersionPublished
+    ✔ returns false for npm registry 404 responses without logging npm errors (0.348333ms)
+    ✔ handles scoped package names (0.047834ms)
+  ✔ isVersionPublished (0.478083ms)
+✔ npm release helpers (2.635708ms)
+▶ test runner helper
+  ✔ expands test directories into stable explicit test files (6.308292ms)
+  ✔ builds node --test arguments with reporter and coverage options (0.191042ms)
+  ✔ keeps process isolation on Node versions without isolation controls (0.051209ms)
+✔ test runner helper (6.676042ms)
+▶ local hooks run the commands CI runs
+  ✔ js-eslint runs `npm run lint`, the same as js.yml (0.594042ms)
+  ✔ js-prettier runs `npm run format:check`, the same as js.yml (0.088917ms)
+  ✔ js-duplication runs `npm run check:duplication`, the same as js.yml (0.070375ms)
+  ✔ python-ruff runs `ruff check .`, the same as python.yml (0.083292ms)
+  ✔ python-ruff-format runs `ruff format --check .`, the same as python.yml (0.050834ms)
+  ✔ python-mypy runs `mypy src`, the same as python.yml (0.058208ms)
+  ✔ python-mypy-scripts runs `mypy --no-warn-unused-configs --python-version 3.15 scripts tests/unit/scripts`, the same as python.yml (0.058042ms)
+  ✔ rust-fmt runs `cargo fmt --all -- --check`, the same as rust.yml (0.061833ms)
+  ✔ rust-clippy runs `cargo clippy --all-targets --all-features --keep-going`, the same as rust.yml (0.478667ms)
+  ✔ file-line-limits runs `bash scripts/check-file-line-limits.sh`, the same as quality.yml (0.118417ms)
+  ✔ shared-fingerprint-assets runs `bash scripts/check-shared-fingerprint-assets.sh`, the same as quality.yml (0.067917ms)
+  ✔ required-docs runs `bash scripts/check-required-docs.sh`, the same as quality.yml (0.055584ms)
+  ✔ repo-scripts-lint runs `node js/node_modules/eslint/bin/eslint.js scripts experiments rust/scripts`, the same as quality.yml (0.037125ms)
+  ✔ ci-workflow-policy runs `node scripts/check-ci-workflows.mjs`, the same as ci-policy.yml (0.032417ms)
+  ✔ reads a workflow checked out with Windows line endings (0.124084ms)
+  ✔ leaves no local hook unpinned (0.29975ms)
+  ✔ never lets pre-commit append filenames to a `bash -c` entry (0.118334ms)
+  ✔ gives clippy the flag that makes a warning fatal in CI (0.040833ms)
+✔ local hooks run the commands CI runs (3.238958ms)
+▶ the previous hook wiring is gone
+  ✔ installs no git hook through a masked command (0.13075ms)
+  ✔ keeps no husky wiring that cannot reach .git from js/ (0.062459ms)
+✔ the previous hook wiring is gone (0.251875ms)
+▶ trusted publishing configuration
+  ✔ auto-release publishes with a fresh OIDC token, falling back to the token secret (0.41075ms)
+  ✔ manual-release publishes with a fresh OIDC token, falling back to the token secret (0.064625ms)
+  ✔ gives the release preflight the same token fallback (0.046083ms)
+  ✔ reads the Cargo secrets only as the trusted publishing fallback (0.72125ms)
+  ✔ keeps the registered PyPI identity identical across preflight and releases (6.564709ms)
+  ✔ marks the template snapshot as private without hiding the real npm package (1.168834ms)
+  ✔ disables publishing for the cookie equivalence experiment only (0.504292ms)
+✔ trusted publishing configuration (10.065291ms)
+▶ subprocesses go through command-stream (issue #104)
+  ✔ no library module imports node:child_process directly (7.843ms)
+✔ subprocesses go through command-stream (issue #104) (8.272667ms)
+▶ runCommand
+  ✔ passes arguments without a shell and captures output (17.628791ms)
+  ✔ writes input to stdin and sets the child environment only (17.27075ms)
+  ✔ throws CommandError on a non-zero exit unless check is false (31.602958ms)
+  ✔ reports a missing executable as exit 127 with ENOENT diagnostics (2.328458ms)
+✔ runCommand (69.499208ms)
+▶ startProcess
+  ✔ streams output and reports the exit code (17.83275ms)
+  ✔ kills a running process (107.375ms)
+  ✔ reports exit only after a signalled child finishes its profile writes (123.539458ms)
+✔ startProcess (249.058167ms)
+▶ detached subprocesses
+  ✔ starts a background command with exact arguments (56.600458ms)
+  ✔ lets the launcher exit while the detached child survives (3105.404876ms)
+✔ detached subprocesses (3162.795751ms)
+ℹ tests 188
+ℹ suites 22
+ℹ pass 188
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10551.814672
+Puppeteer passed JS reader, Rust wait expression, Python read expression against Chrome 159.0.8154.6
+Playwright passed JS reader, Rust wait expression, Python read expression against Chrome 159.0.8154.6

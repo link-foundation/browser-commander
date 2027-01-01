@@ -1,0 +1,44 @@
+template	area	local	comparison	template jobs	local jobs
+.changeset/README.md	project	-	no direct pair	-	-
+.changeset/config.json	project	-	no direct pair	-	-
+.github/actions/setup-bun-verified/action.yml	tooling	-	no direct pair	-	-
+.github/dependabot.yml	audit	.github/dependabot.yml	different	-	-
+.github/workflows/dependency-audit.yml	workflow	.github/workflows/security.yml	different	audit	detect-changes,codeql,dependency-review,npm-audit,cargo-audit,python-audit,go-audit,pipeline-status
+.github/workflows/release.yml	workflow	.github/workflows/quality.yml	different	detect-changes,changeset-check,lint,test,build,dependency-audit,auto-release,instant-release,changeset-release,pipeline-status	detect-changes,secrets-scan,version-check,file-line-limits,shared-fingerprint-assets,validate-docs,repo-scripts-lint,go-test,c-check,dependabot-health,pipeline-status
+.github/workflows/rerun-unacquired.yml	workflow	.github/workflows/rerun-unacquired.yml	different	rerun	rerun,pipeline-status
+.github/workflows/workflows.yml	workflow	.github/workflows/ci-policy.yml	different	workflows	detect-changes,check,actionlint,shellcheck,zizmor,pipeline-status
+.gitignore	project	.gitignore	different	-	-
+.pre-commit-config.yaml	quality	.pre-commit-config.yaml	different	-	-
+CHANGELOG.md	publication	-	no direct pair	-	-
+CONTRIBUTING.md	project	-	no direct pair	-	-
+LICENSE	project	LICENSE	identical	-	-
+README.md	project	README.md	different	-	-
+examples/basic_usage.go	project	-	no direct pair	-	-
+experiments/issue-14-live-dry-run.sh	project	-	no direct pair	-	-
+go.mod	project	go.mod	different	-	-
+pkg/mypackage/mypackage.go	publication	-	no direct pair	-	-
+pkg/mypackage/mypackage_test.go	quality	-	no direct pair	-	-
+scripts/check-file-size.mjs	quality	-	no direct pair	-	-
+scripts/check-release-needed.mjs	publication	-	no direct pair	-	-
+scripts/check-release-needed.test.mjs	quality	-	no direct pair	-	-
+scripts/ci/check-dependencies.mjs	audit	-	no direct pair	-	-
+scripts/ci/check-dependencies.test.mjs	audit	-	no direct pair	-	-
+scripts/ci/check-pipeline-status.mjs	workflow-policy	scripts/check-pipeline-status.sh	different	-	-
+scripts/ci/rerun-unacquired.mjs	recovery	scripts/rerun-unacquired.mjs	different	-	-
+scripts/ci/runner-acquisition.mjs	recovery	-	no direct pair	-	-
+scripts/ci/runner-acquisition.test.mjs	recovery	-	no direct pair	-	-
+scripts/create-github-release.mjs	publication	-	no direct pair	-	-
+scripts/create-github-release.test.mjs	quality	-	no direct pair	-	-
+scripts/detect-code-changes.mjs	planner	scripts/detect-code-changes.mjs	different	-	-
+scripts/git-comparison.mjs	planner	-	no direct pair	-	-
+scripts/git-comparison.test.mjs	planner	-	no direct pair	-	-
+scripts/github-actions-log.mjs	recovery	scripts/github-actions-log.mjs	different	-	-
+scripts/github-actions-log.test.mjs	recovery	-	no direct pair	-	-
+scripts/merge-changesets.mjs	publication	-	no direct pair	-	-
+scripts/validate-changeset.mjs	publication	-	no direct pair	-	-
+scripts/verify-module-availability.mjs	tooling	-	no direct pair	-	-
+scripts/verify-module-availability.test.mjs	quality	-	no direct pair	-	-
+scripts/verify-version-commit.mjs	publication	-	no direct pair	-	-
+scripts/verify-version-commit.test.mjs	quality	-	no direct pair	-	-
+scripts/version-and-commit.mjs	publication	-	no direct pair	-	-
+scripts/workflow-policy.test.mjs	workflow-policy	-	no direct pair	-	-

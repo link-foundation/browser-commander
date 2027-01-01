@@ -11,6 +11,11 @@ cross-language API matrix and Selenium examples.
 npm install browser-commander
 ```
 
+Standalone installs include the lightweight ProcessRunner from command-stream.
+If your application already uses command-stream (`^3.1.0 || ^4.0.2`), Browser
+Commander uses that peer. When packaging from source, run `npm ci --ignore-scripts`
+and then `npm pack` so the prepack step builds the standalone runner.
+
 You'll also need Playwright, Puppeteer or Selenium WebDriver:
 
 ```bash

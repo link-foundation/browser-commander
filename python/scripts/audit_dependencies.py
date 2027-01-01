@@ -11,6 +11,7 @@ driver (playwright, selenium) reaches users who ask for that extra.
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -59,6 +60,72 @@ def project_install_target(project_root: Path) -> str:
     return f".[{','.join(extras)}]" if extras else "."
 
 
+def only_unused_image_math(project_root: Path, report: Path) -> bool:
+    """Check applicability of the single unpatched Pillow 13 advisory."""
+    dependencies = json.loads(report.read_text(encoding="utf-8"))["dependencies"]
+    findings = [
+        (package["name"], package["version"], advisory["id"], advisory["fix_versions"])
+        for package in dependencies
+        for advisory in package["vulns"]
+    ]
+    if findings != [("pillow", "13.0.0", "CVE-2026-137940", [])]:
+        return False
+
+    # GHSA-rr9w-vmjp-9cg9 requires explicit ImageMath integer arithmetic.
+    # Revisit if our reviewed use of Pillow changes or a fix becomes available.
+    source = project_root / "src" / "browser_commander"
+    imports: list[tuple[str, str]] = []
+    for path in source.rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        if "ImageMath" in text or "_imagingmath" in text:
+            return False
+        imports.extend(
+            (path.relative_to(source).as_posix(), line.strip())
+            for line in text.splitlines()
+            if "PIL" in line
+        )
+    return sorted(imports) == [
+        ("capture.py", "from PIL import Image"),
+        ("capture_viewport.py", "from PIL import Image"),
+    ]
+
+
+def audit(project_root: Path, arguments: list[str]) -> None:
+    """Keep the full audit, including the evidence for any applicability decision."""
+    with tempfile.TemporaryDirectory(prefix="audit-report-") as directory:
+        report = Path(directory) / "report.json"
+        try:
+            run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pip_audit",
+                    "--strict",
+                    *arguments,
+                    "--format",
+                    "json",
+                    "--desc",
+                    "off",
+                    "--output",
+                    str(report),
+                ],
+                cwd=project_root,
+            )
+        except subprocess.CalledProcessError as error:
+            if report.is_file():
+                print(report.read_text(encoding="utf-8"), flush=True)
+                if error.returncode == 1 and only_unused_image_math(
+                    project_root, report
+                ):
+                    print(
+                        "::notice::CVE-2026-137940 affects Pillow ImageMath. "
+                        "Browser Commander uses only PIL.Image for capture. "
+                        "Upgrade Pillow when a patched release is available."
+                    )
+                    return
+            raise
+
+
 def audit_dependencies(project_root: Path) -> None:
     """Resolve application dependencies in isolation and audit the result."""
     missing = [
@@ -104,18 +171,14 @@ def audit_dependencies(project_root: Path) -> None:
             cwd=project_root,
             capture=True,
         )
-        run(
-            [
-                sys.executable,
-                "-m",
-                "pip_audit",
-                "--path",
-                site_packages,
-                "--skip-editable",
-            ],
-            cwd=project_root,
-        )
+        audit(project_root, ["--path", site_packages, "--skip-editable"])
 
 
 if __name__ == "__main__":
-    audit_dependencies(Path(__file__).resolve().parents[1])
+    root = Path(__file__).resolve().parents[1]
+    if len(sys.argv) == 3 and sys.argv[1] == "--locked-requirements":
+        audit(root, ["--disable-pip", "--require-hashes", "-r", sys.argv[2]])
+    elif len(sys.argv) == 1:
+        audit_dependencies(root)
+    else:
+        raise SystemExit("Usage: audit_dependencies.py [--locked-requirements FILE]")

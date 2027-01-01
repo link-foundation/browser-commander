@@ -23,7 +23,7 @@ import {
 /** Evaluated in chrome://version; returns null until the page has rendered. */
 const READ_VERSION_PAGE = `(() => {
   const text = (id) => (document.getElementById(id)?.textContent ?? '').trim();
-  if (!text('command_line')) return null;
+  if (!text('command_line') || !text('executable_path')) return null;
   return {
     commandLine: text('command_line'),
     version: text('version'),
@@ -87,14 +87,15 @@ async function openVersionTarget(port, deadline) {
   throw new Error(`no DevTools endpoint on port ${port}`);
 }
 
-async function evaluateUntilReady(cdp, deadline) {
+// Chrome fills the executable path asynchronously after the command line.
+export async function waitForVersionPage(
+  evaluate,
+  deadline = Date.now() + 10_000
+) {
   while (Date.now() < deadline) {
-    const { result } = await cdp.send('Runtime.evaluate', {
-      expression: READ_VERSION_PAGE,
-      returnByValue: true,
-    });
-    if (result?.value) {
-      return result.value;
+    const value = await evaluate(READ_VERSION_PAGE);
+    if (value) {
+      return value;
     }
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
@@ -134,7 +135,13 @@ export async function readReferenceVersionPage({
     const deadline = Date.now() + timeout;
     const target = await openVersionTarget(port, deadline);
     cdp = openCdpSocket(target.webSocketDebuggerUrl);
-    return await evaluateUntilReady(cdp, deadline);
+    return await waitForVersionPage(async (expression) => {
+      const { result } = await cdp.send('Runtime.evaluate', {
+        expression,
+        returnByValue: true,
+      });
+      return result?.value;
+    }, deadline);
   } finally {
     cdp?.close();
     child.kill('SIGTERM');

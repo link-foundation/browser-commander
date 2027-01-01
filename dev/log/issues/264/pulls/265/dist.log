@@ -1,0 +1,9 @@
+Building source distribution...
+Building wheel from source distribution...
+Successfully built dist/browser_commander-0.5.4.tar.gz
+Successfully built dist/browser_commander-0.5.4-py3-none-any.whl
+dist/.gitignore: 1 bytes, budget 99000000
+dist/browser_commander-0.5.4-py3-none-any.whl: 483405 bytes, budget 99000000
+dist/browser_commander-0.5.4.tar.gz: 754999 bytes, budget 99000000
+dist/browser_commander-0.5.4-py3-none-any.whl: 483405 bytes, budget 99000000
+dist/browser_commander-0.5.4.tar.gz: 754999 bytes, budget 99000000

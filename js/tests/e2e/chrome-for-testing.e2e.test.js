@@ -10,6 +10,7 @@ import { describe, it } from 'node:test';
 import { isChromeForTesting } from '../../src/browser/launch-executable.js';
 import { launchBrowser } from '../../src/browser/launcher.js';
 import { readBrowserVersionPage } from '../../src/browser/parity.js';
+import { waitForVersionPage } from '../../src/parity/version-page.js';
 import { SANDBOX_ARGS } from '../helpers/e2e-browser.js';
 
 function skipReason() {
@@ -28,10 +29,9 @@ async function versionPage(engine, session) {
     return await readBrowserVersionPage(session.page);
   }
   await session.browser.get('chrome://version');
-  return await session.browser.executeScript(`
-    const text = (id) => (document.getElementById(id)?.textContent ?? '').trim();
-    return { commandLine: text('command_line'), executablePath: text('executable_path') };
-  `);
+  return await waitForVersionPage((expression) =>
+    session.browser.executeScript(`return ${expression};`)
+  );
 }
 
 /** Height of the browser UI above the page: tab strip, toolbar, infobars. */

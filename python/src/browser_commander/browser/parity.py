@@ -25,6 +25,7 @@ import asyncio
 import contextlib
 import inspect
 import re
+import time
 import uuid
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
@@ -36,7 +37,10 @@ from browser_commander.parity.harness import (
     read_probe_source,
     start_probe_server,
 )
-from browser_commander.parity.version_page import read_reference_version_page
+from browser_commander.parity.version_page import (
+    READ_VERSION_PAGE,
+    read_reference_version_page,
+)
 
 __all__ = [
     "classify_differences",
@@ -85,14 +89,9 @@ _FEATURE_CONFIG_SWITCHES = frozenset(
 # exposes, and the reduced or full Accept-Language list.
 _FEATURE_CONFIG_SURFACES = re.compile(r"(?:^|\.)(?:keys|languages)\Z")
 
-_READ_VERSION_TEXT = """() => {
-  const text = (id) => (document.getElementById(id)?.textContent ?? '').trim();
-  return {
-    commandLine: text('command_line'),
-    version: text('version'),
-    executablePath: text('executable_path'),
-  };
-}"""
+# Chrome populates the executable path asynchronously after the command line.
+_VERSION_TIMEOUT = 10.0
+_VERSION_INTERVAL = 0.1
 
 
 def _join_switch_words(words: list[str]) -> list[str]:
@@ -327,7 +326,14 @@ def _read_selenium_version_page(driver: Any) -> dict[str, str]:
     driver.switch_to.new_window("tab")
     try:
         driver.get("chrome://version")
-        return driver.execute_script(f"return ({_READ_VERSION_TEXT})();")
+        deadline = time.monotonic() + _VERSION_TIMEOUT
+        while time.monotonic() < deadline:
+            value = driver.execute_script(f"return {READ_VERSION_PAGE};")
+            if value:
+                return value
+            time.sleep(_VERSION_INTERVAL)
+        msg = "chrome://version did not render"
+        raise TimeoutError(msg)
     finally:
         with contextlib.suppress(Exception):
             driver.close()
@@ -358,7 +364,14 @@ async def read_browser_version_page(page: Any) -> dict[str, str]:
     version_page = await _maybe_await(opener.new_page())
     try:
         await _maybe_await(version_page.goto("chrome://version"))
-        return await _maybe_await(version_page.evaluate(_READ_VERSION_TEXT))
+        deadline = time.monotonic() + _VERSION_TIMEOUT
+        while time.monotonic() < deadline:
+            value = await _maybe_await(version_page.evaluate(READ_VERSION_PAGE))
+            if value:
+                return value
+            await asyncio.sleep(_VERSION_INTERVAL)
+        msg = "chrome://version did not render"
+        raise TimeoutError(msg)
     finally:
         with contextlib.suppress(Exception):
             await _maybe_await(version_page.close())

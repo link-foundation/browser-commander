@@ -40,7 +40,7 @@ __all__ = ["READ_VERSION_PAGE", "CdpSocket", "read_reference_version_page"]
 #: Evaluated in chrome://version; returns null until the page has rendered.
 READ_VERSION_PAGE = """(() => {
   const text = (id) => (document.getElementById(id)?.textContent ?? '').trim();
-  if (!text('command_line')) return null;
+  if (!text('command_line') || !text('executable_path')) return null;
   return {
     commandLine: text('command_line'),
     version: text('version'),

@@ -543,7 +543,6 @@ const RESTORE_LOCAL_STORAGE: &str = r#"(origins) => {
   if (!entry) return;
   for (const item of entry.localStorage) globalThis.localStorage.setItem(item.name, item.value);
 }"#;
-const VERSION_PAGE_READY: &str = r#"() => document.getElementById("command_line")?.textContent"#;
 
 #[async_trait]
 impl EngineAdapter for PlaywrightDriverPage {
@@ -745,7 +744,7 @@ impl EngineAdapter for PlaywrightDriverPage {
                 })
                 .await?;
             let ready = FrameWaitForFunctionParams {
-                expression: VERSION_PAGE_READY.to_string(),
+                expression: format!("() => {}", crate::parity::VERSION_EXPRESSION),
                 is_function: Some(true),
                 arg: SerializedArgument {
                     value: serialize_value(&Value::Null),

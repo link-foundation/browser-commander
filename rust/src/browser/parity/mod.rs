@@ -34,7 +34,7 @@ pub const PROBE_SOURCE: &str = include_str!("probe.js");
 
 pub(crate) const VERSION_EXPRESSION: &str = r#"(() => {
   const text = id => (document.getElementById(id)?.textContent ?? '').trim();
-  if (!text('command_line')) return null;
+  if (!text('command_line') || !text('executable_path')) return null;
   return { commandLine:text('command_line'), version:text('version'), executablePath:text('executable_path') };
 })()"#;
 

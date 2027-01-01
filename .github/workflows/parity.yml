@@ -662,6 +662,11 @@ jobs:
       - name: Give Chromium a usable sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
+      - name: Initialize Firefox with a disposable profile
+        working-directory: .
+        timeout-minutes: 2
+        run: bash scripts/prepare-firefox.sh
+
       - name: Run the session cookie suite under Xvfb
         shell: bash
         run: |
@@ -763,6 +768,11 @@ jobs:
         run: node experiments/issue-110/resolve-webdriver.mjs >> "$GITHUB_ENV"
       - name: Give Chromium a usable sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Initialize Firefox with a disposable profile
+        working-directory: .
+        timeout-minutes: 2
+        run: bash scripts/prepare-firefox.sh
+
       - name: Restart every Rust engine on a persistent profile
         working-directory: rust
         shell: bash

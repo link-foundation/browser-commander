@@ -168,3 +168,10 @@ test('native sources and dependency changes reach the relevant checks', () => {
     prJobs('security', 'scripts/npm-pack-result.mjs').includes('npm-audit')
   );
 });
+
+test('Firefox provisioning changes rerun both browser profile jobs', () => {
+  assert.deepEqual(prJobs('parity', 'scripts/prepare-firefox.sh'), [
+    'persistent-profile',
+    'rust-persistent-profile',
+  ]);
+});

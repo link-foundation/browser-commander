@@ -199,6 +199,7 @@ const workflows = {
       /^js\/tests\/e2e\/(?:playwright|puppeteer)\./,
     ],
     'persistent-profile': [
+      /^scripts\/prepare-firefox\.sh$/,
       javascript,
       python,
       ...jsSetup,
@@ -209,6 +210,7 @@ const workflows = {
       /^js\/tests\/e2e\/issue-187-session-cookies\./,
     ],
     'rust-persistent-profile': [
+      /^scripts\/prepare-firefox\.sh$/,
       javascript,
       rust,
       ...jsSetup,

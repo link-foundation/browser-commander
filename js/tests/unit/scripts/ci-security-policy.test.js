@@ -227,3 +227,20 @@ test('fresh consumer audits have no PR override or advisory exception', () => {
     );
   }
 });
+
+test('both profile jobs require a successful isolated Firefox startup before WebDriver', () => {
+  const { jobs } = load('parity.yml');
+  for (const id of ['persistent-profile', 'rust-persistent-profile']) {
+    const steps = jobs[id].steps;
+    const setup = steps.findIndex(
+      (step) => step.run === 'bash scripts/prepare-firefox.sh'
+    );
+    const suite = steps.findIndex((step) =>
+      step.run?.includes('run-with-budget-warning.sh')
+    );
+    assert.ok(setup >= 0 && suite > setup, id);
+    assert.equal(steps[setup]['working-directory'], '.');
+    assert.equal(steps[setup]['continue-on-error'], undefined);
+    assert.equal(steps[setup].if, undefined);
+  }
+});

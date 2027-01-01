@@ -46,3 +46,9 @@ The [guide](https://github.com/link-assistant/hive-mind/blob/main/docs/CI-CD-BES
 - 15–17 cover lock and fresh dependency audits, release preflight and anonymous verification, infrastructure recovery, policy refusals and scheduled Dependabot outcomes. Preserve the dedicated parity, Safari and unacquired-runner workflows.
 
 For a reproduction of the upstream status issue, pass a skipped actionlint and successful shellcheck and zizmor through NEEDS_JSON to the C++ template's scripts/check-pipeline-status.sh. It returned success. The local regression tests also cover absent, cancelled, abandoned, malformed and legitimately unselected jobs.
+
+## Hosted Firefox follow-up
+
+The first profile job on 54ca4fd2 reproduced the cold startup failure previously recorded in PRs 199 and 217. In [job 164689300011](https://github.com/link-foundation/browser-commander/actions/runs/53180268418/job/164689300011), ci-logs/164689300011.log.gz lines 798–811 show driver readiness at 682 ms. The new-session request was still pending when the 30-second product deadline expired. Firefox took 21.216 seconds from the launch command to enabling Marionette and another 3.061 seconds to listen. The remaining four tests passed (880). The next Firefox sessions became ready in 9.083 and 1.259 seconds on the same machine.
+
+The startup trace isolates the delay to the first Firefox session, before cookie assertions or navigation. It cannot distinguish image I/O, first-run initialization and runner contention. Both Firefox jobs now require a cold, offline headless render of about:blank using a disposable profile. This separates machine initialization from the timed WebDriver contract. A failed launch or missing render fails setup. The profile is discarded. All original WebDriver tests, deadlines and phase diagnostics remain in place. firefox-before.log reproduces the absence of setup. The CI policy and planner tests pin both jobs and their ordering.

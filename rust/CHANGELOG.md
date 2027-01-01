@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- changelog-insert-here -->
+## [0.23.2] - 2027-01-01
+
+### Fixed
+- Wait for Chrome to report the executable path before reading browser parity data.
+
 ## [0.23.1] - 2026-12-13
 
 Refresh the browser engines and Rust dependencies, adopt Rust edition 2024,
